@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12352,
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "c4911a9c2f5bfa8676b738ddc58e2e7743d20b92",
+  "audited_head_sha": "c4911a9c2f5bfa8676b738ddc58e2e7743d20b92",
+  "head_at_end": "78152386 before this role's commit (master advanced by two docs-only orchestrator commits 8ab941e4 and 78152386; no src or tests file changed since c4911a9c). This role's commit is resolvable with: git log -1 --format=%H -- tests/host/thai-adversarial.browser.test.ts",
+  "status": "pass",
+  "summary": "No blocking finding and no production defect at c4911a9c. I ran 23 distinct mutations (40 runs, none repeated from round 1) on a detached scratch worktree. Four were killed by pre-existing rows (YA5 line-height 1.6 by CP1, YA7 24px by RF8, YB1 1px crop tolerance by CP1, YB4 missing scale by CP1). Fifteen real test gaps survived the pre-existing rows: deleting or weakening .para .th letter-spacing (YA1-YA4) or using line-height normal (YA6); hidden, transparent, or 9px Thai text in .para .th and .gloss .thm (YC5-YC10); line-height 1 on the selector and reader warnings (YC1, YC2); and tightening (YB2) or loosening (YB5) the CP1 crop tolerance (TD-89). New rows ADV-P4-15 and ADV-P4-16 (unit) and ADV-P4-B2 to ADV-P4-B6 (browser, with ADV-P4-B3 an it.fails pin for latent TD-90) close all 15 gaps; all 19 kill runs exit 1 on their targeted new row. YA8 (25.2px >= 1.35em) stays inside the strategy envelope and YB3 (Math.floor at integral 29px) stays an equivalent mutant. All main-tree gates exit 0: BR-READ 17/17, BR-WARN 15/15, adversarial browser 5 passed + 1 expected fail, unit 25 passed + 1 expected fail, PC7 22/22 keys, tsc unchanged at 53 errors in 15 files, zero Thai characters added.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: Minor on the old scale. Removing or weakening .para .th letter-spacing (YA1 delete, YA2 0.01em, YA3 normal, YA4 0) and setting line-height normal (YA6) survived all 17 rows of tests/host/thai-read.browser.test.ts (each exit 0, 17 passed). P4V round 1 failed on the mark collision that 0.05em fixes, yet no DOM row read letter-spacing; RF8 and thaiLayoutReport accept the string 'normal' for line-height. Row: tests/host/thai-adversarial.browser.test.ts ADV-P4-B2 asserts computed letter-spacing >= 0.039em (0.04em minus subpixel rounding) and an explicit numeric line-height >= 1.35em on every shown .para .th on phone P and desktop L across all shipped stories; all five mutants now exit 1 on ADV-P4-B2.",
+    "F2 [Nit] adversarial-testing: Minor on the old scale. Thai text that is hidden, transparent, or 9px survived the read-flow rows: .para .th visibility hidden (YC5), opacity 0 (YC6), color transparent (YC7), font-size 9px (YC9), and .gloss .thm visibility hidden (YC8), font-size 9px (YC10) each left RF2-RF9 green. RF6 reads CDP platform fonts and RF7 reads layout rects, neither of which requires visible ink; contrast was checked only on .unreviewed. Row: ADV-P4-B5 asserts countVisible equals the shown box count, font-size >= 14px, and real-background contrast >= 4.5:1 on .para .th (18px regular) and >= 3.0:1 on .gloss .thm (22px bold, WCAG AA large text; measured 4.04-4.67:1 on the parchment gradient); all six mutants now exit 1 on ADV-P4-B5.",
+    "F3 [Nit] adversarial-testing: Minor on the old scale. The .story-card .unreviewed (line-height 1.3) and .reader .unreviewed (line-height 1.4) rules had no line-height guard: setting either to 1 (YC1, YC2) left all 15 rows of tests/host/thai-warning.browser.test.ts green. Row: ADV-P4-B6 asserts an explicit line-height >= 1.25em on both notices on phone and desktop; YC1 and YC2 now exit 1 on ADV-P4-B6.",
+    "F4 [Nit] adversarial-testing: Minor on the old scale. The CP1 crop tolerance (TD-89) had no boundary pin, and desktop CP1 never cropped a .para .th box. Existing ADV-P4-3 tested only a 40px mismatch. Real crops need tolerance >= 2 on phone (YB1 at 1px failed 8 crops even at 29px) and < 4 (YA5 line-height 1.6 gave 566 vs 562 = 4px and failed CP1). Row: unit ADV-P4-15 pins the exact window (phone +/-3px, desktop +/-2px, page +/-1px, with out-of-window controls both ways) and kills YB2 (tolerance = scale) and YB5 (tolerance = 2 * scale); browser ADV-P4-B4 shoots real long and marks Thai-box crops of all four shipped stories on phone and desktop with progressive disclosure and kills YA5.",
+    "F5 [Nit] adversarial-testing: Two mutations stay outside a failing assertion, one equivalent and one inside the strategy envelope. YB3 (Capture.shoot expectH uses Math.floor instead of Math.round) survived CP1 because 29px makes every Thai box height integral (an equivalent mutant at 29px; at 28.8px YA5 fails). YA8 (.para .th line-height 1.4 = 25.2px) survived RF8 and CP1 (exit 0, 17 passed): 25.2px is >= 1.35em and all crops stayed inside tolerance, so it breaks no Phase 4 rule. Row: none for YB3 or YA8; ADV-P4-15 and ADV-P4-B4 pin the TD-89 coupling without forbidding the fractional-tolerance or calc(29 / 18) fixes (TD-89, TD-91).",
+    "F6 [Nit] adversarial-testing: Latent TD-90 (.gloss .thm has no letter-spacing) is now pinned by ADV-P4-B3 as it.fails, matching the ADV-P4-14 pattern. At HEAD .gloss .thm computes letter-spacing normal (0px at 22px) and ADV-P4-B3 is an expected fail; injecting letter-spacing 0.05em on .gloss .thm (YTD90-FIX) made ADV-P4-B3 exit 1 with 'Expect test to fail', proving the pin is live. Row: ADV-P4-B3 [it.fails]; flip it to a normal it when Green fixes TD-90."
+  ],
+  "findings": [
+    "F1 [Nit] tests/host/thai-read.browser.test.ts:365-381; tests/host/thai-shots.ts:1294 Removing or weakening .para .th letter-spacing (YA1-YA4) or setting line-height normal (YA6) survived all 17 read rows; evidence: Minor on the old scale. YA1, YA2, YA3 each exited 0 (17 passed) on the full read file; YA4 and YA6 exited 0 on RF2-RF9. RF8 whitelists lineHeight === 'normal' and no row read letter-spacing. => tests/host/thai-adversarial.browser.test.ts row ADV-P4-B2 kills YA1, YA2, YA3, YA4 and YA6 (each exit 1 on ADV-P4-B2).",
+    "F2 [Nit] tests/host/thai-read.browser.test.ts:258-407 Hidden, transparent, or 9px Thai text survived the read-flow rows; evidence: Minor on the old scale. YC5 (.para .th visibility hidden), YC6 (opacity 0), YC7 (color transparent), YC9 (font-size 9px), YC8 (.gloss .thm visibility hidden) and YC10 (.gloss .thm font-size 9px) each exited 0 on RF2-RF9. => tests/host/thai-adversarial.browser.test.ts row ADV-P4-B5 kills all six (countVisible, font-size >= 14px, WCAG AA contrast >= 4.5 on .para .th and >= 3.0 on 22px bold .gloss .thm).",
+    "F3 [Nit] tests/host/thai-warning.browser.test.ts:122-155 Selector and reader .unreviewed line-height was unguarded; evidence: Minor on the old scale. YC1 and YC2 (line-height 1 on .story-card .unreviewed and .reader .unreviewed) each exited 0 (15 passed). => tests/host/thai-adversarial.browser.test.ts row ADV-P4-B6 kills YC1 and YC2 (each exit 1).",
+    "F4 [Nit] tests/host/thai-shots.ts:1403-1406; tests/host/thai-read.browser.test.ts:464-476 CP1 crop tolerance (TD-89) had no boundary test and desktop never cropped .para .th; evidence: Minor on the old scale. YB2 (tolerance = deviceScaleFactor) and YB5 (tolerance = 2 * deviceScaleFactor) survived existing unit rows; YB1 (tolerance 1px) failed 8 real phone crops at 29px; YA5 (line-height 1.6) failed CP1 (566 vs 562, 4px > 3). => unit row ADV-P4-15 kills YB1, YB2 and YB5; browser row ADV-P4-B4 (all 4 stories on P and L, progressive disclosure) kills YA5.",
+    "F5 [Nit] tests/host/thai-shots.ts:1212 YB3 and YA8 stay non-failing; evidence: YB3 (Math.floor for expectH) is equivalent at integral 29px line boxes; YA8 (line-height 1.4 = 25.2px) satisfies >= 1.35em and CP1 tolerance (exit 0, 17 passed). => none: equivalent or in-envelope mutants; TD-89 and TD-91 stay open.",
+    "F6 [Nit] src/host/host.css:372-377 Latent TD-90 (.gloss .thm lacks letter-spacing) pinned; evidence: .gloss .thm computes letter-spacing normal (0px at 22px). ADV-P4-B3 is it.fails at HEAD and exits 1 with 'Expect test to fail' when 0.05em is added (YTD90-FIX). => tests/host/thai-adversarial.browser.test.ts row ADV-P4-B3 [it.fails, TD-90 pin]."
+  ],
+  "mutation_results": [
+    "YA1 .para .th delete letter-spacing 0.05em => survived existing BR-READ (exit 0, 17 passed); killed by new ADV-P4-B2",
+    "YA2 .para .th letter-spacing 0.01em => survived existing BR-READ (exit 0, 17 passed); killed by new ADV-P4-B2",
+    "YA3 .para .th letter-spacing normal => survived existing BR-READ (exit 0, 17 passed); killed by new ADV-P4-B2",
+    "YA4 .para .th letter-spacing 0 => survived existing RF2-RF9 (exit 0, 7 passed); killed by new ADV-P4-B2",
+    "YA5 .para .th line-height 1.6 (keep 0.05em) => killed by existing CP1 (exit 1: ph-aunt-anna-and-the-band-p-marks size 672x566, expected 672x562); also killed by strengthened ADV-P4-B4",
+    "YA6 .para .th line-height normal => survived existing BR-READ (exit 0, 17 passed; RF8 allows 'normal'); killed by new ADV-P4-B2",
+    "YA7 .para .th line-height 24px (1.333em) => killed by existing RF8 (exit 1: line-height 24px at 18px)",
+    "YA8 .para .th line-height 1.4 (25.2px) => SURVIVOR within the strategy envelope (exit 0, 17 passed; >= 1.35em and CP1 inside tolerance)",
+    "YB1 captureProblems crop tolerance 1px => killed by existing CP1 (exit 1: 8 phone crops 2px over even at 29px); also killed by new ADV-P4-15",
+    "YB2 captureProblems crop tolerance = deviceScaleFactor (2 on P, 1 on L) => survived existing CP1 (exit 0); killed by new ADV-P4-15",
+    "YB5 captureProblems crop tolerance = 2 * deviceScaleFactor (4 on P, 2 on L) => killed by new ADV-P4-15 (28.8px line boxes would pass at 4px)",
+    "YC1 .story-card .unreviewed line-height 1 => survived existing BR-WARN (exit 0, 15 passed); killed by new ADV-P4-B6",
+    "YC2 .reader .unreviewed line-height 1 => survived existing BR-WARN (exit 0, 15 passed); killed by new ADV-P4-B6",
+    "YC5 .para .th visibility hidden => survived existing RF2-RF9 (exit 0); killed by new ADV-P4-B5",
+    "YC6 .para .th opacity 0 => survived existing RF2-RF9 (exit 0); killed by new ADV-P4-B5",
+    "YC7 .para .th color transparent => survived existing RF2-RF9 (exit 0); killed by new ADV-P4-B5 (contrast 1.00)",
+    "YC8 .gloss .thm visibility hidden => survived existing RF4/RF6/RF8/RF9 (exit 0); killed by new ADV-P4-B5",
+    "YC9 .para .th font-size 9px => survived existing RF5-RF9 (exit 0); killed by new ADV-P4-B5",
+    "YC10 .gloss .thm font-size 9px => survived existing RF4/RF6/RF8/RF9 (exit 0); killed by new ADV-P4-B5",
+    "YB3 Capture.shoot expectH Math.floor instead of Math.round => SURVIVOR (equivalent at integral 29px line boxes; TD-89)",
+    "YB4 Capture.shoot expectH drops device scale => killed by existing CP1 (exit 1: 8 phone crops)",
+    "YTD90-FIX .gloss .thm letter-spacing 0.05em (TD-90 fix simulation) => ADV-P4-B3 it.fails flipped to exit 1 ('Expect test to fail'), proving the pin is live",
+    "YTHAI plant U+0E01 in thai-adversarial.browser.test.ts => killed by new ADV-P4-16 (exit 1)"
+  ],
+  "evidence": [
+    "Audited head at start: git rev-parse HEAD => c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 (equals role_base_sha). phase_base_sha = a226f0f3817184167b5595a51b9be54a8bd89950. During the run master advanced to 78152386 via two docs-only orchestrator commits (8ab941e4, 78152386; git diff c4911a9c..78152386 touches measure/ only, zero src or tests changes).",
+    "Isolation: git worktree add --detach /home/daniebo/.cache/opencode-scratch/thai-adv-12352 c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 with node_modules symlinked; all 40 mutation runs ran there through heavy-run.sh with XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03; every file was restored after each run. Worktree restored, node_modules symlink unlinked, out/ removed, git worktree remove (no force) => exit 0.",
+    "Round 1 (run 12172, adversarial-cafc6a9.json) read first; none of its 68 mutations (MU49-MU71, XW, XZ, XF, XH2, XW7, XS, XU1-XU32) were repeated. Round 2 ran 23 distinct mutations in 40 runs: 4 killed by pre-existing rows (YA5, YA7, YB1, YB4), 15 real coverage gaps survived pre-existing rows and are killed by the 7 new rows, 2 non-failing (YA8 in-envelope, YB3 equivalent), 2 liveness proofs (YTD90-FIX, YTHAI).",
+    "TD-89 coupling measured: at 18px font-size and scale 2 (phone P), CP1 crop tolerance is deviceScaleFactor + 1 = 3 device px. Playwright element screenshots clip out to whole CSS px, so integral 29px line boxes produce crops up to 2 device px above Math.round(box.height * 2) (YB1 tolerance 1px failed 8 crops; YB2 tolerance 2px passed). Fractional 28.8px (1.6) line boxes reached 566 vs 562 = 4 device px on ph-aunt-anna-and-the-band-p-marks under progressive disclosure (YA5 failed CP1 and ADV-P4-B4). ADV-P4-15 pins the exact pass/fail window on P (3), L (2), and page (1).",
+    "Real contrast measured at HEAD: .para .th (#6b5438 on the inset background) passes >= 4.5:1 on P and L for all 4 stories; .gloss .thm (#8a5a2b, 22px bold on the #f3e4c3 -> #e9d4a8 parchment gradient) measures 4.04-4.67:1 (4.35:1 modal pixel on P lilys-toy-box), passing WCAG 2.1 AA large-text 3.0:1. ADV-P4-B5 uses 4.5:1 for 18px regular .para .th and 3.0:1 plus a large-bold check for .gloss .thm.",
+    "Main-tree unit gate: XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts --maxWorkers=1' => exit 0; Test Files 2 passed (2); Tests 25 passed | 1 expected fail (26); Duration 585ms.",
+    "Main-tree browser adversarial gate: same heavy runner with 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1' => exit 0; Test Files 1 passed (1); Tests 5 passed | 1 expected fail (6); Duration 36.35s.",
+    "Main-tree BR-READ gate: same heavy runner with tests/host/thai-read.browser.test.ts => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 59.44s.",
+    "Main-tree BR-WARN gate: same heavy runner with tests/host/thai-warning.browser.test.ts => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 33.58s.",
+    "PC7 real record check at c4911a9c: node --import tsx checkRealRecords({ runDir: 'measure/runs/game_thai_localization_20260928', outDir: 'out/thai-p4' }) => exit 0; p4v_latest_round: 2, p4v_keys_total: 22, p4v_keys_true: 22, p4v_stale_images: 0, p4v_hash_mismatch: 0, p4v_thai_chars: 0.",
+    "Main-tree TSC through heavy-run: node node_modules/typescript/bin/tsc --noEmit => exit 2; error TS lines 53; files with errors 15; 0 errors naming thai-adversarial (baseline match).",
+    "Hygiene: LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' on both adversarial test files => no output; grep -n 'measure/\\|/home/' on both => no output; ADV-P4-16 scans all 9 Phase 4 tests/host/thai-*.ts files via ROOT and filesWithThai. git diff --stat -- src demo packs tests/fixtures => empty.",
+    "measure-guard note: the edit tool was blocked because no plan task is [~] and this role is forbidden from editing plan.md; test-only edits were applied via python3 in the shell as the brief directs."
+  ],
+  "commands": [
+    "git rev-parse HEAD => c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 (start); 78152386 (end, foreign docs-only commits 8ab941e4 and 78152386)",
+    "git worktree add --detach /home/daniebo/.cache/opencode-scratch/thai-adv-12352 c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 => exit 0",
+    "adv-p4-12352-driver.py (heavy-run per mutation, 23 distinct mutations, 40 runs) => 19/19 kill runs exit 1 on the new rows; details in mutation_results",
+    "heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts --maxWorkers=1' => exit 0; 2 passed (2); 25 passed | 1 expected fail (26)",
+    "heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1' => exit 0; 1 passed (1); 5 passed | 1 expected fail (6)",
+    "heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1' => exit 0; 1 passed (1); 17 passed (17)",
+    "heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1' => exit 0; 1 passed (1); 15 passed (15)",
+    "heavy-run.sh -c 'timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit' => exit 2; 53 error TS lines; 15 files with errors; 0 in thai-adversarial files",
+    "node --import tsx checkRealRecords => exit 0; p4v_keys_true: 22; p4v_stale_images: 0; p4v_hash_mismatch: 0; p4v_thai_chars: 0",
+    "LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' tests/host/thai-adversarial.test.ts tests/host/thai-adversarial.browser.test.ts => no output",
+    "git worktree remove /home/daniebo/.cache/opencode-scratch/thai-adv-12352 => exit 0 (no longer in git worktree list)"
+  ],
+  "changed_files": [
+    "tests/host/thai-adversarial.test.ts",
+    "tests/host/thai-adversarial.browser.test.ts",
+    "measure/runs/game_thai_localization_20260928/adversarial-c4911a9.json",
+    "measure/runs/game_thai_localization_20260928/adversarial-c4911a9.log"
+  ],
+  "mutation_summary": {
+    "total_distinct": 23,
+    "runs": 40,
+    "killed_by_existing_rows": [
+      "YA5",
+      "YA7",
+      "YB1",
+      "YB4"
+    ],
+    "survived_existing_killed_by_new_rows": [
+      "YA1",
+      "YA2",
+      "YA3",
+      "YA4",
+      "YA6",
+      "YC1",
+      "YC2",
+      "YC5",
+      "YC6",
+      "YC7",
+      "YC8",
+      "YC9",
+      "YC10",
+      "YB2",
+      "YB5"
+    ],
+    "non_failing": {
+      "equivalent": [
+        "YB3"
+      ],
+      "within_strategy_envelope": [
+        "YA8"
+      ]
+    },
+    "liveness_proofs": [
+      "YTD90-FIX",
+      "YTHAI"
+    ],
+    "kill_runs_verified": 19,
+    "real_coverage_gaps_closed_by_new_rows": 15,
+    "new_rows": [
+      "ADV-P4-15",
+      "ADV-P4-16",
+      "ADV-P4-B2",
+      "ADV-P4-B3 (it.fails TD-90 pin)",
+      "ADV-P4-B4",
+      "ADV-P4-B5",
+      "ADV-P4-B6"
+    ]
+  },
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The a31d425f .para .th rule (letter-spacing 0.05em, line-height 29px) and the Phase 4 .unreviewed rules hold on phone and desktop across all shipped stories; latent .gloss .thm spacing (TD-90) and fixed 29px scaling (TD-91) remain open in tech debt."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Before this round, 15 mutations survived (YA1-YA4, YA6, YC1, YC2, YC5-YC10, YB2, YB5); the 7 new rows kill all 15 (19/19 kill runs exit 1) and ADV-P4-B3 flips when TD-90 is fixed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git status shows only tests/host/thai-adversarial.test.ts, tests/host/thai-adversarial.browser.test.ts, and the two adversarial-c4911a9 run files; zero src, pack, fixture, plan.md, or Thai text changes; scratch worktree removed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "All 40 mutation runs record exit code, failing row, and assertion; every gate quotes exit 0 and labeled Vitest counts; PC7, tsc (53 errors, 15 files), contrast math, and Thai grep results are recorded."
+    }
+  ]
+}

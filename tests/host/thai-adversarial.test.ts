@@ -7,22 +7,28 @@
  * 3. checkRealRecords (PC7) and the freshness wiring: Thai characters, stale images, a
  *    round-2 fail record, a changed head, a dirty manifest, a wrong gate id, an empty family.
  *
+ * Round 2 (run 12352) adds ADV-P4-15, which pins the exact CP1 crop tolerance window on phone
+ * (3 device px), desktop (2 device px), and page (1 px) that the 29px line box of TD-89 relies on,
+ * and ADV-P4-16, which scans every Phase 4 Thai test file for Thai characters.
+ *
  * The rows use synthetic data in the OS temporary folder and clean it up. They hold no Thai
  * character: Thai test data comes from code point numbers (P4H4). One row is it.fails: the
  * record check currently accepts a record without audited_head or built_by_commit (F-pin).
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   Capture,
+  ROOT,
   VISION_KEYS,
   captureProblems,
   checkRealRecords,
   checkVisionRecord,
+  filesWithThai,
   fromCodePoints,
   headSha,
   manifestProblems,
@@ -162,6 +168,43 @@ describe('adversarial capture checks (CP1)', () => {
       expect(problems.some((p) => p.includes('adv-b: no capture record')), `problems: ${problems.join(' | ')}`).toBe(true);
       expect(problems.some((p) => p.includes('adv-a:')), `control: the recorded case has no problem: ${problems.join(' | ')}`).toBe(false);
       expect(captureProblems(capture, []), 'an empty case list is a problem (A4)').toEqual(['the part has no case']);
+    });
+  });
+
+  it('ADV-P4-15 captureProblems keeps the exact crop tolerance window on phone (3px), desktop (2px), and page (1px)', async () => {
+    const put = (capture: Capture, c: CaseDef, width: number, height: number, kind: 'page' | 'crop'): void => {
+      const buf = pngOf(width, height);
+      const file = join(capture.dir, `${c.id}.png`);
+      writeFileSync(file, buf);
+      freshMtime(capture, file);
+      capture.items.push({ ...itemOf(c, buf, 200, 100), width, height, kind });
+    };
+    await withTempDir(async (base) => {
+      // Phone P has deviceScaleFactor 2 (crop tolerance 3); desktop L has 1 (crop tolerance 2).
+      const pIn = caseDef('adv-crop-p-in', 'P');
+      const lIn = caseDef('adv-crop-l-in', 'L');
+      const pageIn = caseDef('adv-page-in', 'P');
+      const inside = new Capture('read', [pIn, lIn, pageIn], 'r-adv-in', base);
+      put(inside, pIn, 203, 97, 'crop');
+      put(inside, lIn, 202, 98, 'crop');
+      put(inside, pageIn, 201, 99, 'page');
+      expect(captureProblems(inside, [pIn, lIn, pageIn]), 'boundary sizes inside tolerance pass').toEqual([]);
+
+      // One device pixel past the window fails on each device and kind, in both directions.
+      const pOut = caseDef('adv-crop-p-out', 'P');
+      const pNeg = caseDef('adv-crop-p-neg', 'P');
+      const lOut = caseDef('adv-crop-l-out', 'L');
+      const pageOut = caseDef('adv-page-out', 'P');
+      const outside = new Capture('read', [pOut, pNeg, lOut, pageOut], 'r-adv-out', base);
+      put(outside, pOut, 204, 100, 'crop');
+      put(outside, pNeg, 196, 100, 'crop');
+      put(outside, lOut, 203, 100, 'crop');
+      put(outside, pageOut, 202, 100, 'page');
+      const problems = captureProblems(outside, [pOut, pNeg, lOut, pageOut]);
+      expect(problems.length, `one size problem per out-of-window case: ${problems.join(' | ')}`).toBe(4);
+      for (const c of [pOut, pNeg, lOut, pageOut]) {
+        expect(problems.some((p) => p.startsWith(`${c.id}: size `) && p.endsWith(', expected 200x100')), `size problem for ${c.id}: ${problems.join(' | ')}`).toBe(true);
+      }
     });
   });
 });
@@ -427,5 +470,19 @@ describe('adversarial real-record checks (PC7)', () => {
       const res = await checkRealRecords({ runDir: f.runDir, outDir: f.outDir });
       expect(res.ok, `a record with no audited_head or built_by_commit must be rejected: ${res.lines.join(' | ')}`).toBe(false);
     });
+  });
+});
+
+describe('adversarial Phase 4 file hygiene (P4H4)', () => {
+  it('ADV-P4-16 every Phase 4 Thai test file holds no Thai character', () => {
+    const dir = join(ROOT, 'tests', 'host');
+    const files = readdirSync(dir)
+      .filter((name) => /^thai-.*\.ts$/.test(name))
+      .sort()
+      .map((name) => join(dir, name));
+    expect(files.length, 'the Phase 4 Thai test files are listed').toBeGreaterThanOrEqual(9);
+    expect(files.some((f) => f.endsWith('thai-adversarial.test.ts')), 'this file is scanned').toBe(true);
+    expect(files.some((f) => f.endsWith('thai-adversarial.browser.test.ts')), 'the adversarial browser file is scanned').toBe(true);
+    expect(filesWithThai(files), 'no Phase 4 test file holds a Thai character').toEqual([]);
   });
 });
