@@ -1,0 +1,25 @@
+progress: run 12343 started; provisional status partial written before verification
+progress: HEAD 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642 equals role_base_sha and the audited HEAD; a31d425f changes src/host/host.css alone; no test changed after 39f77404
+progress: .para .th reaches only the reader translation box (src/host/reader.ts:93); no media query changes it; RF8 holds at 29px against 24.3px
+progress: BR-LB3 => 9 passed (9) 144.52s; BR-READ => 17 passed (17) 61.09s; unit and neighbors => 151 passed | 1 expected fail | 1 skipped (153)
+progress: checkRealRecords ok 22/22, r2 manifests at cdf6b662 dirty false, 35 images; TD-87 isolation intact; generate --check and doctor --structural-only exit 0
+progress: found F8: the 5e6d4ad5 cause text (no XAUTHORITY) contradicts the Green record (every browser run had XAUTHORITY; only exit 124 came before it)
+progress: final JSON and log written; verdict fail with one Blocker F8 and two Nits F9, F10 (late, tech-debt)
+progress: git add of the two result files was refused by the role shell permission; files left uncommitted for the orchestrator
+MEASURE_AGENT_RESULT
+run_id: 12343
+role: measure-review-a-correctness
+status: fail
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642
+audited_head_sha: 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642
+current_head_sha: 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642
+commits: none; the shell permission of this role refused git add, so the two result files are written but not committed; the orchestrator commits them by explicit path with the message "docs(measure): record the Thai Phase 4 Review A round 3 (track_id: game_thai_localization_20260928)"
+tests_run: BR-LB3 via heavy-run => exit 0; Test Files 1 passed (1); Tests 9 passed (9); Duration 144.52s; BR-READ via heavy-run => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 61.09s; UNIT + adversarial unit + NEIGHBORS via heavy-run => exit 0; Test Files 9 passed | 1 skipped (10); Tests 151 passed | 1 expected fail | 1 skipped (153); checkRealRecords => ok true, p4v_keys_true: 22 of 22, p4v_hash_mismatch: 0; generate --check and doctor --structural-only => exit 0
+files: measure/runs/game_thai_localization_20260928/review-a-5e6d4ad.json; measure/runs/game_thai_localization_20260928/review-a-5e6d4ad.log
+plan_updates: none (audit only)
+known_failures: tests/preset-colour.test.ts baseline; tsc 53 errors in 15 files baseline; F7 recorded earlier, not reported again
+handoff: Orchestrator: the CSS change a31d425f is correct and minimal (only the .para .th reader translation box, RF8 holds, no test changed, BR-READ 17/17 and BR-LB3 9/9 at HEAD, P4V r2 22/22 bound to cdf6b662). One Blocker F8 (records, in the lines that 5e6d4ad5 changed): plan.md:717, green-p4-fix1-39f7740.json:27,30 and green-p4-fix1-39f7740.log:39,44 call the four BR-LB3 exit-1 runs an environment fault from no XAUTHORITY, but the same record (log:41, plan.md:707, log:36) says every browser run had XAUTHORITY and only the exit-124 runs came before it. Replace the cause text with the measured facts (4 exit-1 runs with XAUTHORITY on the feedback-card look assertion at tests/host/thai-lookback-3d.browser.test.ts:80, cause not known, not caused by a31d425f, 3 later standalone passes) and record the intermittent 3D look-back failure in tech-debt (unpinned 3D seed). Nits F9 (line-height 29px tuned to the CP1 crop tolerance) and F10 (stale Phase 4 gate record at plan.md:727-743) are late findings for measure/tech-debt.md. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,54 @@
+Phase 4 phase acceptance, run_id 12334, route opencode-go/deepseek-v4.1-flash.
+audited_head_sha: 49a2b58fcdc1ec80ec4bb550173daebd473988ab (immutable audited HEAD).
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950; role_base_sha: 49a2b58fcdc1ec80ec4bb550173daebd473988ab.
+current_head_sha: 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642 (docs-only commit during the run: plan.md and green-p4-fix1-39f7740.json/.log; source, tests and packs equal 49a2b58f).
+progress: git log and diff checked; plan, spec, test-strategy-phase4.md, review A/C and adversarial and P4V records read.
+progress: static checks done (phase diff paths, phase_counts, prerequisite HEAD binding, strategy section 15 UX review, A5 full-suite claim vs vitest.config.ts:5, Thai scan).
+progress: UNIT passes (Test Files 1 passed (1); Tests 10 passed (10); 212ms).
+progress: NEIGHBORS passes (Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129); 1.90s).
+progress: TSC exit 2, 53 error TS lines, 15 files (known baseline).
+progress: BR-READ passes (Tests 17 passed (17); 58.45s).
+progress: BR-WARN passes (Tests 15 passed (15); 32.60s).
+progress: BR-LB3 passes (Tests 9 passed (9); 144.93s).
+progress: BR-LB2 passes (Tests 8 passed (8); 126.62s).
+progress: BR-LB2-SCROLL passes (Tests 6 passed (6); 123.84s).
+progress: adversarial unit passes (13 passed | 1 expected fail (14); 438ms); adversarial browser passes (1 passed (1); 3.17s).
+progress: checkRealRecords ok (p4v_latest_round 2, keys_total 22, keys_true 22, stale 0, hash_mismatch 0, thai_chars 0).
+progress: CO3 thai_pack_diffs 0 (13 files, 212 strings) at 5217c621 and at a226f0f3.
+progress: full suite (preset-colour excluded) exits 0: Test Files 362 passed | 4 skipped (366); Tests 5259 passed | 12 expected fail | 29 skipped (5300); Duration 2653.88s.
+progress: provisional fail written with F1-F4; orchestrator committed 5e6d4ad5 to fix F3 (plan.md:723 deferred:acceptance) and F4 (full-suite claims corrected in plan.md and green record). F3 and F4 withdrawn; F1 and F2 remain.
+progress: re-ran role-gate at 5e6d4ad5: FAIL because the audit status is fail with F1 and F2 (no incomplete-task failure now).
+progress: git add and git commit by explicit path were denied by the session permission layer (Permission denied: shell); the two files are written and JSON-validated for the orchestrator to commit by explicit path.
+
+Summary of findings:
+F1 [Blocker] Prerequisite results (Review A run 12167, Review C run 12168, adversarial run 12172) bind audited_head_sha cafc6a9f. Commit a31d425f changes src/host/host.css (.para .th letter-spacing 0.05em, line-height 29px) after them. The acceptance rule allows HEAD advance after prerequisite results only for test-only or measure/runs commits; a31d425f is production CSS. Fresh Review A, Review C, and adversarial testing are needed on a HEAD with a31d425f.
+F2 [Blocker] No measure-ux-browser-review result exists for Phase 4; test-strategy-phase4.md section 15 sets Browser review: Yes and D15 defines its setup.
+F3 withdrawn: 5e6d4ad5 changed plan.md:723 to deferred:acceptance (fresh Review A, Review C, adversarial testing and UX browser review on the head that contains a31d425f); phase_counts is now (3, 2, 0, 0, 2).
+F4 withdrawn: 5e6d4ad5 corrected plan.md:638,643,656,717 and green-p4-fix1-39f7740.json/.log; the new text states vitest.config.ts excludes browser files and records the standalone BR-LB3 9/9 and BR-LB2 8/8 passes.
+Nonblocking: N1 U4b hard-coded checkout root tests/host/thai-shots.test.ts:207-208; N2 ADV-P4-14 it.fails pin for checkRealRecords missing audited_head/built_by_commit; N3 TD-87 tracked open, not a Phase 4 criterion blocker; N4 P4V advisories/tech-debt placement; N5 P4V round 2 manifests head cdf6b662 check ok.
+
+Verdict: FAIL at 49a2b58f (current HEAD 5e6d4ad5, docs-only delta). All live tests pass at this HEAD; the remaining blockers are the stale prerequisite reviews and the missing UX browser review, both deferred in plan.md:723.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: fail
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+run_id: 12334
+audited_head_sha: 49a2b58fcdc1ec80ec4bb550173daebd473988ab
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 49a2b58fcdc1ec80ec4bb550173daebd473988ab
+current_head_sha: 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642
+audited_head_is_current: false (docs-only delta: plan.md and green-p4-fix1-39f7740.json/.log; source and tests equal 49a2b58f)
+retry_recommendation: retry_audit
+blocking_findings: 2 (F1 stale prerequisite Review A, Review C and adversarial after a31d425f; F2 missing ux-browser-review)
+nonblocking_findings: 5 (N1 hard-coded root in U4b; N2 ADV-P4-14 it.fails pin; N3 TD-87 tracked open; N4 P4V advisories/debt placement; N5 P4V manifests head cdf6b662 ok)
+withdrawn_findings: 2 (F3 plan.md:723 task now deferred:acceptance; F4 full-suite claims corrected by 5e6d4ad5)
+test_strategy_violations: 0
+commits: none
+tests_run: UNIT 10 passed; NEIGHBORS 128 passed | 1 skipped; TSC exit 2 (53 errors, 15 files); BR-READ 17 passed; BR-WARN 15 passed; BR-LB3 9 passed; BR-LB2 8 passed; BR-LB2-SCROLL 6 passed; adversarial unit 13 passed | 1 expected fail; adversarial browser 1 passed; checkRealRecords 22/22 ok; CO3 0 pack diffs (13 files, 212 strings) at 5217c621 and a226f0f3; full suite with preset-colour excluded 362 passed | 4 skipped (366), 5259 passed | 12 expected fail | 29 skipped (5300), 2653.88s
+files_changed: measure/runs/game_thai_localization_20260928/phase-acceptance-49a2b58.json; measure/runs/game_thai_localization_20260928/phase-acceptance-49a2b58.log
+plan_updates: none
+known_failures: tests/preset-colour.test.ts baseline (excluded as instructed); 53 tsc errors in 15 files (known baseline)
+handoff: FAIL at audited HEAD 49a2b58f with two blockers, both deferred at plan.md:723 deferred:acceptance by 5e6d4ad5. Live evidence at 49a2b58f (same source and tests at 5e6d4ad5): full suite with preset-colour excluded exit 0, 362 passed | 4 skipped (366), 5259 passed | 12 expected fail | 29 skipped (5300), 2653.88s; BR-READ 17 passed (58.45s), BR-WARN 15 passed (32.60s), BR-LB3 9 passed (144.93s), BR-LB2 8 passed (126.62s), BR-LB2-SCROLL 6 passed (123.84s); UNIT 10 passed; NEIGHBORS 128 passed | 1 skipped; adversarial unit 13 passed | 1 expected fail, adversarial browser 1 passed; checkRealRecords 22/22 ok; CO3 0 pack diffs over 212 strings; TSC 53 errors in 15 files. Route the two blockers: (1) fresh Review A, Review C and adversarial testing on the head that contains a31d425f; (2) measure-ux-browser-review with PROJECT_DEV_URL. Then rerun phase acceptance on the new HEAD. F3 and F4 are closed by 5e6d4ad5. Commit delegation: git add and git commit were denied by the session permission layer (Permission denied: shell), so the orchestrator commits measure/runs/game_thai_localization_20260928/phase-acceptance-49a2b58.json and .log by explicit path with the message 'docs(measure): record the Thai Phase 4 phase acceptance (track_id: game_thai_localization_20260928)'. Facts changed: none.
+END_MEASURE_AGENT_RESULT

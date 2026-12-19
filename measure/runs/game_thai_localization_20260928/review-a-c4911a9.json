@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12351,
+  "route": "claude-agent/opus#high",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "c4911a9c2f5bfa8676b738ddc58e2e7743d20b92",
+  "audited_head_sha": "c4911a9c2f5bfa8676b738ddc58e2e7743d20b92",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Round 4 narrow re-check of Phase 4 at c4911a9c. F8 is fixed: plan.md:717, green-p4-fix1-39f7740.json:27,30 and green-p4-fix1-39f7740.log:39,44 now state the measured facts and no longer blame an XAUTHORITY fault. F9 and the Review C round 3 findings are rows TD-88 to TD-92 inside TD-12, and tech-debt.md stays at 50 lines. F10 is fixed: the gate record now lists P4V round 1, a31d425f, P4V round 2, acceptance run 12334 and round 3. The round 3 code verdict stands: no src, tests, packs or demo file changed since a31d425f. One new defect sits in the lines that the remediation 6ad5a05b added: plan.md:748 says the round 3 late findings are not yet rows in tech-debt.md, but c4911a9c added them as TD-88 to TD-92. The plan text is now false (F11). One late Nit (F12) goes to tech-debt or the same docs commit.",
+  "blocking_findings": [
+    "F11 [Minor] review-a: Stale false status line in the gate record, in the lines that remediation 6ad5a05b added (re-review scope, anti-pattern A5 family). measure/tracks/game_thai_localization_20260928/plan.md:748 says 'Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are not yet rows in `measure/tech-debt.md`: the file is at its 50-line limit, and the archive moves only resolved rows.' The next commit c4911a9c added these findings to measure/tech-debt.md row TD-12 as TD-88 (F8 follow-up, BR-LB3 intermittent), TD-89 (F9), TD-90 (R3-1), TD-91 (R3-2) and TD-92 (R3-3). So the plan contradicts tech-debt.md, and the brief check 'the gate record block is current' fails on this line. Fix: replace plan.md:748 with one line that says the round 3 late findings are TD-88 to TD-92 inside measure/tech-debt.md row TD-12 (commit c4911a9c). Optional in the same commit: fix F12. Rationale: closeout rejects false text in plan.md; the defect is records only, a one-line edit, and no product output is wrong."
+  ],
+  "nonblocking_findings": [
+    "F12 [Nit] review-a: An older Phase 4 Green record keeps the false 'inside the full suite' claim for a browser file. measure/runs/game_thai_localization_20260928/green-p4-d78c115f.json:24 (br_lb2) says 'The same file passed inside the full suite below', and green-p4-d78c115f.log:70 says 'the file passes inside the full suite'. vitest.config.ts:5 excludes '**/*.browser.test.ts', so the full suite does not run tests/host/thai-lookback-2d.browser.test.ts. Commit 5e6d4ad5 fixed the same claim in plan.md and in green-p4-fix1-39f7740 but not in this record (commit 63acbad1). plan.md no longer repeats the claim. Rationale: late finding (round 4), a run record only, no wrong product output; fix it in the F11 docs commit or add it to TD-12."
+  ],
+  "evidence": [
+    "HEAD binding: git rev-parse HEAD => c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 at start and at end, equal to role_base_sha and the audited HEAD. After round 3 (5e6d4ad5) the commits are 6ad5a05b (plan.md, green-p4-fix1-39f7740.json and .log) and c4911a9c (tech-debt.md and the round 3 review-a and review-c result files). Both touch measure/ only.",
+    "F8 withdrawn as fixed: git diff 5e6d4ad5 HEAD shows plan.md:717 now says 'BR-LB3 exited 1 in four runs with XAUTHORITY set (three with the change, one with the base CSS) on the feedback-card look assertion at tests/host/thai-lookback-3d.browser.test.ts:80. The cause is not known, and a31d425f did not cause the failure. The 3D look-back does not pin its game seed.' and lists the later standalone passes at cdf6b662, 49a2b58f and 5e6d4ad5. green-p4-fix1-39f7740.json:27 (br_lb3) and :30 (full_suite) and green-p4-fix1-39f7740.log:39 (full_suite) and :44 (known_failures) carry the same facts. The word 'environment fault' no longer occurs under measure/tracks or in green-p4-fix1-39f7740.*.",
+    "Consistency of the remaining environment text: green-p4-fix1-39f7740.log:41 still says that no XAUTHORITY makes WebGL2 unavailable and that every browser run carries the variable. This is a measured environment fact, and the log no longer links it to the exit-1 runs. plan.md:716 (BR-LB3 bullet) states the three exit-1 runs, the base-CSS control and the earlier exit 124, with no cause claim.",
+    "grep of measure/ for 'environment fault|inside the full suite|in the full suite|next gates are|not yet rows|WebGL2 unavailable': plan.md:748 'not yet rows' (F11); green-p4-d78c115f.json:24 and .log:70 'inside the full suite' (F12); green-p4-fix1-39f7740.log:41 (true environment fact); the other hits are earlier review and acceptance records that quote the old text or other tracks. plan.md:743 'The next gates are the P4V vision rounds' is gone.",
+    "F10 withdrawn as fixed: plan.md:742-749 now has lines for P4V round 1 (run 12264, fail at 39f77404), the Green fix a31d425f (run 12272), P4V round 2 (run 12319, pass, 22 of 22, recorded in 3dcc2d13), phase acceptance run 12334 (fail at 49a2b58f), Review A and Review C round 3, and the next gates. Only plan.md:748 is false (F11).",
+    "F9 recorded: measure/tech-debt.md TD-12 row ends with 'Phase 4 round 3 late findings TD-88 to TD-92 (owner: the Thai track)'. TD-88 = BR-LB3 intermittent at tests/host/thai-lookback-3d.browser.test.ts:80, 3D seed not pinned, cause unknown (F8 follow-up). TD-89 = F9 (line-height 29px tuned to the CP1 tolerance). TD-90 = review C R3-1 (.gloss .thm, Medium, latent, 0 of 137 shipped strings). TD-91 = R3-2. TD-92 = R3-3. Each id matches review-c-5e6d4ad.json (R3-1 Major, R3-2 Nit, R3-3 Nit). Review C rated R3-1 Major; TD-90 uses the tech-debt scale value Medium.",
+    "tech-debt.md size: wc -l measure/tech-debt.md => 50; the 50-line limit holds.",
+    "Code verdict of round 3 stands: git diff --name-only a31d425f HEAD -- src tests packs demo => empty, so no src, test, pack or demo file changed since a31d425f. git diff --name-only a226f0f3 HEAD -- src => src/host/host.css only. No test change to list. I did not re-run the browser files: no code or test changed, and round 3 run 12343 measured BR-LB3 9 of 9 and BR-READ 17 of 17 on the same code.",
+    "Task markers: plan.md:723 keeps the acceptance task '[ ]' with 'deferred:acceptance' and names the fresh Review A, Review C, adversarial testing and UX browser review. This matches the gate record 'Next' line.",
+    "Measure tools: node measure/tools/generate.mjs --check => 'Measure facts are current (4 files).' exit 0; ./measure/doctor.sh --structural-only => 'Measure doctor found no structural errors.'",
+    "Thai characters: grep -nP U+0E00..U+0E7F on review-a-c4911a9.json and .log => no match (exit 1).",
+    "Anti-pattern checks: A5 - one stale false claim found (F11) and one older false claim in a run record (F12); F8 text is now true. A3 - the counts in the changed lines use labeled forms ('9 of 9', 'Tests 5259 passed'). A4 - not applicable: no check, test or registry changed after round 3.",
+    "F8 withdrawn: checked plan.md:717, green-p4-fix1-39f7740.json:27,30 and green-p4-fix1-39f7740.log:39,44 at c4911a9c; each states four exit-1 runs with XAUTHORITY set, the assertion at tests/host/thai-lookback-3d.browser.test.ts:80, cause not known, a31d425f not the cause, the unpinned 3D seed and the later standalone passes.",
+    "F10 withdrawn: checked plan.md:742-749 at c4911a9c; the gate record now lists P4V rounds 1 and 2, a31d425f, acceptance run 12334 and round 3."
+  ],
+  "commands": [
+    "git rev-parse HEAD => c4911a9c2f5bfa8676b738ddc58e2e7743d20b92",
+    "git log --oneline a226f0f3..HEAD => 6ad5a05b and c4911a9c after 5e6d4ad5, measure/ only",
+    "git diff --name-only a31d425f HEAD -- src tests packs demo => empty",
+    "git diff --name-only a226f0f3 HEAD -- src => src/host/host.css",
+    "git diff 5e6d4ad5 HEAD -- measure/tracks measure/tech-debt.md measure/runs/game_thai_localization_20260928/green-p4-fix1-39f7740.json measure/runs/game_thai_localization_20260928/green-p4-fix1-39f7740.log => F8 text replaced, gate record extended, TD-88 to TD-92 appended to TD-12",
+    "grep -rn 'environment fault|inside the full suite|in the full suite|next gates are|not yet rows|WebGL2 unavailable' measure => plan.md:748, green-p4-d78c115f.json:24, green-p4-d78c115f.log:70, green-p4-fix1-39f7740.log:41, plus quotes in older review records",
+    "wc -l measure/tech-debt.md => 50",
+    "node measure/tools/generate.mjs --check => Measure facts are current (4 files); exit 0",
+    "./measure/doctor.sh --structural-only => Measure doctor found no structural errors."
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-c4911a9.json",
+    "measure/runs/game_thai_localization_20260928/review-a-c4911a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "git diff --name-only a31d425f HEAD -- src tests packs demo is empty, so the round 3 verdict on src/host/host.css (RF8 29px >= 24.3px, BR-READ 17/17, BR-LB3 9/9) stands; the intermittent BR-LB3 is now TD-88."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "No test changed since a31d425f; the 3D look-back seed stays unpinned and its intermittent failure is recorded as TD-88 in measure/tech-debt.md TD-12."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "6ad5a05b and c4911a9c touch only plan.md, the green-p4-fix1-39f7740 record, tech-debt.md and the round 3 result files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "plan.md:717 and green-p4-fix1-39f7740.log:39,44 now state the measured facts, but plan.md:748 says the round 3 late findings are not rows in tech-debt.md while TD-88 to TD-92 exist."
+    }
+  ],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high"
+}

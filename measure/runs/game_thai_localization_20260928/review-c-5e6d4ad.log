@@ -1,0 +1,28 @@
+Review C progress log (track game_thai_localization_20260928, Phase 4, round 3, run_id 12344, audited HEAD 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642).
+Progress:
+- 2026-12-19: wrote provisional result JSON and log (pass, audit in progress).
+- 2026-12-19: confirmed HEAD 5e6d4ad5, phase base a226f0f3; git diff a31d425f..HEAD -- src demo packs is empty; the phase diff in src is src/host/host.css only.
+- 2026-12-19: read the CSS change (.para .th letter-spacing 0.05em, line-height 29px), the round 2 Review C record, and the P4V round 2 record with its advisories.
+- 2026-12-19: probe A (4 widths x 4 stories x 3 Thai boxes, new CSS against old CSS): no overflow or clip, no break defect, boxes grow 0.6% to 14.8%, all controls reachable, lang th changes no line start (24 of 24 boxes).
+- 2026-12-19: probe B (51 real pairs, 6 pixel densities): 0 fused and 0 zero-gap with the new CSS; the old CSS control fuses 3; the round 1 pair reads gap 0 (old) and 2 or 1 device px (new).
+- 2026-12-19: probe C (synthetic pairs from code points): .gloss .thm has no letter-spacing and fuses the same pair class; 0.05em clears it. Scan of 137 gloss strings finds 0 such pairs in delivered data.
+- 2026-12-19: probe D (selector A0 and A1 notice, reader notice, 320 to 1280 px): notice inside card, 9.66:1 contrast, reader notice in view at scroll top.
+- 2026-12-19: probe E (font-size 27px): fixed 29px line-height gives cramped Thai lines; unitless 1.6111 stays clean.
+- 2026-12-19: BR-WARN at HEAD: Test Files 1 passed (1), Tests 15 passed (15), Duration 34.06s. UNIT at HEAD: Tests 10 passed (10), Duration 202ms.
+- 2026-12-19: rm is denied for this role; the _tmp-* probe files stay untracked in the run folder (listed in the handoff).
+- 2026-12-19: wrote the final result JSON and this log.
+- 2026-12-19: git add and git commit were denied by the shell rule of this role; the two files stay uncommitted for the orchestrator.
+
+MEASURE_AGENT_RESULT
+run_id: 12344
+role: review-c
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+commits: none. The shell denied git add for this role, so the two result files stay uncommitted. The orchestrator commits them by explicit path with the message: docs(measure): record the Thai Phase 4 Review C round 3 (track_id: game_thai_localization_20260928)
+tests_run: XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => Test Files 1 passed (1), Tests 15 passed (15), Duration 34.06s. HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1" => Test Files 1 passed (1), Tests 10 passed (10), Duration 202ms. Five temporary Chromium probes through heavy-run (layout, ink-gap scan, synthetic gloss pairs, warning geometry, font-size scale); results in the result JSON. No full suite, no other browser file run by this role. Known baselines not counted: tests/preset-colour.test.ts and 53 TypeScript errors in 15 files.
+files: measure/runs/game_thai_localization_20260928/review-c-5e6d4ad.json, measure/runs/game_thai_localization_20260928/review-c-5e6d4ad.log
+plan_updates: none
+known_failures: none blocking. Three nonblocking late findings: R3-1 [Major, latent] .gloss .thm has no letter-spacing and the P4V round 1 collision reproduces there with synthetic pairs (src/host/host.css:346-377); no shipped or fixture gloss string triggers it today (0 pairs in 137 strings). R3-2 [Nit] the fixed line-height 29px at src/host/host.css:279-283 does not follow a text-size change (cramped lines at font-size 27px); fix with calc(29 / 18). R3-3 [Nit] the green level pill sits next to the notice, while key WN.not_approved_look says no green label near it; the P4V judge kept the key true with an advisory.
+handoff: Round 3 Review C passes with no blocking finding and no Green round is needed. (1) The a31d425f spacing works: every measured real pair is apart at 6 pixel densities, there is no overflow, clip, or line-break defect at 320, 360, 390, and 1280 px, all controls stay reachable, and the notice looks and fits as in round 2. (2) The vision advisories stay Nits: tight_mark_clearance (0 fused in 298 measured renders; 0.07em wraps the round 1 pair on desktop), warning_above_fold (D9, Low), lang_attribute_missing (D11, Low; lang th changes no line start), and mid_word_line_breaks (D-break counts 0). (3) Orchestrator actions: route R3-1 (Medium), R3-2 (Low), and R3-3 (Low) to measure/tech-debt.md under the late-finding rule; the file holds 50 lines, so archive one resolved row first. A host.css fix for R3-1 or R3-2 makes the P4V round 2 record stale, so it needs a new P4V round (round 3 is allowed by V4); do not fix them inside Phase 4 acceptance unless the PM asks. (4) Delete my untracked temporary files before any directory-wide git add (my shell denies rm): measure/runs/game_thai_localization_20260928/_tmp-review-c-probe-a.mjs, -b.mjs, -c.mjs, -d.mjs, -e.mjs, _tmp-review-c-probe-a.json, -b.json, -c.json, -d.json, and _tmp-d-reader-390x844.png, _tmp-d-sel-A0-320x640.png, _tmp-d-sel-A0-390x844.png, _tmp-d-sel-A1-320x640.png, _tmp-d-sel-A1-390x844.png, _tmp-e-18px-current.png, _tmp-e-27px-fixed29.png, _tmp-e-27px-unitless.png. (5) BR-WARN refreshed out/thai-p4/scratch/manifest-warning.json (a Git-ignored folder). (6) Commit the two review-c-5e6d4ad files by explicit path; this role could not (git add denied). Facts changed: none.
+END_MEASURE_AGENT_RESULT

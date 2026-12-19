@@ -1,0 +1,25 @@
+progress: run 12351 started; provisional status partial written before verification
+progress: HEAD c4911a9c2f5bfa8676b738ddc58e2e7743d20b92 equals role_base_sha and the audited HEAD; 6ad5a05b and c4911a9c touch measure/ only
+progress: git diff --name-only a31d425f HEAD -- src tests packs demo => empty; the round 3 code verdict stands; browser runs not repeated
+progress: F8 fixed at plan.md:717, green-p4-fix1-39f7740.json:27,30 and .log:39,44 (measured facts, cause not known)
+progress: F9 and review C R3-1 to R3-3 recorded as TD-88 to TD-92 in TD-12; tech-debt.md holds 50 lines; F10 gate record extended
+progress: found F11: plan.md:748 says the round 3 late findings are not yet rows in tech-debt.md, false after c4911a9c
+progress: found F12 (late Nit): green-p4-d78c115f.json:24 and .log:70 still say the 2D browser file passes inside the full suite
+progress: generate --check and doctor --structural-only exit 0; final JSON and log written; verdict fail on F11
+MEASURE_AGENT_RESULT
+run_id: 12351
+role: measure-review-a-correctness
+status: fail
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: c4911a9c2f5bfa8676b738ddc58e2e7743d20b92
+audited_head_sha: c4911a9c2f5bfa8676b738ddc58e2e7743d20b92
+current_head_sha: c4911a9c2f5bfa8676b738ddc58e2e7743d20b92
+commits: none; this role shell cannot commit; the two result files stay untracked for the orchestrator to commit by explicit path
+tests_run: no test run (no src, tests, packs or demo change since a31d425f; round 3 run 12343 measured BR-LB3 9 of 9 and BR-READ 17 of 17 on the same code); node measure/tools/generate.mjs --check => exit 0; ./measure/doctor.sh --structural-only => no structural errors
+files: measure/runs/game_thai_localization_20260928/review-a-c4911a9.json; measure/runs/game_thai_localization_20260928/review-a-c4911a9.log
+plan_updates: none (audit only)
+known_failures: tests/preset-colour.test.ts baseline; tsc 53 errors in 15 files baseline; F7 recorded earlier; BR-LB3 intermittent recorded as TD-88
+handoff: Orchestrator: F8 is fixed (plan.md:717, green-p4-fix1-39f7740.json:27,30, .log:39,44 state the measured facts). F9 and review C R3-1 to R3-3 are TD-88 to TD-92 in TD-12 (50 lines). F10 is fixed. The code verdict stands: no src or test change since a31d425f. One blocking docs fix F11 [Minor]: plan.md:748 says the round 3 late findings are not yet rows in measure/tech-debt.md, but c4911a9c added them as TD-88 to TD-92; replace that line with the true state. Late Nit F12: green-p4-d78c115f.json:24 and .log:70 still say BR-LB2 passes inside the full suite; fix it in the same docs commit or add it to TD-12. After the F11 commit, a re-check needs only plan.md:748. My shell cannot commit; commit the two result files by explicit path. Facts changed: none.
+END_MEASURE_AGENT_RESULT
