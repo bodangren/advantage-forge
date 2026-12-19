@@ -33,9 +33,6 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Games
 
-- [~] **Track: Review Thai story content**
-  *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
-
 - [ ] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
   *Link: [./tracks/game_card2d_overtall_card_20261219/](./tracks/game_card2d_overtall_card_20261219/)*
 
@@ -328,6 +325,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] Review Thai story content: the Thai gloss review of the four Forge demo packs, the phase gates, and the sentence review, completed 2026-12-19. Final acceptance passed at 403cda4b (run 12423). Phase 3 acceptance passed at e3f34c4b (run 11901) and Phase 4 acceptance at 033d8d91 (run 12411). The plan holds 15 done tasks, each with a commit SHA. The adversarial tests passed: Phase 3 duel tie (both sides pass) and Phase 4 round 2 (run 12352, 23 mutations, 15 gaps closed), with the full suite passing at 033d8d91. The four demo packs read reviewed: true with 99 approved entries, and no Thai text changed. The remaining Thai review of future packs and the late findings TD-88 to TD-97 stay open in TD-12; TD-87 stays in card game_card2d_overtall_card_20261219. The track moves to the archive.
+  *Link: [./archive/game_thai_localization_20260928/](./archive/game_thai_localization_20260928/)*
+  *Review Thai story content*
 
 - [x] Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane, completed 2026-12-16. The card delivered 99 files (44 Math, 55 Zhongwen) for USD 1.31 of the USD 15 cap. An independent look check on openai/gpt-6.3-astra#high (run 11576) passed 98 of 99 files; the one fail (the Zhongwen night breakfast-shop backdrop) was remade and passed in run 11586. The track moves to the archive. No final acceptance role ran (light lane).
   *Link: [./archive/subject_theme_art_20261215/](./archive/subject_theme_art_20261215/)*

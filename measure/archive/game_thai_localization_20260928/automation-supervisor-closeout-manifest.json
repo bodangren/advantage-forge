@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "track": "game_thai_localization_20260928",
+  "archived_at": "2026-12-19",
+  "track_base_sha": "df4acadb5e0114206a568d4f2060d5f76d433e95",
+  "pre_closeout_head_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58",
+  "audited_head_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58",
+  "audited_head_is_pre_closeout_head": true,
+  "audited_head_provenance_note": "Final acceptance run 12423 is bound to 403cda4b959b1b630b6a90c6bb4074c983925e58 (audited_head_sha), which equaled git rev-parse HEAD before closeout. No commit came between the audit and the closeout start.",
+  "lane": "full: Phase 3 and Phase 4 acceptances, reviews A and C, adversarial rounds and duel, UX browser review, P4V vision gate, and final acceptance",
+  "final_acceptance": {
+    "file": "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json",
+    "log": "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.log",
+    "status": "pass",
+    "run_id": "12423",
+    "route": "opencode-go/deepseek-v4.1-flash",
+    "audited_head_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58"
+  },
+  "phase_acceptance_results": [
+    { "phase": "Phase 1: Content contract", "status": "pass", "audited_head_sha": "7625234e", "note": "Plan evidence: docs/thai-gloss-audit.md and scripts/thai-gloss-audit.mjs, audit commit 7625234e, follow-up 14e643a1; no phase-acceptance JSON exists for this early phase." },
+    { "phase": "Phase 2: Review", "status": "pass", "audited_head_sha": "5217c621", "note": "Plan evidence: Daniel approved the 60 gloss entries with no corrections; docs/thai-review-record.md; data commit 5217c621; sentence review recorded at 3ee85f04 (Google Task Z28zcy1Xa3czS1QtaFhUZw, 39 sentences approved, no correction)." },
+    { "phase": "Phase 3: Integration", "status": "pass", "audited_head_sha": "e3f34c4b", "note": "Phase-acceptance-e3f34c4.json, run 11901; supersedes the earlier pass 4d3bf8c3 of the same run; Reviews A, B, and C passed at fad385e9 and the adversarial duel d-11858 tied with both sides pass." },
+    { "phase": "Phase 4: Verification", "status": "pass", "audited_head_sha": "033d8d91", "note": "Phase-acceptance-033d8d91.json, run 12411; round 1 failed at 49a2b58f on two blockers (stale reviews after a31d425f, missing UX browser review) and both closed." }
+  ],
+  "completed_phases": [
+    { "id": "Phase 1", "title": "Content contract", "checkpoint": "7625234e" },
+    { "id": "Phase 2", "title": "Review", "checkpoint": "5217c621" },
+    { "id": "Phase 3", "title": "Integration", "checkpoint": "e3f34c4b" },
+    { "id": "Phase 4", "title": "Verification", "checkpoint": "033d8d91" }
+  ],
+  "task_markers": "pass: the archived plan holds 15 [x] tasks, each with a commit SHA on the task line, and holds 0 [~], 0 [ ], and 0 [b] lines. The closeout added the SHA to the Phase 1 task line and the two Phase 2 task lines where the SHA stood only in the body text, and resolved the closeout task line with Phase 4 acceptance run 12411 at 033d8d91 and final acceptance run 12423 at 403cda4b. The closeout checker plan_closeout_feedback returns [].",
+  "gates": {
+    "closeout_checker": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track game_thai_localization_20260928 => exit 0, PASS: closeout checks passed",
+    "role_gate_closeout": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-closeout --track game_thai_localization_20260928 --result-file measure/runs/game_thai_localization_20260928/closeout-403cda4.json --log-file measure/runs/game_thai_localization_20260928/closeout-403cda4.log => exit 0, PASS: closeout gate passed",
+    "generated_facts": "./measure/generate.sh => exit 0, Generated 4 Measure facts; node measure/tools/generate.mjs --check => exit 0",
+    "doctor_structural": "./measure/doctor.sh --structural-only => exit 0, Measure doctor found no structural errors.",
+    "doctor_full": "./measure/doctor.sh => exit 0, Measure doctor found no structural errors; boundary check tests/apk3d/imports.test.ts passed",
+    "project_test_gate": "not_run: the orchestrator restart 12438 instructed that this closeout runs no test suite. The closeout gate (closeout_feedback) runs only GENERATED_CHECK_COMMAND. The full suite was last recorded by the adversarial role gate at 033d8d91 and carried in the final acceptance."
+  },
+  "antipatterns_clean": [
+    "A5 false claim: the archived plan text and the registry note hold no PASS=N, FAIL=0, or all-checks-pass claim. The registry note states the recorded final acceptance pass, the recorded adversarial rounds, the completed task count, and the open debt rows.",
+    "A6 registry note: the archived registry entry states the recorded final acceptance at 403cda4b, Phase 3 acceptance at e3f34c4b, Phase 4 acceptance at 033d8d91, the Phase 3 adversarial duel tie (both sides pass), the Phase 4 adversarial round 2 (run 12352, 23 mutations, 15 gaps closed), the 15 done tasks with commit SHAs, the four demo rows with 99 approved entries, and the open items TD-12 (TD-88 to TD-97) and TD-87.",
+    "A9 archived-track path: no test, script, support file, or workflow file names measure/tracks/game_thai_localization_20260928. The matches are historical text in measure/runs logs and the archived plan, which are not executable references."
+  ],
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md:36-37 (registry entry, moved to the Archived Tracks section and repointed to ./archive/game_thai_localization_20260928/)",
+    "measure/game-roadmap.md:34 (roadmap link, repointed to ./archive/game_thai_localization_20260928/)",
+    "measure/tech-debt.md:12 (TD-12 track link, repointed to ./archive/game_thai_localization_20260928/)",
+    "measure/tech-debt.md:48 (TD-81 row TD-87 links to the track and its plan, repointed to ./archive/game_thai_localization_20260928/)",
+    "measure/generated/status.md:57 (generated row, removed by ./measure/generate.sh)",
+    "docs/thai-pipeline-scope.md:25, measure/tracks/game_card2d_overtall_card_20261219/spec.md:26, and measure/tracks/game_card2d_overtall_card_20261219/metadata.json:15 (plain path citations, not markdown links; no test or link checker reads them)"
+  ],
+  "a9_fix": "Not needed: no test, script, or support file referenced the active track path. The project test gate was not run by this closeout, per the orchestrator restart 12438 instruction.",
+  "link_repairs_after_move": [
+    "measure/game-roadmap.md:34: ./tracks/game_thai_localization_20260928/ -> ./archive/game_thai_localization_20260928/",
+    "measure/tech-debt.md TD-12: ./tracks/game_thai_localization_20260928/ -> ./archive/game_thai_localization_20260928/",
+    "measure/tech-debt.md TD-87 in the TD-81 row: ./tracks/game_thai_localization_20260928/ -> ./archive/game_thai_localization_20260928/ and ./tracks/game_thai_localization_20260928/plan.md -> ./archive/game_thai_localization_20260928/plan.md",
+    "measure/tracks.md: the registry entry moved from the Games section to the Archived Tracks section and points at ./archive/game_thai_localization_20260928/"
+  ],
+  "retained_evidence": {
+    "final_acceptance": [
+      "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json",
+      "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.log"
+    ],
+    "phase_acceptance": [
+      "measure/runs/game_thai_localization_20260928/phase-acceptance-4d3bf8c.json",
+      "measure/runs/game_thai_localization_20260928/phase-acceptance-e3f34c4.json",
+      "measure/runs/game_thai_localization_20260928/phase-acceptance-49a2b58.json",
+      "measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json"
+    ],
+    "reviews_and_adversarial": "review-a/b/c and adversarial result JSON and logs for Phase 3 and Phase 4, the adversarial duel d-11858, the P4V vision records p4v-round1-12e1d21.json and p4v-round2-cdf6b66.json with their four manifests, and the UX browser review ux-browser-review-7815238.json in measure/runs/game_thai_localization_20260928/",
+    "plan_and_strategy": [
+      "measure/archive/game_thai_localization_20260928/plan.md",
+      "measure/archive/game_thai_localization_20260928/spec.md",
+      "measure/archive/game_thai_localization_20260928/test-strategy.md",
+      "measure/archive/game_thai_localization_20260928/test-strategy-phase4.md"
+    ],
+    "run_folder": "measure/runs/game_thai_localization_20260928/ (124 files before closeout, about 1.4 MB; every result JSON and log is retained)",
+    "open_debt": "measure/tech-debt.md TD-12 stays Open for the remaining Thai review of future packs and the late findings TD-88 to TD-97; TD-87 stays open in card game_card2d_overtall_card_20261219"
+  },
+  "artifact_cleanup": "No bulky run artifact was deleted. The orchestrator identified none. All evidence under measure/runs/game_thai_localization_20260928/ is retained (about 1.4 MB)."
+}

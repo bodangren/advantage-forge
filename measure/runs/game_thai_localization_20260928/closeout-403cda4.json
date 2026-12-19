@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "measure-closeout",
+  "track": "game_thai_localization_20260928",
+  "phase": "closeout",
+  "run_id": "12438",
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "baseline_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58",
+  "audited_head_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58",
+  "role_base_sha": "403cda4b959b1b630b6a90c6bb4074c983925e58",
+  "status": "pass",
+  "summary": "Closeout passes. The final acceptance record at measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json passed and its audited_head_sha 403cda4b equals pre-closeout HEAD. The archived plan holds 15 [x] tasks, each with a commit SHA on the task line, and holds 0 [~], 0 [ ], and 0 [b] lines. The track moved to measure/archive/game_thai_localization_20260928, the registry entry moved to the Archived Tracks section with the metadata description, metadata status is done with completion date 2026-12-19 and actual_tasks 15, and the local links in tech-debt.md and game-roadmap.md point at the archive path. tech-debt.md holds 50 lines with only the link targets changed. The closeout manifest is written in the archive. The closeout checker, generate, doctor, and measure-closeout role gate all exit 0. TD-12 stays Open and TD-87 stays in card game_card2d_overtall_card_20261219.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "TD-12 stays Open for the remaining Thai review of future packs and the late findings TD-88 to TD-97; owner: the Thai track.",
+    "TD-87 stays open in card game_card2d_overtall_card_20261219; the 2D over-tall card defect is not fixed by this closeout.",
+    "FA-1: Phase 1 and Phase 2 have no phase-acceptance JSON; their acceptance rests on plan evidence and Daniel's sentence gate record at 3ee85f04.",
+    "FA-2: tests/host/thai-shots.ts:9 holds the literal 'measure/' in a comment; no code path uses a measure path.",
+    "FA-3: known open baselines stay open: tests/preset-colour.test.ts, 53 TypeScript errors in 15 files, TD-87, TD-88 to TD-97.",
+    "FA-4: the final acceptance role gate used the track-scoped unit and neighbor rows; the full suite was carried from the adversarial role gate pass at 033d8d91.",
+    "A closeout restart (run 12438) left the full-suite gate unrun by this role per the orchestrator instruction; closeout_feedback runs no test suite."
+  ],
+  "evidence": [
+    "Final acceptance: measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json, status pass, audited_head_sha 403cda4b959b1b630b6a90c6bb4074c983925e58, equal to pre-closeout HEAD; audit-result validation exits 0.",
+    "Archived plan: measure/archive/game_thai_localization_20260928/plan.md has status done and 15 [x] tasks, each with a commit SHA on the task line; the last task line is resolved [x] with Phase 4 acceptance run 12411 at 033d8d91 and final acceptance run 12423 at 403cda4b.",
+    "Archive move: the track folder is at measure/archive/game_thai_localization_20260928 and the old measure/tracks/game_thai_localization_20260928 path is gone.",
+    "Registry: measure/tracks.md no longer lists the Thai track in the active Games section; the Archived Tracks entry links ./archive/game_thai_localization_20260928/ and its description line equals the metadata description 'Review Thai story content'. The registry note names the recorded adversarial state without an owner-acceptance or all-checks claim.",
+    "Metadata: measure/archive/game_thai_localization_20260928/metadata.json status done, completed 2026-12-19, actual_tasks 15, description 'Review Thai story content'.",
+    "Links: measure/tech-debt.md has 50 lines and only the two link targets changed from ./tracks/game_thai_localization_20260928/ to ./archive/game_thai_localization_20260928/ (TD-12 and TD-87 in the TD-81 row); measure/game-roadmap.md line 34 points at ./archive/game_thai_localization_20260928/. Links to ./runs/game_thai_localization_20260928/ stay valid because runs are not moved.",
+    "Closeout manifest: measure/archive/game_thai_localization_20260928/automation-supervisor-closeout-manifest.json summarizes the audits, commands, SHAs, retained evidence, and artifact cleanup.",
+    "A9: no test, script, support file, or workflow file names measure/tracks/game_thai_localization_20260928; no A9 fix is needed.",
+    "A5: the archived plan and the registry note hold no PASS=N, FAIL=0, or all-checks-pass claim.",
+    "No Thai character was added by the closeout edits; no pack or Thai text was edited."
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role final-acceptance --file measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json => exit 0, PASS: audit result is valid",
+    "./measure/generate.sh => exit 0, Generated 4 Measure facts",
+    "./measure/doctor.sh => exit 0, Measure doctor found no structural errors",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track game_thai_localization_20260928 => exit 0, PASS: closeout checks passed",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-closeout --track game_thai_localization_20260928 --result-file measure/runs/game_thai_localization_20260928/closeout-403cda4.json --log-file measure/runs/game_thai_localization_20260928/closeout-403cda4.log => exit 0, PASS: closeout gate passed",
+    "git add by explicit paths and git commit -m 'docs(measure): close out and archive game_thai_localization_20260928 (track_id: game_thai_localization_20260928)'"
+  ],
+  "changed_files": [
+    "measure/archive/game_thai_localization_20260928/ (moved track folder: index.md, metadata.json, plan.md, spec.md, test-strategy.md, test-strategy-phase4.md, and automation-supervisor-closeout-manifest.json)",
+    "measure/tracks.md",
+    "measure/game-roadmap.md",
+    "measure/tech-debt.md",
+    "measure/generated/status.md",
+    "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json",
+    "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.log",
+    "measure/runs/game_thai_localization_20260928/closeout-403cda4.json",
+    "measure/runs/game_thai_localization_20260928/closeout-403cda4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "artifact_cleanup": "No bulky run artifact was deleted. The orchestrator identified none. All evidence under measure/runs/game_thai_localization_20260928/ is retained, about 1.4 MB."
+}

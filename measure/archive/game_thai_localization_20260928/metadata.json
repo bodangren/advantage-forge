@@ -1,0 +1,24 @@
+{
+  "track_id": "game_thai_localization_20260928",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-09-28T23:11:36Z",
+  "updated_at": "2026-12-19T05:19:00Z",
+  "completed": "2026-12-19",
+  "description": "Review Thai story content",
+  "estimated_tasks": 5,
+  "actual_tasks": 15,
+  "deviation_notes": "2026-12-19 closeout: the final acceptance at 403cda4b passed, and the plan holds 15 done tasks, each with a commit SHA. The track moved to the archive. The remaining Thai review of future packs and the late findings TD-88 to TD-97 stay open in TD-12; TD-87 stays in card game_card2d_overtall_card_20261219.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "docs/apk-port.md",
+    "docs/apk-2d3d-program.md",
+    "measure/archive/game_thai_localization_20260928/plan.md",
+    "measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json",
+    "measure/archive/game_thai_localization_20260928/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [
+    "game_platform_port_20260928"
+  ]
+}

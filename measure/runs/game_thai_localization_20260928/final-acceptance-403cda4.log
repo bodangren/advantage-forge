@@ -1,0 +1,59 @@
+# Final acceptance log: game_thai_localization_20260928
+
+Run 12423, route opencode-go/deepseek-v4.1-flash (ra-quota pick final-acceptance; the first pick opencode-go/glm-5.3 run 12422 is not in the OpenChamber model list). Audited HEAD (immutable): 403cda4b959b1b630b6a90c6bb4074c983925e58.
+Repo: /home/daniebo/Desktop/advantage-forge. Track: game_thai_localization_20260928.
+
+## Progress
+
+1. Read the measure-orchestrator skill and references/contracts.md.
+2. Ran measure_interphase_checks.py status --track game_thai_localization_20260928: incomplete_phases 0, closeout_candidates 0.
+3. Verified HEAD: git rev-parse HEAD prints 403cda4b959b1b630b6a90c6bb4074c983925e58 at start. Two unrelated dirty files scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to another session and were not touched.
+4. Read spec.md, plan.md (all 4 phases), metadata.json, test-strategy.md CO3/A5/A6/A9 rows, test-strategy-phase4.md, tracks.md entry, measure/generated/status.md line, tech-debt.md TD-12/TD-87 rows, and the result JSONs: phase-acceptance-4d3bf8c, phase-acceptance-e3f34c4, phase-acceptance-49a2b58, phase-acceptance-033d8d91, strategy-p4-b07e779, red-p4-a226f0f, green-p4-d78c115f, green-p4-fix1-39f7740, p4v-round2-cdf6b66, review-a-7815238, review-c-5e6d4ad, adversarial-c4911a9, ux-browser-review-7815238.
+5. Wrote the provisional result JSON and log first, then refined them.
+6. Ran track-scope and the path-diff check: track_base_sha df4acadb (parent of first track commit 7625234e)..HEAD gives 340 lines (IN SCOPE/SKIPPED commits and PATH lines), all embedded in the evidence list. git -c core.quotepath=off diff --no-renames -z --name-only 033d8d91 HEAD lists exactly measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json, .log, and measure/tracks/game_thai_localization_20260928/plan.md; each path equals a PATH line. git diff --name-only 033d8d91 HEAD -- . ':!measure' is empty.
+7. Verified ancestry with git merge-base --is-ancestor: baselines 69c7e96c (Phase 3) and a226f0f3 (Phase 4) are ancestors of their audited heads (4d3bf8c, e3f34c4b, 49a2b58f, 033d8d91); all audited heads are ancestors of current HEAD 403cda4b (exit 0 each).
+8. Verified phase acceptance: Phase 1 and Phase 2 have no phase-acceptance JSON; per the brief their acceptance rests on plan evidence (7625234e/14e643a1, 5217c621) and Daniel's sentence gate record at 3ee85f04 (Google Task Z28zcy1Xa3czS1QtaFhUZw, 39 sentences approved, docs/thai-review-record.md:51-59). Phase 3 pass at e3f34c4b (run 11901, supersedes the same-run earlier pass 4d3bf8c3; plan record b07e779d). Phase 4 pass at 033d8d91 (run 12411; round 1 run 12334 failed at 49a2b58f on two blockers, now closed; plan record fafeaa1b).
+9. Verified the Phase 4 audit chain JSONs: strategy a226f0f3; Red 92d1452f, 8e098e63, d78c115f plus repairs 75734622, fb0f8470, 003184e8; Green ad6b764b (run 12071) and a31d425f (run 12272); P4V round 2 pass (22 of 22 keys true, 35 images read, judge claude-agent/sonnet#xhigh, built_by_commit cdf6b662); Review A round 5 pass run 12370 at 78152386; Review C round 3 pass run 12344 at 5e6d4ad5; Review B not applicable; adversarial round 2 pass run 12352 at c4911a9c, test commit c040e800, 23 mutations in 40 runs, 15 gaps closed; UX browser review pass run 12376 at 78152386. audit-result validation PASS for review-a, review-c, adversarial-testing (legacy-findings WARNING then PASS), ux-browser-review, phase-acceptance-e3f34c4, phase-acceptance-033d8d91.
+10. Verified spec criteria at HEAD: src/host/strings.en.ts:25 and :38 hold the two English warnings; src/host/selector.ts:176 and src/host/reader.ts:104 emit the warning markup; src/host/host.css:147 and :243 style it; grep 'approved' in selector.ts/reader.ts/strings.en.ts prints nothing; src/host/main.ts:297 and :383 pass only the pack to reader.show; src/apk3d/contracts/story-input.ts defines origin/review/source.review and the derivation; scripts/apk3d-import.ts:307/:316/:438 and scripts/apk3d-import-bank.ts:118-264 set origins and markers; demo/public/stories/index.json lines 9, 18, 27, 36 read reviewed: true. Derived at HEAD via parseStoryInput + toStoryIndexEntry: four demo packs reviewed true with 99 approved entries (60 glosses + 39 sentences) and 0 unreviewed; fixtures: 7 reviewed true, pip-the-curious-puppy-feels false (3 unreviewed model), the-new-student false, the-school-garden false.
+11. Re-ran CO3 (co3-thai-unchanged.mjs, equivalent of test-strategy.md section 12): base 5217c621 => thai_files_checked: 13, thai_strings_compared: 212, thai_pack_diffs: 0, exit 0; base a226f0f3 => 13/212/0, exit 0.
+12. Re-ran through heavy-run (HEAVY_MIN_AVAIL_MB=1500, one heavy job at a time): unit rows tests/host/thai-shots.test.ts + tests/host/thai-adversarial.test.ts => exit 0, Test Files 2 passed (2), Tests 25 passed | 1 expected fail (26). Neighbor files tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser => exit 0, Test Files 7 passed | 1 skipped (8), Tests 128 passed | 1 skipped (129). tsc --noEmit => exit 2, 53 error TS lines in 15 files, none names src/host, tests/host/thai-*, or a Thai path (known baseline).
+13. Ran configured gates: ./measure/doctor.sh --structural-only => Measure doctor found no structural errors., exit 0; bash measure/doctor.sh => exit 0; node measure/tools/generate.mjs --check => Measure facts are current (4 files)., exit 0.
+14. A5: no 'PASS=' or 'all checks pass/all tests pass/all gates pass' claim exists in plan.md, tracks.md, or tech-debt.md; gate-record claims match the result JSONs. A6: measure/tracks.md:36-37 holds [~] with no reviewed/approved/resolved claim; measure/generated/status.md:57 reads in_progress 14/15; TD-12 stays Open. A9: tests/*.sh does not exist; grep 'measure/' over the 20 changed test files prints only tests/host/thai-shots.ts:9, a comment literal (known Phase 4 N2, no code path).
+15. Ran the final-acceptance role gate with track-scoped PROJECT_TESTS per the brief instruction not to re-run the full suite while 033d8d91..HEAD holds only measure plan/evidence files; the full configured suite is carried over from the adversarial role gate PASS with the full suite at 033d8d91.
+
+## Gate command and output
+
+HEAVY_MIN_AVAIL_MB=1500 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh PROJECT_LINT='./measure/doctor.sh --structural-only' PROJECT_CHECKS='node measure/tools/generate.mjs --check' PROJECT_TESTS='node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-final-acceptance --track game_thai_localization_20260928 --result-file measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json --log-file measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.log
+
+PASS: final-acceptance gate passed (exit 0).
+First invocation failed because PROJECT_TESTS used 'node node_modules/.bin/vitest ...' (the .bin/vitest file is a shell shim); the corrected command uses 'node_modules/.bin/vitest run ...'. PROJECT_TESTS was scoped to the unit and neighbor rows per the brief instruction not to re-run the full suite while 033d8d91..HEAD holds only measure plan/evidence files; the full configured suite is carried over from the adversarial role gate PASS with the full suite at 033d8d91.
+
+## Verdict
+
+PASS at audited HEAD 403cda4b (current). Track file count 15, 14 [x] with commit evidence, one [ ] marked deferred:acceptance at plan.md:723 which closeout resolves. Known non-blocking items: tests/preset-colour.test.ts baseline; 53 tsc errors in 15 files; TD-87 unfunded card; TD-88 to TD-97 in TD-12; tests/host/thai-shots.ts:9 comment literal; BR-LB3 flake. No blocking finding. Ready for measure-closeout.
+
+The two result files remain untracked for the orchestrator to commit by explicit path.
+
+MEASURE_AGENT_RESULT
+role: measure-final-acceptance
+status: complete
+track: game_thai_localization_20260928
+phase: final acceptance
+run_id: 12423
+route: opencode-go/deepseek-v4.1-flash
+track_base_sha: df4acadb5e0114206a568d4f2060d5f76d433e95
+role_base_sha: 403cda4b959b1b630b6a90c6bb4074c983925e58
+audited_head_sha: 403cda4b959b1b630b6a90c6bb4074c983925e58
+current_head_sha: 403cda4b959b1b630b6a90c6bb4074c983925e58
+audited_head_is_current: true
+retry_recommendation: none
+blocking_findings: 0
+nonblocking_findings: 4 (FA-1 Phase 1/2 have no phase-acceptance JSON and Phase 3 has a superseding same-run pass; FA-2 tests/host/thai-shots.ts:9 comment literal measure/; FA-3 known open items tests/preset-colour.test.ts, 53 tsc errors, TD-87, TD-88 to TD-97, deferred:acceptance line; FA-4 PROJECT_TESTS scoped to unit+neighbor rows per brief, full suite carried over from 033d8d91)
+commits: none
+tests_run: unit rows 25 passed | 1 expected fail (26); neighbors 128 passed | 1 skipped (129); tsc exit 2 (53 errors, 15 files baseline); CO3 13 files/212 strings/0 pack diffs at 5217c621 and a226f0f3; doctor.sh and doctor --structural-only exit 0; generate.mjs --check exit 0; role-gate PASS
+files_changed: measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json; measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.log
+plan_updates: none
+known_failures: tests/preset-colour.test.ts baseline (not rerun); 53 tsc errors in 15 files (known baseline); TD-87 unfunded card; TD-88 to TD-97 open in measure/tech-debt.md; BR-LB3 TD-88 intermittent flake (passed 9/9 at Phase 4 acceptance)
+handoff: PASS at audited HEAD 403cda4b (current HEAD). All phases accepted: Phase 1/2 on plan evidence and Daniel's Thai gate (39 sentences approved, Google Task Z28zcy1Xa3czS1QtaFhUZw at 3ee85f04); Phase 3 pass at e3f34c4b (run 11901); Phase 4 pass at 033d8d91 (run 12411) with round 1 blockers closed. 033d8d91..403cda4b lists only measure/tracks/game_thai_localization_20260928/plan.md and measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json/.log, each covered and each matching a track-scope PATH line. Reruns pass: unit 25+1, neighbors 128+1, tsc 53 errors in 15 files, CO3 0 diffs at two bases, doctor and generate --check exit 0. Spec criteria verified; A5/A6/A9 clean. The two result files stay untracked; the orchestrator commits them by explicit path with 'docs(measure): record Thai final acceptance at 403cda4b (track_id: game_thai_localization_20260928)' and routes to measure-closeout for the archive move. Facts changed: none.
+dispositions: none
+END_MEASURE_AGENT_RESULT

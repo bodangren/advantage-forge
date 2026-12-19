@@ -1,17 +1,18 @@
 # Review Thai story content
 
-Status: new. The plan records execution state. Linked documents retain design detail.
+Status: done. The plan records execution state. Linked documents retain design detail. The track
+moved to the archive on 2026-12-19 after the final acceptance at `403cda4b`.
 
 ## Phase 1: Content contract
 
-- [x] Task: List story packs with missing or generated Thai glosses.
+- [x] Task: List story packs with missing or generated Thai glosses. (7625234e)
   - Result: `docs/thai-gloss-audit.md`; script `scripts/thai-gloss-audit.mjs`. Found 4 demo packs (15/15 generated glosses each, reviewed false), 9 fixture packs (7 reviewed with 0 missing; `the-new-student` and `the-school-garden` have 3 missing and 5 generated glosses each, reviewed false), and monorepo copies of the same packs. Audit commit: 7625234e. Follow-up commit: 14e643a1.
 
 ## Phase 2: Review
 
-- [x] Task: Obtain a qualified Thai review for each pack.
+- [x] Task: Obtain a qualified Thai review for each pack. (5217c621)
   - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit 5217c621
-- [x] Task: Record corrections, reviewer evidence, and unresolved terms.
+- [x] Task: Record corrections, reviewer evidence, and unresolved terms. (5217c621)
   - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit 5217c621
 
 ## Phase 3: Integration
@@ -720,7 +721,7 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
     - `./measure/generate.sh` and `./measure/doctor.sh` exit 0 before this docs commit.
     - The vision gate round 2 is not run here. The orchestrator captures it on the new head with `THAI_P4_ROUND=r2` (V4).
 
-- [ ] Task: Accept the track and close it out. — deferred:acceptance (Phase 4 accepted: run 12411 pass at 033d8d91, record measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json; next: final acceptance, closeout, safe-push)
+- [x] Task: Accept the track and close it out. (Phase 4 acceptance run 12411 passed at 033d8d91; final acceptance run 12423 passed at 403cda4b; record measure/runs/game_thai_localization_20260928/final-acceptance-403cda4.json)
 
 #### Phase 4 gate record (2026-12-19)
 

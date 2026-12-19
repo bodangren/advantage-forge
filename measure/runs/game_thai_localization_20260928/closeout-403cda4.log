@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: game_thai_localization_20260928
+phase: closeout
+commits: pending (this closeout commit)
+tests_run: no test suite run by closeout per orchestrator restart 12438; ./measure/generate.sh exit 0; ./measure/doctor.sh exit 0; closeout checker exit 0; measure-closeout role gate PASS
+files_changed: measure/archive/game_thai_localization_20260928/ (moved track plus closeout manifest), measure/tracks.md, measure/game-roadmap.md, measure/tech-debt.md, measure/generated/status.md, measure/runs/game_thai_localization_20260928/ (final acceptance and closeout records)
+plan_updates: resolved the last open task line [x] with Phase 4 acceptance run 12411 at 033d8d91 and final acceptance run 12423 at 403cda4b; added missing task-line SHAs for Phase 1 and Phase 2; set plan status done
+known_failures: none blocking; TD-12 stays Open for future-pack Thai review and TD-88 to TD-97; TD-87 stays in card game_card2d_overtall_card_20261219
+handoff: run_id 12438. Final acceptance audited_head_sha 403cda4b equals pre-closeout HEAD. Track archived; registry entry moved to Archived with metadata description; tech-debt.md stays 50 lines with link targets updated. Commit the explicit paths and do not push.
+END_MEASURE_AGENT_RESULT
