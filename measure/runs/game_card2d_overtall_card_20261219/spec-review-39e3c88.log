@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: fail
+track: game_card2d_overtall_card_20261219
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD matched 39e3c8878cd5efec21f50e17ee492681c8eeaaae; the track files are unchanged since 03fe43f8. No tests were run (audit only). The spec-review role gate exited 1 for the fail verdict only.
+files_changed: measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.json, measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.log
+plan_updates: none
+known_failures: Blockers F1 funding text, F2 test file and command, F3 unpinned seed determinism, F4 fit policy and anchor; Majors F5 to F13; Nits F14 and F15.
+handoff: Run 12516, round 1. Escalate the four Blocker findings. The track is funded but spec.md and plan.md still say unfunded, the plan names no browser test file or command, the unpinned seed does not force a pre-fix failure, and the over-tall fit policy is undecided. The role gate fails only because the verdict is fail.
+END_MEASURE_AGENT_RESULT

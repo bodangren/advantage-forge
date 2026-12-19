@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "track setup",
+  "round": 1,
+  "run_id": 12516,
+  "baseline_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "audited_head_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "status": "fail",
+  "summary": "The track targets a real defect at src/apk3d/view2d/card2d.ts:794 (Card2D.fit clamps a bottom-anchored over-tall card to top 8), and the cited defect evidence exists. Four Blocker findings block a correct strategy: spec.md and plan.md still say the track is unfunded and forbid starting; the plan names no test file or browser runner command; an unpinned seed does not force the Red row to fail before the fix; and the over-tall fit policy and top-anchored desktop path are undecided. Nine Major findings cover the undefined tallest-card term, the missing desktop row task, the false 'every 2D game' scope claim, the untested canvas-only default, the ambiguous 390x780 case, the seed-pin removal files, the TD-87 archive step, the joined TD-93 item, and missing task done-when. Two Nits cover the broken evidence path and the unnamed rig helpers.",
+  "paraphrase": {
+    "proposes": "The track fixes the shared 2D Phaser card so the action row of an over-tall feedback card stays reachable on screen. It adds a phone browser row at 390x780 that checks elementFromPoint and a real tap on the look and continue actions, with an unpinned seed and the largest supported content, and it checks the desktop viewport. It keeps the canvas-only default for other callers, removes the Thai look-back seed pin, and resolves and archives debt item TD-87.",
+    "current_system": "In the 2D view, Card2D stacks the challenge and feedback content downward and calls fit() at the end. For a bottom-anchored card, fit() places the card at max(8, area bottom minus content height), so an over-tall card pins at top 8 and its action row extends below the canvas. A sentence-challenge feedback card put look at (130, 1034) and continue at (350, 1034) on the 480x960 game canvas, outside a 390x780 phone canvas at y=32. The host game seed is random per page load, and tests/host/thai-shots.ts pins seed 2 to make the Thai look-back rows reproducible."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md Funding (line 3) and plan.md Funding and Rules (lines 5, 14, 19): The documents state that the track is unfunded and plan.md:19 forbids starting implementation before funding, although the portfolio funded the card on 2026-12-19. Rationale: Red and Green read plan.md as the execution contract and cannot start a task while the plan forbids it; spec.md, plan.md, and metadata.json:10 must state the funded status.",
+    "F2 [Blocker] plan.md Phase 1 Red and Green tasks: The plan names no test file and no command for the browser row, the desktop case, or the regression checks. `pnpm test` (vitest.config.ts) excludes `**/*.browser.test.ts`; the browser rows run with `node_modules/.bin/vitest run --config vitest.browser.config.ts <file> --maxWorkers=1` (measure/archive/game_thai_localization_20260928/plan.md:673). Rationale: file location is a zero-decision choice, and without the runner command the required browser row does not run under the default test script.",
+    "F3 [Blocker] spec.md Acceptance criterion 1 and plan.md Phase 1 Red task: An unpinned seed cannot guarantee that the Red row fails before the fix; the archived seed table (measure/archive/game_thai_localization_20260928/plan.md:669-670) records seed 1 failing and seed 2 passing at the role base. Rationale: a random seed can select a short card and pass before the fix, so the stated done-when (`fails before the fix`) is not deterministic. State that the largest supported content forces an over-tall card at every seed, or iterate seeds without selecting a passing one.",
+    "F4 [Blocker] plan.md Phase 1 Green task and spec.md Acceptance criterion 2: The fit policy for over-tall content is undecided (pin the action row, clip or scroll the explanation, shrink the text), and the text covers only bottom-anchored cards. On the landscape desktop viewport monster-encounters passes anchor 'top' (src/games/monster-encounters/view2d/game.ts:88), and magic-defense passes nativeAnswers: true (src/games/magic-defense/view2d/game.ts:282-284). Rationale: edge-case behavior is a zero-decision choice; without it Green, Review A, and Review C can accept different layouts, and the top-anchored desktop path cannot be judged."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] spec.md Acceptance criterion 1 and plan.md Phase 1 Red task: Comprehension gap: `the tallest supported sentence-challenge card` and `the largest supported content` are undefined; the story contract sets only a two-word minimum for a sentence (src/apk3d/contracts/story-input.ts:124) and no maximum length. Rationale: Red cannot tell which story, sentence item, feedback explanation, or fixture is the worst supported case, and the over-tall condition depends on that choice.",
+    "F6 [Major] plan.md Phase 1 tasks and spec.md Acceptance criterion 2: No task creates the desktop viewport row; the Red task adds only the phone row, while the Green done-when requires the desktop viewport case to pass. Rationale: the plan leaves the desktop test file, its assertions, and its owner unstated, so the phase does not name the normal and edge test cases for criterion 2.",
+    "F7 [Major] spec.md Scope (line 33) and Acceptance criterion 3: The statement `every 2D game uses it` is false; five game views construct Card2D: monster-encounters (src/games/monster-encounters/view2d/game.ts:88), castle-defense (src/games/castle-defense/view2d/game.ts:81), archers-revenge (src/games/archers-revenge/view2d/game.ts:79), and rpg-battle (src/games/rpg-battle/view2d/game.ts:100) with the canvas-only default, and magic-defense (src/games/magic-defense/view2d/game.ts:282) with nativeAnswers: true. Rationale: the regression set is wrong; criterion 3 must name these five callers and their tests (tests/games/magic-defense/views-*.test.ts and tests/host/thai-lookback-2d*.browser.test.ts).",
+    "F8 [Major] spec.md Scope (line 34): The rule that other callers keep the canvas-only default has no acceptance criterion or test; the four canvas-only callers have no 2D card tests (tests/games/monster-encounters, archers-revenge, castle-defense, and rpg-battle hold no Card2D assertions). Rationale: a regression that adds DOM controls or changes the layout for those four games passes the current acceptance criteria; add a test that a default Card2D choice creates no DOM answer layer and keeps the canvas card.",
+    "F9 [Major] spec.md Acceptance criteria 1 and 2: `A phone case at 390x780` mixes viewport and canvas; the existing rig uses a 390x844 viewport with a 390x780 canvas at y=32 (tests/host/thai-shots.ts:295), and the desktop viewport size is not stated (the rig's L device is 1280x720, tests/host/thai-shots.ts:296). Rationale: Red can build a different case and get a different game size from fitGameSize (src/apk3d/view2d/projection.ts:57).",
+    "F10 [Major] spec.md Acceptance criterion 4 and plan.md Phase acceptance and Closeout: The seed pin PINNED_2D_LOOKBACK_SEED lives at tests/host/thai-shots.ts:689 and is imported by three browser files: thai-lookback-2d.browser.test.ts, thai-lookback-2d-scroll.browser.test.ts, and thai-adversarial.browser.test.ts, where ADV-P4-B1 asserts its value and single-draw behavior. Rationale: criterion 4 requires the tests to pass with the pin removed, but the plan removes it only in Closeout and names neither the files nor the ADV-P4-B1 change.",
+    "F11 [Major] spec.md Acceptance criterion 5 and plan.md Closeout: TD-87 is not a standalone row; it is item text inside the TD-81 row at measure/tech-debt.md:48, and the registry header sends resolved rows to measure/tech-debt-archive.md, while the plan says `archive the track` (measure/archive/game_card2d_overtall_card_20261219/). Rationale: closeout cannot mark TD-87 moved without naming the archive file and how to split it from the open TD-81 items without altering them.",
+    "F12 [Major] spec.md Acceptance criteria 2 and 5: TD-93 in measure/tech-debt.md (row TD-12) records that the desktop 2D HUD strip covers the turn pill of a tall feedback card, with the same cause as TD-87 and joined to it. Rationale: criterion 2 checks only the look and continue actions, so the desktop case can pass while the turn pill stays covered and TD-93 remains stale after TD-87 resolves.",
+    "F13 [Major] plan.md Phase 1 Review A, B, C, Adversarial testing, UX browser review, and Phase acceptance tasks: These tasks have no done-when or named cases; Review A, B, and C say only `Record the findings and the changes that resolve them`, Adversarial testing names no edge cases or file, UX browser review names no tool, command, or output path, and Phase acceptance gives no command for criteria 1 to 4. Rationale: the standard requires named normal and edge test cases and an unambiguous done-when for each task; without them the phase has no pass condition.",
+    "F14 [Nit] spec.md Evidence (line 26) and metadata.json evidence (line 15): The cited path measure/tracks/game_thai_localization_20260928/plan.md does not exist; the track is archived at measure/archive/game_thai_localization_20260928/plan.md. Rationale: the cited evidence cannot be opened at the given path.",
+    "F15 [Nit] plan.md Phase 1 Red task: The task does not name the existing look-back rig helpers in tests/host/thai-shots.ts (openLookBack, wrongUntilLookBack, tapLookUntilReader, tapCard, stableTap, and DEVICES at lines 1577-1821). Rationale: naming the helpers keeps Red from duplicating the real-tap and stable-target logic that already exists."
+  ],
+  "evidence": [
+    "Run 12516: git rev-parse HEAD is 39e3c8878cd5efec21f50e17ee492681c8eeaaae; git log -- measure/tracks/game_card2d_overtall_card_20261219/ lists only 03fe43f8, so the track documents are unchanged since creation.",
+    "Inputs read: measure/tracks/game_card2d_overtall_card_20261219/{spec.md,plan.md,index.md,metadata.json}, measure/tech-debt.md (TD-81 row with item TD-87 at line 48; TD-12 row with TD-93), src/apk3d/view2d/card2d.ts, src/apk3d/view2d/projection.ts:57, src/apk3d/contracts/story-input.ts:124.",
+    "Callers: grep `new Card2D` found only five game views (monster-encounters:88, castle-defense:81, archers-revenge:79, magic-defense:282, rpg-battle:100); src/apk3d/view2d/index.ts:36 re-exports Card2D, and the other view2d game folders do not import card2d.ts.",
+    "Card behavior: src/apk3d/view2d/card2d.ts:794-804 fit() uses max(8, a.y + a.height - h) for bottom anchor and max(8, min(a.y, screenH - 8 - h)) for top anchor; line 424-426 keeps the default card canvas-only; magic-defense view2d reads paper.y and box at src/games/magic-defense/view2d/game.ts:468-486.",
+    "Tests and runner: vitest.config.ts includes tests/**/*.test.ts and excludes **/*.browser.test.ts; vitest.browser.config.ts includes tests/**/*.browser.test.ts; tests/host/thai-shots.ts:295-296 sets DEVICES.P viewport 390x844 and L viewport 1280x720; PINNED_2D_LOOKBACK_SEED is at line 689 and is imported by thai-lookback-2d.browser.test.ts, thai-lookback-2d-scroll.browser.test.ts, and thai-adversarial.browser.test.ts (ADV-P4-B1 at line 100).",
+    "Seed evidence: measure/archive/game_thai_localization_20260928/plan.md:669-670 records seed 1 failing (look action y=1034 outside viewport) and seed 2 passing; lines 673-676 record the browser command used.",
+    "Debt archive: measure/tech-debt.md header says keep the file within 50 lines and resolved rows move to measure/tech-debt-archive.md; wc -l gives 50 lines. TD-93 text says same cause as TD-87 and joins TD-87.",
+    "Evidence paths: measure/tracks/game_thai_localization_20260928 does not exist; measure/archive/game_thai_localization_20260928/plan.md and measure/runs/game_thai_localization_20260928/{red-p4-repair2-77e1903.log,red-p4-repair3-727b036c.log,review-c-cafc6a9.json} exist; review-c-cafc6a9.json holds R2-1 [Major] with the same exit condition.",
+    "No test was run for this audit; the repository working tree has unrelated modified and untracked files that this role did not touch."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse --short=7 HEAD",
+    "git log --oneline -5 -- measure/tracks/game_card2d_overtall_card_20261219/",
+    "grep -rn \"new Card2D\" src/ tests/ --include='*.ts'",
+    "grep -rln \"card2d\\|Card2D\" src/ --include='*.ts'",
+    "grep -rn \"PINNED_2D_LOOKBACK_SEED\" tests/ src/",
+    "grep -rn \"seed:\" tests/ --include='*.ts'",
+    "grep -n \"TD-87\\|TD-81\" measure/tech-debt.md",
+    "sed -n '740,880p' src/apk3d/view2d/card2d.ts",
+    "sed -n '50,110p' src/apk3d/view2d/projection.ts",
+    "cat vitest.config.ts; cat vitest.browser.config.ts",
+    "grep -n \"openLookBack\\|tapLookUntilReader\\|tapCard\\|stableTap\\|DEVICES\\|viewport\" tests/host/thai-shots.ts",
+    "grep -n \"R2-1\\|look tap: attempt 1\\|seed 1\\|seed 2\" measure/archive/game_thai_localization_20260928/plan.md measure/runs/game_thai_localization_20260928/review-c-cafc6a9.json",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-spec-review --track game_card2d_overtall_card_20261219 --baseline 39e3c8878cd5efec21f50e17ee492681c8eeaaae --result-file measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.json --log-file measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.log"
+  ],
+  "changed_files": [
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.json",
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-39e3c88.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}
