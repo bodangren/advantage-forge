@@ -1,0 +1,56 @@
+Phase 4 phase acceptance, round 2, run_id 12411, route opencode-go/deepseek-v4.1-flash.
+audited_head_sha: 033d8d91c21c32f574605b7a57d31c00a6861028 (immutable audited HEAD; git rev-parse HEAD at start and end prints the same value).
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950; role_base_sha: 033d8d91c21c32f574605b7a57d31c00a6861028.
+progress: read the track spec, plan.md, test-strategy-phase4.md, and the prerequisite results (strategy, Red, Green, P4V rounds 1 and 2, Review A rounds 3 to 5, Review C round 3, adversarial round 2, UX browser review).
+progress: static checks done: phase diff and allowlist, source-equal HEAD, prerequisite bindings, task markers (2 [x] with commit evidence, 1 deferred:acceptance at plan.md:723), Phase 4 gate record at plan.md:725-755, A5 claims, A3/A4/A6/A7 surfaces, Thai scan, audit-result validation for the four prerequisite records.
+progress: UNIT passes: tests/host/thai-shots.test.ts + tests/host/thai-adversarial.test.ts exit 0; Test Files 2 passed (2); Tests 25 passed | 1 expected fail (26); 559ms.
+progress: NEIGHBORS passes: Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129); 1.74s.
+progress: TSC exit 2, 53 error TS lines, 15 files (known baseline; no error names host/thai-* or a Thai path).
+progress: BR-READ passes: exit 0; Test Files 1 passed (1); Tests 17 passed (17); 56.94s.
+progress: BR-WARN passes: exit 0; Test Files 1 passed (1); Tests 15 passed (15); 31.29s.
+progress: BR-LB3 run 1 fails (known TD-88 flake): exit 1; Test Files 1 failed (1); Tests 4 failed | 5 passed (9); 125.36s; LB2 and CAP fail at tests/host/thai-lookback-3d.browser.test.ts:80 "P: the feedback card offers Look in the story: expected false to be true" (forced device F); CP1 and CP2 cascade.
+progress: BR-LB3 run 2 fails the same way: exit 1; Tests 4 failed | 5 passed (9); 116.08s.
+progress: BR-LB2 passes: exit 0; Test Files 1 passed (1); Tests 8 passed (8); 125.25s.
+progress: BR-LB2-SCROLL passes: exit 0; Test Files 1 passed (1); Tests 6 passed (6); 122.25s.
+progress: adversarial browser passes: exit 0; Test Files 1 passed (1); Tests 5 passed | 1 expected fail (6); 33.47s.
+progress: BR-LB3 diagnostic run with -t LB2 passes: exit 0; Tests 1 passed | 8 skipped (9); 38.33s.
+progress: BR-LB3 full-file rerun 3 passes: exit 0; Test Files 1 passed (1); Tests 9 passed (9); 141.49s.
+progress: checkRealRecords ok: exit 0; p4v_latest_round 2; p4v_keys_total 22; p4v_keys_true 22; p4v_stale_images 0; p4v_hash_mismatch 0; p4v_thai_chars 0.
+progress: CO3 thai_pack_diffs 0 (13 files, 212 strings) at 5217c621 and at a226f0f3; exit 0 in both runs.
+progress: Thai character scan over tests/host/thai-*.ts, test-strategy-phase4.md, p4v-* and strategy-p4-* prints nothing; git diff a226f0f3..HEAD for the P4H7/P4H8/P4H2 paths is empty.
+progress: A9 comment check prints one line: tests/host/thai-shots.ts:9 literal measure/ text in a comment (N2, Nit; no code path uses a measure path).
+progress: full suite not rerun per the brief; its result at this HEAD is the adversarial role gate PASS, and round 1 ran it at source-equal 49a2b58f with exit 0 (362 passed | 4 skipped (366); 5259 passed | 12 expected fail | 29 skipped (5300); 2653.88s).
+progress: role-gate => PASS: phase-acceptance gate passed (exit 0).
+progress: the two result files are left untracked in measure/runs/game_thai_localization_20260928/ for the orchestrator to commit by explicit path.
+
+Summary of findings:
+No blocking finding at 033d8d91.
+N1 [Nit] BR-LB3 (tests/host/thai-lookback-3d.browser.test.ts) failed twice at 11:31 and 11:34 on its known intermittent feedback-card Look assertion (TD-88, measure/tech-debt.md:12, plan.md:717), then passed 9 of 9 on rerun and passed alone with -t LB2. Known open item, not a blocker.
+N2 [Nit] tests/host/thai-shots.ts:9 comment holds the literal measure/ text, so the strategy A9 grep prints one line; no code path uses a measure path. Phase 3 precedent review-a-d9f43bd F1 was a Nit.
+N3 [Nit] TD-87 stays open (unfunded card game_card2d_overtall_card_20261219); the pinned seed does not close it.
+N4 [Nit] known open test nits: U4b hard-coded root (tests/host/thai-shots.test.ts:207-208), ADV-P4-14 and ADV-P4-B3 it.fails pins, P4V advisories and TD-88 to TD-97 in the TD-12 row.
+
+Verdict: PASS at audited HEAD 033d8d91 (current). Prerequisites target source-equal HEAD: Review A round 5 (run 12370, 78152386), Review C round 3 (run 12344, 5e6d4ad5), adversarial round 2 (run 12352, c4911a9c, test commit c040e800), UX browser review (run 12376, 78152386), P4V round 2 (run 12319, cdf6b662). The only non-measure commit after 78152386 is the test-only c040e800.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+run_id: 12411
+route: opencode-go/deepseek-v4.1-flash
+audited_head_sha: 033d8d91c21c32f574605b7a57d31c00a6861028
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 033d8d91c21c32f574605b7a57d31c00a6861028
+current_head_sha: 033d8d91c21c32f574605b7a57d31c00a6861028
+audited_head_is_current: true
+retry_recommendation: none
+blocking_findings: 0
+nonblocking_findings: 4 (N1 BR-LB3 TD-88 intermittent flake, passed on rerun; N2 A9 comment literal at tests/host/thai-shots.ts:9; N3 TD-87 tracked open; N4 known open pins and U4b root)
+commits: none
+tests_run: UNIT 25 passed | 1 expected fail; NEIGHBORS 128 passed | 1 skipped; TSC exit 2 (53 errors, 15 files); BR-READ 17 passed; BR-WARN 15 passed; BR-LB2 8 passed; BR-LB2-SCROLL 6 passed; adversarial browser 5 passed | 1 expected fail; BR-LB3 9 passed on rerun (4 failed | 5 passed twice on TD-88 flake; -t LB2 1 passed); checkRealRecords 22/22 ok; CO3 0 pack diffs (13 files, 212 strings) at 5217c621 and a226f0f3
+files_changed: measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json; measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.log
+plan_updates: none
+known_failures: tests/preset-colour.test.ts baseline (not rerun); 53 tsc errors in 15 files (known baseline); TD-87, TD-88, TD-89 to TD-97 open in measure/tech-debt.md
+handoff: PASS at audited HEAD 033d8d91 (current). Prerequisites: Review A round 5 run 12370 and UX review run 12376 audited 78152386; Review C round 3 run 12344 audited 5e6d4ad5; adversarial round 2 run 12352 audited c4911a9c; P4V round 2 run 12319 audited cdf6b662. All contain a31d425f (src/host/host.css only production change since phase base). Allowed post-result commit c040e800 is test-only (tests/host/thai-adversarial.test.ts and thai-adversarial.browser.test.ts plus measure/runs); 7d7f9497, cbef576a and 033d8d91 touch only measure runs/docs. Reruns at HEAD: UNIT 25 passed | 1 expected fail; NEIGHBORS 128 passed | 1 skipped; TSC 53 errors in 15 files; BR-READ 17; BR-WARN 15; BR-LB2 8; BR-LB2-SCROLL 6; adversarial browser 5 passed | 1 expected fail; BR-LB3 failed twice on TD-88's known intermittent feedback-card Look assertion and passed 9 of 9 on rerun; checkRealRecords 22 of 22 keys; CO3 0 pack diffs at 5217c621 and a226f0f3. Full suite not rerun per brief; the adversarial gate PASS with the full suite at this HEAD stands. Nonblocking: N1 BR-LB3 TD-88 flake; N2 A9 comment literal in tests/host/thai-shots.ts:9 (one grep hit, no code path); N3 TD-87 open tracked; N4 known open pins and U4b root. plan.md:723 stays deferred:acceptance until this pass is recorded; next: accept the track, final acceptance, closeout. Two result files left untracked for the orchestrator to commit by explicit path with 'docs(measure): record the Thai Phase 4 phase acceptance round 2 (track_id: game_thai_localization_20260928)'. Facts changed: none.
+END_MEASURE_AGENT_RESULT

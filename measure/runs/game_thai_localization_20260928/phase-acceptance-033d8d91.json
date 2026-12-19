@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": "12411",
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "033d8d91c21c32f574605b7a57d31c00a6861028",
+  "audited_head_sha": "033d8d91c21c32f574605b7a57d31c00a6861028",
+  "current_head_sha": "033d8d91c21c32f574605b7a57d31c00a6861028",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "summary": "Phase 4 passes acceptance at 033d8d91. The prerequisites complete on source content that matches HEAD: Review A round 5 (run 12370), Review C round 3 (run 12344), adversarial round 2 (run 12352, test commit c040e800), UX browser review (run 12376), and P4V round 2 (run 12319, 22 of 22 keys, 35 images). Source, packs, and demo are unchanged since a31d425f; the only later non-measure change is the test-only commit c040e800. Unit rows, neighbors, the five browser files, the adversarial browser file, checkRealRecords (22 of 22 keys), and CO3 (0 pack diffs at both bases) pass at HEAD. BR-LB3 failed twice on the known intermittent 3D feedback-card Look assertion (TD-88), then passed 9 of 9 on rerun.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: BR-LB3 (tests/host/thai-lookback-3d.browser.test.ts) failed twice at 11:31 and 11:34 on the known intermittent feedback-card Look assertion at line 80 (device P forced pack F: exit 1, Tests 4 failed | 5 passed (9)), then passed 9 of 9 at 11:45 (exit 0, 141.49s) and passed alone with -t LB2 (1 passed | 8 skipped, 38.33s). TD-88 in measure/tech-debt.md:12 and plan.md:717 already record this flake (cause unknown, not caused by a31d425f). Known open item, not a blocker.",
+    "N2 [Nit] phase-acceptance: tests/host/thai-shots.ts:9 has a header comment with the literal measure/ text ('It names no `measure/` path (A9)'), so the strategy A9 falsifier `grep -rn \"measure/\" tests/host/thai-*` prints one line. No code path uses a measure path; the record check takes the run folder as an argument. Phase 3 precedent review-a-d9f43bd F1 treated such comments as a Nit. Route to the next test-only edit or tech-debt.",
+    "N3 [Nit] phase-acceptance: TD-87 stays open (unfunded card game_card2d_overtall_card_20261219) and the pinned seed at tests/host/thai-shots.ts:689 does not close it. Not a Phase 4 acceptance blocker per the brief.",
+    "N4 [Nit] phase-acceptance: known open test nits stay open: row U4b hard-codes /home/daniebo/Desktop/advantage-forge at tests/host/thai-shots.test.ts:207-208 (Review A F7, Review C R2-3); ADV-P4-14 and ADV-P4-B3 are it.fails pins for missing record fields and latent TD-90; the P4V round 2 advisories and TD-88 to TD-97 sit inside the TD-12 row of measure/tech-debt.md."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD prints 033d8d91c21c32f574605b7a57d31c00a6861028 at start and end (audited_head_is_current true). git diff --stat a31d425f..HEAD -- src demo packs is empty. git log --oneline c4911a9c..HEAD -- tests src packs demo lists only c040e800 (test-only: tests/host/thai-adversarial.test.ts and tests/host/thai-adversarial.browser.test.ts). After prerequisite head 78152386 the commits are c040e800 (test files + measure/runs), 7d7f9497 (measure/runs), cbef576a (plan.md + tech-debt.md), and 033d8d91 (measure/runs); the implementation content is unchanged.",
+    "Phase diff a226f0f3..HEAD: measure files, src/host/host.css (+23 lines in ad6b764b, +4/-1 in a31d425f), and tests/host/thai-* only. No demo/public/stories, tests/fixtures/stories, index, or src/host/strings.en.ts change. Track-tagged commits touch only the PC6 allowlist (host.css, thai-* tests, measure tracks/run/generated/tech-debt); commit 03fe43f8 belongs to the Card2D track.",
+    "Tasks and plan: plan.md Phase 4 has 2 [x] tasks with commit evidence (ad6b764b reading flow; 3dcc2d13 P4V record) and one [ ] task at plan.md:723 marked deferred:acceptance; the Phase 4 gate record sits at plan.md:725-755. No plan line claims PASS=N or all checks pass. plan.md:717 records the BR-LB3 intermittent runs and the later 9 of 9 passes at cdf6b662, 49a2b58f, and 5e6d4ad5. Review A rounds 3 and 4 failed only on docs lines, fixed in 6ad5a05b and 8ab941e4 (review-a-5e6d4ad.json F8; review-a-c4911a9.json F11 and F12); round 5 passed.",
+    "Prerequisites: strategy-p4-b07e779.json pass, role_base b07e779d, committed at a226f0f3 (phase_base_sha). red-p4-a226f0f.json pass; Red commits 92d1452f, 8e098e63, d78c115f and repairs 75734622, fb0f8470, 003184e8 exist. green-p4-d78c115f.json pass (ad6b764b); green-p4-fix1-39f7740.json pass (a31d425f). p4v-round1-12e1d21.json fail (3 keys: PH.marks_clear, PG.marks_clear, WD.marks_clear); p4v-round2-cdf6b66.json pass (22 of 22 keys, 35 images, audited_head and built_by_commit cdf6b662, judge claude/sonnet#xhigh vs builder mimo, run 12319). review-a-7815238.json pass (run 12370, audited_head 78152386); review-c-5e6d4ad.json pass (run 12344, audited_head 5e6d4ad5); review B not applicable per strategy section 15; adversarial-c4911a9.json pass (run 12352, audited_head c4911a9c, test commit c040e800); ux-browser-review-7815238.json pass (run 12376, audited_head 78152386, six nonblocking findings). audit-result validation passes for all four files.",
+    "Reruns at 033d8d91 through heavy-run with XAUTHORITY set: UNIT (tests/host/thai-shots.test.ts + tests/host/thai-adversarial.test.ts) exit 0, Test Files 2 passed (2), Tests 25 passed | 1 expected fail (26), 559ms; NEIGHBORS (unreviewed-warning, demo-stories, i18n, contracts, old-browser) exit 0, Test Files 7 passed | 1 skipped (8), Tests 128 passed | 1 skipped (129), 1.74s; TSC exit 2, 53 error TS lines in 15 files, none names host/thai-* or a Thai path (known baseline).",
+    "Browser reruns with XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03, HEAVY_MIN_AVAIL_MB=1500 and timeout -k 10 300: BR-READ exit 0, 1 passed (1), 17 passed (17), 56.94s; BR-WARN exit 0, 1 passed (1), 15 passed (15), 31.29s; BR-LB2 exit 0, 1 passed (1), 8 passed (8), 125.25s; BR-LB2-SCROLL exit 0, 1 passed (1), 6 passed (6), 122.25s; adversarial browser exit 0, 1 passed (1), 5 passed | 1 expected fail (6), 33.47s; BR-LB3 run 1 exit 1, 4 failed | 5 passed (9), 125.36s; run 2 exit 1, 4 failed | 5 passed (9), 116.08s (LB2 and CAP fail at tests/host/thai-lookback-3d.browser.test.ts:80 'P: the feedback card offers Look in the story'); filtered -t LB2 exit 0, 1 passed | 8 skipped (9), 38.33s; BR-LB3 run 3 exit 0, 1 passed (1), 9 passed (9), 141.49s.",
+    "checkRealRecords on measure/runs/game_thai_localization_20260928 and out/thai-p4 => exit 0; p4v_latest_round: 2, p4v_keys_total: 22, p4v_keys_true: 22, p4v_stale_images: 0, p4v_hash_mismatch: 0, p4v_thai_chars: 0.",
+    "CO3 co3-thai-unchanged.mjs at 5217c621 and a226f0f3817184167b5595a51b9be54a8bd89950 => thai_files_checked: 13, thai_strings_compared: 212, thai_pack_diffs: 0, exit 0 in both runs.",
+    "Thai character scan LC_ALL=C.UTF-8 grep over tests/host/thai-*.ts, test-strategy-phase4.md, p4v-* and strategy-p4-* prints nothing. git diff a226f0f3..HEAD -- tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/host/dom-stub.ts tests/apk3d/thai-hash.ts tests/fixtures/stories demo/public/stories src/host/strings.en.ts is empty (P4H7, P4H8, P4H2).",
+    "Full suite was not rerun per the brief; its result at this HEAD is the adversarial role gate PASS (brief), and round 1 ran it at source-equal 49a2b58f with exit 0: Test Files 362 passed | 4 skipped (366), Tests 5259 passed | 12 expected fail | 29 skipped (5300), 2653.88s, preset-colour excluded. A3, A4, A6, A7: the phase diff changes no contract tests, filters, or tracks registry (the tracks.md diff adds only the Card2D track); tracks.md keeps the Thai track [~] and makes no resolved claim.",
+    "Files left untracked for the orchestrator: measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json and .log (git status shows ?? on both)."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 033d8d91c21c32f574605b7a57d31c00a6861028",
+    "git diff --name-status a226f0f3817184167b5595a51b9be54a8bd89950..HEAD => measure files, src/host/host.css, tests/host/thai-*",
+    "git diff --stat a31d425f6c332b004fabf8131d757ad61addbb8a..HEAD -- src demo packs => empty",
+    "git log --oneline c4911a9c2f5bfa8676b738ddc58e2e7743d20b92..HEAD -- tests src packs demo => c040e800 only",
+    "git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log => a226f0f3817184167b5595a51b9be54a8bd89950",
+    "git log -1 --format=%H -- tests/host/thai-adversarial.browser.test.ts => c040e8001292b0b6e0993ac7b596e123f8327dc9",
+    "git show --stat ad6b764b => src/host/host.css +23 lines; git show --stat a31d425f => src/host/host.css +4/-1",
+    "HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts --maxWorkers=1\" => exit 0; Test Files 2 passed (2); Tests 25 passed | 1 expected fail (26); 559ms",
+    "HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1\" => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129); 1.74s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c \"timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit\" => exit 2; 53 error TS lines; 15 files (baseline)",
+    "XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 17 passed (17); 56.94s",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); 31.29s",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-3d.browser.test.ts --maxWorkers=1\" => run 1 exit 1 (4 failed | 5 passed (9), 125.36s); run 2 exit 1 (4 failed | 5 passed (9), 116.08s); run 3 exit 0 (Test Files 1 passed (1); Tests 9 passed (9); 141.49s)",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-3d.browser.test.ts --maxWorkers=1 -t LB2\" => exit 0; Test Files 1 passed (1); Tests 1 passed | 8 skipped (9); 38.33s",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 8 passed (8); 125.25s",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d-scroll.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 6 passed (6); 122.25s",
+    "XAUTHORITY=... heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 5 passed | 1 expected fail (6); 33.47s",
+    "node --import tsx -e \"import('./tests/host/thai-shots.ts').then(async (m) => { const r = await m.checkRealRecords({ runDir: 'measure/runs/game_thai_localization_20260928', outDir: 'out/thai-p4' }); console.log(r.lines.join('\\n')); process.exit(r.ok ? 0 : 1); })\" => exit 0; p4v_latest_round: 2; p4v_keys_total: 22; p4v_keys_true: 22; p4v_stale_images: 0; p4v_hash_mismatch: 0; p4v_thai_chars: 0",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs 5217c621 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0; same with a226f0f3817184167b5595a51b9be54a8bd89950 => exit 0",
+    "LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' tests/host/thai-*.ts measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md measure/runs/game_thai_localization_20260928/p4v-* measure/runs/game_thai_localization_20260928/strategy-p4-* => no output",
+    "grep -rn \"measure/\" tests/host/thai-* => clears 1 line: tests/host/thai-shots.ts:9 comment (N2)",
+    "python3 .../measure_interphase_checks.py audit-result --role review-a --file measure/runs/game_thai_localization_20260928/review-a-7815238.json => PASS; same for review-c review-c-5e6d4ad.json, adversarial-testing adversarial-c4911a9.json, ux-browser-review ux-browser-review-7815238.json => PASS",
+    "python3 .../measure_interphase_checks.py role-gate --role measure-phase-acceptance --track game_thai_localization_20260928 --phase \"Phase 4: Verification\" --result-file measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json --log-file measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.log => PASS: phase-acceptance gate passed (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json",
+    "measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The Phase 4 host.css rules pass live rows: BR-READ 17/17, BR-WARN 15/15, BR-LB2 8/8, BR-LB2-SCROLL 6/6, BR-LB3 9/9 on rerun, and P4V 22/22 keys; gaps are TD-87 and TD-88 (known open)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Rows use real Chromium input, CDP fonts and 23 adversarial mutations; ADV-P4-15/16 and B2-B6 kill 15 survivors (adversarial-c4911a9.json). The BR-LB3 3D look-back flake (TD-88) and two it.fails pins remain."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff a226f0f3..HEAD has only src/host/host.css, tests/host/thai-* and measure records; no pack, fixture, index, or strings.en.ts change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Plan lines 619-755 quote commands and labeled counts that my reruns match (UNIT 25+1, NEIGHBORS 128, BR-READ 17, BR-WARN 15, BR-LB2 8, SCROLL 6, checkRealRecords 22/22, CO3 0 diffs); plan.md:717 records the BR-LB3 flake honestly."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "claude-agent/opus#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 5 run 12370 at 78152386 passes after F11/F12 docs fixes; its claims match my recheck (vitest.config.ts excludes browser files; plan.md:717 and 748 are true)."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "claude-agent/opus#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 3 run 12343 at 5e6d4ad5 correctly failed on the false BR-LB3 cause claim (F8), fixed by 6ad5a05b; round 4 run 12351 at c4911a9c correctly failed on stale plan.md:748 and the green full-suite sentence (F11, F12), fixed by 8ab941e4."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 3 run 12344 at 5e6d4ad5 passes with measured a31d425f spacing (51 pairs, 0 overflow) and records latent TD-90 to TD-92 as late findings."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 2 run 12352 ran 23 mutations in 40 runs and closes 15 gaps with ADV-P4-15/16 and B2-B6; the rows pass at HEAD (25 passed | 1 expected fail unit pair; 5 passed | 1 expected fail browser)."
+    },
+    {
+      "reviewer_role": "ux-browser-review",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Run 12376 at 78152386 passes with measured warning styles (11px/15px, 9.66:1) and the 2D and 3D HUD book paths; it records the 3D wrong-answer coverage gap and six Nits as TD-93 to TD-97."
+    }
+  ],
+  "handoff": "PASS at audited HEAD 033d8d91, which is current. Prerequisites target source-equal content: Review A round 5 run 12370 and UX review run 12376 audited 78152386; Review C round 3 run 12344 audited 5e6d4ad5; adversarial round 2 run 12352 audited c4911a9c; P4V round 2 run 12319 audited cdf6b662. All contain a31d425f, the only production change after phase base. Post-result commit c040e800 is test-only (tests/host/thai-adversarial.test.ts and thai-adversarial.browser.test.ts plus measure/runs); 7d7f9497, cbef576a and 033d8d91 touch only measure runs/docs. Reruns at HEAD: UNIT 25 passed | 1 expected fail; NEIGHBORS 128 passed | 1 skipped; TSC 53 errors in 15 files (baseline); BR-READ 17 passed; BR-WARN 15 passed; BR-LB2 8 passed; BR-LB2-SCROLL 6 passed; adversarial browser 5 passed | 1 expected fail; BR-LB3 failed twice on TD-88's known intermittent feedback-card Look assertion and passed 9 of 9 on rerun; checkRealRecords 22 of 22 keys; CO3 0 pack diffs at 5217c621 and a226f0f3. Full suite not rerun per brief; the adversarial gate PASS with the full suite at this HEAD stands. Nonblocking: N1 BR-LB3 TD-88 flake; N2 A9 comment literal in tests/host/thai-shots.ts:9 (one grep hit, no code path); N3 TD-87 open tracked; N4 known open pins and U4b root. The task line at plan.md:723 stays deferred:acceptance until this pass is recorded; next: accept the track, final acceptance, closeout. The two result files are left untracked in measure/runs/game_thai_localization_20260928/ for the orchestrator to commit by explicit path with 'docs(measure): record the Thai Phase 4 phase acceptance round 2 (track_id: game_thai_localization_20260928)'. Facts changed: none."
+}
