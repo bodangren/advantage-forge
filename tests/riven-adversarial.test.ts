@@ -414,7 +414,7 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(alt!.residual, 'the formula residual of the alt slot').toBe(0);
   });
 
-  it.fails('[probe] ADV-P4 FORGE_DEBUG=1 must not break the checker', CHECKER_OPTS, async () => {
+  it('[probe] ADV-P4 FORGE_DEBUG=1 must not break the checker', CHECKER_OPTS, async () => {
     // The checker reads the pack paths from `./forge pack-paths`. With FORGE_DEBUG=1 the CLI
     // prints a timing line before its JSON, so the JSON parse fails and the checker exits 1.
     const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), hexBytes(MOSS));
@@ -468,7 +468,7 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(equals.stdout, 'both forms read the same folder').toBe(spaced.stdout);
   });
 
-  it.fails('[probe] ADV-P8 a texel that two slots mask is reported when it drifts', CHECKER_OPTS, async () => {
+  it('[probe] ADV-P8 a texel that two slots mask is reported when it drifts', CHECKER_OPTS, async () => {
     // The trim option is 5/255 below the moss option on the red channel, so the shared texel can
     // be 9/255 from the cloth option and 14/255 from the trim option at the same time.
     const sky = hexBytes(SKY);

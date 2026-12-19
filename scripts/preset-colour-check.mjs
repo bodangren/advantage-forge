@@ -14,14 +14,14 @@
  * is the same data the bake used; reading it from the GLB avoids a second copy of src/variants.ts
  * in a plain Node script.
  *
- * Per preset and slot it reports, over texels where that slot's mask channel is at least 0.98 and
- * no other channel is above 0.02:
+ * Per preset and slot it reports, over texels where that slot's mask channel is at least 0.98:
  *   - the option hex (the contract target),
  *   - the mean preset hex and the mean default hex,
  *   - the anchor count: texels where only that slot's mask channel is non-zero, the slot channel is
  *     at least 0.98, and the default texel is within 6/255 of the slot default per channel. A texel
  *     that another slot also masks blends the two slots in the recolour formula, so it is not an
- *     anchor,
+ *     anchor. A shared texel still counts in the texel count, in the mean, and in the formula
+ *     residual,
  *   - anchor error: the max per-channel error (0..255) of the preset texel against the option,
  *     over the anchor texels,
  *   - formula residual: the max per-channel error of the preset texel against the formula from
@@ -45,7 +45,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIMIT = 8;
 const ANCHOR = 6;
 const MASK_IN = 0.98;
-const MASK_OUT = 0.02;
 
 const toLinear = (b) => {
   const c = b / 255;
@@ -134,14 +133,7 @@ async function checkAsset(asset, outRoot) {
       let anchorError = 0;
       let residual = 0;
       for (let i = 0; i < n; i++) {
-        let eligible = mask[i * 4 + slot.channel] >= Math.round(MASK_IN * 255);
-        if (eligible)
-          for (let c = 0; c < 4; c++)
-            if (c !== slot.channel && mask[i * 4 + c] > MASK_OUT * 255) {
-              eligible = false;
-              break;
-            }
-        if (!eligible) continue;
+        if (mask[i * 4 + slot.channel] < Math.round(MASK_IN * 255)) continue;
         count++;
         const d = [base[i * 3], base[i * 3 + 1], base[i * 3 + 2]];
         const p = [raw.data[i * 3], raw.data[i * 3 + 1], raw.data[i * 3 + 2]];
@@ -229,17 +221,35 @@ if (assets.length === 0) {
 
 /** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
 function packPaths(packId) {
+  // FORGE_DEBUG prints timing lines on stdout (src/cli/forge.ts), so the child runs without it.
+  const env = { ...process.env };
+  delete env.FORGE_DEBUG;
   const run = spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : [`--pack=${packId}`])], {
     cwd: ROOT,
     encoding: 'utf8',
+    env,
   });
   if (run.status === 0) {
-    try {
-      return JSON.parse(run.stdout);
-    } catch {}
+    const parsed = parsePackJson(run.stdout);
+    if (parsed) return parsed;
   }
   process.stderr.write(run.status === 0 ? run.stdout : (run.stderr ?? String(run.error)));
   process.exit(1);
+}
+
+/** The pack paths JSON, tolerant of any non-JSON line around it on stdout. */
+function parsePackJson(stdout) {
+  try {
+    return JSON.parse(stdout);
+  } catch {}
+  const start = stdout.indexOf('{');
+  const end = stdout.lastIndexOf('}');
+  if (start >= 0 && end > start) {
+    try {
+      return JSON.parse(stdout.slice(start, end + 1));
+    } catch {}
+  }
+  return undefined;
 }
 
 const pack = packPaths(args.values.pack);
