@@ -821,6 +821,35 @@ describe('riven adversarial: the preset colour checker', () => {
     },
   );
 
+  it('[checker] ADV-P30 a painted slot with a stored colour off the formula is drift', CHECKER_OPTS, async () => {
+    // Control for ADV-P27: the same low-anchor, painted fixture, but the painted texels hold a
+    // colour that the recolour formula does not produce. The stored colour is wrong, so the slot
+    // must still report a drift with the combined deciding metric.
+    const slots = slotTable({ cloth: { sky: SKY, moss: MOSS } });
+    const painted = hexBytes('#8a8a7c');
+    const texels: Texel[] = [];
+    for (let i = 0; i < 8; i++) texels.push({ mask: [255, 0, 0, 0], base: hexBytes(SKY), preset: hexBytes(MOSS) });
+    for (let i = 0; i < 88; i++) texels.push({ mask: [255, 0, 0, 0], base: painted, preset: hexBytes(MOSS) });
+    const base = new Uint8Array(texels.flatMap((t) => [...t.base]));
+    const mask = new Uint8Array(texels.flatMap((t) => [...t.mask]));
+    const baked = recolor(base, mask, slots, { cloth: 'moss' });
+    const corrupt = texels.map((t, i) => ({
+      ...t,
+      preset:
+        i < 8
+          ? ([baked[i * 3]!, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number])
+          : ([baked[i * 3]! + 40, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number]),
+    }));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, corrupt, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchors, 'the default texels are the anchors of the slot').toBe(8);
+    expect(row!.residual, 'the painted texels do not match the recolour formula').toBeGreaterThan(8);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stdout, 'a real drift is reported').toContain(`DRIFT: ${ASSET}/moss/cloth`);
+  });
+
   it('[checker] ADV-P28 a texel another slot masks softly is judged by the blend', CHECKER_OPTS, async () => {
     // The formula adds the contribution of every slot that masks a texel, as far as the mask
     // covers it (docs/color-variants.md), so a texel that another slot masks below the 0.98
