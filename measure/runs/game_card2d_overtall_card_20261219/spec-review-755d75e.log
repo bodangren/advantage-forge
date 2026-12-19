@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: fail
+track: game_card2d_overtall_card_20261219
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD matched 755d75ee773bda9c43db8bff0aab5d85879a9152. No test or browser ran (audit only). The role gate exit code is recorded in the final message.
+files_changed: measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.json, measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.log (both untracked, not committed)
+plan_updates: none
+known_failures: Blocker F4 (the Green fit policy leaves scroll or clip open and keys on a card taller than its area, not on the measured stale this.y after a tray redraw). Majors F3 (Row b may not fail before the fix), F8 (canvas-only default pin written after the fix, no file), F9 (viewports 390x780 and 1280x800 match no DEVICES entry), F16 (the clamp to top 8 cannot occur on the phone), F17 (Row a names no mount harness). Nits F10, F11, F12, F15, F18. Resolved: F1, F2, F5, F6, F7, F13, F14.
+handoff: Run 12574, round 2, audited head 755d75ee. Escalate F4. Ask the amender to restate the defect as the stale this.y after a tray redraw with the feedback open, to choose one fix (inert tray chips after Check, re-layout on redraw, or fit() on the full child extent), and to drop or test the scroll-or-clip text. Fix F3, F8, F9, F16, F17 in the same amendment. Facts changed: none.
+END_MEASURE_AGENT_RESULT

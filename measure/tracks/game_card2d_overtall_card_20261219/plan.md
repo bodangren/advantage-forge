@@ -7,14 +7,20 @@ Funded by the portfolio on 2026-12-19; implementation may start.
 Track: `game_card2d_overtall_card_20261219`.
 
 Source: TD-87 in `measure/tech-debt.md`.
-`Card2D.fit()` (`src/apk3d/view2d/card2d.ts:794`) anchors the card on the content height it
-tracks and clamps a bottom-anchored card to top 8. A sentence-challenge feedback card whose tray
-is redrawn while the feedback box is open puts its look action and continue action below the
-canvas: game y 1034 for a one-row tray and 1059 for a two-row tray on the 480x960 phone canvas.
-On a phone viewport a real tap cannot reach the actions.
+After Check resolves, the tray chips (Clear) of a sentence-challenge card stay tappable. A tap on
+Clear redraws the tray and resets `this.y` to the tray alone (`arrange()` redraw,
+`src/apk3d/view2d/card2d.ts:574-659`). `Card2D.fit()` (`card2d.ts:794`) then moves the card to
+that shorter content. The feedback text and the action row keep their old positions in the card.
+So the action row lands at game y 1034 for a one-row tray and 1059 for a two-row tray on the
+480x960 phone canvas, below the canvas. A real tap cannot reach the actions. The clamp to top 8 at
+`card2d.ts:799-802` is not the cause: no shipped plain card exceeds 438 px against a 470 px area.
 The tallest supported sentence-challenge card is defined in the specification: 438 game px and
 7 rendered lines (1 ask line, 2 tray rows, 4 feedback lines) at the 460 px phone card width,
 from `aunt-anna-and-the-band` s-1.
+
+The fix policy is in the specification (section Fix policy): (1) a redraw while the feedback is
+open lays out the whole card again; (2) `fit()` keeps the card bottom, and so the action row,
+inside the canvas. No scroll, no clip, no shrink.
 
 ## Rules
 
@@ -23,62 +29,150 @@ from `aunt-anna-and-the-band` s-1.
 
 ## Phase 1: Fix the over-tall card
 
-- [ ] Task: Red: failing phone and desktop rows for the tallest card (unpinned seed)
-  - New file `tests/host/card2d-overtall.browser.test.ts`, a vitest browser file. Run it with:
+- [ ] Task: Red: failing phone and desktop rows for the tallest card
+  - New files: `tests/host/card2d-overtall.browser.test.ts` and
+    `tests/host/card2d-overtall-sweep.browser.test.ts`, both vitest browser files. Run each file
+    alone with:
 
     ```bash
-    HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=<current display auth> bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1"
+    HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=<the current file under /run/user/1001/, see below> bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1"
     ```
 
-    `vitest.config.ts` excludes `**/*.browser.test.ts`, so `pnpm test` does not run this file.
-  - Row a, the direct fixture: mount the real `Card2D` with the tallest supported content at the
-    phone case of the specification, drive it to the feedback state, then redraw the tray (a tap
-    on Clear, which stays tappable while the feedback is open), and assert that the look action
-    and the continue action lie inside the canvas and that a real pointer tap triggers each
-    action. Before the fix the action row sits at game y 1059 for the tallest card (1034 for a
-    one-row tray), below the 960 px canvas, so this row fails by construction.
-  - Row b, the live flow: a seed sweep over the seeds 1 to 8 on the live look-back flow. Each
-    seed asserts that both actions are reachable by a real tap. Seed 1 fails at the base
-    (`measure/archive/game_thai_localization_20260928/plan.md`, seed table of run 12123).
-  - Desktop row, viewport 1280x800 (game 768x480, top anchor): the same two assertions at the
-    desktop size. This Red task owns the desktop row.
-  - Reuse the look-back rig helpers of `tests/host/thai-shots.ts`: `openLookBack`,
-    `wrongUntilLookBack`, `tapLookUntilReader`, `tapCard`, `stableTap`, and `DEVICES`
-    (`tests/host/thai-shots.ts:291` and `:1577-1821`). Do not duplicate the real-tap and the
-    stable-target logic.
-  - Done-when: row a, row b, and the desktop row fail before the fix, and each failure names the
-    action point that lies outside the canvas.
-  - Record: the test file, the command, the exit code, and the failing assertion.
+    The value of `XAUTHORITY` is the file `.mutter-Xwaylandauth.*` under `/run/user/1001/`.
+    The file name changes at each login, so run `ls -a /run/user/1001/` and use the current name.
+    For the second file, replace the file name in the command.
+    `vitest.config.ts` excludes `**/*.browser.test.ts`, so `pnpm test` does not run these files.
+  - Devices: the rows use `DEVICES.P` (viewport 390x844, canvas 390x780 at y=32, game 480x960) and
+    `DEVICES.L` (viewport 1280x720, game 853x480) from `tests/host/thai-shots.ts:291`. The new
+    file adds one local constant `PHONE_780` (viewport 390x780, deviceScaleFactor 2, isMobile,
+    hasTouch). `rig.open` takes only the ids `'P'` and `'L'` (`DeviceId`, `thai-shots.ts:290`), so the
+    `PHONE_780` case opens its own context with `rig.browser.newContext(...)`, adds the
+    saved-state init script, calls `page.goto(rig.base + query)`, waits for `__apk3dReady`, and
+    wraps the page in a `Dev`-shaped object for `startGame`. Red does not edit `thai-shots.ts`
+    for devices. Each row reads the
+    canvas rectangle and the game size at run time (`game.size()`), and asserts against them.
+    The table in the specification, section Devices, gives the values.
+  - Harness for rows a, c, and the control row (one live card, injected content):
+    1. `startRig()`, then `rig.open(device, { saved: savedState(STORY, LEVEL), query: '?qc=1&renderer=phaser' })`
+       with `STORY = 'aunt-anna-and-the-band'` and `LEVEL` from `baseLevel(loadCheckedIndex(DEMO_DIR)...level)`, as
+       `tests/host/thai-lookback-2d.browser.test.ts:49-51` does.
+    2. On the opened page, before `startGame`, capture the live `Card2D` with a prototype patch of
+       `begin`, as `tests/games/magic-defense/views-rail-tall-card.test.ts:171-185` does:
+       `import('/@fs' + <cwd> + '/src/apk3d/view2d/card2d.ts')`, then store `this` of `begin` in
+       `window.__card2dLive`. The row fails with a clear message when the capture is null.
+    3. `startGame(dev, STORY, '2D')`. Wait until `window.__apk3d.game().card().awaiting` is
+       `'choice'` or `'order'`. The game then waits for a tap and runs nothing timed, so it does
+       not call `begin()` again.
+    4. Inject the content with the public methods of the captured card: `begin()`, `pill(...)`,
+       `line(...)` for the ask line, `arrange(tokens, labels)` with the 8 words of s-1 as tokens,
+       then real taps on the tokens and on Check, then `feedback(false, markup, [look, go])`
+       with the s-1 explanation of the pack. Read targets with `window.__apk3d.game().card().targets`
+       (the same instance), which holds the `look` and `go` action targets.
+    5. Real input only: the 2D taps use the private helpers of `thai-shots.ts` (below).
+  - Helpers of `thai-shots.ts`: `openLookBack`, `wrongUntilLookBack`, `tapLookUntilReader`,
+    `closeLookBack`, `startGame`, `startRig`, `savedState`, and `DEVICES` are exported. `readTap`
+    (`:1522`), `stableTap` (`:1559`), `tapPoint` (`:1572`), and `tapCard` (`:1578`) are private.
+    `stableTap` calls `readTap`. The Red task copies these four small functions into the new test
+    file. It does not export them, and it does not edit `thai-shots.ts`.
+  - Row a, phone, injected card: on `DEVICES.P` and on `PHONE_780`, build the tallest card
+    (harness above), tap Clear with `tapCard(page, 'clear', 'clear')` while the feedback is open,
+    and read the targets. Assert for `look` and `go`: the CSS point lies inside the canvas
+    rectangle, `document.elementFromPoint` at that point is not null, and a real tap on each
+    action resolves it (the look tap opens `.reader.on.over-game`; `closeLookBack` closes it;
+    the go tap ends the card). Before the fix the action row sits at game y 1059 for the tallest
+    card (1034 for a one-row tray), below the 960 px canvas, so row a fails.
+  - Row b, live look-back flow with a fixed seed: for each seed, `rig.open('P', { saved, query,
+    seed })` (`DevOpts.seed`), `startGame`, then `wrongUntilLookBack(dev, '2D')`. That helper
+    ends with the reader open after the first Look tap. Then `closeLookBack`. The feedback card
+    comes back with Look and Continue. The flow plays at most 4 look-back turns. At every
+    feedback card (read after `closeLookBack`) it asserts that `look` and `go` are reachable (inside the canvas, and
+    `elementFromPoint` not null). At the first card that has a `clear` target (a sentence card)
+    it also taps Clear and asserts again, taps Look with `tapLookUntilReader`, closes the reader,
+    and taps Continue with the copied `tapCard`. A seed whose 4 turns reach no sentence card
+    fails the row with the turn count.
+  - Row b files: `card2d-overtall.browser.test.ts` sweeps seeds 1 to 4 and
+    `card2d-overtall-sweep.browser.test.ts` sweeps seeds 5 to 8. Each seed is its own `it` with a
+    120000 ms timeout (the `testTimeout` of `vitest.browser.config.ts`). Each file must stay
+    under the 300 s command timeout. One 2D look-back file took 127 s to 201 s in the archive
+    (`measure/archive/game_thai_localization_20260928/plan.md:660` and `:670`). Red records the
+    measured duration of each file. When one file exceeds 240 s, Red moves seeds to the other
+    file and records it. Every seed from 1 to 8 stays in exactly one file.
+  - Why Row b fails before the fix: row a is the guaranteed failure, and the Clear step of row b
+    reproduces the stale layout on any sentence card. The seed alone does not guarantee a
+    failure: the archive seed table records that seed 1 passes the probe of the first look-back
+    and fails on a later sentence card (`measure/archive/game_thai_localization_20260928/plan.md:669`).
+    A seed that passes before the fix is allowed. Red records each seed result.
+  - Row c, synthetic over-tall card (fix part 2): on `DEVICES.P` and on `DEVICES.L`, inject the
+    tallest feedback card with the explanation text repeated until the content height of the
+    live card (`this.y`, read in the page) exceeds the game height from `game.size()`. Assert the
+    card bottom (box top plus height) is at most the game height, and both actions are
+    reachable and tappable. Before the fix the box pins at top 8, so the bottom lies below the
+    canvas and the row fails.
+  - Desktop row, `DEVICES.L` (game 853x480, top anchor): the row a flow of the tallest card with
+    the Clear tap, the same two assertions. Red records the tallest card height at 853x480 and
+    whether this row fails before the fix. A pass before the fix is allowed and recorded: the
+    tallest card measured 479 px at game 768x480 only.
+  - Canvas-only default control row (passes before and after the fix), in
+    `tests/host/card2d-overtall.browser.test.ts`: on `DEVICES.P`, inject a default card that
+    fits, with the same live harness: `begin()`, `pill`, `line`, then `choose` of three options,
+    and a `feedback(false, text, [look, go])` card that never redraws. Pin at the base HEAD, as
+    literals recorded by Red: the box top, the action target game y (915 on the phone), and the
+    target list (kind, id, x, y). Assert that no `.apk2d-answers` layer exists in the page, as the
+    node default-card row at `tests/games/magic-defense/views-regress.test.ts:995` asserts on its
+    fake DOM. This row proves that a fitting card keeps its geometry.
+  - Done-when: row a, row c, and the control row are committed; row a and row c fail before the
+    fix and each failure names the action point that lies outside the canvas; the control row
+    passes before the fix; row b and the desktop row each have a recorded result per seed or
+    device.
+  - Record: the two test files, the commands, the exit codes, the duration of each file, and the
+    failing assertions.
 
-- [ ] Task: Green: fix Card2D.fit so the action row stays on screen
-  - Change `src/apk3d/view2d/card2d.ts` so that a card taller than its canvas area keeps the
-    action row fully inside the canvas: the action row is pinned at the bottom edge with its
-    normal margin, the card body above it shrinks and scrolls or clips with a visible scroll
-    affordance, and no action is ever below the canvas. The top-anchored desktop path keeps its
-    present behaviour unless it also overflows. Callers whose card fits stay byte-identical.
+- [ ] Task: Green: fix Card2D so the action row stays on screen
+  - Change `src/apk3d/view2d/card2d.ts` with the two parts of the fix policy in the
+    specification, and no other behaviour:
+    1. A redraw of `arrange()` while the feedback is open lays out the whole card again from the
+       new `this.y`: the feedback box, the feedback text, and the action row. After it, exactly
+       one `look` and one `go` target exist, both inside the canvas, and a tap on each resolves
+       the same pending result.
+    2. `fit()` moves the card up when its bottom (`top + h`) exceeds the canvas height, until the
+       bottom is at the canvas height. `fit()` at `card2d.ts:799-802` keeps its present result
+       for every card whose `top + h` is at most the canvas height.
+    No scroll, no clip, no shrink. Callers whose card fits and never redraws during the feedback
+    stay byte-identical.
   - Keep the canvas-only default behaviour of the four default callers
-    (`src/apk3d/view2d/card2d.ts:424-426`).
-  - Canvas-only default test: add a row that mounts the default `Card2D` with a card that fits
-    and pins its exact geometry (the box position, the action row, and the canvas target list)
-    and pins that it creates no DOM answer layer, so a change to a fitting card fails. Prior art:
-    `tests/games/magic-defense/views-regress.test.ts:995`.
-  - Seed pin removal: remove `PINNED_2D_LOOKBACK_SEED` from `tests/host/thai-shots.ts:689` and
-    from the three files that import it (`tests/host/thai-lookback-2d.browser.test.ts`,
-    `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
-    `tests/host/thai-adversarial.browser.test.ts`, where ADV-P4-B1 asserts the pin value and the
-    single-draw behaviour), and update ADV-P4-B1 to assert the live seed. Run the three files
-    with the browser command above, one run per file, and run `pnpm test` for the node rows of
-    `tests/host/`.
-  - Done-when: row a, row b, and the desktop row pass; the canvas-only default row passes; the
-    three Thai browser files pass without the pin; and `pnpm test` passes for the five games
-    that construct `Card2D`.
-  - Record: the changed file, the commands, the exit codes, and the test results.
+    (`src/apk3d/view2d/card2d.ts:424-426`). The control row of the Red task proves it.
+  - Seed pin removal, with these edits:
+    - `tests/host/thai-shots.ts`: delete `PINNED_2D_LOOKBACK_SEED` (line 689) and its comment
+      (lines 678-688). `seedInitScript` and `DevOpts.seed` stay. Reword the comment of
+      `DevOpts.seed` (lines 708-711) to say that it pins the single game-seed draw for a row that
+      needs a fixed seed, as Row b does.
+    - `tests/host/thai-lookback-2d.browser.test.ts` (import at line 16, calls at lines 68-70) and
+      `tests/host/thai-lookback-2d-scroll.browser.test.ts` (import at line 14, calls at lines
+      66-68): remove the import and the `seed` option of `rig.open`. The comment above the calls
+      goes too. The rows then run with the live random seed.
+    - `tests/host/thai-adversarial.browser.test.ts`: ADV-P4-B1 (line 94) stays as a probe of
+      `DevOpts.seed`. Remove the import at line 32. Add a local `const SEED_PROBE = 2` and use it
+      where lines 109 to 117 use `PINNED_2D_LOOKBACK_SEED`. Reword the title to "`DevOpts.seed`
+      pins a single-entry draw and a multi-entry draw still uses the real generator". The
+      assertions stay: the single draw returns the seed, a later single draw stays pinned, the
+      two-entry draw is a `Uint32Array` that is not pinned, and `SEED_PROBE + 5` follows the
+      option. Reword the file header lines 4 to 8 so that they no longer say the 2D look-back
+      rows pin the seed.
+  - Run the three Thai files with the browser command of the Red task, one run per file. Run
+    `pnpm test` for the node rows, and `pnpm typecheck`.
+  - Done-when: row a, row b (the seeds that the Red task recorded), row c, the desktop row, and
+    the control row pass; the three Thai browser files pass without the pin; `pnpm test` passes
+    for the five games that construct `Card2D`; and `pnpm typecheck` shows no new error (the
+    baseline is 53 TypeScript errors in 15 files).
+  - Record: the changed files, the commands, the exit codes, the test results, and the
+    typecheck error count before and after.
 
 - [ ] Task: Review A: correctness review of the Card2D fix
   - Audit the changed code, the callers, and the test meaning.
-  - Normal case: the tallest card keeps both actions inside the canvas at the phone case and at
-    the desktop case. Edge cases: a one-row tray, a two-row tray, a card that fits, the
-    top-anchored desktop clamp, and the `nativeAnswers` card of magic-defense.
+  - Normal case: the tallest card keeps both actions inside the canvas at the phone cases and at
+    the desktop case after a Clear tap. Edge cases: a one-row tray, a two-row tray, a card that
+    fits (it must not move), a Clear tap followed by one token tap while the feedback is open,
+    a card taller than the canvas (row c), and the `nativeAnswers` card of magic-defense.
   - Done-when: every finding has a verdict, and each accepted finding has a change that resolves
     it in the same round.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-a-<sha>.json`, the exit code
@@ -96,16 +190,18 @@ from `aunt-anna-and-the-band` s-1.
 - [ ] Task: Review C: UX and API review of the Card2D fix
   - Audit the action reachability and the shared `Card2D` contract.
   - Normal case: a student reaches Look and Continue on the phone and on the desktop. Edge cases:
-    the scroll affordance of a clipped card body, the top-anchored desktop card that overflows by
-    7 px today, and the four canvas-only callers that must not change.
+    the card that moves up when its bottom exceeds the canvas (the top of such a card lies above
+    8), the desktop card that was 479 px at game 768x480 and overflowed by 7 px, and the four
+    canvas-only callers that must not change.
   - Done-when: every finding has a verdict, and each accepted finding has a change that resolves
     it in the same round.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-c-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
 - [ ] Task: Adversarial testing: check over-tall cards at risk-based edge cases
-  - Add the risk-based rows to `tests/host/card2d-overtall.browser.test.ts`: the tallest card at
-    both viewports, a one-row and a two-row tray, a card that fits (it must not move), a tray
+  - Add the risk-based rows to `tests/host/card2d-overtall-adversarial.browser.test.ts`, a new
+    file, so that each browser file stays under the 300 s command timeout: the tallest card on
+    all three devices, a one-row and a two-row tray, a card that fits (it must not move), a tray
     redraw during the feedback (Clear, then one token), a content height of 0, and the
     `nativeAnswers` card of magic-defense.
   - Run each row with the browser command of the Red task and run `pnpm test`.
@@ -114,34 +210,37 @@ from `aunt-anna-and-the-band` s-1.
     commands, the exit codes, and the commits that resolve the findings.
 
 - [ ] Task: UX browser review: check the card on phone and desktop viewports
-  - Capture the phone case (viewport 390x780) and the desktop case (viewport 1280x800) in
+  - Capture the three devices of the specification (`DEVICES.P`, `PHONE_780`, `DEVICES.L`) in
     Chromium with the rig of `tests/host/thai-shots.ts` (`startRig`, `DEVICES`).
   - Check that a real tap triggers both actions in each case and that no action lies below the
     canvas. Save the screenshots to `out/card2d-overtall/`.
-  - Done-when: both cases are captured, both taps are confirmed, and every finding has a verdict
-    with a change or an owner.
+  - Done-when: all three cases are captured, all taps are confirmed, and every finding has a
+    verdict with a change or an owner.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-<sha>.json`, the
     screenshot paths, and the exit code.
 
 - [ ] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD
-  - Run the acceptance checks at a fixed HEAD with `pnpm test`, `pnpm typecheck`, and the browser
-    command of the Red task for `tests/host/card2d-overtall.browser.test.ts`.
+  - Run the acceptance checks at a fixed HEAD with `pnpm test`, `pnpm typecheck` (no new error
+    over the baseline of 53 errors in 15 files), and the browser command of the Red task for
+    `tests/host/card2d-overtall.browser.test.ts` and
+    `tests/host/card2d-overtall-sweep.browser.test.ts`.
   - Verify criterion 4: run `tests/host/thai-lookback-2d.browser.test.ts`,
     `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
     `tests/host/thai-adversarial.browser.test.ts` with the browser command above, one run per
-    file, with `PINNED_2D_LOOKBACK_SEED` removed and the live random seed in effect.
+    file, with the live random seed in effect.
   - Done-when: criteria 1 to 5 each have a pass or a fail with the command that produced it.
   - Record: the HEAD, the commands, the exit codes, and each result in
     `measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-<sha>.json`.
 
 - [ ] Task: Closeout: mark TD-87 Resolved and archive the track
-  - Remove the Thai Phase 4 seed pin after the fix lands (the files and commands of the Green
-    task) and record the pass of the three Thai browser files without the pin.
+  - Record the pass of the three Thai browser files without the pin (the Green task removed it).
   - Mark TD-87 Resolved inside the TD-81 row of `measure/tech-debt.md`. TD-87 is item text in
-    that row, not a row of its own. The registry stays at 50 lines, so the row moves to
-    `measure/tech-debt-archive.md` only when the header sends it there; TD-81 keeps its other
-    open items.
-  - Leave TD-93 Open in the TD-12 row: it is out of scope for this track.
+    that row, not a row of its own. The registry holds 50 lines (the limit). Move the TD-87 item
+    text to a Resolved row TD-87 in `measure/tech-debt-archive.md` in the same commit. TD-81
+    keeps its other open items.
+  - Re-check TD-93 after the fix (the HUD strip covers the turn pill of a tall feedback card on
+    the desktop). It stays Open in the TD-12 row and out of scope for this track. Record the
+    result of the re-check.
   - Run `./measure/generate.sh` and `./measure/doctor.sh`.
-  - Done-when: TD-87 reads Resolved, both scripts exit 0, and the track is archived.
+  - Done-when: TD-87 reads Resolved, TD-93 reads Open, both scripts exit 0, and the track is archived.
   - Record: the commit, both exit codes, and the archive path.

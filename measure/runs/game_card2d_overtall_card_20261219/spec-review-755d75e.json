@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "track setup",
+  "round": 2,
+  "run_id": 12574,
+  "baseline_sha": "755d75ee773bda9c43db8bff0aab5d85879a9152",
+  "audited_head_sha": "755d75ee773bda9c43db8bff0aab5d85879a9152",
+  "status": "fail",
+  "summary": "The amendment resolves eight of the fifteen round 1 findings (F1, F2, F5, F6, F7, F13, F14, and the file naming of F10 and F15) and the measured facts match the code. One Blocker remains: the Green fit policy (F4) still leaves scroll or clip open and keys on a card taller than its area, which is not the state the spec measures (a tray redraw while the feedback is open leaves this.y at the tray alone, and every plain card is 438 px or less against an area of 470). Five Majors remain or are new: Row b may not fail before the fix (F3), the canvas-only default pin is written after the fix and has no file (F8), the viewports conflict with DEVICES (F9), the spec states a clamp mechanism that cannot occur on the phone (F16), and Row a names no mount harness (F17). Six Nits cover the ADV-P4-B1 wording, the archive condition, TD-93, the private helpers, and the Green typecheck.",
+  "paraphrase": {
+    "proposes": "The track fixes the shared 2D Card2D so the Look and Continue actions of a sentence-challenge feedback card stay reachable by a real tap on a phone (game 480x960, canvas 390x780) and on desktop (game 768x480). It adds a Red browser file with a direct fixture row, a seed sweep row, and a desktop row. Green then changes Card2D.fit() so the action row stays inside the canvas, adds a canvas-only default pin for four callers, removes the Thai 2D seed pin, and marks TD-87 Resolved while TD-93 stays Open.",
+    "current_system": "Per the spec, Card2D stacks content down a tracked height this.y, and fit() places the box from that height: bottom anchor on the phone, top anchor on desktop. In the plain feedback state every card fits and the action row sits at game y 915. A tap on Clear while the feedback is open redraws the tray, sets this.y to the tray alone, and fit() moves the box while the feedback and the action row keep their old positions, so the row lands at game y 1034 or 1059, below the canvas. On desktop the tallest card (479 px) pins at top 8 and ends at 487, below the 480 canvas, with the action row still inside."
+  },
+  "blocking_findings": [
+    "F4 [Blocker] plan.md Phase 1 Green task and spec.md Defect: The fit policy still leaves a design choice and does not target the measured mechanism. The text says the card body shrinks and scrolls or clips, so scroll or clip is open, and no criterion or Red row tests the scroll affordance. The trigger is a card taller than its canvas area. The failing state that spec.md:28-34 measures is different: after a Clear tap this.y holds the tray alone, which is shorter content, and in the plain state every card is 438 px or less against an area of 470 px. A policy keyed on this.y never fires, so a literal Green leaves Row a red. Rationale: the cause is the redraw in arrange() (card2d.ts:574-659), which leaves the feedback and action chips at old positions while the tray chips stay tappable. The plan must choose one fix: make the tray, token, Clear, and Check chips inert once Check resolves; or re-lay out the feedback and action row on a redraw; or anchor fit() on the full child extent. It must also say what the 7 px desktop overflow does. Without this choice, Green, Review A, and Review C can accept different layouts."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] plan.md Phase 1 Red task, Row b and spec.md criterion 1: Row b is not shown to fail before the fix, and no row uses the live random seed. The archive seed table (measure/archive/game_thai_localization_20260928/plan.md:669) records that seed 1 passes the probe of the first look-back and fails on a later sentence card of the full BR-LB2 flow. Row b does not say how many look-backs or turns it plays. The spec names no live-flow event that redraws the tray, and answer2D (tests/host/thai-shots.ts:1616-1654) never taps Clear after Check. Eight flows under the 300 s timeout is also tight, because one 2D look-back file took 127 to 201 s (plan.md:660, :670). Rationale: Row a and the desktop row fail by construction, but the done-when needs Row b to fail too. State the turns that Row b plays, the event that redraws the tray, and the time budget, or drop Row b from the Red done-when. Criterion 1 says live random seed, but only the criterion 4 files run it.",
+    "F8 [Major] plan.md Phase 1 Green task, canvas-only default test: The row is written in Green after the fix, and it names no file. It pins the geometry that the fixed code produces. It cannot show that a fitting card stays byte-identical to the base. Rationale: record the pin at the base, in the Red task or as a first commit of the Green task that passes before the change. Name the file. Prior art is mountCard (tests/games/magic-defense/views-regress.test.ts:666) and the default-card row at :995. State whether the row is a node row under pnpm test.",
+    "F9 [Major] spec.md criteria 1 and 2 with plan.md Red and UX browser review tasks: The viewports conflict with the helper that the plan tells Red to reuse. Criterion 1 and the UX task say viewport 390x780, but the Defect section and DEVICES.P (tests/host/thai-shots.ts:295) use a 390x844 viewport with a 390x780 canvas at y=32. The desktop case is 1280x800, but DEVICES.L is 1280x720 (thai-shots.ts:296). fitGameSize(1280, 720) is 853x480, so the card area x 436.08 and width 321.92 do not hold. Rationale: no existing device gives the cases of the spec. State the viewport of each case and say whether Red adds device entries (DeviceId is a P or L union at thai-shots.ts:290) or opens its own context.",
+    "F16 [Major] spec.md Defect (lines 7-10) and plan.md Source (lines 10-12): The stated mechanism cannot occur on the phone. For a bottom anchor, fit() uses max(8, a.y + a.height - h) (card2d.ts:799-801). The clamp to top 8 applies only when h is above 942 (area y 480 plus height 470 minus 8), not when h is above the area height of 470. The tallest card is 438 px (spec.md:52). The spec at :28-34 itself says every plain card fits. The clamp is real only for the top anchor on desktop (479 px against a 406 px area). Rationale: the lead sentence and the term over-tall point Review A and Review C at a clamp that does not cause the 1034 and 1059 positions. Restate the defect as the stale this.y after a tray redraw, and keep the clamp text for the desktop case only.",
+    "F17 [Major] plan.md Phase 1 Red task, Row a: The row says mount the real Card2D with the tallest content but names no harness. The node mountCard (views-regress.test.ts:666) uses a fake DOM, so it cannot give elementFromPoint or a real tap. The plan does not say whether Row a uses the demo rig with the live card from window.__apk3d.game().card(), or the import and prototype capture of tests/games/magic-defense/views-rail-tall-card.test.ts:171-185. It does not say how story aunt-anna-and-the-band s-1 reaches the card either. Rationale: the harness is a file and API choice, and Red must not make it alone. Name the harness and the way the content is injected.",
+    "F10 [Nit] plan.md Phase 1 Green seed pin removal and Closeout: The words update ADV-P4-B1 to assert the live seed have no defined assertion. The row today probes the pin mechanism (thai-adversarial.browser.test.ts:94-120) with DevOpts.seed and seedInitScript, which Row b also needs for its sweep. The plan does not say that these stay. Closeout repeats the pin removal that Green already does. Rationale: say that DevOpts.seed and seedInitScript stay, say what ADV-P4-B1 asserts after the change, and remove the second removal from Closeout.",
+    "F11 [Nit] spec.md criterion 5 and plan.md Closeout: The archive move is stated as a condition (when the registry header sends it there). The archive (measure/tech-debt-archive.md) holds resolved rows only, and TD-81 keeps open items. Rationale: the answer is already decided. State that TD-81 stays in tech-debt.md, that the file stays at 50 lines, and that no row moves.",
+    "F12 [Nit] spec.md criterion 5 and plan.md Closeout, TD-93: A Green change to the top 8 clamp of the top anchor is the cause that TD-93 shares with TD-87 (the HUD strip covers the turn pill). The plan says TD-93 stays Open without a check. Rationale: Closeout should re-check TD-93 after Green and record the result, so the row does not go stale if the change resolves it.",
+    "F15 [Nit] plan.md Phase 1 Red task, reused helpers: tapCard (thai-shots.ts:1578), stableTap (:1559), and tapPoint (:1572) are not exported. Only openLookBack, wrongUntilLookBack, tapLookUntilReader, lookTapFailure, and DEVICES are exported. Rationale: the new file cannot import the private helpers, and the plan does not name the edit to thai-shots.ts that exports them.",
+    "F18 [Nit] plan.md Phase 1 Green done-when and Red command: Green changes src/apk3d/view2d/card2d.ts but its done-when has no pnpm typecheck (AGENTS.md asks for it after a src change); only Phase acceptance runs it. The Red command has the placeholder XAUTHORITY=<current display auth>. Rationale: add pnpm typecheck to the Green done-when. Name how to find the value, for example the /run/user/<uid>/.mutter-Xwaylandauth.* file that earlier Thai runs used."
+  ],
+  "evidence": [
+    "Run 12574, round 2: git rev-parse HEAD is 755d75ee773bda9c43db8bff0aab5d85879a9152, equal to audited_head_sha.",
+    "F1 resolved: spec.md:3 and plan.md:5 say Funded by the portfolio on 2026-12-19; implementation may start. grep for unfunded, not funded, and before funding finds nothing in the track folder. plan.md Rules (lines 19-22) no longer forbid starting. metadata.json:10 states funded.",
+    "F2 resolved: plan.md:26-33 name tests/host/card2d-overtall.browser.test.ts and the heavy-run.sh command with vitest.browser.config.ts. That config includes tests/**/*.browser.test.ts (checked). /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exists. vitest.config.ts excludes **/*.browser.test.ts (checked).",
+    "F5 resolved: spec.md:46-55 defines the tallest card as 438 px, 7 lines, s-1 of aunt-anna-and-the-band. Re-check from the story files: 12 + 7 + 12 + 11 = 42 sentences, and s-1 is the 8-word sentence the spec names. The 438 px and 7 line measure was not re-run (no browser allowed); it fits the code arithmetic (PAD 14, area bottom 950, action row at 915 with bottom at 936).",
+    "F6 resolved: plan.md:43-44 give the desktop row to the Red task.",
+    "F7 resolved: grep of new Card2D finds the five game views at the lines in spec.md:62-68 (monster-encounters:88, castle-defense:81, archers-revenge:79, rpg-battle:100, magic-defense:282 with nativeAnswers: true). The only other match is tests/games/magic-defense/views-adversarial.test.ts:708. The canvas-only default is at card2d.ts:424-425.",
+    "F13 resolved: every task in plan.md has a Done-when (lines 49, 72, 82, 91, 101, 112, 121, 133, 146) and a Record line, and names cases and output paths.",
+    "F14 resolved: spec.md:42 and metadata.json:15 cite measure/archive/game_thai_localization_20260928/plan.md; that file and the three run files exist.",
+    "Measured facts re-verified in code: fit() is at card2d.ts:794 and the clamps are at :799-802. fitGameSize(390, 780) is [480, 960] and fitGameSize(1280, 800) is [768, 480] (projection.ts:57-59). The phone card area of monster-encounters is x 10, y H*0.5, 460 by 470 (game.ts:70). The desktop area is x 436.08, y 66, 321.92 by 406. The redraw() of arrange() sets this.y = top and calls fit() (card2d.ts:574-659), and the tray chips and Clear keep their handlers after Check resolves. This confirms the stale-layout mechanism of spec.md:30-34. The y values 1034, 1059, and 7 lines were not re-measured (no browser).",
+    "Helpers: openLookBack (thai-shots.ts:1821), wrongUntilLookBack (:1699), tapLookUntilReader (:1590), DEVICES (:291) are exported; stableTap (:1559), tapCard (:1578), tapPoint (:1572) are private. PINNED_2D_LOOKBACK_SEED is at :689 and is imported by thai-lookback-2d.browser.test.ts:16, thai-lookback-2d-scroll.browser.test.ts:14, and thai-adversarial.browser.test.ts:32 (ADV-P4-B1 at :94).",
+    "Debt registry: measure/tech-debt.md has 50 lines; the TD-87 text sits in the TD-81 row (line 48) and TD-93 in the TD-12 row (line 12). measure/tech-debt-archive.md exists (18 lines, 12 TD rows, resolved rows only).",
+    "Reuse check: view2d has no scroll or mask code (grep for createGeometryMask, setMask, scrollY, wheel in src finds none in card2d.ts), so a scroll or clip body is new code with no acceptance criterion.",
+    "Criteria to tasks: 1 and 2 map to Red rows a, b, and desktop and to Green; 3 maps to Green and Phase acceptance (pnpm test); 4 maps to Green and Phase acceptance; 5 maps to Closeout. The scroll affordance in the Green text has no criterion and no test row (F4).",
+    "No test, browser, or build ran for this audit. The working tree holds unrelated modified and untracked files that this role did not touch. The two artifacts are untracked and not committed."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 39e3c887 755d75ee --stat -- measure/tracks/game_card2d_overtall_card_20261219",
+    "grep -rn \"unfunded\\|not funded\\|Do not start\\|before funding\\|Unfunded\" measure/tracks/game_card2d_overtall_card_20261219/",
+    "grep new Card2D across the repository",
+    "grep PINNED_2D_LOOKBACK_SEED across the repository",
+    "grep tapCard|stableTap|startRig|seed in tests/host/thai-shots.ts",
+    "sed -n of src/apk3d/view2d/card2d.ts lines 400-459, 540-749, 740-810, 296-355",
+    "sed -n of src/apk3d/view2d/projection.ts lines 40-60",
+    "sed -n of tests/host/thai-shots.ts lines 280-319, 676-785, 1530-1889",
+    "sed -n of tests/host/thai-adversarial.browser.test.ts lines 60-149",
+    "sed -n of tests/games/magic-defense/views-regress.test.ts lines 660-720 and 960-1039",
+    "sed -n of tests/games/magic-defense/views-rail-tall-card.test.ts lines 1-60 and 160-215",
+    "sed -n of src/games/monster-encounters/view2d/game.ts lines 105-174",
+    "sed -n of measure/archive/game_thai_localization_20260928/plan.md lines 650-689",
+    "wc -l measure/tech-debt.md measure/tech-debt-archive.md",
+    "python3 story count of demo/public/stories/*/story.json sentences (42 total)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-spec-review --track game_card2d_overtall_card_20261219 --baseline 755d75ee --result-file measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.json --log-file measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.log"
+  ],
+  "changed_files": [
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.json",
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-755d75e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "medium"
+}
