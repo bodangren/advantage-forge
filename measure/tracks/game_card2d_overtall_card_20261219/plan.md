@@ -43,15 +43,18 @@ inside the canvas. No scroll, no clip, no shrink.
     For the second file, replace the file name in the command.
     `vitest.config.ts` excludes `**/*.browser.test.ts`, so `pnpm test` does not run these files.
   - Devices: the rows use `DEVICES.P` (viewport 390x844, canvas 390x780 at y=32, game 480x960) and
-    `DEVICES.L` (viewport 1280x720, game 853x480) from `tests/host/thai-shots.ts:291`. The new
-    file adds one local constant `PHONE_780` (viewport 390x780, deviceScaleFactor 2, isMobile,
-    hasTouch). `rig.open` takes only the ids `'P'` and `'L'` (`DeviceId`, `thai-shots.ts:290`), so the
-    `PHONE_780` case opens its own context with `rig.browser.newContext(...)`, adds the
-    saved-state init script, calls `page.goto(rig.base + query)`, waits for `__apk3dReady`, and
-    wraps the page in a `Dev`-shaped object for `startGame`. Red does not edit `thai-shots.ts`
-    for devices. Each row reads the
-    canvas rectangle and the game size at run time (`game.size()`), and asserts against them.
-    The table in the specification, section Devices, gives the values.
+    `DEVICES.L` (viewport 1280x720, game 853x480) from `tests/host/thai-shots.ts:291`.
+    `tests/host/card2d-overtall.browser.test.ts` defines one local constant `PHONE_780`
+    (viewport 390x780, deviceScaleFactor 2, isMobile, hasTouch). The sweep file does not use
+    `PHONE_780` (Row b runs on `DEVICES.P`). The adversarial file
+    `tests/host/card2d-overtall-adversarial.browser.test.ts` and the UX browser review copy the
+    same local constant and the own-context recipe. `rig.open` takes only the ids `'P'` and
+    `'L'` (`DeviceId`, `thai-shots.ts:290`), so the `PHONE_780` case opens its own context with
+    `rig.browser.newContext(...)`, adds the saved-state init script, calls
+    `page.goto(rig.base + query)`, waits for `__apk3dReady`, and wraps the page in a
+    `Dev`-shaped object for `startGame`. Red does not edit `thai-shots.ts` for devices. Each
+    row reads the canvas rectangle and the game size at run time (`game.size()`), and asserts
+    against them. The table in the specification, section Devices, gives the values.
   - Harness for rows a, c, and the control row (one live card, injected content):
     1. `startRig()`, then `rig.open(device, { saved: savedState(STORY, LEVEL), query: '?qc=1&renderer=phaser' })`
        with `STORY = 'aunt-anna-and-the-band'` and `LEVEL` from `baseLevel(loadCheckedIndex(DEMO_DIR)...level)`, as
@@ -60,15 +63,40 @@ inside the canvas. No scroll, no clip, no shrink.
        `begin`, as `tests/games/magic-defense/views-rail-tall-card.test.ts:171-185` does:
        `import('/@fs' + <cwd> + '/src/apk3d/view2d/card2d.ts')`, then store `this` of `begin` in
        `window.__card2dLive`. The row fails with a clear message when the capture is null.
+       `window.__apk3d.game().card()` returns a fresh snapshot `{ awaiting, targets: card.targets }`
+       (`src/games/monster-encounters/view2d/game.ts:283`), not the `Card2D` instance. Methods run
+       on `window.__card2dLive`; targets may be read from the hook or from the captured card.
+       `awaiting` is valid only before injection (to wait for `'choice'` or `'order'`) or in live
+       Row b; after the injected `begin()` leaves the game's `ask()` pending, `awaiting` does not
+       change.
     3. `startGame(dev, STORY, '2D')`. Wait until `window.__apk3d.game().card().awaiting` is
        `'choice'` or `'order'`. The game then waits for a tap and runs nothing timed, so it does
        not call `begin()` again.
-    4. Inject the content with the public methods of the captured card: `begin()`, `pill(...)`,
+    4. Inject the content with the public methods of `window.__card2dLive`: `begin()`, `pill(...)`,
        `line(...)` for the ask line, `arrange(tokens, labels)` with the 8 words of s-1 as tokens,
-       then real taps on the tokens and on Check, then `feedback(false, markup, [look, go])`
-       with the s-1 explanation of the pack. Read targets with `window.__apk3d.game().card().targets`
-       (the same instance), which holds the `look` and `go` action targets.
+       then real taps on the tokens in sentence order (Mia, and, Leo, are, at, the, village,
+       funfair.) by matching token text to each word as `answer2D` does
+       (`tests/host/thai-shots.ts:1629-1638`), which gives the two-row tray, then Check, then
+       `feedback(false, markup, [look, go])`. The markup has two sources: the wrong string
+       `t('wrong', { answer })` (`src/games/monster-encounters/strings.en.ts:36`) gives
+       `Not quite. The answer is <b>Mia and Leo are at the village funfair.</b>`, and the sentence
+       explanation (`src/games/monster-encounters/core/quest.ts:270`) gives `The sentence is
+       "Mia and Leo are at the village funfair.". Tap the words in this order.`. Join them with a
+       newline as `src/games/monster-encounters/view2d/game.ts:149` does. Store the returned
+       feedback promise in the page with `.then` to record its resolved value. Read targets from
+       `window.__apk3d.game().card().targets` or `window.__card2dLive.targets`; they hold the
+       `look` and `go` action targets.
     5. Real input only: the 2D taps use the private helpers of `thai-shots.ts` (below).
+    6. Injected rows reachability: the injected rows (Row a, the desktop row, and Row c) assert
+       reachability only, because their injected calls leave the game's `ask()` pending. For both
+       targets (`look` and `go`), the CSS point lies inside the canvas rectangle,
+       `document.elementFromPoint` at the button centre is not null and returns the element that
+       carries the button (the game canvas for a canvas chip, or the button or a descendant for a
+       native DOM button), and a real pointer tap reaches the button handler, observed through
+       the stored feedback promise. A look tap resolves the promise to `look`; the harness then
+       calls `window.__card2dLive.buttons([look, go])` again (the look tap destroyed the action
+       row), stores that promise, reads the new targets, taps `go`, and observes that promise
+       resolve to `go`. Injected rows assert no reader open and no card end.
   - Helpers of `thai-shots.ts`: `openLookBack`, `wrongUntilLookBack`, `tapLookUntilReader`,
     `closeLookBack`, `startGame`, `startRig`, `savedState`, and `DEVICES` are exported. `readTap`
     (`:1522`), `stableTap` (`:1559`), `tapPoint` (`:1572`), and `tapCard` (`:1578`) are private.
@@ -76,20 +104,39 @@ inside the canvas. No scroll, no clip, no shrink.
     file. It does not export them, and it does not edit `thai-shots.ts`.
   - Row a, phone, injected card: on `DEVICES.P` and on `PHONE_780`, build the tallest card
     (harness above), tap Clear with `tapCard(page, 'clear', 'clear')` while the feedback is open,
-    and read the targets. Assert for `look` and `go`: the CSS point lies inside the canvas
-    rectangle, `document.elementFromPoint` at that point is not null, and a real tap on each
-    action resolves it (the look tap opens `.reader.on.over-game`; `closeLookBack` closes it;
-    the go tap ends the card). Before the fix the action row sits at game y 1059 for the tallest
-    card (1034 for a one-row tray), below the 960 px canvas, so row a fails.
-  - Row b, live look-back flow with a fixed seed: for each seed, `rig.open('P', { saved, query,
-    seed })` (`DevOpts.seed`), `startGame`, then `wrongUntilLookBack(dev, '2D')`. That helper
-    ends with the reader open after the first Look tap. Then `closeLookBack`. The feedback card
-    comes back with Look and Continue. The flow plays at most 4 look-back turns. At every
-    feedback card (read after `closeLookBack`) it asserts that `look` and `go` are reachable (inside the canvas, and
-    `elementFromPoint` not null). At the first card that has a `clear` target (a sentence card)
-    it also taps Clear and asserts again, taps Look with `tapLookUntilReader`, closes the reader,
-    and taps Continue with the copied `tapCard`. A seed whose 4 turns reach no sentence card
-    fails the row with the turn count.
+    and read the targets. Assert reachability only for `look` and `go` as in harness item 6: the
+    CSS point lies inside the canvas rectangle, `document.elementFromPoint` at that point is not
+    null and returns the element that carries the button (the canvas for a canvas chip), the
+    look tap resolves the stored feedback promise to `look`, then `buttons([look, go])` is
+    called again and the go tap resolves the new promise to `go`. Row a does not assert the
+    reader open or the card end; those assertions stay in Row b. Before the fix the action row
+    sits at game y 1059 for the tallest card (1034 for a one-row tray), below the 960 px canvas,
+    so row a fails.
+  - Row b, live look-back flow with a fixed seed: story `mias-balloon-animals`, level `A0`
+    (`baseLevel(loadCheckedIndex(DEMO_DIR).find((row) => row.id === STORY)!.level)`), query
+    `?qc=1&renderer=phaser`, and `STORY = 'mias-balloon-animals'` for `savedState(STORY, LEVEL)`.
+    For each seed 1 to 8: `rig.open('P', { saved, query, seed })` (`DevOpts.seed`), `startGame`.
+    One look-back turn is one call to `wrongUntilLookBack(dev, '2D')` (assert `offered` true;
+    the helper itself may play up to 40 challenges before it offers the Look action) followed by
+    `closeLookBack(page)` at the feedback card that returns. The loop runs at most 4 look-back
+    turns. At every feedback card (read after `closeLookBack`) it asserts that `look` and `go`
+    are reachable (inside the canvas, `elementFromPoint` not null, and the hit is the canvas or
+    a descendant). The first card whose targets include `clear` (a sentence-challenge feedback
+    card) is the sentence card: it taps Clear with the copied `tapCard`, asserts `look` and `go`
+    are reachable again, taps Look with `tapLookUntilReader` and asserts `opened` true (the
+    reader opens `.reader.on.over-game`; failure is reported with `lookTapFailure`), closes the
+    reader with `closeLookBack` (waits for `.reader.on` to be null), then taps Continue with the
+    copied `tapCard` and waits for the action targets to leave `card().targets` (the go tap ends
+    the card). At a feedback card without `clear`, it taps Continue with the copied `tapCard`,
+    waits for the action targets to leave `card().targets`, and starts the next look-back turn.
+    Precondition: one of the first 4 look-back turns reaches a sentence-challenge feedback card
+    (a card with a `clear` target). The precondition counts look-back turns (feedback cards
+    with Look), not the challenges inside `wrongUntilLookBack`. The seed fixes the shuffled
+    quest order and the Card2D fix cannot change it. If 4 look-back turns reach no sentence card,
+    the row fails with a labeled message naming the seed and stating that 4 look-back turns
+    reached no sentence-challenge feedback card. Row b alone carries the game-level assertions:
+    the look tap opens `.reader.on.over-game`, `closeLookBack` closes it, and the Continue tap
+    ends the feedback card.
   - Row b files: `card2d-overtall.browser.test.ts` sweeps seeds 1 to 4 and
     `card2d-overtall-sweep.browser.test.ts` sweeps seeds 5 to 8. Each seed is its own `it` with a
     120000 ms timeout (the `testTimeout` of `vitest.browser.config.ts`). Each file must stay
@@ -106,12 +153,14 @@ inside the canvas. No scroll, no clip, no shrink.
     tallest feedback card with the explanation text repeated until the content height of the
     live card (`this.y`, read in the page) exceeds the game height from `game.size()`. Assert the
     card bottom (box top plus height) is at most the game height, and both actions are
-    reachable and tappable. Before the fix the box pins at top 8, so the bottom lies below the
-    canvas and the row fails.
+    reachable and tappable as in harness item 6 (reachability only, observed through the stored
+    feedback promises, no reader open or card end). Before the fix the box pins at top 8, so the
+    bottom lies below the canvas and the row fails.
   - Desktop row, `DEVICES.L` (game 853x480, top anchor): the row a flow of the tallest card with
-    the Clear tap, the same two assertions. Red records the tallest card height at 853x480 and
-    whether this row fails before the fix. A pass before the fix is allowed and recorded: the
-    tallest card measured 479 px at game 768x480 only.
+    the Clear tap and the same reachability-only assertions as Row a (no reader open or card end).
+    Red records the tallest card height at 853x480 and whether this row fails before the fix. A
+    pass before the fix is allowed and recorded: the tallest card measured 479 px at game
+    768x480 only.
   - Canvas-only default control row (passes before and after the fix), in
     `tests/host/card2d-overtall.browser.test.ts`: on `DEVICES.P`, inject a default card that
     fits, with the same live harness: `begin()`, `pill`, `line`, then `choose` of three options,
@@ -123,7 +172,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Done-when: row a, row c, and the control row are committed; row a and row c fail before the
     fix and each failure names the action point that lies outside the canvas; the control row
     passes before the fix; row b and the desktop row each have a recorded result per seed or
-    device.
+    device (Row b also records the sentence-card precondition result for each seed).
   - Record: the two test files, the commands, the exit codes, the duration of each file, and the
     failing assertions.
 
@@ -203,7 +252,10 @@ inside the canvas. No scroll, no clip, no shrink.
     file, so that each browser file stays under the 300 s command timeout: the tallest card on
     all three devices, a one-row and a two-row tray, a card that fits (it must not move), a tray
     redraw during the feedback (Clear, then one token), a content height of 0, and the
-    `nativeAnswers` card of magic-defense.
+    `nativeAnswers` card of magic-defense. The file copies the local `PHONE_780` constant and
+    the `rig.browser.newContext(...)` recipe from
+    `tests/host/card2d-overtall.browser.test.ts`; injected cards use the reachability-only
+    observation of harness item 6.
   - Run each row with the browser command of the Red task and run `pnpm test`.
   - Done-when: every row has a verdict, and each exposed defect has a change that resolves it.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/adversarial-p1-<sha>.json`, the
@@ -211,7 +263,9 @@ inside the canvas. No scroll, no clip, no shrink.
 
 - [ ] Task: UX browser review: check the card on phone and desktop viewports
   - Capture the three devices of the specification (`DEVICES.P`, `PHONE_780`, `DEVICES.L`) in
-    Chromium with the rig of `tests/host/thai-shots.ts` (`startRig`, `DEVICES`).
+    Chromium with the rig of `tests/host/thai-shots.ts` (`startRig`, `DEVICES`). `PHONE_780` is
+    not a `DEVICES` entry: copy the local `PHONE_780` constant and the
+    `rig.browser.newContext(...)` recipe from `tests/host/card2d-overtall.browser.test.ts`.
   - Check that a real tap triggers both actions in each case and that no action lies below the
     canvas. Save the screenshots to `out/card2d-overtall/`.
   - Done-when: all three cases are captured, all taps are confirmed, and every finding has a
@@ -222,8 +276,9 @@ inside the canvas. No scroll, no clip, no shrink.
 - [ ] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD
   - Run the acceptance checks at a fixed HEAD with `pnpm test`, `pnpm typecheck` (no new error
     over the baseline of 53 errors in 15 files), and the browser command of the Red task for
-    `tests/host/card2d-overtall.browser.test.ts` and
-    `tests/host/card2d-overtall-sweep.browser.test.ts`.
+    `tests/host/card2d-overtall.browser.test.ts`,
+    `tests/host/card2d-overtall-sweep.browser.test.ts`, and
+    `tests/host/card2d-overtall-adversarial.browser.test.ts`.
   - Verify criterion 4: run `tests/host/thai-lookback-2d.browser.test.ts`,
     `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
     `tests/host/thai-adversarial.browser.test.ts` with the browser command above, one run per
@@ -232,15 +287,18 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: the HEAD, the commands, the exit codes, and each result in
     `measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-<sha>.json`.
 
-- [ ] Task: Closeout: mark TD-87 Resolved and archive the track
+- [ ] Task: Closeout: resolve TD-87 and archive the track
   - Record the pass of the three Thai browser files without the pin (the Green task removed it).
-  - Mark TD-87 Resolved inside the TD-81 row of `measure/tech-debt.md`. TD-87 is item text in
-    that row, not a row of its own. The registry holds 50 lines (the limit). Move the TD-87 item
-    text to a Resolved row TD-87 in `measure/tech-debt-archive.md` in the same commit. TD-81
-    keeps its other open items.
+  - In one commit, remove the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and
+    add a Resolved row TD-87 to `measure/tech-debt-archive.md`. TD-87 is item text inside the
+    TD-81 row, not a row of its own. TD-81 stays Open with its other open items; the registry
+    holds 50 lines (the limit). The archive row's Evidence text names the commit, the track
+    `game_card2d_overtall_card_20261219`, and the corrected cause: a stale layout after an
+    `arrange()` tray redraw while the feedback is open, not the `fit()` top-8 clamp.
   - Re-check TD-93 after the fix (the HUD strip covers the turn pill of a tall feedback card on
     the desktop). It stays Open in the TD-12 row and out of scope for this track. Record the
     result of the re-check.
   - Run `./measure/generate.sh` and `./measure/doctor.sh`.
-  - Done-when: TD-87 reads Resolved, TD-93 reads Open, both scripts exit 0, and the track is archived.
+  - Done-when: TD-87 has its Resolved row in the archive and no item text in the TD-81 row,
+    TD-81 and TD-93 read Open, both scripts exit 0, and the track is archived.
   - Record: the commit, both exit codes, and the archive path.

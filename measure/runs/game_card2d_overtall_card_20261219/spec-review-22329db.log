@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: fail
+track: game_card2d_overtall_card_20261219
+phase: track setup
+run_id: 12638
+commits: none
+tests_run: git rev-parse HEAD matched 22329dbb693ce751012db45226a321372503a609. No test, browser, build, or typecheck ran (audit only). Role gate exit 1: FAIL: audit status must be pass, got 'fail'; F19 [Blocker] ... (the gate rejects any fail verdict; the result schema validated with no format or schema errors).
+files_changed: measure/runs/game_card2d_overtall_card_20261219/spec-review-22329db.json, measure/runs/game_card2d_overtall_card_20261219/spec-review-22329db.log (both untracked, not committed)
+plan_updates: none
+known_failures: Blocker F19 (the injected Row a, desktop row, and Row c harness leaves the game's ask() pending, so a look tap cannot open .reader.on.over-game and a go tap cannot end the card; Row a cannot pass after the fix as written). Majors F20 (Row b 4-turn sentence-card precondition and unstated story and loop), F21 (spec Fix policy says no shipped card reaches the bottom-guard case, contradicting the measured 479 px desktop card). Nits F22 (fixture markup source), F23 (hook snapshot wording), F24 (TD-87 closeout wording and archive row evidence), F25 (PHONE_780 file list), F26 (Phase acceptance omits the adversarial file). Resolved: F3, F4, F8, F9, F10, F11, F12, F15, F16, F17, F18.
+handoff: Run 12638, round 3, audited head 22329dbb. Escalate F19. Ask the amender to state that Row a and the desktop row observe the pending feedback result on the injected card (for example window.__card2dLive.feedback(...).then, calling buttons again before the go tap), or wire the injected card through the game; keep reader-open and card-end assertions in live Row b. Fix F20, F21, F22, F23, F24, F25, and F26 in the same amendment. Facts changed: none.
+END_MEASURE_AGENT_RESULT

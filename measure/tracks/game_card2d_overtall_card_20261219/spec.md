@@ -60,8 +60,12 @@ The fix has two parts and no other. The card does not scroll, clip, or shrink it
 2. `fit()` keeps the action row inside the canvas. When `top + h` (the card bottom) is greater
    than the canvas height, `fit()` moves the card up until its bottom is at the canvas height.
    The action row is the last element of a feedback card, so its bottom then lies inside the
-   canvas. The top of such a card may lie above 8 or above the canvas. No shipped card reaches
-   that case. A synthetic card tests it.
+   canvas. The top of such a card may lie above 8 or above the canvas. Shipped cards do reach
+   this case on the measured desktop viewport 1280x800 (game 768x480): the tallest card is
+   479 px, the clamp pins it at top 8, its bottom lands at 487, and the fix moves it to top 1,
+   bottom 480. On the 480x960 phone game size no shipped card reaches this case: the tallest is
+   438 px and its bottom is 950. On `DEVICES.L` the Red task measures and records the tallest
+   shipped card height. A synthetic card tests the case on `DEVICES.P` and `DEVICES.L`.
 
 A card whose present top plus height is at most the canvas height, and that does not redraw
 during the feedback, keeps its present geometry byte for byte.
@@ -84,15 +88,27 @@ rendered lines, that is 1 ask line, 2 tray rows, and 4 feedback lines. Six cards
 maximum, all in `aunt-anna-and-the-band`: s-1 "Mia and Leo are at the village funfair." (8
 words), s-2, s-4, s-7, s-10, and s-11. The fixtures use s-1.
 
+The fixture markup has two sources. The wrong string `t('wrong', { answer })`
+(`src/games/monster-encounters/strings.en.ts:36`) gives `Not quite. The answer is
+<b>Mia and Leo are at the village funfair.</b>`. The sentence explanation
+(`src/games/monster-encounters/core/quest.ts:270`) gives `The sentence is "Mia and Leo are at
+the village funfair.". Tap the words in this order.`. The game joins them with a newline
+(`src/games/monster-encounters/view2d/game.ts:149`). The two-row tray comes from tapping the
+8 tokens in sentence order (Mia, and, Leo, are, at, the, village, funfair.), matching token
+text to each word as `answer2D` does (`tests/host/thai-shots.ts:1629-1638`).
+
 ## Devices
 
-The rows use the `DEVICES` entries of `tests/host/thai-shots.ts:291`, and one local device that
-the new test file defines. Red does not edit `thai-shots.ts` for devices.
+The rows use the `DEVICES` entries of `tests/host/thai-shots.ts:291`, and one local device
+`PHONE_780` that `tests/host/card2d-overtall.browser.test.ts` defines. `PHONE_780` is not a
+`DEVICES` entry. `tests/host/card2d-overtall-adversarial.browser.test.ts` and the UX browser
+review copy the same local constant and the `rig.browser.newContext(...)` recipe. Red does not
+edit `thai-shots.ts` for devices.
 
 | Device | Viewport | Canvas | Game size | Card |
 | --- | --- | --- | --- | --- |
 | `DEVICES.P` | 390x844 (scale 2, touch) | 390x780 at y=32 | 480x960 (`fitGameSize(390, 844)`) | bottom anchor, area x 10, y 480, 460x470 |
-| local `PHONE_780` | 390x780 (scale 2, touch) | read at run time | read at run time from `game.size()` (`fitGameSize(390, 780)` is 480x960) | bottom anchor |
+| local `PHONE_780` (defined in `tests/host/card2d-overtall.browser.test.ts`) | 390x780 (scale 2, touch) | read at run time | read at run time from `game.size()` (`fitGameSize(390, 780)` is 480x960) | bottom anchor |
 | `DEVICES.L` | 1280x720 (scale 1, mouse) | read at run time | 853x480 (`fitGameSize(1280, 720)`) | top anchor, area x 483.68, y 66, 359.32x406 |
 
 The rows read the canvas rectangle and the game size at run time and assert against what they
@@ -129,10 +145,26 @@ Test commands:
 1. The phone cases keep both the look action and the continue action reachable by a real tap
    for the tallest supported sentence-challenge card, in the state the look-back flow reaches
    when the student taps Clear while the feedback is open: the feedback open and the tray
-   redrawn. `elementFromPoint` is not null for both targets, both points lie inside the canvas
-   rectangle, and a real pointer tap triggers each action. The cases are `DEVICES.P` and
-   `PHONE_780`. Row a injects the tallest card, so it does not depend on the seed. Row b plays
-   the live look-back flow with each fixed seed from 1 to 8.
+   redrawn. The injected rows and the live flow have two different assertions:
+   - The injected rows (Row a, the desktop row, and Row c) assert reachability only. They
+     inject content through the public methods of the live `Card2D`, so the game's `ask()`
+     stays pending and the injected card's own feedback promise is the observable. For both
+     targets (`look` and `go`, labelled Continue in the game): the CSS point lies inside the
+     canvas rectangle; `document.elementFromPoint` at the button centre is not null and returns
+     the element that carries the button (the game canvas for a canvas chip, or the button or
+     a descendant for a native DOM button); and a real pointer tap at that point reaches the
+     button handler. A look tap resolves the stored feedback promise to `look`; the harness
+     then calls `buttons([look, go])` again before the go tap, which resolves its promise to
+     `go`. The injected rows assert no reader open and no card end.
+   - Row a injects the tallest card on `DEVICES.P` and `PHONE_780`, so it does not depend on
+     the seed. Row c injects the synthetic card on `DEVICES.P` and `DEVICES.L`. The desktop
+     row injects the tallest card on `DEVICES.L`.
+   - Row b plays the live look-back flow (the real game flow) with each fixed seed from 1 to
+     8 on `DEVICES.P`, story `mias-balloon-animals`, level `A0`, query
+     `?qc=1&renderer=phaser`. Row b alone asserts the game-level results: a look tap opens
+     `.reader.on.over-game`, `closeLookBack` closes it, and a go tap ends the feedback card.
+     Row b requires a sentence-challenge feedback card (a `clear` target) within 4 look-back
+     turns. The plan states the loop, the precondition, and the labeled failure message.
 2. The same case passes on `DEVICES.L` (game 853x480). A synthetic card, whose feedback text is
    long enough that `this.y` exceeds the game height, keeps its card bottom inside the canvas
    and both actions reachable on `DEVICES.P` and on `DEVICES.L`.
@@ -145,8 +177,11 @@ Test commands:
    `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
    `tests/host/thai-adversarial.browser.test.ts` (ADV-P4-B1, line 94). The pin is removed in
    the Green task. `DevOpts.seed` and `seedInitScript` stay, because Row b needs them.
-5. The debt item TD-87 is marked Resolved inside the TD-81 row of `measure/tech-debt.md`. The
-   registry holds 50 lines, so the TD-87 item text moves to a Resolved row TD-87 in
-   `measure/tech-debt-archive.md` in the same commit. TD-81 keeps its other open items. TD-93
+5. One commit removes the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and
+   adds a Resolved row TD-87 to `measure/tech-debt-archive.md`. The remove and the add are one
+   edit. TD-81 stays Open with its other open items; the registry holds 50 lines (the limit).
+   The archive row's Evidence text names the commit, the track
+   `game_card2d_overtall_card_20261219`, and the corrected cause: a stale layout after an
+   `arrange()` tray redraw while the feedback is open, not the `fit()` top-8 clamp. TD-93
    (the desktop 2D HUD strip covers the turn pill of a tall feedback card, joined to TD-87) is
    out of scope for this track and stays Open. Closeout re-checks that after the fix.
