@@ -1,0 +1,53 @@
+Adversarial testing Phase 2: Build the base (run_id 12645). Verdict: fail. One live defect in scripts/preset-colour-check.mjs, a Phase 2 product file: when a slot has fewer than 16 anchors, the checker decides the slot with the mean of the stored preset colours against the option colour, and reports a drift for a correct asset whose surface is painted away from the slot default. Seven new rows of tests/riven-adversarial.test.ts kill seven mutants of the F3 mechanics that survived the Phase 2 suite.
+Phase base: 117567ea7def924df8337daac97625050991f355
+Role base and audited HEAD: 6cd39b45e476456de06e8236d69aba2817c6af05
+Current HEAD: 597ee2352b4358d94512653680e2e16f949f3c75 (the test commit of this role; the diff 6cd39b45..597ee235 touches only tests/riven-adversarial.test.ts, and the blob of scripts/preset-colour-check.mjs is the same at both heads, so the audited implementation is the current one)
+
+Live defect (route under the late-finding stop rule):
+- F4: the preset colour checker reports a drift for a correctly baked slot whose surface is painted away from the slot default. The deciding metric of the branch with fewer than 16 anchors is the mean of the stored preset colours of the texels the slot owns alone, compared with the option colour (scripts/preset-colour-check.mjs:192-194, the lines singleError and decided). The product formula stores base times (option / default) for every texel (src/variants.ts:69-94 and docs/color-variants.md:38-44), so a texel whose base colour is not the slot default, a hem band or an iris white, does not hold the option after the bake. The mean of such texels is not the option, so the checker exits 1 with DRIFT for a correct asset.
+  Evidence 1, the delivered asset: the eyes slot of the Riven base carries a mean error of 32.09 (sunny), 33.59 (forest), 37.52 (night) and 38.06 (frost) over the limit of 8, with a formula residual of 0 and an anchor error of 5 or 6 (measure/runs/riven_base_character_20261009/colour-check-f3-46fe1b5.log). The colour check of plan.md:291 exits 0 today only because that slot has 64 anchors and the anchor branch decides. A slot of the same kind with fewer than 16 anchors falls into the mean branch.
+  Evidence 2, the probe: a fixture of 8 default texels and 88 painted texels, baked by the product recolour function of src/variants.ts, gives a formula residual of 0 and exits 1 with DRIFT and mean error 10.97. The same fixture with 16 default texels exits 0, because the anchor error decides. ADV-P27 pins the defect as it.fails. The mutant N36, which decides that branch with the formula residual, makes the ADV-P27 body pass, and vitest reports Expect test to fail, so the residual is the right metric.
+  Evidence 3, the date: the same fixture exits 1 with the checker of cc16e930 before the F2 fix and of 13706023 before the F3 fix too, so the defect is not a regression of the F3 fix. It sits in the deciding metric lines that the F3 remediation b0d19621 rewrote.
+  Fix: decide that branch with the formula residual, which the checker already computes for every eligible texel and already uses for a shared texel and for a slot without a single-slot texel, or keep the mean over the texels whose base colour equals the slot default.
+  Routing: the wrong-result exception of the late-finding stop rule holds, because the checker is a Phase 2 product file at plan.md:191 and the wrong output is a failing colour check with a DRIFT line for a correct asset. The base track already had two remediation rounds, 13706023 and b0d19621, so the round limit sends the finding to the user. The orchestrator can also count this as a defect in the lines that the remediation changed, because b0d19621 rewrote singleError and decided.
+
+Mutation results (scratch worktree /home/daniebo/.cache/opencode-scratch/riven-adv-12645 at 6cd39b45; the main tree kept no mutant):
+- Scenario matrix: 35 mutants of scripts/preset-colour-check.mjs against 23 fixture scenarios. 28 died on a named scenario and 7 survived (N14, N15, N16, N17, N19, N26, N27). The control run survives every scenario, as it must.
+- Suite matrix: 14 mutants against the Phase 2 suite with the adversarial file. N9 and N34 die on ADV-P23, N15 on ADV-P8, N23 on ADV-P24 and ADV-P25, N24 on ADV-P24, N27 on ADV-P17 and ADV-P18, N29 on seven rows, N30 on four rows, N33 on two rows and N35 on six rows. N14, N17 and N26 survive.
+- Two more suite runs with a corrected patch target: N16 dies on ADV-P29 and N1 dies on ADV-P28.
+- Targeted kill runs, one row against its mutant: N9 and N34 kill ADV-P23, N23 kills ADV-P25, N24 kills ADV-P24, N35 kills ADV-P26, N36 kills ADV-P27, N1 kills ADV-P28 and N16 kills ADV-P29. The control run of ADV-P23 exits 0.
+
+Test coverage gaps closed by the new rows of tests/riven-adversarial.test.ts:
+- ADV-P23: a shared texel with a residual of exactly 8 of 255 is not a drift.
+- ADV-P24: a slot on the A channel shares its texels with a slot on the R channel, so the shared rule must read the A channel.
+- ADV-P25: a non-zero alpha channel with no slot on it keeps the texel out of the anchors.
+- ADV-P26: the deciding mean runs over the texels one slot owns alone.
+- ADV-P27: a slot with painted texels is not a drift when the bake follows the formula (it.fails, pins F4).
+- ADV-P28: a texel another slot masks softly is judged by the blend.
+- ADV-P29: the printed formula residual is the largest over every eligible texel.
+
+Other findings:
+- ADV-17 (Nit): a pack JSON without an outDir field gives an uncaught TypeError and a stack trace, because path.join(ROOT, pack.outDir) stands outside the try block of scripts/preset-colour-check.mjs:283-289. The exit code stays 1.
+- SURV-1: N14 changes the printed basis text only, and N17 is an equivalent mutant.
+- OBS-6: the Phase 2 plan claims hold at the audited HEAD. The A5 probe found no false claim in the Phase 2 plan text.
+- OBS-7: the A4 and A7 guards have no executable target in this repository, as in round 1.
+- OBS-8: the known baselines stay. The preset pin row of the card tests_preset_colour_pin_20261216 and the 53 typecheck errors in 15 files.
+
+Checks:
+- The Phase 2 gate suite plus the adversarial file in the main tree: exit 0, Test Files 7 passed (7), Tests 358 passed | 1 expected fail (359).
+- The plan gate command of plan.md:289: exit 0, Test Files 6 passed (6), Tests 327 passed (327). The colour check of plan.md:291: exit 0 with result ok: every checked preset slot lands on its option.
+- The scratch worktree /home/daniebo/.cache/opencode-scratch/riven-adv-12645 held every mutant and was removed after the runs. The two dirty files scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to other work and stayed untouched.
+
+MEASURE_AGENT_RESULT
+run_id: 12645
+role: adversarial-testing
+status: fail
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: 597ee235 (tests/riven-adversarial.test.ts); the commit that carries this record (measure/runs/riven_base_character_20261009/adversarial-6cd39b4.json, adversarial-6cd39b4.log)
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 900 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-adversarial.test.ts --maxWorkers=1" (exit 0, 7 files passed, 358 passed and 1 expected fail); HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" (exit 0, 6 files passed, 327 passed, the gate command of plan.md:289); node scripts/preset-colour-check.mjs avatar-base --pack riven-lands (exit 0, result ok); three scratch mutation harnesses under heavy-run.sh (scenario matrix: 35 mutants, 28 killed; suite matrix: 14 mutants, 11 killed; targeted kill runs: 7 mutants killed on the named rows)
+files_changed: tests/riven-adversarial.test.ts, measure/runs/riven_base_character_20261009/adversarial-6cd39b4.json, measure/runs/riven_base_character_20261009/adversarial-6cd39b4.log
+plan_updates: none (audit role; no plan checkbox and no plan text changed)
+known_failures: F4 scripts/preset-colour-check.mjs reports a drift for a correctly baked slot whose surface is painted away from the slot default and whose slot has fewer than 16 anchors (pinned as ADV-P27, it.fails); the baseline preset pin row (card tests_preset_colour_pin_20261216) and tsc 53 errors in 15 files stay
+handoff: Fail at the audited HEAD 6cd39b45 (phase base 117567ea). Green takes F4: scripts/preset-colour-check.mjs must decide the branch of fewer than 16 anchors with the formula residual, which it already computes for every eligible texel, or keep the mean over the texels whose base colour equals the slot default, and the probe ADV-P27 must flip from it.fails to a plain it. The wrong-result exception of the late-finding stop rule holds, because the checker is a Phase 2 product file at plan.md:191 and the wrong output is a failing colour check with a DRIFT line for a correct asset. The base track already had two remediation rounds, 13706023 and b0d19621, so the round limit may send F4 to the user, and the deciding metric lines were rewritten by b0d19621, so the re-review scope can treat it as blocking. The delivered Riven base shows no wrong output today: the eyes slot has 64 anchors, so the anchor branch decides, but that slot already carries a mean error of 32 to 38 over the limit of 8. Seven new rows of tests/riven-adversarial.test.ts kill the survivors of the Phase 2 suite that concern the F3 mechanics; N14 and N17 survive and change only the printed report. The known baselines stay: the preset pin row of the card tests_preset_colour_pin_20261216 and the 53 typecheck errors in 15 files. Any implementation commit invalidates this result and needs the adversarial gate to run again.
+END_MEASURE_AGENT_RESULT
