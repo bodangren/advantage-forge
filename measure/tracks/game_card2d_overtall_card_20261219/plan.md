@@ -29,7 +29,7 @@ inside the canvas. No scroll, no clip, no shrink.
 
 ## Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
 
-- [~] Task: Red: failing phone and desktop rows for the tallest card
+- [x] Task: Red: failing phone and desktop rows for the tallest card (commits 0b23c62a, b142f43e, a0b370ce)
   - New files: `tests/host/card2d-overtall.browser.test.ts` and
     `tests/host/card2d-overtall-sweep.browser.test.ts`, both vitest browser files. Run each file
     alone with:
@@ -201,7 +201,9 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: the two test files, the commands, the exit codes, the duration of each file, and the
     failing assertions.
   - Red result (run 13001, role base `aa3a74df`, phase base `aa3a74df`). Red commit: `0b23c62a`
-    (the two test files). Task stays `[~]` until the Red gate passes.
+    (the two test files). The mid-red gate passed with exit 0
+    (`measure/runs/game_card2d_overtall_card_20261219/mid-red-b142f43.log`), so the Green
+    plan-evidence commit marks the task `[x]` with the three commits on the line above.
     - Files and rows. File 1 `tests/host/card2d-overtall.browser.test.ts` holds A-P, A-Q, D-L,
       C-P, C-L, K-P, V4-P (second generation), and Row b seeds 1 to 3. File 2
       `tests/host/card2d-overtall-sweep.browser.test.ts` holds Row b seeds 4 to 8. Seeds 1 to 8 each
@@ -265,7 +267,7 @@ inside the canvas. No scroll, no clip, no shrink.
     - SHA-256 after the commit: file 1 `0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84`,
       file 2 `a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c`.
 
-- [ ] Task: Green: fix Card2D so the action row stays on screen
+- [x] Task: Green: fix Card2D so the action row stays on screen (code commit fb543b21; debt commit 10adac9d)
   - Change `src/apk3d/view2d/card2d.ts` with the two parts of the fix policy in the
     specification, and no other behaviour:
     1. A redraw of `arrange()` while the feedback is open lays out the whole card again from the
@@ -314,6 +316,41 @@ inside the canvas. No scroll, no clip, no shrink.
     a stale layout after an `arrange()` tray redraw while the feedback is open, not the `fit()` top-8
     clamp. TD-81 stays Open, TD-93 stays Open in the TD-12 row, and `wc -l measure/tech-debt.md`
     prints 50. Record the commit sha and the three checks.
+  - Green result (run 13013, role base `a0b370ce`, phase base `aa3a74df`). Code commit `fb543b21`
+    (`src/apk3d/view2d/card2d.ts` plus the four seed-pin files); debt commit `10adac9d`.
+    - Pre-fix proof: the targeted Red command at `a0b370ce`, run in a scratch worktree that was
+      removed in the same turn, exited 1 with `Test Files 1 failed (1)` and
+      `Tests 9 failed | 1 passed (10)` on the rows and messages Red recorded (A-P, A-Q, D-L, C-P,
+      C-L, V4-P, B-1 to B-3 fail; K-P passes). Log `/tmp/opencode/card2d/green-prefix-file1.log`.
+    - Green command (test-strategy section 4.3, chained through `heavy-run.sh` with
+      `PROJECT_GATE_TIMEOUT_SECONDS=5400`; `CHAIN_OVERALL_EXIT=0`, `duration_seconds=2709`;
+      log `/tmp/opencode/card2d/green-chain.log`):
+      `card2d-overtall.browser.test.ts` `Test Files 1 passed (1)` / `Tests 10 passed (10)`;
+      `card2d-overtall-sweep.browser.test.ts` `1 passed (1)` / `5 passed (5)`;
+      `thai-lookback-2d.browser.test.ts` `1 passed (1)` / `8 passed (8)`;
+      `thai-lookback-2d-scroll.browser.test.ts` `1 passed (1)` / `6 passed (6)`;
+      `thai-adversarial.browser.test.ts` `1 passed (1)` / `5 passed | 1 expected fail (6)`;
+      NODE5 `Test Files 53 passed (53)` / `Tests 762 passed (762)` (exit 0, the B0 counts).
+      Each step exit is 0; exit file `/tmp/opencode/card2d/green-chain.exit` holds 0.
+    - Typecheck (TSC, `node node_modules/typescript/bin/tsc --noEmit`): before the first edit and
+      after the last edit `tsc_exit=2`, `tsc_errors=53`, `tsc_files=15`, `tsc_new_lines=0`,
+      `tsc_owned_errors=0`. Logs `/tmp/opencode/card2d/green-tsc-before.log` and
+      `green-tsc-after.log`.
+    - FULL against B0: exit 1 at both runs, `duration_seconds=2633` for the final run.
+      `numFailedTests 1` against B0's 3; the only failure is B0's
+      `tests/preset-colour.test.ts :: preset colour contract: the pinned table of every variant
+      asset keeps every pinned asset, preset, and slot, and reports each change by name`;
+      0 new failures; the two B0 `tests/games/magic-defense/views-thai-resize.test.ts` failures
+      pass now. JSON `/tmp/opencode/card2d/full-b0.json` and `full-final.json`.
+    - Seed pin checks: `pin_refs=0` (base 15), `seed_option_refs=0` (base 8),
+      `grep -nE -e 'seedInitScript' -e 'seed\?: number' tests/host/thai-shots.ts` prints 3 lines;
+      the three Thai files pass in the chain above with the live seed.
+    - Artifact checks: P4, P6, P8, and A9 print nothing; no Thai character in the added lines;
+      `node measure/tools/generate.mjs --check` exits 0; both frozen Red files keep their SHA-256.
+    - `bash measure/doctor.sh` exits 1 with two findings that pre-date Green:
+      `plan.md: new track has started tasks` and `tracks.md: registry status differs from
+      metadata` (metadata `status: new` against the Red `[~]` flip; a metadata status change is
+      closeout work). The strategy's documented live gate, the chain above, passes.
 
 - [ ] Task: Review A: correctness review of the Card2D fix
   - Audit the changed code, the callers, and the test meaning.

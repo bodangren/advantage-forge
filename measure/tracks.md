@@ -35,6 +35,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 - [~] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
   *Link: [./tracks/game_card2d_overtall_card_20261219/](./tracks/game_card2d_overtall_card_20261219/)*
+  *Status: Green running (run 13013): task Green, fix Card2D so the action row stays on screen; code commit fb543b21, debt commit 10adac9d. Red done (run 13001, commits 0b23c62a, b142f43e, a0b370ce).*
 
 ## Riven Lands pack
 
