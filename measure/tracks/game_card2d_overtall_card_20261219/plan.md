@@ -352,7 +352,7 @@ inside the canvas. No scroll, no clip, no shrink.
       metadata` (metadata `status: new` against the Red `[~]` flip; a metadata status change is
       closeout work). The strategy's documented live gate, the chain above, passes.
 
-- [ ] Task: Review A: correctness review of the Card2D fix
+- [x] Task: Review A: correctness review of the Card2D fix. Result: review-a-db5a70e.json (run 13137, pass, audited db5a70e8; role gate exit 1 only for the open later-role tasks of the phase; Nits F1 F2 F3 to tech debt)
   - Audit the changed code, the callers, and the test meaning.
   - Normal case: the tallest card keeps both actions inside the canvas at the phone cases and at
     the desktop case after a Clear tap. Edge cases: a one-row tray, a two-row tray, a card that
@@ -363,7 +363,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-a-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
-- [ ] Task: Review B: security review of the Card2D fix
+- [~] Task: Review B: security review of the Card2D fix
   - Audit input validation, bounds, and data risks in the changed code.
   - Normal case: a tap on a stale or off-canvas target is rejected by the hit test. Edge cases: a
     target outside the canvas, a content height of 0, and a resize while the feedback is open.
@@ -372,7 +372,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-b-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
-- [ ] Task: Review C: UX and API review of the Card2D fix
+- [~] Task: Review C: UX and API review of the Card2D fix
   - Audit the action reachability and the shared `Card2D` contract.
   - Normal case: a student reaches Look and Continue on the phone and on the desktop. Edge cases:
     the card that moves up when its bottom exceeds the canvas (the top of such a card lies above
