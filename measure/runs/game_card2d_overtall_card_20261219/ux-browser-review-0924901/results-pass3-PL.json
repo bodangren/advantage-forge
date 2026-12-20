@@ -1,0 +1,3205 @@
+{
+  "base": "http://127.0.0.1:5491/",
+  "records": [
+    {
+      "device": "DEVICES.P",
+      "state": "1-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-1-first-draw.png",
+      "sha256": "df168cbd4ae78b28acae3b39bda33f663ad9c6da8cb331605ff9a06753252be1",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 512,
+        "height": 438,
+        "bottom": 950,
+        "oldTop": 512,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 89.8,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 138.9,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 186.1,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 229.1,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 272.6,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 330.7,
+          "cssY": 534.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": 573.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "2-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-2-after-clear.png",
+      "sha256": "57c15652ccf38285cfac2194c790e6338898c7ac5cbd818397989aaba310af1e",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 478,
+        "height": 472,
+        "bottom": 950,
+        "oldTop": 478,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "token",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 89.8,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 138.9,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 186.1,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 229.1,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 272.6,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 330.7,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": 588.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "3-after-token",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-3-after-token.png",
+      "sha256": "3accaefb286cbf6f39a649348e5858c1cd279ef75739308af776f326be5da1ca",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 470,
+        "height": 480,
+        "bottom": 950,
+        "oldTop": 470,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": 500.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 41.8,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 91,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 138.1,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 181.2,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 224.7,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 282.8,
+          "cssY": 549.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": 588.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 630.8,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "4-overtall-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-4-overtall-first-draw.png",
+      "sha256": "d8255f3178efec7364c84c5dae07037e1c7dc8e8930e6ca66ba8b1ddeafb9789",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -3,
+        "height": 963,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 971,
+        "fitsOld": false,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 89.8,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 138.9,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 186.1,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 229.1,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 272.6,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 330.7,
+          "cssY": 116.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": 155.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 212.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 212.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "4b-overtall-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-4b-overtall-after-clear.png",
+      "sha256": "79fb8ba7fa8008fd0904a49c28b594e45c130d855fe3ba48a5c5c038f432ffc6",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -37,
+        "height": 997,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 1005,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -17.5,
+            "bottom": 1.5
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "1 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "token",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 89.8,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 138.9,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 186.1,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 229.1,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 272.6,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 330.7,
+          "cssY": 131.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": 170.1,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 212.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 212.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "5-overtall-much-taller",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-5-overtall-much-taller.png",
+      "sha256": "93f6dec9b48e8e97ad6ebc3d527d23c7c038f799daea8ed9e655b5abeedb7c5f",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -203,
+        "height": 1163,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 1171,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -183.5,
+            "bottom": -164.5
+          },
+          {
+            "text": "Tap the words to make the sentence.",
+            "top": -151,
+            "bottom": -133
+          },
+          {
+            "text": "chip:Mia",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:and",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:Leo",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:are",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:at",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:the",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:village",
+            "top": -107,
+            "bottom": -85
+          },
+          {
+            "text": "chip:funfair.",
+            "top": -59,
+            "bottom": -37
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 11.375
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "8 card target(s) are outside the canvas or covered by another element: tray:t1@-46 outside, tray:t2@-46 outside, tray:t3@-46 outside, tray:t4@-46 outside, tray:t5@-46 outside, tray:t6@-46 outside, tray:t7@-46 outside, tray:t8@-7 outside",
+        "10 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 41,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 89.8,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 138.9,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 186.1,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 229.1,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 272.6,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 330.7,
+          "cssY": -46,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 54.4,
+          "cssY": -7,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 105.6,
+          "cssY": 49.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 284.4,
+          "cssY": 49.9,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 783.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "6-control-fits",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/P-6-control-fits.png",
+      "sha256": "d5219b2b9fea37e1027868d5d53196c48fe657280aebce33691b05b912d61adb",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 637,
+        "height": 313,
+        "bottom": 950,
+        "oldTop": 637,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 172.25,
+          "h": 34.125
+        },
+        "distanceToCanvasBottomCss": 19.5
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "option",
+          "id": "o1",
+          "cssX": 105.6,
+          "cssY": 656,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "option",
+          "id": "o2",
+          "cssX": 284.4,
+          "cssY": 656,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "option",
+          "id": "o3",
+          "cssX": 105.6,
+          "cssY": 696.6,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 105.6,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 284.4,
+          "cssY": 775.4,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "1-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-1-first-draw.png",
+      "sha256": "445de34ad36281daca74807e9a41684abc7a7da5339053d5ae8c27d092737462",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": 1,
+        "height": 479,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 487,
+        "fitsOld": false,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": 162,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 876.3,
+          "cssY": 162,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 967,
+          "cssY": 162,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 1054,
+          "cssY": 162,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 1133.5,
+          "cssY": 162,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 784.8,
+          "cssY": 234,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 892,
+          "cssY": 234,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 1025.5,
+          "cssY": 234,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "2-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-2-after-clear.png",
+      "sha256": "9b3f4bb0b9b8a7f891aa87c50dd504b9b5e694aa71284fa8b868f397b06601f2",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": -33,
+        "height": 513,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 521,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -13.5,
+            "bottom": 5.5
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "1 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "token",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 876.3,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 967,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 1054,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 1133.5,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 784.8,
+          "cssY": 261,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 892,
+          "cssY": 261,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 1025.5,
+          "cssY": 261,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "3-after-token",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-3-after-token.png",
+      "sha256": "64d0a877ec629d043a6eeb55821f487566532a0526ee41390a208de3da715a13",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": -41,
+        "height": 521,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 529,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -21.5,
+            "bottom": -2.5
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "1 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": 99,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 787.8,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 878.5,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 965.5,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 1045,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 1125.3,
+          "cssY": 189,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 806.5,
+          "cssY": 261,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 940,
+          "cssY": 261,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": 339,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "4-overtall-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-4-overtall-first-draw.png",
+      "sha256": "16a0a5c6b1de4a41b6473e2fe909c015a83be95b98fc5fc10023e1127a125089",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": -24,
+        "height": 504,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 512,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -4.5,
+            "bottom": 14.5
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "1 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": 124.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 876.3,
+          "cssY": 124.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 967,
+          "cssY": 124.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 1054,
+          "cssY": 124.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 1133.5,
+          "cssY": 124.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 784.8,
+          "cssY": 196.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 892,
+          "cssY": 196.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 1025.5,
+          "cssY": 196.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": 301.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": 301.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "4b-overtall-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-4b-overtall-after-clear.png",
+      "sha256": "abdf3a041cbbc32ed0d61f4483dad4480a1858878033cb9d3b74adbce2247e5f",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": -58,
+        "height": 538,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 546,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -38.5,
+            "bottom": -19.5
+          },
+          {
+            "text": "Tap the words to make the sentence.",
+            "top": -6,
+            "bottom": 12
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "2 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "token",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": 151.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t2",
+          "cssX": 876.3,
+          "cssY": 151.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t3",
+          "cssX": 967,
+          "cssY": 151.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t4",
+          "cssX": 1054,
+          "cssY": 151.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t5",
+          "cssX": 1133.5,
+          "cssY": 151.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t6",
+          "cssX": 784.8,
+          "cssY": 223.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t7",
+          "cssX": 892,
+          "cssY": 223.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "token",
+          "id": "t8",
+          "cssX": 1025.5,
+          "cssY": 223.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": 301.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": 301.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "5-overtall-much-taller",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-5-overtall-much-taller.png",
+      "sha256": "e74bd421d33c800a5aeb0bb3f828fb65b24000c9a48983d2e06f8f2dae5d9e17",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": -324,
+        "height": 804,
+        "bottom": 480,
+        "oldTop": 8,
+        "oldBottom": 812,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -304.5,
+            "bottom": -285.5
+          },
+          {
+            "text": "Tap the words to make the sentence.",
+            "top": -272,
+            "bottom": -254
+          },
+          {
+            "text": "chip:Mia",
+            "top": -228,
+            "bottom": -206
+          },
+          {
+            "text": "chip:and",
+            "top": -228,
+            "bottom": -206
+          },
+          {
+            "text": "chip:Leo",
+            "top": -228,
+            "bottom": -206
+          },
+          {
+            "text": "chip:are",
+            "top": -228,
+            "bottom": -206
+          },
+          {
+            "text": "chip:at",
+            "top": -228,
+            "bottom": -206
+          },
+          {
+            "text": "chip:the",
+            "top": -180,
+            "bottom": -158
+          },
+          {
+            "text": "chip:village",
+            "top": -180,
+            "bottom": -158
+          },
+          {
+            "text": "chip:funfair.",
+            "top": -180,
+            "bottom": -158
+          },
+          {
+            "text": "chip:Clear",
+            "top": -110,
+            "bottom": -88
+          },
+          {
+            "text": "chip:Check ✓",
+            "top": -110,
+            "bottom": -88
+          },
+          {
+            "text": "Not",
+            "top": -54,
+            "bottom": -35
+          },
+          {
+            "text": "quite.",
+            "top": -54,
+            "bottom": -35
+          },
+          {
+            "text": "The",
+            "top": -54,
+            "bottom": -35
+          },
+          {
+            "text": "answer",
+            "top": -54,
+            "bottom": -35
+          },
+          {
+            "text": "is",
+            "top": -54,
+            "bottom": -35
+          },
+          {
+            "text": "Mia",
+            "top": -54,
+            "bottom": -33
+          },
+          {
+            "text": "and",
+            "top": -54,
+            "bottom": -33
+          },
+          {
+            "text": "Leo",
+            "top": -54,
+            "bottom": -33
+          },
+          {
+            "text": "are",
+            "top": -54,
+            "bottom": -33
+          },
+          {
+            "text": "at",
+            "top": -29,
+            "bottom": -8
+          },
+          {
+            "text": "the",
+            "top": -29,
+            "bottom": -8
+          },
+          {
+            "text": "village",
+            "top": -29,
+            "bottom": -8
+          },
+          {
+            "text": "funfair.",
+            "top": -29,
+            "bottom": -8
+          },
+          {
+            "text": "The",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "sentence",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "is",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "\"Mia",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "and",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "Leo",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "are",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "at",
+            "top": -4,
+            "bottom": 15
+          },
+          {
+            "text": "the",
+            "top": -4,
+            "bottom": 15
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 437,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 655.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 21
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 429,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 643.5,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 45
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "10 card target(s) are outside the canvas or covered by another element: tray:t1@-325.5 outside, tray:t2@-325.5 outside, tray:t3@-325.5 outside, tray:t4@-325.5 outside, tray:t5@-325.5 outside, tray:t6@-253.5 outside, tray:t7@-253.5 outside, tray:t8@-253.5 outside, clear:clear@-148.5 outside, check:check@-148.5 outside",
+        "34 element(s) lie above the canvas top"
+      ],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "tray",
+          "id": "t1",
+          "cssX": 786.3,
+          "cssY": -325.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t2",
+          "cssX": 876.3,
+          "cssY": -325.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t3",
+          "cssX": 967,
+          "cssY": -325.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t4",
+          "cssX": 1054,
+          "cssY": -325.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t5",
+          "cssX": 1133.5,
+          "cssY": -325.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t6",
+          "cssX": 784.8,
+          "cssY": -253.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t7",
+          "cssX": 892,
+          "cssY": -253.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "tray",
+          "id": "t8",
+          "cssX": 1025.5,
+          "cssY": -253.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "clear",
+          "id": "clear",
+          "cssX": 867.8,
+          "cssY": -148.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "check",
+          "id": "check",
+          "cssX": 1122.3,
+          "cssY": -148.5,
+          "inCanvas": false,
+          "hit": null,
+          "hitIsCanvas": false
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 655.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 643.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    },
+    {
+      "device": "DEVICES.L",
+      "state": "6-control-fits",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots-pass3/L-6-control-fits.png",
+      "sha256": "be05e4ecad9cabd5e4c6b74a95fb3a52a74cc35a8c4701e67b2d0585b7eb6772",
+      "geo": {
+        "H": 480,
+        "W": 853,
+        "anchor": "top",
+        "area": {
+          "x": 483.68000000000006,
+          "y": 66,
+          "width": 359.32,
+          "height": 406
+        },
+        "boxX": 483.68000000000006,
+        "boxTop": 66,
+        "height": 329,
+        "bottom": 395,
+        "oldTop": 66,
+        "oldBottom": 395,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 352,
+        "gameX": 578.5100000000001,
+        "cssX": 867.7650000000002,
+        "cssY": 528,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 87
+        },
+        "distanceToCanvasBottomCss": 148.5
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 344,
+        "gameX": 748.1700000000001,
+        "cssX": 1122.255,
+        "cssY": 516,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1279.5,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameSize": {
+          "width": 853,
+          "height": 480
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": {
+          "w": 242.49,
+          "h": 63
+        },
+        "distanceToCanvasBottomCss": 172.5
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true,
+      "targetHits": [
+        {
+          "kind": "option",
+          "id": "o1",
+          "cssX": 867.8,
+          "cssY": 295.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "option",
+          "id": "o2",
+          "cssX": 1122.3,
+          "cssY": 295.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "option",
+          "id": "o3",
+          "cssX": 867.8,
+          "cssY": 370.5,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "look",
+          "cssX": 867.8,
+          "cssY": 528,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        },
+        {
+          "kind": "action",
+          "id": "go",
+          "cssX": 1122.3,
+          "cssY": 516,
+          "inCanvas": true,
+          "hit": "canvas.",
+          "hitIsCanvas": true
+        }
+      ]
+    }
+  ],
+  "liveRecords": []
+}

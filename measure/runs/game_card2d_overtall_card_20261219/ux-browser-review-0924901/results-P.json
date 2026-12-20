@@ -1,0 +1,804 @@
+{
+  "base": "http://127.0.0.1:5491/",
+  "records": [
+    {
+      "device": "DEVICES.P",
+      "state": "1-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-1-first-draw.png",
+      "sha256": "b3977a6507fafcdbbf550b686a84e546e47e8c77b5ea22c22cae8f576095e848",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 512,
+        "height": 438,
+        "bottom": 950,
+        "oldTop": 512,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "2-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-2-after-clear.png",
+      "sha256": "a298a8dcbc5df8ba68051561f630b8a6b737e3b862da1d0479334fabc08128ec",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 478,
+        "height": 472,
+        "bottom": 950,
+        "oldTop": 478,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "3-after-token",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-3-after-token.png",
+      "sha256": "60be7ae7dc862e670342f3ed56c4b001932d32f9bb065f3554e7f9dc2d0c4fa3",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 470,
+        "height": 480,
+        "bottom": 950,
+        "oldTop": 470,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "4-overtall-first-draw",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-4-overtall-first-draw.png",
+      "sha256": "571cdf262dc709313744bd2c663bdd1429fc51eb0181d3ea6d762ab363376393",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -28,
+        "height": 988,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 996,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -8.5,
+            "bottom": 10.5
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "1 element(s) lie above the canvas top"
+      ],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "4b-overtall-after-clear",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-4b-overtall-after-clear.png",
+      "sha256": "8f6bdf81c1533dedde8bb54ff84bd6753855adc5816ecedacb555704544916f5",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -62,
+        "height": 1022,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 1030,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -42.5,
+            "bottom": -23.5
+          },
+          {
+            "text": "Tap the words to make the sentence.",
+            "top": -10,
+            "bottom": 8
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "2 element(s) lie above the canvas top"
+      ],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "5-overtall-much-taller",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-5-overtall-much-taller.png",
+      "sha256": "b8cc32ac8fb992341820ee971f5e2fc99ea82cfb9d25373df38952e169539111",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": -228,
+        "height": 1188,
+        "bottom": 960,
+        "oldTop": 8,
+        "oldBottom": 1196,
+        "fitsOld": false,
+        "above": [
+          {
+            "text": "chip:Your turn",
+            "top": -208.5,
+            "bottom": -189.5
+          },
+          {
+            "text": "Tap the words to make the sentence.",
+            "top": -176,
+            "bottom": -158
+          },
+          {
+            "text": "chip:Mia",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:and",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:Leo",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:are",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:at",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:the",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:village",
+            "top": -132,
+            "bottom": -110
+          },
+          {
+            "text": "chip:funfair.",
+            "top": -84,
+            "bottom": -62
+          },
+          {
+            "text": "chip:Clear",
+            "top": -14,
+            "bottom": 8
+          },
+          {
+            "text": "chip:Check ✓",
+            "top": -14,
+            "bottom": 8
+          }
+        ],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 925,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 925,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 783.5625,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [
+        "12 element(s) lie above the canvas top"
+      ],
+      "pass": true
+    },
+    {
+      "device": "DEVICES.P",
+      "state": "6-control-fits",
+      "screenshot": "/home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/shots/P-6-control-fits.png",
+      "sha256": "d5219b2b9fea37e1027868d5d53196c48fe657280aebce33691b05b912d61adb",
+      "geo": {
+        "H": 960,
+        "W": 480,
+        "anchor": "bottom",
+        "area": {
+          "x": 10,
+          "y": 480,
+          "width": 460,
+          "height": 470
+        },
+        "boxX": 10,
+        "boxTop": 637,
+        "height": 313,
+        "bottom": 950,
+        "oldTop": 637,
+        "oldBottom": 950,
+        "fitsOld": true,
+        "above": [],
+        "below": []
+      },
+      "gap": 8,
+      "actionTargets": {
+        "look": 1,
+        "go": 1
+      },
+      "look": {
+        "id": "look",
+        "found": true,
+        "gameY": 915,
+        "gameX": 130,
+        "cssX": 105.625,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "go": {
+        "id": "go",
+        "found": true,
+        "gameY": 915,
+        "gameX": 350,
+        "cssX": 284.375,
+        "cssY": 775.4375,
+        "canvas": {
+          "x": 0,
+          "y": 32,
+          "width": 390,
+          "height": 780
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gameSize": {
+          "width": 480,
+          "height": 960
+        },
+        "hit": "canvas.",
+        "hitIsCanvas": true,
+        "insideCanvas": true,
+        "insideViewport": true,
+        "chipCss": null,
+        "distanceToCanvasBottomCss": null
+      },
+      "coverAtCardTop": "canvas.",
+      "flow": {
+        "lookTap": "tapped",
+        "lookResolved": "look",
+        "secondRow": {
+          "look": true,
+          "go": true
+        },
+        "goTap": "tapped",
+        "goResolved": "go",
+        "readerOpen": 0,
+        "awaitingAfter": "choice"
+      },
+      "notes": [],
+      "pass": true
+    }
+  ],
+  "liveRecords": []
+}

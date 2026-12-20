@@ -1,0 +1,112 @@
+results file: measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/results.json
+base: http://127.0.0.1:5491/
+
+device | state | H | boxTop | height | bottom | look(y,css) | go(y,css) | chip css (w x h) | bottom margin css | hidden above (game px, css px) | gap | pass
+DEVICES.P | 1-first-draw | 960 | 512 | 438 | 950 | 915,775.44 | 915,775.44 | - | NaN | 0, 0 | 8 | true
+DEVICES.P | 2-after-clear | 960 | 478 | 472 | 950 | 915,775.44 | 915,775.44 | - | NaN | 0, 0 | 8 | true
+DEVICES.P | 3-after-token | 960 | 470 | 480 | 950 | 915,775.44 | 915,775.44 | - | NaN | 0, 0 | 8 | true
+DEVICES.P | 4-overtall-first-draw | 960 | -3 | 963 | 960 | 925,783.56 | 925,783.56 | - | NaN | 3, 2.44 | 8 | true
+DEVICES.P | 4b-overtall-after-clear | 960 | -37 | 997 | 960 | 925,783.56 | 925,783.56 | - | NaN | 37, 30.06 | 8 | true
+DEVICES.P | 5-overtall-much-taller | 960 | -203 | 1163 | 960 | 925,783.56 | 925,783.56 | - | NaN | 203, 164.94 | 8 | true
+DEVICES.P | 6-control-fits | 960 | 637 | 313 | 950 | 915,775.44 | 915,775.44 | - | NaN | 0, 0 | 8 | true
+PHONE_780 | 1-first-draw | 960 | 512 | 438 | 950 | 915,743.44 | 915,743.44 | - | NaN | 0, 0 | 8 | true
+PHONE_780 | 2-after-clear | 960 | 478 | 472 | 950 | 915,743.44 | 915,743.44 | - | NaN | 0, 0 | 8 | true
+PHONE_780 | 3-after-token | 960 | 470 | 480 | 950 | 915,743.44 | 915,743.44 | - | NaN | 0, 0 | 8 | true
+PHONE_780 | 4-overtall-first-draw | 960 | -3 | 963 | 960 | 925,751.56 | 925,751.56 | - | NaN | 3, 2.44 | 8 | true
+PHONE_780 | 4b-overtall-after-clear | 960 | -37 | 997 | 960 | 925,751.56 | 925,751.56 | - | NaN | 37, 30.06 | 8 | true
+PHONE_780 | 5-overtall-much-taller | 960 | -203 | 1163 | 960 | 925,751.56 | 925,751.56 | - | NaN | 203, 164.94 | 8 | true
+PHONE_780 | 6-control-fits | 960 | 637 | 313 | 950 | 915,743.44 | 915,743.44 | - | NaN | 0, 0 | 8 | true
+DEVICES.L | 1-first-draw | 480 | 1 | 479 | 480 | 437,655.5 | 429,643.5 | - | NaN | 0, 0 | 8 | true
+DEVICES.L | 2-after-clear | 480 | -33 | 513 | 480 | 437,655.5 | 429,643.5 | - | NaN | 33, 49.5 | 8 | true
+DEVICES.L | 3-after-token | 480 | -41 | 521 | 480 | 437,655.5 | 429,643.5 | - | NaN | 41, 61.5 | 8 | true
+DEVICES.L | 4-overtall-first-draw | 480 | -24 | 504 | 480 | 437,655.5 | 429,643.5 | - | NaN | 24, 36 | 8 | true
+DEVICES.L | 4b-overtall-after-clear | 480 | -58 | 538 | 480 | 437,655.5 | 429,643.5 | - | NaN | 58, 87 | 8 | true
+DEVICES.L | 5-overtall-much-taller | 480 | -324 | 804 | 480 | 437,655.5 | 429,643.5 | - | NaN | 324, 486 | 8 | true
+DEVICES.L | 6-control-fits | 480 | 66 | 329 | 395 | 352,528 | 344,516 | - | NaN | 0, 0 | 8 | true
+
+elements above the canvas top (game px), per state:
+DEVICES.P 4b-overtall-after-clear: 1 element(s); first 4: [{"text":"chip:Your turn","top":-17.5,"bottom":1.5}]
+DEVICES.P 5-overtall-much-taller: 10 element(s); first 4: [{"text":"chip:Your turn","top":-183.5,"bottom":-164.5},{"text":"Tap the words to make the sentence.","top":-151,"bottom":-133},{"text":"chip:Mia","top":-107,"bottom":-85},{"text":"chip:and","top":-107,"bottom":-85}]
+PHONE_780 4b-overtall-after-clear: 1 element(s); first 4: [{"text":"chip:Your turn","top":-17.5,"bottom":1.5}]
+PHONE_780 5-overtall-much-taller: 10 element(s); first 4: [{"text":"chip:Your turn","top":-183.5,"bottom":-164.5},{"text":"Tap the words to make the sentence.","top":-151,"bottom":-133},{"text":"chip:Mia","top":-107,"bottom":-85},{"text":"chip:and","top":-107,"bottom":-85}]
+DEVICES.L 2-after-clear: 1 element(s); first 4: [{"text":"chip:Your turn","top":-13.5,"bottom":5.5}]
+DEVICES.L 3-after-token: 1 element(s); first 4: [{"text":"chip:Your turn","top":-21.5,"bottom":-2.5}]
+DEVICES.L 4-overtall-first-draw: 1 element(s); first 4: [{"text":"chip:Your turn","top":-4.5,"bottom":14.5}]
+DEVICES.L 4b-overtall-after-clear: 2 element(s); first 4: [{"text":"chip:Your turn","top":-38.5,"bottom":-19.5},{"text":"Tap the words to make the sentence.","top":-6,"bottom":12}]
+DEVICES.L 5-overtall-much-taller: 34 element(s); first 4: [{"text":"chip:Your turn","top":-304.5,"bottom":-285.5},{"text":"Tap the words to make the sentence.","top":-272,"bottom":-254},{"text":"chip:Mia","top":-228,"bottom":-206},{"text":"chip:and","top":-228,"bottom":-206}]
+
+cover at the card top (elementFromPoint at the first card line):
+DEVICES.P 1-first-draw: canvas.
+DEVICES.P 2-after-clear: canvas.
+DEVICES.P 3-after-token: canvas.
+DEVICES.P 4-overtall-first-draw: canvas.
+DEVICES.P 4b-overtall-after-clear: canvas.
+DEVICES.P 5-overtall-much-taller: canvas.
+DEVICES.P 6-control-fits: canvas.
+PHONE_780 1-first-draw: canvas.
+PHONE_780 2-after-clear: canvas.
+PHONE_780 3-after-token: canvas.
+PHONE_780 4-overtall-first-draw: canvas.
+PHONE_780 4b-overtall-after-clear: canvas.
+PHONE_780 5-overtall-much-taller: canvas.
+PHONE_780 6-control-fits: canvas.
+DEVICES.L 1-first-draw: canvas.
+DEVICES.L 2-after-clear: canvas.
+DEVICES.L 3-after-token: canvas.
+DEVICES.L 4-overtall-first-draw: canvas.
+DEVICES.L 4b-overtall-after-clear: canvas.
+DEVICES.L 5-overtall-much-taller: canvas.
+DEVICES.L 6-control-fits: canvas.
+
+card targets outside the canvas or covered by another element (targetHits):
+
+fits-old check (a card that fits must keep the old fit() top):
+DEVICES.P 1-first-draw: fitsOld=true boxTop=512 oldTop=512 anchor=bottom
+DEVICES.P 2-after-clear: fitsOld=true boxTop=478 oldTop=478 anchor=bottom
+DEVICES.P 3-after-token: fitsOld=true boxTop=470 oldTop=470 anchor=bottom
+DEVICES.P 4-overtall-first-draw: fitsOld=false boxTop=-3 oldTop=8 anchor=bottom
+DEVICES.P 4b-overtall-after-clear: fitsOld=false boxTop=-37 oldTop=8 anchor=bottom
+DEVICES.P 5-overtall-much-taller: fitsOld=false boxTop=-203 oldTop=8 anchor=bottom
+DEVICES.P 6-control-fits: fitsOld=true boxTop=637 oldTop=637 anchor=bottom
+PHONE_780 1-first-draw: fitsOld=true boxTop=512 oldTop=512 anchor=bottom
+PHONE_780 2-after-clear: fitsOld=true boxTop=478 oldTop=478 anchor=bottom
+PHONE_780 3-after-token: fitsOld=true boxTop=470 oldTop=470 anchor=bottom
+PHONE_780 4-overtall-first-draw: fitsOld=false boxTop=-3 oldTop=8 anchor=bottom
+PHONE_780 4b-overtall-after-clear: fitsOld=false boxTop=-37 oldTop=8 anchor=bottom
+PHONE_780 5-overtall-much-taller: fitsOld=false boxTop=-203 oldTop=8 anchor=bottom
+PHONE_780 6-control-fits: fitsOld=true boxTop=637 oldTop=637 anchor=bottom
+DEVICES.L 1-first-draw: fitsOld=false boxTop=1 oldTop=8 anchor=top
+DEVICES.L 2-after-clear: fitsOld=false boxTop=-33 oldTop=8 anchor=top
+DEVICES.L 3-after-token: fitsOld=false boxTop=-41 oldTop=8 anchor=top
+DEVICES.L 4-overtall-first-draw: fitsOld=false boxTop=-24 oldTop=8 anchor=top
+DEVICES.L 4b-overtall-after-clear: fitsOld=false boxTop=-58 oldTop=8 anchor=top
+DEVICES.L 5-overtall-much-taller: fitsOld=false boxTop=-324 oldTop=8 anchor=top
+DEVICES.L 6-control-fits: fitsOld=true boxTop=66 oldTop=66 anchor=top
+
+flows:
+DEVICES.P 1-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 2-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 3-after-token: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 4-overtall-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 4b-overtall-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 5-overtall-much-taller: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.P 6-control-fits: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 1-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 2-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 3-after-token: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 4-overtall-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 4b-overtall-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 5-overtall-much-taller: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+PHONE_780 6-control-fits: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 1-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 2-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 3-after-token: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 4-overtall-first-draw: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 4b-overtall-after-clear: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 5-overtall-much-taller: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+DEVICES.L 6-control-fits: {"lookTap":"tapped","lookResolved":"look","secondRow":{"look":true,"go":true},"goTap":"tapped","goResolved":"go","readerOpen":0,"awaitingAfter":"choice"}
+
+live flows:
+{"device":"DEVICES.P","seed":2,"sentenceTurn":1,"error":null,"steps":[{"step":"feedback after look-back return","reach":true},{"step":"after Clear","reach":true},{"step":"after a token tap","reach":true},{"step":"Look tap","opened":true},{"step":"after reader close","reach":true},{"step":"Continue tap","ended":true}],"pageErrors":[],"consoleErrors":[]}
+{"device":"PHONE_780","seed":2,"sentenceTurn":1,"error":null,"steps":[{"step":"feedback after look-back return","reach":true},{"step":"after Clear","reach":true},{"step":"after a token tap","reach":true},{"step":"Look tap","opened":true},{"step":"after reader close","reach":true},{"step":"Continue tap","ended":true}],"pageErrors":[],"consoleErrors":[]}
+{"device":"DEVICES.L","seed":2,"sentenceTurn":1,"error":null,"steps":[{"step":"feedback after look-back return","reach":true},{"step":"after Clear","reach":true},{"step":"after a token tap","reach":true},{"step":"Look tap","opened":true},{"step":"after reader close","reach":true},{"step":"Continue tap","ended":true}],"pageErrors":[],"consoleErrors":[]}

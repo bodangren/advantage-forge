@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 13196
+role: measure-ux-browser-review
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: none
+tests_run: heavy-run review.mts pass 1 exit 0 (DEVICES.P, PHONE_780, DEVICES.L: 21 injected states, 0 failed; 3 live look-back flows, 3 complete); pass 2 exit 0 (21 states, 0 failed, hit test of every card target) and a11y probe exit 0; pass 3 exit 0 (14 states, 0 failed, chip sizes); real taps only (touchscreen on the phones, mouse on DEVICES.L); audit-result validator exit 0
+files_changed: measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901.json, measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901.log, measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/ (screenshots, results, probes, scripts, SHA256SUMS.txt)
+plan_updates: none (audit only; no implementation, test, plan, metadata, or registry file edited, nothing committed)
+known_failures: none blocking. Four Nits, all outside the diff or accepted by the spec: F1 TD-93 (the HUD strip covers the card top on DEVICES.L), F2 (the canvas-only card has no keyboard or screen-reader path), F3 (phone action chips are 34 css px high), F4 (unequal chip heights on DEVICES.L).
+handoff: Pass with no blocking finding on the audited head db5a70e86dde23ec2546d600a47637133d188894. The product path is unchanged up to HEAD 0924901a (git diff db5a70e8..HEAD -- src prints no line). Both actions stay inside the canvas and take a real tap in 21 of 21 injected states and 3 of 3 live flows. A card that fits does not move. An over-tall card ends at the canvas bottom. Put F1 to F4 in tech debt under the late-finding stop rule (F1 joins the TD-93 text in the TD-12 row; F3 joins TD-96). No CONTEST item was in the brief. The dev server was started by this role on http://127.0.0.1:5491/ and is stopped after the gate.
+baseline_sha: 0924901aebf210c668021a3f880c99fbc6aedb60
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 0924901aebf210c668021a3f880c99fbc6aedb60
+audited_head_sha: db5a70e86dde23ec2546d600a47637133d188894
+current_head_sha: 0924901aebf210c668021a3f880c99fbc6aedb60
+audited_head_is_current: true for the product path (no src diff between the audited head and HEAD; the later commits hold tests and measure records)
+role_gate: exit 0, PASS: ux-browser-review gate passed (role-gate --role measure-ux-browser-review, phase "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]", --baseline 0924901aebf210c668021a3f880c99fbc6aedb60, PROJECT_DEV_URL=http://127.0.0.1:5491/). The open-task message of the orchestrator did not appear: the gate of this role does not count open tasks.
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: F1 [Nit] ux-browser-review TD-93 HUD strip covers the card top on DEVICES.L; F2 [Nit] ux-browser-review canvas-only card has no keyboard or screen-reader path; F3 [Nit] ux-browser-review phone action chips are 34 css px high; F4 [Nit] ux-browser-review unequal chip heights on DEVICES.L
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

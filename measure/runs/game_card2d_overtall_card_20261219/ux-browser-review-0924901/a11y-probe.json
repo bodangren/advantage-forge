@@ -1,0 +1,1278 @@
+[
+  {
+    "device": "DEVICES.P",
+    "ariaSnapshotChars": 0,
+    "aria": "",
+    "chain": [
+      {
+        "tag": "canvas",
+        "cls": "",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "div",
+        "cls": "game-layer on",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "div",
+        "cls": "app",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "body",
+        "cls": "",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      }
+    ],
+    "focusables": [
+      {
+        "tag": "button",
+        "cls": "hero-chip on",
+        "text": "🛡️ Knight",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🔥 Wizard",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "✨ Cleric",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🧭 Adventurer",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🏹 Ranger",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "⚜️ Paladin",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look on ",
+        "text": "default",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 royal",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 champion",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 warden",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "Pre-A1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "A0",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl on",
+        "text": "A1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "A2Coming soon",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "story-card sel",
+        "text": "Aunt Anna and the BandA1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card sel ",
+        "text": "⚔️\n              Monster Encounters\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Rune Match\n            ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Labyrinth of the Goblin",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧪\n              Potion Rush\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🐉\n              Dragon Flight\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗝️\n              Dungeon Liberator\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🟢\n              Devourer Slime\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧟\n              Hero vs. Zombie\n       ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗡️\n              RPG Battle\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "👻\n              Paladin’s Twin Soul\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🛡️\n              Village Guardian\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏹\n              Archer’s Revenge\n      ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Astral Mage\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🪄\n              Spellweaver's Run\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "📚\n              Haunted Library\n       ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Shadow Gate Dungeon\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗺️\n              Realm Carver\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧪\n              Alchemist's Synthesis\n ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "📖\n              Enchanted Library\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Gryphon Patrol\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Magic Defense\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Griffin Sky-Joust\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🕳️\n              Abyssal Well\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔨\n              Rune Forge Chamber\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🐲\n              Dragon Rider\n          ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Griffin Riders Escape\n ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏯\n              Castle Defense\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Sorcerer's Ziggurat\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Storm Castle Tower\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "⌨️\n              Typing Duel\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "input",
+        "cls": "",
+        "text": "",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "input",
+        "cls": "",
+        "text": "",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold wide",
+        "text": "📖 Read the story",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn soft",
+        "text": "Back",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold",
+        "text": "Start the quest ⚔️",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn ghost",
+        "text": "←",
+        "label": "Back",
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "listen-all",
+        "text": "🎧 Listen to the whole story",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "daughter",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "granddaughter",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "loud",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "noise",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "catch",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "sing",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold",
+        "text": "Play Monster Encounters ▶",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      }
+    ],
+    "nativeAnswers": 0,
+    "tabOrder": [
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\""
+    ]
+  },
+  {
+    "device": "DEVICES.L",
+    "ariaSnapshotChars": 0,
+    "aria": "",
+    "chain": [
+      {
+        "tag": "canvas",
+        "cls": "",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "div",
+        "cls": "game-layer on",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "div",
+        "cls": "app",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      },
+      {
+        "tag": "body",
+        "cls": "",
+        "ariaHidden": null,
+        "role": null,
+        "label": null,
+        "inert": false
+      }
+    ],
+    "focusables": [
+      {
+        "tag": "button",
+        "cls": "hero-chip on",
+        "text": "🛡️ Knight",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🔥 Wizard",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "✨ Cleric",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🧭 Adventurer",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "🏹 Ranger",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "hero-chip ",
+        "text": "⚜️ Paladin",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look on ",
+        "text": "default",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 royal",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 champion",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "look  locked",
+        "text": "🔒 warden",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "Pre-A1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "A0",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl on",
+        "text": "A1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "lvl ",
+        "text": "A2Coming soon",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "story-card sel",
+        "text": "Aunt Anna and the BandA1",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card sel ",
+        "text": "⚔️\n              Monster Encounters\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Rune Match\n            ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Labyrinth of the Goblin",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧪\n              Potion Rush\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🐉\n              Dragon Flight\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗝️\n              Dungeon Liberator\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🟢\n              Devourer Slime\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧟\n              Hero vs. Zombie\n       ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗡️\n              RPG Battle\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "👻\n              Paladin’s Twin Soul\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🛡️\n              Village Guardian\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏹\n              Archer’s Revenge\n      ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Astral Mage\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🪄\n              Spellweaver's Run\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "📚\n              Haunted Library\n       ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Shadow Gate Dungeon\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🗺️\n              Realm Carver\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🧪\n              Alchemist's Synthesis\n ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "📖\n              Enchanted Library\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Gryphon Patrol\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Magic Defense\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Griffin Sky-Joust\n     ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🕳️\n              Abyssal Well\n         ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔨\n              Rune Forge Chamber\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🐲\n              Dragon Rider\n          ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🦅\n              Griffin Riders Escape\n ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏯\n              Castle Defense\n        ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🔮\n              Sorcerer's Ziggurat\n   ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "🏰\n              Storm Castle Tower\n    ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "game-card  ",
+        "text": "⌨️\n              Typing Duel\n           ",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "input",
+        "cls": "",
+        "text": "",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "input",
+        "cls": "",
+        "text": "",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold wide",
+        "text": "📖 Read the story",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn soft",
+        "text": "Back",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold",
+        "text": "Start the quest ⚔️",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn ghost",
+        "text": "←",
+        "label": "Back",
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "listen-all",
+        "text": "🎧 Listen to the whole story",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "daughter",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "granddaughter",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "loud",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "noise",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "catch",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "Aunt",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "band",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "vocab",
+        "text": "sing",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "🔊 Read to me",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "",
+        "text": "ไทย",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      },
+      {
+        "tag": "button",
+        "cls": "btn gold",
+        "text": "Play Monster Encounters ▶",
+        "label": null,
+        "underHidden": false,
+        "rendered": false
+      }
+    ],
+    "nativeAnswers": 0,
+    "tabOrder": [
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\"",
+      "body. \"Chibi Quest\n        Read a sto\""
+    ]
+  }
+]
