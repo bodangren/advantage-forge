@@ -1,0 +1,48 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T1 Add the per-pack socket table (Red: tests/equip-pack.test.ts, tests/fixtures/equip-chibi-pin.json, tests/fixtures/equip-pack/)
+status: pass
+run_id: 13263
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+resulting_head: 30c80d8a5924b0ef7dfec66409b64e3d545ebe72
+commits:
+- 33f52ac719fc2f3888994305b814eb5be24538ca (test(equip): pin the chibi equipment output before the socket table change; the pin, alone, before any Red test)
+- 5af7aad6f76618833345713139cade47a690932e (test(equip): red tests for the per-pack socket table)
+- 30c80d8a5924b0ef7dfec66409b64e3d545ebe72 (docs(measure): record the Red evidence of the Phase 3 socket table task; plan.md and evidence logs)
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- tests/fixtures/equip-chibi-pin.json (pin, new)
+- measure/runs/riven_base_character_20261009/equip-chibi-pin-make.mjs (pin generator, new)
+- tests/equip-pack.test.ts (owned test, new)
+- tests/fixtures/equip-pack/avatar-base.ts, helm.ts, plate.ts, crate.ts (fixture sources, new)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 1 marked [~], pin and Red evidence added; no other task touched)
+- measure/runs/riven_base_character_20261009/red-p3t1-465a94d.{json,log}, red-p3t1-parse-465a94d.txt, red-p3t1-equip-test-465a94d.log, red-p3t1-combined-465a94d.log, red-p3t1-scratch-green-465a94d.{log,patch}, red-p3t1-scratch-mutation-m1-465a94d.log, tsc-after-p3t1-465a94d.log (evidence)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 1800 node node_modules/vitest/vitest.mjs run tests/equip-pack.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-p3t1-465a94d.json > measure/runs/riven_base_character_20261009/red-p3t1-465a94d.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  180 failed | 36 passed (216)", "Test Files  1 failed (1)"
+- Red proof: rows_total=216 rows_real=180 rows_real_failed=180 rows_real_unlabeled=0 rows_real_crash=0 rows_guard=6 rows_pin=30 rows_fixture=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- tests/equip.test.ts: equip_test_exit=0, "Tests  13 passed (13)"; sha256 bac9eadfd8a3af84c822c8d4f64a2c8ebdcb8ef2e666a2e16baf265b00c524ae unchanged (equip_test_sha_equal=1)
+- combined brief command (equip-pack + equip): combined_exit=1, "Tests  180 failed | 49 passed (229)"
+- pin: pin_synthetic=24 pin_real=165 pin_validate=66 pin_joints=16; pin_archive_cmp_exit=0; pin_real_count_agree=1; pin_ancestor_exit=0; the seven src files are unchanged since the pin
+- tsc: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (the sorted error lines equal tsc-before-ee4f266.log)
+- no .only, .skip, or .todo in the new tests; A9 grep for measure/(tracks|archive)/ prints nothing
+- feasibility (not a Green): a scratch reference implementation outside the tree passes the same file, "Tests  216 passed (216)"; mutation M1 (the worker drops the table) fails EQ-W4, EQ-X7, EQ-X8
+- role gate: python3 measure_interphase_checks.py role-gate --repo . --role mid-red --track riven_base_character_20261009 --phase "Phase 3: Fit contract and porting recipe" --baseline 465a94d09c75ae8fadf1474c490f3bddcea58703 --log-file measure/runs/riven_base_character_20261009/red-p3-t1-465a94d.log exits 0 (role_gate_exit=0, "PASS: mid-red gate passed"). RED_TEST_COMMAND for the gate was the heavy-run command above without the echo, so the exit code of vitest (1) reaches the gate; with the echo the gate read vitest_exit=0 from its own shell expansion.
+- full suite not run (known baseline failures of other tracks: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write errors)
+exact_remaining_failures:
+- 180 [real] rows in tests/equip-pack.test.ts, each with one label: "missing export:" (socketTableOf, CHIBI_SOCKET_TABLE), "missing source: packs/riven-lands/sockets.ts", "table not applied:" (the optional table argument and the sockets option are ignored), or "contract:" (CLI texts and exit codes). This is the expected Red state: src/equip.ts, src/asset.ts, src/pipeline.ts, src/equip-check.ts, src/cli/forge.ts, src/workers.ts, src/mesh-worker.ts and packs/riven-lands/sockets.ts are not changed yet.
+- 36 [pin] and [guard] rows: 0 failed.
+handoff:
+- Next role: Green (non-Claude family). Write packs/riven-lands/sockets.ts and the seven src files of the plan task. Write nothing under tests/. Keep tests/equip-pack.test.ts, tests/fixtures/equip-pack/, tests/fixtures/equip-chibi-pin.json and tests/equip.test.ts unchanged.
+- API names: SocketTable, CHIBI_SOCKET_TABLE, socketTableOf(pack, load) in src/equip.ts; BuildOptions.sockets and EquipCheckOptions.sockets; a last optional table argument on validateEquip(eq, bodies, table), wornMatrices(eq, table), jointOf(bone, table), resolveEquip(eq, table), wearAsset(base, pieces, table). src/pack.ts and src/index.ts stay unchanged. The default pack returns CHIBI_SOCKET_TABLE itself and loads no file. socketTableOf runs checkPackId and the link guard before it calls load.
+- Pinned error texts: the plan lists them under the Red evidence (no-file, link, bad id, missing socket, unknown socket, bone without a joint, bad field). The EQ-L8 text only needs the prefix "Source pack '<id>' sockets.ts".
+- Table fields: the check needs at (3 finite numbers), turns (axis x, y, or z with a finite angle), mirror (pair or copy or none), scales (not empty, each above 0), hides (hair, undershirt, shoes), and a joint for each bone (a .R bone uses the .L joint). The table must survive structuredClone (workerData). The Riven joints must come from RIVEN (EQ-D1 mocks the RIVEN export of packs/riven-lands/assets/parts/humanoid-kind.ts: headY and shoulder).
+- The CLI must load the table once per run, only for an asset with an equip block, for check on a piece, and for --wear. It must not import sockets.ts in a worker thread. The marker rows EQ-X5 to EQ-X7 count one load.
+- A reference implementation exists as a hint in red-p3t1-scratch-green-465a94d.patch. Green may ignore it.
+- Deviations from the strategy (recorded in plan.md): EQ-D1 and EQ-V5 are [real]; EQ-X3 and EQ-X4 are [guard]; EQ-V6 counts 20 pairs.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
