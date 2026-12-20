@@ -1,6 +1,6 @@
 # Implementation plan: Card2D: keep the action row of an over-tall feedback card reachable on phones
 
-Status: new (created 2026-12-19). The plan records execution state. The [specification](./spec.md) owns scope and acceptance criteria.
+Status: in progress (created 2026-12-19). The plan records execution state. The [specification](./spec.md) owns scope and acceptance criteria.
 
 Funded by the portfolio on 2026-12-19; implementation may start.
 
@@ -363,7 +363,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-a-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
-- [~] Task: Review B: security review of the Card2D fix
+- [x] Task: Review B: security review of the Card2D fix. Result: review-b-db5a70e.json (run 13138, pass, audited db5a70e8; Nits RB-1 to RB-4 to tech debt)
   - Audit input validation, bounds, and data risks in the changed code.
   - Normal case: a tap on a stale or off-canvas target is rejected by the hit test. Edge cases: a
     target outside the canvas, a content height of 0, and a resize while the feedback is open.
@@ -372,7 +372,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-b-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
-- [~] Task: Review C: UX and API review of the Card2D fix
+- [x] Task: Review C: UX and API review of the Card2D fix. Result: review-c-db5a70e.json (run 13139, pass, audited db5a70e8; F1 fixed by the metadata status in_progress; Nits F2 F3 to tech debt)
   - Audit the action reachability and the shared `Card2D` contract.
   - Normal case: a student reaches Look and Continue on the phone and on the desktop. Edge cases:
     the card that moves up when its bottom exceeds the canvas (the top of such a card lies above
@@ -383,7 +383,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-c-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
 
-- [ ] Task: Adversarial testing: check over-tall cards at risk-based edge cases
+- [x] Task: Adversarial testing: check over-tall cards at risk-based edge cases. Result: adversarial-0669e08.json (run 13145, pass, audited 0669e084; tests commits bbc34636, c0839163, 0669e084; role gate exit 0; Nit F1 to tech debt)
   - Add the risk-based rows to `tests/host/card2d-overtall-adversarial.browser.test.ts`, a new
     file, so that each browser file stays under the 300 s command timeout: the tallest card on
     all three devices, a one-row and a two-row tray, a card that fits (it must not move), a tray
@@ -397,7 +397,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/adversarial-p1-<sha>.json`, the
     commands, the exit codes, and the commits that resolve the findings.
 
-- [ ] Task: UX browser review: check the card on phone and desktop viewports
+- [~] Task: UX browser review: check the card on phone and desktop viewports
   - Capture the three devices of the specification (`DEVICES.P`, `PHONE_780`, `DEVICES.L`) in
     Chromium with the rig of `tests/host/thai-shots.ts` (`startRig`, `DEVICES`). `PHONE_780` is
     not a `DEVICES` entry: copy the local `PHONE_780` constant and the
