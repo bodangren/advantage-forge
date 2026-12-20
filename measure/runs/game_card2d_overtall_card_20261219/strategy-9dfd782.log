@@ -1,0 +1,41 @@
+strategy run 12983 (route claude-agent/sonnet#xhigh), role base 9dfd7827107b2324afe47435ae056e0a73d8afc8
+
+inputs read: measure/index.md, measure/tracks.md (card line), spec.md, plan.md, metadata.json, spec-review-9dfd782.json,
+  src/apk3d/view2d/card2d.ts (fit, arrange, feedback, buttons, chip), the five Card2D call sites, tests/host/thai-shots.ts
+  (DEVICES, startRig, DevOpts.seed, PINNED_2D_LOOKBACK_SEED), vitest.config.ts, vitest.browser.config.ts, measure/gates.json,
+  the role-gate and measure_prereq.py code, and the strategies of the Thai, Riven, castle-defense, and game_2d_parity tracks.
+anti-patterns: measure/anti-patterns.md does not exist; the canonical catalog of the skill was used (A2 to A11).
+
+measured by this role (grep, wc only; no browser, build, typecheck, or test ran):
+  td87_in_registry=1  tech_debt_lines=50  td87_in_archive=0  td93_lines_in_tech_debt=1  d11_lines_in_tech_debt=1
+  pin_refs_lines=15 (4 files)  seed_option_lines=8  inner_html_refs_in_card2d=0
+  xauthority_file=.mutter-Xwaylandauth.9ROC03 (2026-12-20)
+  strategy file: 407 lines, 0 Thai characters, 0 sentences over 25 words (script check), applicability table parsed by
+  measure_prereq.strategy_applicability: review-a, review-b, review-c, adversarial-testing, ux-browser-review all True.
+
+role gate:
+  python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy \
+    --track game_card2d_overtall_card_20261219 --phase "Phase 1: Fix the over-tall card" \
+    --baseline 9dfd7827107b2324afe47435ae056e0a73d8afc8 \
+    --log-file measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log
+  output: PASS: strategy gate passed
+  exit code: 0
+
+phase_base_sha capture: after the commit that adds the five files, before Red writes the first test line.
+  value: git log -1 --format=%H -- measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log
+  (not git rev-parse HEAD: other sessions commit to the same branch)
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: see git log -1 --format=%H -- measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log (one commit adds the five files)
+tests_run: role-gate --role strategy exit 0 (PASS: strategy gate passed); measure_prereq.strategy_applicability parse of the strategy: all five gates True; sentence-length script: 0 flagged; no browser, build, typecheck, or test ran
+files_changed: measure/tracks/game_card2d_overtall_card_20261219/test-strategy.md, measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.json, measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log, measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.json, measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.log
+plan_updates: none; the strategy needs no spec.md or plan.md edit (three plan lines read looser than the strategy, see the handoff)
+known_failures: none
+handoff: Capture phase_base_sha with the git log command above, add [phase_base_sha: <sha>] to the Phase 1 heading, mark Red [~], then start Red. Phase 1 risk is high. Review A, Review B (narrow), Review C, adversarial, UX browser review, and phase acceptance all apply. UX gate needs PROJECT_DEV_URL (start a vite server without a watcher). Set PROJECT_GATE_TIMEOUT_SECONDS=5400 for the Green gate and set PROJECT_TESTS for the adversarial gate to the Green chain plus the adversarial file. Put two items in the Green brief: a redraw re-lays the current action row whichever call made it, and the buttons() handler must not reuse a stale top. Open choices: Q1 Review B narrow versus not applicable (default narrow); Q2 a Row b seed with no sentence card in 4 turns blocks criterion 1 (default stop and ask).
+run_id: 12983
+role_base_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+END_MEASURE_AGENT_RESULT

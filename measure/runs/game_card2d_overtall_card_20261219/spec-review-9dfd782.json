@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "track setup",
+  "round": 5,
+  "run_id": 12979,
+  "baseline_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "audited_head_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "status": "pass",
+  "summary": "Round 5 verifies the amendment of F27 to F30 against the real code and the gate checker. The TD-87 debt edit sits at the end of the Green task, Closeout holds only deferred post-acceptance work, Row c requires paper overflow, the redraw checks assert the 8 px gap and the exact action counts, and Row b proves the Continue end through awaiting leaving 'feedback'. No finding remains and the fixes add no new blocker.",
+  "paraphrase": {
+    "proposes": "The track makes Card2D lay out the whole feedback card again after a tray redraw while the feedback is open, and moves a card whose bottom exceeds the canvas up to the canvas height. Browser rows check real taps after Clear and after the next token tap, the 8 px feedback gap, the exact look and go target counts, and the geometry of a fitting card. Green removes the Thai look-back seed pin and, as its last step, resolves TD-87 in the debt registry. Closeout, deferred and outside the gates, archives the track and re-checks TD-93.",
+    "current_system": "Card2D stacks content at this.y and fit() places the box from that height, clamped at top 8. After Check resolves, a tap on Clear runs the arrange() redraw, which resets this.y to the tray alone, and fit() moves the box to the shorter content while the feedback text and action row keep their old positions, placing the actions below the phone canvas. A separate desktop case can overflow the paper at the top-8 clamp while the action row stays inside. The Thai tests pin a look-back seed to stay reproducible, so the defect stays hidden."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matched 9dfd7827107b2324afe47435ae056e0a73d8afc8. The amendment e01c7503 changed the track spec and plan, and git diff e01c7503 HEAD over the track files, card2d.ts, and thai-shots.ts is empty, so HEAD holds the amended text.",
+    "F27 resolved: plan.md:243-252 puts the debt commit at the end of the Green task, after the code commit and the test runs. Phase acceptance (plan.md:321) verifies criterion 5 at the fixed HEAD. The Closeout task (plan.md:326-337) is marked deferred:closeout and holds only post-Final-acceptance work: archive, the TD-93 re-check, generate.sh, and doctor.sh.",
+    "F27 gate check: measure_interphase_checks.py phase_counts (line 400) and track_incomplete (line 436) both skip a task whose text contains 'deferred'. The Closeout task line contains 'deferred', so the Phase acceptance gate and the Final Acceptance gate do not count it. Eight non-deferred tasks remain in Phase 1: Red, Green, Review A, Review B, Review C, Adversarial, UX browser review, and Phase acceptance.",
+    "F28 resolved: plan.md:169-180 computes the Row c baseline from the real fit() formula and names the paper overflow as the required baseline failure: box top pins at 8, paper bottom H+9 outside the canvas, action centre H-26 inside. Done-when (plan.md:195-198) requires row a to name the off-canvas action point and row c to name the paper bottom H+9 outside the canvas.",
+    "F28 arithmetic verified against fit() (card2d.ts:794-808, clamp max(8, ...) at :799-802): h = this.y. For this.y = H+1, the bottom anchor gives top = max(8, 950 - 961) = 8 on the phone and the top anchor gives top = max(8, min(66, 480 - 8 - 481)) = 8 on DEVICES.L. Paper bottom = top + h = H+9. Action centre = 8 + (H+1) - 14 - 21 = H-26, from PAD 14 (card2d.ts:98), the 42 px chip minimum (card2d.ts:766), and the chip centre at this.y + height/2 in buttons() (card2d.ts:692). After the fix: top -1, bottom H, action centre H-35. All match the plan.",
+    "F29 resolved: plan.md harness item 7 (100-110) and spec.md Fix policy part 1 (55-63) require, after the Clear tap and again after the next token tap, that the feedback box bottom lies GAP above the action row top and that card().targets holds exactly one action 'look' and exactly one action 'go'. GAP = 8 game px at card2d.ts:99. The gap claim matches the code: feedback() adds GAP after the box (card2d.ts:678) and buttons() places the chip top at this.y (card2d.ts:692). Row a (plan.md:123-124), the desktop row (plan.md:182), and the Adversarial redraw row (plan.md:289) run these checks.",
+    "F30 resolved: plan.md Row b (140-156) and spec.md criterion 1 (172-176) prove the Continue end by waiting until card().awaiting leaves 'feedback', bounded to 8000 ms, with a labeled timeout message naming the seed and the turn. Verified against monster-encounters view2d/game.ts: awaiting is set to 'feedback' before card.feedback() and to null after the go tap resolves, before card.hide(); the card() hook (:283) exposes awaiting and targets. buttons() removes both action targets before resolve (card2d.ts:695-698), so the old target-loss proof was indeed invalid.",
+    "Fix consistency: the look and go taps in the injected rows resolve the same stored feedback promise, because only the tray redraw and no action tap happens between feedback() and the first action tap. Spec criterion 1 (163-164) and the plan name the same three rows for the redraw checks.",
+    "Code references re-verified: arrange() resets this.y and redraws the tray (card2d.ts:574-659); feedback() adds the Phaser Graphics paper (card2d.ts:670); new Card2D at monster-encounters game.ts:88; magic-defense game.ts:282 nativeAnswers: true; PINNED_2D_LOOKBACK_SEED at thai-shots.ts:689 imported by thai-lookback-2d.browser.test.ts:16, thai-lookback-2d-scroll.browser.test.ts:14, thai-adversarial.browser.test.ts:32; DEVICES at thai-shots.ts:291, P at :295, DeviceId at :290; answer2D at :1616 with token text matching at :1629-1638.",
+    "Zoom-out: the fix addresses the root cause (stale layout after the arrange() redraw) and real overflow, with no scroll, clip, or shrink feature and no optimization. It reuses the rig, DEVICES, the thai-shots helpers, and the magic-defense capture recipe; the new logic stays in card2d.ts where the defect is. The spec stays at the requirement level: the fix policy names observable results, not an implementation.",
+    "Zero-decision: the plan names every file to create or change (two new browser files, card2d.ts, thai-shots.ts, the three Thai browser files, tech-debt.md, tech-debt-archive.md), the command, the devices, the seeds, the timeouts, and the normal and edge cases per row. No schema, API, dependency, edge-case, or file-location choice is left open. The Red discovery steps (the tallest card height at 853x480, the feedback paper object, the file durations) each record their result, as earlier rounds accepted.",
+    "No new blocker: the amendments keep Phase acceptance before Final Acceptance, keep the debt edit inside a gated task that precedes it, and keep the deferred closeout outside both gates. The corrected Row c failure mode, the redraw assertions, and the awaiting wait agree between spec.md and plan.md.",
+    "No browser, heavy job, build, or application test ran. The reported coordinates come from the card source and its recorded measurements. Only the two report artifacts changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "sed/nl/grep on src/apk3d/view2d/card2d.ts (fit, arrange, feedback, buttons, PAD, GAP), monster-encounters and magic-defense view2d game.ts, and tests/host/thai-shots.ts",
+    "grep -n PINNED_2D_LOOKBACK_SEED over the three consumer files",
+    "sed -n 100,130p and 385,460p of measure_interphase_checks.py: phase_counts and track_incomplete skip 'deferred' tasks",
+    "read of ~/.agents/skills/measure/references/spec-review.md and the measure-orchestrator contracts reference",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-spec-review --track game_card2d_overtall_card_20261219 --repo /home/daniebo/Desktop/advantage-forge --baseline 9dfd7827107b2324afe47435ae056e0a73d8afc8 --result-file measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.json --log-file measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.log"
+  ],
+  "changed_files": ["measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.json", "measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

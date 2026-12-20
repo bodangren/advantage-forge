@@ -1,0 +1,33 @@
+Spec review round 5, run 12979, track game_card2d_overtall_card_20261219.
+Baseline and audited HEAD: 9dfd7827107b2324afe47435ae056e0a73d8afc8. HEAD matched.
+Amendment e01c7503 is in HEAD; the diff over the track files, card2d.ts, and thai-shots.ts is empty.
+
+### What this track proposes
+The track makes Card2D lay out the whole feedback card again after a tray redraw while the feedback is open, and moves a card whose bottom exceeds the canvas up to the canvas height. Browser rows check real taps after Clear and after the next token tap, the 8 px feedback gap, the exact look and go target counts, and the geometry of a fitting card. Green removes the Thai look-back seed pin and, as its last step, resolves TD-87 in the debt registry. Closeout, deferred and outside the gates, archives the track and re-checks TD-93.
+
+### How the current system works, per this spec
+Card2D stacks content at this.y and fit() places the box from that height, clamped at top 8. After Check resolves, a tap on Clear runs the arrange() redraw, which resets this.y to the tray alone, and fit() moves the box to the shorter content while the feedback text and action row keep their old positions, placing the actions below the phone canvas. A separate desktop case can overflow the paper at the top-8 clamp while the action row stays inside. The Thai tests pin a look-back seed to stay reproducible, so the defect stays hidden.
+
+### Findings
+- None. F27 to F30 are resolved; no new finding.
+
+Verification notes:
+- F27: plan.md:243-252 puts the TD-87 debt commit at the end of the Green task; Phase acceptance verifies it (plan.md:321); the deferred:closeout task (plan.md:326) is skipped by phase_counts (measure_interphase_checks.py:400) and track_incomplete (:436), both of which exclude a task whose text contains 'deferred'. Eight non-deferred tasks remain in Phase 1.
+- F28: Row c baseline computed from the real fit() formula (card2d.ts:794-808): this.y = H+1 gives top 8, paper bottom H+9 outside, action centre H-26 inside; the paper overflow is the required baseline failure (plan.md:176-179, 195-198).
+- F29: harness item 7 (plan.md:100-110) and spec Fix policy part 1 (spec.md:55-63) assert the GAP = 8 gap (card2d.ts:99; code layout confirmed at :678 and :692) and exactly one look and one go action target, after Clear and after the next token tap; Row a, the desktop row, and the Adversarial redraw row run them.
+- F30: Row b (plan.md:140-156) and spec criterion 1 (spec.md:172-176) wait for card().awaiting to leave 'feedback' (8000 ms bound, labeled failure). Verified against monster-encounters game.ts: awaiting = 'feedback' before card.feedback() and null after the go tap, before card.hide(); buttons() removes both targets first, so the old proof was invalid.
+- Zoom-out and zero-decision checks pass on the amended text; no new blocker in the fixes.
+
+MEASURE_AGENT_RESULT
+run_id: 12979
+role: spec-review
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: track setup
+commits: none
+tests_run: HEAD matched 9dfd7827107b2324afe47435ae056e0a73d8afc8; static checks on the spec, plan, card2d.ts, game views, thai-shots.ts, and the gate checker; role-gate run from the repo root. No browser or heavy job.
+files: measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.json, measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.log
+plan_updates: none
+known_failures: none
+handoff: Round 5 passes with no finding. F27 to F30 are fixed and verified against the real code and both gate counters. Facts changed: none.
+END_MEASURE_AGENT_RESULT

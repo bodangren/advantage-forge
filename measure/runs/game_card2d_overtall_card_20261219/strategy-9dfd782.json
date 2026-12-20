@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "measure-strategy",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "Phase 1: Fix the over-tall card",
+  "run_id": "12983",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "complete",
+  "verdict": "pass",
+  "role_base_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "strategy_file": "measure/tracks/game_card2d_overtall_card_20261219/test-strategy.md",
+  "files": [
+    "measure/tracks/game_card2d_overtall_card_20261219/test-strategy.md",
+    "measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.json",
+    "measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log",
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.json",
+    "measure/runs/game_card2d_overtall_card_20261219/spec-review-9dfd782.log"
+  ],
+  "commit": "One commit adds the five files. Find it with: git log -1 --format=%H -- measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log",
+  "phase_base_sha_capture": "After the commit that adds the five files and before Red writes the first test line. Value: git log -1 --format=%H -- measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log . Do not use git rev-parse HEAD, because other sessions commit to the same branch. The strategy names no phase base SHA. Then put [phase_base_sha: <sha>] on the '## Phase 1' heading of plan.md.",
+  "risk": {
+    "phase_1": "high",
+    "red_files": "medium",
+    "green_card2d": "high",
+    "green_seed_pin_removal": "medium",
+    "green_debt_commit": "low"
+  },
+  "applicability": {
+    "review_a": "yes: one shared class, five callers, hazards R1 to R11",
+    "security_review": "yes, narrow: no network, secret, file write, shell, environment, or HTML sink; the plan task names bound and stale-state cases on changed arithmetic and handlers",
+    "ux_api_review": "yes: Card2D is a shared contract; Look and Continue reachability on three devices",
+    "adversarial_testing": "yes: rows V1 to V5 and V7, probe V6, mutations M1 to M16",
+    "browser_review": "yes: ux-browser-review on DEVICES.P, PHONE_780, DEVICES.L; gate needs PROJECT_DEV_URL (orchestrator starts a vite server without a watcher)",
+    "phase_acceptance": "yes: criteria 1 to 5 at a fixed head, plus the adversarial file, tsc, generate check, and doctor"
+  },
+  "row_ids": {
+    "file_1": "A-P, A-Q, D-L, C-P, C-L, K-P, B-1 to B-4 in tests/host/card2d-overtall.browser.test.ts",
+    "file_2": "B-5 to B-8 in tests/host/card2d-overtall-sweep.browser.test.ts",
+    "file_3": "V1 to V5 and V7 in tests/host/card2d-overtall-adversarial.browser.test.ts",
+    "hard_rules": "P1 to P9",
+    "hazards": "R1 to R11",
+    "mutations": "M1 to M16"
+  },
+  "red_expectation": "A-P, A-Q, C-P, and C-L fail on their own assertions (look target below the canvas; card bottom above H). K-P is a guard and passes. D-L and B-1 to B-8 record either result. Wrong-reason failures (exit 124, null capture, ready timeout, launch or import error) do not count as red.",
+  "red_command": "RED_TEST_COMMAND = timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1, through heavy-run.sh, with XAUTHORITY set; expects exit 1.",
+  "green_command": "GREEN_TEST_COMMAND chains BROWSER for card2d-overtall, card2d-overtall-sweep, thai-lookback-2d, thai-lookback-2d-scroll, thai-adversarial, then NODE5 (the five game test folders). PROJECT_GATE_TIMEOUT_SECONDS=5400.",
+  "baselines": {
+    "measured_by_this_role": {
+      "td87_in_registry": 1,
+      "tech_debt_lines": 50,
+      "td87_in_archive": 0,
+      "td93_lines_in_tech_debt": 1,
+      "d11_lines_in_tech_debt": 1,
+      "pin_refs_lines_tests_src_scripts": 15,
+      "pin_refs_files": 4,
+      "seed_option_lines_in_two_lookback_files": 8,
+      "inner_html_refs_in_card2d": 0,
+      "xauthority_file_on_2026_12_20": ".mutter-Xwaylandauth.9ROC03"
+    },
+    "to_be_recorded_by_red": [
+      "tsc baseline at the Red head (plan states 53 errors in 15 files)",
+      "B0 of NODE5 (labeled counts and failed test names)",
+      "B0 of FULL (background run, about 90 minutes in the Riven record)",
+      "duration_seconds of each browser file",
+      "tallest card height at 853x480",
+      "base literals of row K-P"
+    ]
+  },
+  "not_measured": [
+    "No browser, build, typecheck, or test ran. The role used repository text, card2d.ts, the spec, and grep/wc only.",
+    "The Red, Green, and gate durations are estimates from the archive (127 s to 201 s per 2D look-back file; about 90 minutes for the full suite in the Riven record).",
+    "The form 'env -u DISPLAY' for NODE5 and FULL follows the Riven strategy and is not verified for this track. Red corrects it at the first run."
+  ],
+  "plan_fit": {
+    "plan_or_spec_edit_required": false,
+    "items_the_plan_words_more_loosely": [
+      "Row c says the card bottom is at most the game height; the strategy also pins it to H (within 0.5), because the spec says 'until its bottom is at the canvas height'.",
+      "Green and acceptance say 'pnpm test passes'; the strategy reads it as NODE5 and FULL against a recorded B0.",
+      "The adversarial task lists a tray redraw during the feedback; the strategy adds the second-generation case (V4)."
+    ]
+  },
+  "gate": {
+    "command": "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card' --baseline 9dfd7827107b2324afe47435ae056e0a73d8afc8 --log-file measure/runs/game_card2d_overtall_card_20261219/strategy-9dfd782.log",
+    "exit_code": 0,
+    "output": "PASS: strategy gate passed"
+  },
+  "questions": [
+    "Q1: Review B is marked applicable in a narrow scope. Default: run one narrow Review B. The alternative is to mark the plan task [x] as not applicable with a reason and a SHA.",
+    "Q2: A Row b seed that reaches no sentence card in 4 turns blocks spec criterion 1. Default: stop and ask the user. Red does not change the seed set."
+  ],
+  "facts_changed": "none",
+  "handoff": "Strategy committed. Capture phase_base_sha with the git log command above, add it to the Phase 1 heading, mark the Red task [~], and start Red with the files and commands of the strategy."
+}
