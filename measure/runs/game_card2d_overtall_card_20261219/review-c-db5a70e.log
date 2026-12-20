@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 13139
+role: measure-review-c-ux-api
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: none
+tests_run: heavy-run vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts exit 0, Test Files 1 passed (1), Tests 10 passed (10), 169.82s; tests/host/card2d-overtall-sweep.browser.test.ts exit 0, Tests 5 passed (5), 161.47s; thai-lookback-2d exit 0, 8 passed (8), 136.63s; thai-lookback-2d-scroll exit 0, 6 passed (6), 129.34s; thai-adversarial exit 0, 5 passed and 1 expected fail (6), 37.27s; env -u DISPLAY vitest over eight magic-defense Card2D files exit 0, Test Files 8 passed (8), Tests 53 passed (53); tsc --noEmit keeps 53 error lines, md5 2f35fa51a1156358a27131bc780f637b equal to the Green baseline, 0 errors in owned paths; fit() old-versus-new arithmetic over 71430 cases: 0 fitting cards moved, 0 cards below the canvas; strategy checks P2 (one src path), P3, P4, P6, P8, P9 and the criterion 5 greps pass; generate.mjs --check exit 0 (one transient stale report of asset-inventory.json while another session wrote assets/); doctor.sh --structural-only exit 1 (two errors for this track, finding F1)
+files: measure/runs/game_card2d_overtall_card_20261219/review-c-db5a70e.json, measure/runs/game_card2d_overtall_card_20261219/review-c-db5a70e.log
+plan_updates: none (audit only; no implementation, test, plan, metadata, or registry file edited, nothing committed)
+known_failures: none blocking. F1 [Major] review-c record fault: metadata.json status new makes doctor --structural-only exit 1 (PROJECT_LINT and the Phase acceptance check); owner the orchestrator, no Green commit. Nits F2 (buttons() replacement leaves a blank band, unreachable by the five callers) and F3 (fit() doc comment) go to measure/tech-debt.md. The role-gate exit code is 1: the only failure line is the count of five non-deferred incomplete tasks of the phase (plan state, not a defect of the audit result).
+handoff: Pass with no blocking finding on audited head db5a70e86dde23ec2546d600a47637133d188894 (master HEAD, current). Route F1 to the orchestrator: set metadata.json status of the track to in_progress in one record commit before the Phase acceptance and before Final acceptance, because PROJECT_LINT runs bash measure/doctor.sh --structural-only. Under the late-finding stop rule F2 and F3 go to tech debt; neither meets the wrong-result exception. The role gate also counts non-deferred incomplete tasks of the phase: Review A, Review B, this task, adversarial testing, UX review, and Phase acceptance stay open in plan.md until the orchestrator flips them, so the gate output names them. No CONTEST item was in the brief. Scratch: no worktree, no file outside measure/runs/ written; the heavy jobs left no dev server or browser process.
+baseline_sha: db5a70e86dde23ec2546d600a47637133d188894
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: db5a70e86dde23ec2546d600a47637133d188894
+audited_head_sha: db5a70e86dde23ec2546d600a47637133d188894
+current_head_sha: ecdaa3a6e650b91d9705a7593e542260929356d0
+audited_head_is_current: false (record commits of this track and Riven files only; no Card2D product path changed)
+role_gate: exit 1, FAIL: current phase still has 5 non-deferred incomplete tasks (Review B, Review C, adversarial testing, UX browser review, Phase acceptance); no other check failed
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: F1 [Major] review-c record fault: metadata.json status new fails doctor --structural-only; F2 [Nit] review-c buttons() replacement leaves a blank band; F3 [Nit] review-c fit() doc comment says inside the screen
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

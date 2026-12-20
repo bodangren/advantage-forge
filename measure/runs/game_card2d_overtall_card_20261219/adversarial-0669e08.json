@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "13145",
+  "role": "measure-adversarial-testing",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "Phase 1: Fix the over-tall card",
+  "baseline_sha": "ecdaa3a6e650b91d9705a7593e542260929356d0",
+  "phase_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "role_base_sha": "ecdaa3a6e650b91d9705a7593e542260929356d0",
+  "audited_head_sha": "0669e084a47514e332c0e310dafdf83a252f23bb",
+  "product_head_sha": "db5a70e86dde23ec2546d600a47637133d188894",
+  "current_head_sha": "0669e084a47514e332c0e310dafdf83a252f23bb",
+  "status": "pass",
+  "summary": "No blocking finding. The adversarial file tests/host/card2d-overtall-adversarial.browser.test.ts (commits bbc34636, c0839163, 0669e084; one new file, no product file touched) holds rows V1-P, V1-Q, V1-L, V2-P, V3-P, V3-L, V4-L, V4-N, V5-E, V5-H, V5-Z, V7-A320, V7-A360, V7-B, V8-G, V8-R, and the expected-fail contract row V7-B-contract (RB-3). It passes on the fixed head: 16 passed and 1 expected fail (17), 85.13 s, exit 0. I ran the mutations M1 to M12, M15, M16 (M3 as 9 and 7), and four own mutants M17 to M20 in two scratch worktrees; M13 and M14 as the V6 probe on a scratch copy. Every mutant dies. M9 and M12 survived the named Red rows (A-P, A-Q for M9; A-P, B-1, V4-P for M12), so I added a gap check to the second row of tapFlow and an odd redraw count to V8-G. Both now die in the adversarial file (M12 in six rows, M9 in V2-P and V8-G). No live defect changes the result of a shipped caller: the tallest shipped magic-defense native card ends at 558 of 568 and 630 of 640, so RB-3 stays a Nit. One new Nit: Card2D.line() throws inside Phaser on an area of zero width (pre-existing, outside the diff). Role gate exit 0 (PROJECT_TESTS chain: five Red and Green browser files, the adversarial file, and NODE5).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial: src/apk3d/view2d/card2d.ts:387-401 (line(), the wordWrap width this.width - 2 * PAD): on a card whose area has zero width, line() throws 'wordWrapWidth < a single character' (row V5-Z records the message), while fit() and the new layout code stay finite for the same area at content heights 0, 100, and H+50 on both anchors. Rationale: pre-existing, outside the diff of aa3a74df..db5a70e8, and no shipped caller can build such an area (the game width is 480 or 853 game px, the areas are W-20 or W*0.44-16). Repair: none needed for this track; if a caller ever passes a computed width under 2*PAD+one character, clamp it in area() or guard line(). Goes to measure/tech-debt.md."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD => 0669e084a47514e332c0e310dafdf83a252f23bb (final head after this role's three test commits bbc34636, c0839163, 0669e084). role_base_sha ecdaa3a6e650b91d9705a7593e542260929356d0; phase_base_sha aa3a74df182e3f667b6a43fc479694a5ae1e98ff; audited product head db5a70e86dde23ec2546d600a47637133d188894. git diff db5a70e8 HEAD --stat -- src printed nothing: no product file changed after the audited head.",
+    "Row run on the fixed head: heavy-run vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts exit 0, Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), Duration 85.13s (under the 300 s command limit). Log /tmp/opencode/card2d-adv/run9.log.",
+    "Mutation matrix (scratch worktrees /home/daniebo/.cache/opencode-scratch/card2d-adv and card2d-adv-b at the final head; control M0 with no change: file 1 rows 7 passed, adversarial file 15 passed | 1 expected fail, no kill). Killed rows per mutant, file 1 then adversarial file:",
+    "M1 (no re-layout): A-P A-Q D-L V4-P, Row b B-1 | V1-P V1-Q V1-L V2-P V4-L V4-N V8-G V8-R.",
+    "M2 (old targets stay): A-P A-Q D-L V4-P | V1-P V1-Q V1-L V2-P V4-L V8-G.",
+    "M3 gap 9 and M3b gap 7: A-P A-Q D-L V4-P | V1-P V1-Q V1-L V2-P V4-L V4-N V8-G (identical for both).",
+    "M4 (resolver dropped): A-P A-Q D-L V4-P, B-1 | V1-P V1-Q V1-L V2-P V4-L V8-G.",
+    "M5 (old max(8) clamp): C-L C-P D-L | V1-L V3-L V3-P V4-L V5-Z V7-A320 V7-A360 V7-B V7-B-contract.",
+    "M6 (20 px too far): C-L C-P | V3-L V3-P V7-A320 V7-A360 V7-B.",
+    "M7 (every card moves): K-P | V3-L V3-P.",
+    "M8 (tests top, not top + h): no file 1 row | V1-L V3-L V3-P V7-A360 (the named row V3 kills it).",
+    "M9 (ids swapped per re-layout): V4-P (A-P and A-Q survive, because an even count of swaps cancels) | V2-P (3 redraws) and, after my odd-redraw edit of V8-G, V8-G.",
+    "M10 (no placeAnswers after a move): no file 1 row | V7-A320 V7-A360.",
+    "M11 (ghost chip): V4-P | V4-L.",
+    "M12 (stale top in the buttons handler): no file 1 row and no Row b row (rerun /tmp/opencode/card2d-adv/mut/M12-f1-rerun.log: 7 passed | 3 skipped; B-1 passed) | before my edit the whole adversarial file survived it (16 passed | 1 expected fail); after commit 0669e084 (the second row of tapFlow now gets the gap and count check) V1-P V1-Q V1-L V2-P V4-L V4-N die.",
+    "M13 and M14 (V6 probe, scratch copy at /home/daniebo/.cache/opencode-scratch/card2d-v6): fixed head pin_refs=0, td87_open=0, registry_lines=50, archive_td87=1, td93=1, d11=1; base aa3a74df pin_refs=15, td87_open=1, archive_td87=0 (non-zero base values, not vacuous). With M13 (the base Thai file) pin_refs=5; with M14 (D11 item cut) d11=0. Both fail the criterion-5 checks.",
+    "M15 (two-row offset): no file 1 row | V1-P V1-Q V2-P V8-G.",
+    "M16 (no guard on a missing box): no file 1 row | V5-H.",
+    "Own mutants: M17 (the re-laid go chip does not resolve): V8-G. M18 (the move applies to the bottom anchor only): C-L D-L | V1-L V3-L V3-P V4-L V5-Z. M19 (no re-layout while no row stands): V4-N V8-R. M20 (the old feedback box stays): A-P A-Q D-L V4-P | V1-P V1-Q V1-L V2-P V4-L V4-N V8-G V8-R.",
+    "Weak named rows (not a finding, closed in my file): the strategy names A-P and A-Q for M9 and A-P (second row) and B-s for M12; the frozen Red rows pass both mutants. M9 hides behind the even redraw count of Clear plus one token, and M12 hides because no Red row lays a second row after a tap on a re-laid chip and checks its gap. V2-P (three redraws), V8-G (odd count), and the gap check in tapFlow kill both.",
+    "V7 probe of RB-3: the tallest shipped magic-defense native card (tests/games/magic-defense/views-rail-tall-card.test.ts fixture, 150 percent text) ends at 558 of 568 on 320x568 and 630 of 640 on 360x640, so no shipped native card reaches the over-tall clamp. Rows V7-A320 and V7-A360 pass (buttons follow the move and a resize). V7-B passes (chipsAbove 1, bottom 852 = H). V7-B-contract is an it.fails row; run on a scratch copy as a normal it it failed with 'native buttons o0 and o1 overlap by 4851.0 CSS px^2 (limit 0)', the RB-3 reason.",
+    "Hidden top px (strategy line 300): at 853x480 on DEVICES.L the tallest sentence cards s-7 and s-10 give boxTop -33 after Clear and -41 after a token tap (V1-L log and file 1 row D-L). The pill occupies card y 14 to 44, so 41 px hide all but 3 px of the pill; the ask line and every tappable element stay in the canvas. This is the Review C F3 trade-off the spec accepts (spec.md:67), not a new finding.",
+    "Hygiene greps on the new file (all print nothing): .only, .skip, .todo, dispatchEvent, .emit(, PINNED_2D, measure/tracks, Thai characters (control grep of a Thai letter exits 0). The file has no CR and 1298 lines; tsc --noEmit lists no error in card2d-overtall-adversarial (53 errors in other files, as at B0).",
+    "Harness note: the first background launch of the two mutation lanes died with the shell call that started it (no vitest process remained, M1 and M9 stayed applied); I restored both worktrees (git checkout), relaunched, and all kill data above come from the relaunched runs (/tmp/opencode/card2d-adv/mut and mut1). A cut-off M12 file-1 run was rerun alone (see M12). Both scratch worktrees end clean (git status 0 lines).",
+    "Role gate (final): python3 measure_interphase_checks.py role-gate --role measure-adversarial-testing --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card' --baseline ecdaa3a6 --result-file adversarial-0669e08.json --log-file adversarial-0669e08.log, run from the repo root at HEAD 0669e084, printed 'PASS: adversarial-testing gate passed', gate_exit=0, 23:23:14 to 00:07 (about 44 min under PROJECT_GATE_TIMEOUT_SECONDS=5400). PROJECT_TESTS was the chain /tmp/opencode/card2d-adv/adv-chain.sh through heavy-run: BROWSER card2d-overtall, card2d-overtall-sweep, thai-lookback-2d, thai-lookback-2d-scroll, thai-adversarial, card2d-overtall-adversarial, then NODE5 (each browser file under the 300 s limit); the gate prints a step log only on failure, so the per-file counts come from my own runs above and from the Green chain record. The gate did not report the track-incomplete-tasks line because this role has no such check."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline; git diff aa3a74df..HEAD --stat -- src",
+    "HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts --maxWorkers=1 --reporter=verbose\"  (exit 0, 16 passed | 1 expected fail)",
+    "python3 /tmp/opencode/card2d-adv/mutate.py <id> <card2d.ts> then run-mut.sh <id> [B-1] (file 1 rows A-P|A-Q|D-L|C-P|C-L|K-P|V4-P, the adversarial file, Row b B-1) for M0, M1, M2, M3, M3b, M4, M5, M6, M7, M8, M9, M10, M11, M12, M15, M16, M17, M18, M19, M20",
+    "grep -rn PINNED_2D_LOOKBACK_SEED tests src scripts | wc -l; grep -c 'TD-87 (Medium' measure/tech-debt.md; wc -l measure/tech-debt.md; grep -c TD-87 measure/tech-debt-archive.md; grep -c TD-93 measure/tech-debt.md; grep -c 'D11 (Review C N1, Low)' measure/tech-debt.md (on aa3a74df, the final head, and a scratch copy with M13 and M14)",
+    "node node_modules/typescript/bin/tsc --noEmit (through heavy-run): 53 errors, none in the new file",
+    "grep -nE '.only|.skip|.todo|dispatchEvent|.emit(|PINNED_2D|measure/tracks' and a Thai-range grep on the new file: no match",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-adversarial-testing --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card' --baseline ecdaa3a6 --result-file measure/runs/game_card2d_overtall_card_20261219/adversarial-0669e08.json --log-file measure/runs/game_card2d_overtall_card_20261219/adversarial-0669e08.log with PROJECT_TESTS set to /tmp/opencode/card2d-adv/adv-chain.sh (result recorded below)"
+  ],
+  "changed_files": [
+    "tests/host/card2d-overtall-adversarial.browser.test.ts",
+    "measure/runs/game_card2d_overtall_card_20261219/adversarial-0669e08.json",
+    "measure/runs/game_card2d_overtall_card_20261219/adversarial-0669e08.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "src/apk3d/view2d/card2d.ts:671-728 and the fit() rule pass 16 adversarial rows on three devices and both anchors; the open edges are the known RB-3 Nit and the Thai-card pill hidden by 41 px at 853x480."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "21 mutants all die in the final adversarial file; M9 and M12 survived the frozen Red rows A-P, A-Q, B-1, and V4-P and now die in V2-P, V8-G, V1-P, V4-L (mutation matrix above)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only for this role lists only tests/host/card2d-overtall-adversarial.browser.test.ts plus the two result files; no product file changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a run log under /tmp/opencode/card2d-adv (run9.log, mut/, mut1/) with exit codes and counts."
+    }
+  ]
+}

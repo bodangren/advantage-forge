@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+run_id: 13145
+role: measure-adversarial-testing
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: bbc34636, c0839163, 0669e084
+tests_run: heavy-run vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts exit 0, Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), 85.13s on head 0669e084. Mutations in two scratch worktrees (control M0 no kill): M1 M2 M3(9) M3b(7) M4 M5 M6 M7 M8 M9 M10 M11 M12 M15 M16 and own M17 M18 M19 M20 all die; M13 and M14 fail the V6 probe on a scratch copy (pin_refs 5, d11 0 against 0 and 1 on the fixed head). M9 and M12 survived the frozen Red rows A-P, A-Q, B-1, V4-P; I added a gap check to the second row of tapFlow and an odd redraw to V8-G, and they now die in V2-P, V8-G, V1-P, V1-Q, V1-L, V4-L, V4-N. tsc --noEmit: 53 errors in other files, none in the new file. Role gate: python3 measure_interphase_checks.py role-gate --role measure-adversarial-testing ... exit 0 'PASS: adversarial-testing gate passed' (PROJECT_TESTS = five Red and Green browser files, the adversarial file, and NODE5, about 44 min, PROJECT_GATE_TIMEOUT_SECONDS=5400).
+files_changed: tests/host/card2d-overtall-adversarial.browser.test.ts (new, 1298 lines, committed in bbc34636, c0839163, 0669e084); measure/runs/game_card2d_overtall_card_20261219/adversarial-0669e08.json and .log (uncommitted, for the orchestrator record commit)
+plan_updates: none (audit role; no plan, metadata, registry, or product file edited; the adversarial task in plan.md stays for the orchestrator)
+known_failures: none blocking. One Nit goes to tech debt: F1 line() throws 'wordWrapWidth < a single character' on a card with an area of zero width (pre-existing, outside the diff, no shipped caller builds such an area). Known open Nits not re-reported: Review A F1 F2 F3, Review B RB-1 RB-2 RB-3 RB-4, Review C F2 F3; RB-3 is pinned by the expected-fail row V7-B-contract and the shipped native card ends at 558 of 568 and 630 of 640, so it is not a shipped-case blocker. Hidden top at 853x480: 33 px after Clear and 41 px after a token tap on the tallest cards hide the pill (Review C F3, spec.md:67 accepts it).
+handoff: Pass with no blocking finding at head 0669e084a47514e332c0e310dafdf83a252f23bb; no product file changed after audited head db5a70e8. Commit the two result files in one record commit. Send F1 to measure/tech-debt.md. The new file stays in the PROJECT_TESTS chain of the Phase acceptance. Scratch worktrees card2d-adv, card2d-adv-b, and card2d-v6 are removed; git worktree list shows no Card2D scratch tree. Facts changed: none.
+baseline_sha: ecdaa3a6e650b91d9705a7593e542260929356d0
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: ecdaa3a6e650b91d9705a7593e542260929356d0
+audited_head_sha: 0669e084a47514e332c0e310dafdf83a252f23bb
+role_gate: exit 0, PASS: adversarial-testing gate passed
+blocking_findings: []
+nonblocking_findings: F1 [Nit] adversarial: Card2D.line() throws on an area of zero width (pre-existing, outside the diff)
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT
