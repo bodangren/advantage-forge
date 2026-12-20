@@ -240,6 +240,44 @@ const ADV_API = `(() => {
       done(result);
     }, 150);
   });
+  // V5: an area of zero size: fit() runs on it for three content heights and every number stays finite.
+  // A line of text on such a card throws inside Phaser (the wrap width is below one character); that
+  // call is outside the diff of the track, no caller has such an area, and the row records the message.
+  adv.zeroArea = () => {
+    adv.dropOwn();
+    const live = w.__card2dLive;
+    live.hide();
+    const scene = live.scene;
+    const before = new Set(scene.children.list);
+    const errors = [];
+    const out = [];
+    let lineError = null;
+    for (const anchor of ['bottom', 'top']) {
+      const area = { x: 0, y: 0, width: 0, height: 0 };
+      const card = new w.__Card2D(scene, () => area, () => undefined, anchor, 18000, {});
+      card.__own = true;
+      for (const h of [0, 100, scene.scale.height + 50]) {
+        try {
+          card.begin();
+          card.y = h;
+          card.fit();
+          const rr = card.bg.__rr;
+          out.push({ anchor: anchor, h: h, boxX: card.box.x, boxY: card.box.y, paper: rr });
+        } catch (e) {
+          errors.push(anchor + ' ' + h + ': ' + String(e));
+        }
+      }
+      try {
+        card.begin();
+        card.line('ask', 15);
+      } catch (e) {
+        lineError = String(e);
+      }
+      card.hide();
+    }
+    for (const obj of scene.children.list.filter((x) => !before.has(x))) obj.destroy();
+    return { errors: errors, cards: out, H: scene.scale.height, lineError: lineError };
+  };
   // V7: a native-answers card on the live scene, the way magic-defense builds it.
   adv.nativeBuild = (labels, prompt) => {
     adv.dropOwn();
@@ -799,7 +837,8 @@ const COMBOS: { anchor: 'top' | 'bottom'; kind: 'phone' | 'land' | 'mdland' }[] 
 async function rowV3(s: Session, name: string): Promise<void> {
   const { page } = s;
   const H = s.H;
-  const heights: number[] = [];
+  // A content height of 0 and the heights under the card padding come first (fit() runs on them without a throw).
+  const heights: number[] = [0, 0.5, 1, 7];
   for (let h = 14; h <= H + 300; h += 1) heights.push(h);
   // The old clamp edge in fine steps: old top + h equals H at h = H - 8 (top 8), and H + 1 at h = H - 7.
   for (let h = H - 24; h <= H + 4; h += 0.25) heights.push(h);
@@ -992,6 +1031,28 @@ async function rowV5PostHide(s: Session, name: string): Promise<void> {
   expect(s.dev.errors, `${name}: page errors after the calls that follow hide()`).toEqual([]);
 }
 
+async function rowV5Zero(s: Session, name: string): Promise<void> {
+  const result = await s.page.evaluate(
+    () =>
+      (window as any).__adv.zeroArea() as {
+        errors: string[];
+        H: number;
+        lineError: string | null;
+        cards: { anchor: string; h: number; boxX: number; boxY: number; paper: { x: number; y: number; w: number; h: number } | null }[];
+      },
+  );
+  record(name, { lineError: result.lineError, cards: result.cards.length });
+  expect.soft(result.errors, `${name}: fit() on a card with an area of zero size threw`).toEqual([]);
+  expect(result.cards.length, `${name}: ${result.cards.length} readings, expected 6 (two anchors, three heights)`).toBe(6);
+  for (const card of result.cards) {
+    const numbers = [card.boxX, card.boxY, ...(card.paper ? [card.paper.x, card.paper.y, card.paper.w, card.paper.h] : [Number.NaN])];
+    expect.soft(numbers.every((n) => Number.isFinite(n)), `${name} ${card.anchor} h ${card.h}: a number of the card is not finite: ${JSON.stringify(card)}`).toBe(true);
+    // The rule still holds on a zero-size area: the card bottom is at most the game height.
+    expect.soft(card.boxY + card.h <= result.H + 1e-6, `${name} ${card.anchor} h ${card.h}: the card bottom ${card.boxY + card.h} lies below the game height ${result.H}`).toBe(true);
+  }
+  expect(s.dev.errors, `${name}: page errors after the zero-size cards`).toEqual([]);
+}
+
 // ---------------------------------------------------------------- V7: the native-answers card
 
 const LABEL_FIXTURE = 'tests/fixtures/stories/pip-and-the-red-car/story.json';
@@ -1178,6 +1239,10 @@ describe('Card2D over-tall card, adversarial rows', () => {
 
   it('V5-H: calls on a card after hide() do not throw, reject, or leave a target', async () => {
     await rowV5PostHide(await session('P'), 'V5-H');
+  }, 240000);
+
+  it('V5-Z: a card with an area of zero size keeps finite geometry for both anchors', async () => {
+    await rowV5Zero(await session('P'), 'V5-Z');
   }, 240000);
 
   it('V7-A320: the native answer buttons follow a card that fit() moves, at 320x568, and after a resize', async () => {
