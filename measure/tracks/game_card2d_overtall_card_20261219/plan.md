@@ -397,7 +397,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/adversarial-p1-<sha>.json`, the
     commands, the exit codes, and the commits that resolve the findings.
 
-- [~] Task: UX browser review: check the card on phone and desktop viewports
+- [x] Task: UX browser review: check the card on phone and desktop viewports. Result: ux-browser-review-0924901.json (run 13196, pass, audited db5a70e8; commit 86cde25f; role gate exit 0 with PROJECT_DEV_URL; 21 of 21 injected states and 3 of 3 live flows pass; Nits UX-F1 to UX-F4 to tech debt)
   - Capture the three devices of the specification (`DEVICES.P`, `PHONE_780`, `DEVICES.L`) in
     Chromium with the rig of `tests/host/thai-shots.ts` (`startRig`, `DEVICES`). `PHONE_780` is
     not a `DEVICES` entry: copy the local `PHONE_780` constant and the
