@@ -33,7 +33,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Games
 
-- [ ] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
+- [~] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
   *Link: [./tracks/game_card2d_overtall_card_20261219/](./tracks/game_card2d_overtall_card_20261219/)*
 
 ## Riven Lands pack

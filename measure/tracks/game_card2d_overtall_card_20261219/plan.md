@@ -27,9 +27,9 @@ inside the canvas. No scroll, no clip, no shrink.
 - Commit by explicit path. Other sessions share the checkout and the git index. Never push.
 - A task is `[x]` only with its result on the line or under it: the command, the exit code, and the evidence path.
 
-## Phase 1: Fix the over-tall card
+## Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
 
-- [ ] Task: Red: failing phone and desktop rows for the tallest card
+- [~] Task: Red: failing phone and desktop rows for the tallest card
   - New files: `tests/host/card2d-overtall.browser.test.ts` and
     `tests/host/card2d-overtall-sweep.browser.test.ts`, both vitest browser files. Run each file
     alone with:
@@ -200,6 +200,70 @@ inside the canvas. No scroll, no clip, no shrink.
     device (Row b also records the sentence-card precondition result for each seed).
   - Record: the two test files, the commands, the exit codes, the duration of each file, and the
     failing assertions.
+  - Red result (run 13001, role base `aa3a74df`, phase base `aa3a74df`). Red commit: `0b23c62a`
+    (the two test files). Task stays `[~]` until the Red gate passes.
+    - Files and rows. File 1 `tests/host/card2d-overtall.browser.test.ts` holds A-P, A-Q, D-L,
+      C-P, C-L, K-P, V4-P (second generation), and Row b seeds 1 to 3. File 2
+      `tests/host/card2d-overtall-sweep.browser.test.ts` holds Row b seeds 4 to 8. Seeds 1 to 8 each
+      stand in exactly one file. The plan split was seeds 1 to 4 and 5 to 8. The injected rows alone
+      take about 96 s, so four seeds would pass the 300 s limit. Each seed takes about 30 s at Red.
+    - Red command: `HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 bash
+      ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest
+      run --config vitest.browser.config.ts <file> --maxWorkers=1"`.
+      - file 1: `file1_exit=1`, `Test Files  1 failed (1)`, `Tests  9 failed | 1 passed (10)`,
+        `duration_seconds=208.41` (two background jobs ran in parallel).
+      - file 2: `file2_exit=1`, `Test Files  1 failed (1)`, `Tests  5 failed (5)`,
+        `duration_seconds=150.23`.
+      - `rows_wrong_reason=0`: all 154 failure messages in the two logs are `AssertionError`. No null
+        capture, no timeout, no ready error, no load error.
+    - Failing rows and the first failing message:
+      - A-P: `look action game {"x":130,"y":1059} ... the look point lies outside the canvas rectangle
+        (game y 1059 against game height 960)` (css y 892.4 in a 844 px viewport, `elementFromPoint` null).
+      - A-Q (PHONE_780): the same look point, game y 1059 against game height 960.
+      - D-L (DEVICES.L, game 853x480): fails. After Clear, look game y 502 and go game y 494 lie below
+        the game height 480. The first layout passes.
+      - C-P: `the card bottom 969 (box top 8 plus height 961) lies below the game height 960`.
+        Content height 961 is exactly H+1 (9 explanation repeats, 3 blank rows, a spacer line of
+        font size 34). Paper bottom 969 is H+9, action centre 934 is H-26 (inside the canvas).
+      - C-L: `the card bottom 504 (box top 8 plus height 496) lies below the game height 480`. Height
+        H+1 (481) is out of reach on DEVICES.L: the base card is 479 and the smallest step is 17.
+        The row uses the nearest height above, 496. The bound is pinned to H within 0.5.
+      - V4-P: after the second Clear the look and go points lie at game y 1059 (outside the canvas).
+      - B-1 to B-8: every seed fails at its first look-back turn after Clear: look and go at game y
+        1034, outside the canvas (the trace of run 12101).
+      - K-P passes: box top 637, targets option o1 (130,768), o2 (350,768), o3 (130,818), look
+        (130,915), go (350,915), and no `.apk2d-answers` layer. The literals are pinned in the file.
+    - Row b precondition per seed (`sentence_card_turn`, `reachability_checks`): seeds 1 to 8 each
+      read `sentence_card_turn=1` and `reachability_checks=4`. No seed passes before the fix. No
+      seed needs the blocking question.
+    - A passing run of the Row b path after Clear (a scratch copy without the Clear tap, seed 4,
+      deleted) passed: the reader opens, `closeLookBack` closes it, and Continue ends the card.
+    - The gap check reads 8 at the first layout (paper y 260 height 114, look centre 403, half chip
+      21 in the card frame). After Clear the gap stays 8: the paper and the action row both keep their
+      old position. The gap check guards a fix that moves one and not the other. The reach checks
+      carry the Red failure.
+    - Recorder method: the page patch of `Card2D.begin` stores the live card in `window.__card2dLive` and
+      patches the Phaser Graphics prototype (`fillRoundedRect`, `strokeRoundedRect`, `clear`). The
+      feedback paper is the Graphics in `box.list`, not the card paper, with no stroke, at x 10 and
+      width card width minus 20. The row asserts that exactly one such paper exists.
+    - Gaps read from `box.list` containers: the action row top is the look centre minus half the chip
+      height read at run time (21 for a one-line label, larger for a wrapped label).
+    - Tallest card by measurement (all 42 cards, real `Card2D`, real taps replaced by chip events in a
+      scratch test, deleted): DEVICES.P game 480x960: maximum 438 (six cards, `aunt-anna-and-the-band`
+      s-1, s-2, s-4, s-7, s-10, s-11), 0 cards reach the old clamp. DEVICES.L game 853x480: maximum
+      479 (s-1, s-7, s-10), and those 3 cards have `top + h` above 480 (bottom 487). The D-L row uses s-1.
+    - Baselines (B0) at `aa3a74df`:
+      - `TSC`: `tsc_exit=2`, `tsc_errors=53`, 15 files with errors. After the new files: `tsc_errors=53`,
+        `tsc_new_lines=0`, `tsc_owned_errors=0`.
+      - `NODE5` with `env -u DISPLAY`: `node5_exit=0`, `Test Files  53 passed (53)`,
+        `Tests  762 passed (762)`, `duration_seconds=2126.75`. The `env -u DISPLAY` form works,
+        including the real-Chromium magic-defense files. No baseline failure.
+      - `FULL`: started in the background at `aa3a74df`. Output `/tmp/opencode/card2d/full-b0.json`, exit
+        code `/tmp/opencode/card2d/full-b0.exit` (pending when Red ended).
+    - Checks: P4 (`.only/.skip/.todo`), P6 (`dispatchEvent`, `.emit(`), P8 (`PINNED_2D`), and A9
+      (`measure/tracks`) print nothing. The Thai character count of both files is 0.
+    - SHA-256 after the commit: file 1 `0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84`,
+      file 2 `a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c`.
 
 - [ ] Task: Green: fix Card2D so the action row stays on screen
   - Change `src/apk3d/view2d/card2d.ts` with the two parts of the fix policy in the
