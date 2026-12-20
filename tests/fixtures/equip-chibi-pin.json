@@ -1,0 +1,3688 @@
+{
+ "note": "Pinned from the unchanged src/equip.ts at 465a94d0 (track riven_base_character_20261009, Phase 3 Task 1). Do not edit by hand: regenerate with measure/runs/riven_base_character_20261009/equip-chibi-pin-make.mjs.",
+ "counts": {
+  "pin_synthetic": 24,
+  "pin_real": 165,
+  "pin_validate": 66,
+  "pin_joints": 16
+ },
+ "constants": {
+  "BASE_JOINTS": {
+   "hips": [
+    0,
+    0.2,
+    0
+   ],
+   "chest": [
+    0,
+    0.33,
+    0
+   ],
+   "head": [
+    0,
+    0.48,
+    -0.01
+   ],
+   "cloak": [
+    0,
+    0.41,
+    -0.13
+   ],
+   "upperarm.L": [
+    0.13,
+    0.385,
+    0
+   ],
+   "forearm.L": [
+    0.18,
+    0.332,
+    0.012
+   ],
+   "hand.L": [
+    0.205,
+    0.238,
+    0.03
+   ],
+   "knife.L": [
+    0.232,
+    0.172,
+    0.022
+   ],
+   "shin.L": [
+    0.083,
+    0.1325,
+    0
+   ]
+  },
+  "SOCKETS": {
+   "hair": {
+    "bone": "head",
+    "at": [
+     0,
+     0.675,
+     0
+    ],
+    "turns": [],
+    "scales": [
+     1
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "head": {
+    "bone": "head",
+    "at": [
+     0,
+     0.675,
+     0
+    ],
+    "turns": [],
+    "scales": [
+     1
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "chest": {
+    "bone": "chest",
+    "at": [
+     0,
+     0.152,
+     0
+    ],
+    "turns": [],
+    "scales": [
+     2,
+     1
+    ],
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "shoulders": {
+    "bone": "upperarm.L",
+    "at": [
+     0.13,
+     0.385,
+     0
+    ],
+    "turns": [],
+    "mirror": "copy",
+    "scales": [
+     2,
+     1
+    ],
+    "hides": []
+   },
+   "back": {
+    "bone": "cloak",
+    "at": [
+     0,
+     0.47,
+     0
+    ],
+    "turns": [],
+    "scales": [
+     2,
+     1
+    ],
+    "hides": []
+   },
+   "hands": {
+    "bone": "forearm.L",
+    "at": [
+     0.205,
+     0.238,
+     0.03
+    ],
+    "turns": [],
+    "mirror": "pair",
+    "scales": [
+     2,
+     1
+    ],
+    "hides": []
+   },
+   "waist": {
+    "bone": "hips",
+    "at": [
+     0,
+     0.29,
+     0
+    ],
+    "turns": [],
+    "scales": [
+     2,
+     1
+    ],
+    "hides": []
+   },
+   "feet": {
+    "bone": "shin.L",
+    "at": [
+     0.098,
+     0.07,
+     0
+    ],
+    "turns": [],
+    "mirror": "pair",
+    "scales": [
+     2,
+     1
+    ],
+    "hides": [
+     "shoes"
+    ]
+   },
+   "grip.R": {
+    "bone": "knife.R",
+    "at": [
+     -0.232,
+     0.172,
+     0.022
+    ],
+    "turns": [
+     [
+      "y",
+      -90
+     ],
+     [
+      "x",
+      70
+     ]
+    ],
+    "scales": [
+     1,
+     2.2222222222222223
+    ],
+    "hides": []
+   },
+   "grip.L": {
+    "bone": "knife.L",
+    "at": [
+     0.232,
+     0.172,
+     0.022
+    ],
+    "turns": [
+     [
+      "y",
+      90
+     ],
+     [
+      "x",
+      70
+     ]
+    ],
+    "scales": [
+     1,
+     2.2222222222222223
+    ],
+    "hides": []
+   },
+   "shield": {
+    "bone": "hand.L",
+    "at": [
+     0.262,
+     0.25,
+     0.075
+    ],
+    "turns": [
+     [
+      "z",
+      -4
+     ],
+     [
+      "x",
+      4
+     ],
+     [
+      "y",
+      38
+     ]
+    ],
+    "scales": [
+     1,
+     2.2222222222222223
+    ],
+    "hides": []
+   }
+  },
+  "HAND_FIT": 2.2222222222222223
+ },
+ "synthetic": [
+  {
+   "name": "hair",
+   "declaration": {
+    "slot": "hair",
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"hair\",\"socket\":\"hair\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.195,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "head",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.2,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.005,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "chest",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.05,
+     0
+    ],
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.203,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "name": "shoulders",
+   "declaration": {
+    "slot": "shoulders",
+    "fitScale": 2,
+    "origin": [
+     0.12,
+     0.3,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"shoulders\",\"socket\":\"shoulders\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"upperarm.L\",\"position\":[-0.06,-0.15,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null},{\"bone\":\"upperarm.R\",\"position\":[0.06,-0.15,0],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "name": "back",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.4,
+     -0.1
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.14,0.18],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "name": "hands",
+   "declaration": {
+    "slot": "hands",
+    "fitScale": 2,
+    "origin": [
+     0.1,
+     0.1,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[-0.025,-0.144,0.018],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[0.025,-0.144,0.018],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "name": "waist",
+   "declaration": {
+    "slot": "waist",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"waist\",\"socket\":\"waist\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hips\",\"position\":[0,-0.01,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "name": "feet",
+   "declaration": {
+    "slot": "feet",
+    "fitScale": 2,
+    "origin": [
+     0.07,
+     0.12,
+     0
+    ],
+    "hides": [
+     "shoes"
+    ]
+   },
+   "text": "{\"slot\":\"feet\",\"socket\":\"feet\",\"fitScale\":2,\"hides\":[\"shoes\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"shin.L\",\"position\":[-0.02,-0.1225,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"shin.R\",\"position\":[0.02,-0.1225,0],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "name": "grip.R",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.015391,-0.042286],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "name": "grip.L",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.015391,-0.042286],\"quaternion\":[0.40558,0.579228,0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "name": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0,
+     0.02
+    ],
+    "rotate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.051473,0.012628,0.037925],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "name": "pair hands 1x",
+   "declaration": {
+    "slot": "hands",
+    "origin": [
+     0.05,
+     0.05,
+     0.01
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[-0.025,-0.144,0.008],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[0.025,-0.144,0.008],\"quaternion\":[0,0,0,1],\"scale\":[-1,1,1],\"half\":\"+x\"}]}"
+  },
+  {
+   "name": "pair feet 1x",
+   "declaration": {
+    "slot": "feet",
+    "origin": [
+     0.07,
+     0.12,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"feet\",\"socket\":\"feet\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"shin.L\",\"position\":[-0.055,-0.1825,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":\"+x\"},{\"bone\":\"shin.R\",\"position\":[0.055,-0.1825,0],\"quaternion\":[0,0,0,1],\"scale\":[-1,1,1],\"half\":\"+x\"}]}"
+  },
+  {
+   "name": "copy shoulders 1x",
+   "declaration": {
+    "slot": "shoulders",
+    "origin": [
+     0.1,
+     0.2,
+     0.02
+    ]
+   },
+   "text": "{\"slot\":\"shoulders\",\"socket\":\"shoulders\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"upperarm.L\",\"position\":[-0.1,-0.2,-0.02],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null},{\"bone\":\"upperarm.R\",\"position\":[0.1,-0.2,-0.02],\"quaternion\":[0,0,0,1],\"scale\":[-1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "frame body",
+   "declaration": {
+    "slot": "mainhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.05,
+     -0.07
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.05,0.07],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "frame body offhand",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0.02,
+     0.05,
+     -0.03
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[-0.02,-0.05,0.03],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "twoHanded",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "twoHanded": true,
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.030782,-0.084572],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "name": "displayOnly",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.2,
+     0
+    ],
+    "hides": [
+     "hair"
+    ],
+    "displayOnly": [
+     "stand"
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[\"stand\"],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.005,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "fullHair",
+   "declaration": {
+    "slot": "head",
+    "fullHair": true,
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.005,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "tuckHair",
+   "declaration": {
+    "slot": "head",
+    "tuckHair": true,
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.005,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "capped default",
+   "declaration": {
+    "slot": "head"
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.195,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "origin rotate offset",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0.01,
+     0.05,
+     -0.02
+    ],
+    "rotate": [
+     -20,
+     15,
+     5
+    ],
+    "offset": [
+     0.002,
+     -0.003,
+     0.004
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[-0.017008,0.140673,0.011933],\"quaternion\":[0.177606,-0.120911,-0.065233,0.974465],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "name": "rotate only chest",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "rotate": [
+     10,
+     -5,
+     3
+    ],
+    "offset": [
+     0,
+     0.01,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.168,0],\"quaternion\":[-0.08818,0.041159,-0.029853,0.994806],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "name": "grip rotate offset",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.12,
+     0.01
+    ],
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "offset": [
+     0.003,
+     0,
+     -0.002
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0.002,-0.053258,-0.108317],\"quaternion\":[0,0.819152,0.573576,0],\"scale\":[1,1,1],\"half\":null}]}"
+  }
+ ],
+ "real": [
+  {
+   "asset": "adventurer-lantern",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.125,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.125,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "adventurer-map",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.12,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.12,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "adventurer-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.103,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.035228,-0.096788],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "amulet",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.373,
+     0
+    ],
+    "offset": [
+     0,
+     0.3,
+     0.12
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.0645,0.12],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "apprentice-glasses",
+   "declaration": {
+    "slot": "head",
+    "fitScale": 1,
+    "origin": [
+     0,
+     0.0375,
+     0
+    ],
+    "rotate": [
+     -25,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.161013,-0.005848],\"quaternion\":[0.21644,0,0,0.976296],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "apprentice-wand",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.0565,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.019324,-0.053093],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "archer-bow",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.223,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.07627,-0.209551],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "avatar-hair-long",
+   "declaration": {
+    "slot": "hair",
+    "origin": [
+     0,
+     0.305,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"hair\",\"socket\":\"hair\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.11,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "avatar-hair-ponytail",
+   "declaration": {
+    "slot": "hair",
+    "origin": [
+     0,
+     0.206,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"hair\",\"socket\":\"hair\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.011,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "avatar-hair-short",
+   "declaration": {
+    "slot": "hair",
+    "origin": [
+     0,
+     0.206,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"hair\",\"socket\":\"hair\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.011,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "avatar-hair-swept",
+   "declaration": {
+    "slot": "hair",
+    "origin": [
+     0,
+     0.206,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"hair\",\"socket\":\"hair\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.011,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "axe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.030782,-0.084572],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "backpack",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.5,
+     -0.122
+    ],
+    "rotate": [
+     0,
+     180,
+     0
+    ],
+    "offset": [
+     0,
+     -0.05,
+     -0.12
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.24,-0.051],\"quaternion\":[0,1,0,0],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "barbarian-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.116,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.039674,-0.109004],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "bard-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     -0.0098,
+     -0.1195,
+     -0.0265
+    ],
+    "rotate": [
+     14.97,
+     1.03,
+     -3.86
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0.001257,0.317672,0.004658],\"quaternion\":[-0.130488,-0.00452,0.03456,0.990837],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "bard-lute",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.144,
+     0
+    ],
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "fitScale": 2.2222,
+    "offset": [
+     0.03,
+     0,
+     0
+    ],
+    "displayOnly": [
+     "strings"
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[\"strings\"],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.03,-0.064801,0],\"quaternion\":[0,-0.707107,0,0.707107],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "battle-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.49,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     180
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.075415,0.207202],\"quaternion\":[-0.579228,-0.40558,0.579228,0.40558],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "belt-pouch",
+   "declaration": {
+    "slot": "waist",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.16,
+     0
+    ],
+    "offset": [
+     0,
+     -0.02,
+     0.14
+    ]
+   },
+   "text": "{\"slot\":\"waist\",\"socket\":\"waist\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hips\",\"position\":[0,-0.01,0.14],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "belt",
+   "declaration": {
+    "slot": "waist",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.218,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"waist\",\"socket\":\"waist\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hips\",\"position\":[0,-0.019,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "boots",
+   "declaration": {
+    "slot": "feet",
+    "fitScale": 2,
+    "origin": [
+     0.13,
+     0.15100000000000002,
+     0
+    ],
+    "hides": [
+     "shoes"
+    ]
+   },
+   "text": "{\"slot\":\"feet\",\"socket\":\"feet\",\"fitScale\":2,\"hides\":[\"shoes\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"shin.L\",\"position\":[-0.05,-0.138,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"shin.R\",\"position\":[0.05,-0.138,0],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "bracelet",
+   "declaration": {
+    "slot": "hands",
+    "fitScale": 1,
+    "origin": [
+     0,
+     0.048,
+     0
+    ],
+    "rotate": [
+     90,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[0.025,-0.094,0.066],\"quaternion\":[-0.707107,0,0,0.707107],\"scale\":[1,1,1],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[-0.025,-0.094,0.066],\"quaternion\":[-0.707107,0,0,0.707107],\"scale\":[-1,1,1],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "bracers",
+   "declaration": {
+    "slot": "hands",
+    "fitScale": 2,
+    "origin": [
+     0.15,
+     0.01,
+     0
+    ],
+    "rotate": [
+     10.139552695804731,
+     2.680678097764075,
+     -14.655611022405633
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[-0.046217,-0.118028,0.01891],\"quaternion\":[-0.090595,-0.011841,0.129062,0.987418],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[0.046217,-0.118028,0.01891],\"quaternion\":[-0.090595,0.011841,-0.129062,0.987418],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "brooch",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.01,
+     0
+    ],
+    "offset": [
+     0,
+     0.25,
+     0.105
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,0.067,0.105],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "buckler",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.175,
+     -0.02
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.054825,-0.066995,0.051139],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "cape",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.8949999999999999,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.3875,0.13],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "captain-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.132,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.044089,-0.119358,0.043431],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "captain-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.094,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.03215,-0.088331],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "chainmail",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.178,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "circlet",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.005,
+     0
+    ],
+    "fullHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.19,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "cleric-book",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.138,
+     0
+    ],
+    "rotate": [
+     0,
+     -90,
+     0
+    ],
+    "offset": [
+     0.04,
+     -0.02,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.04,-0.158,0],\"quaternion\":[0,0.707107,0,0.707107],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "cleric-hammer",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.3223964461791397,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.110266,-0.302954],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "cloak",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.85,
+     0
+    ],
+    "displayOnly": [
+     "stand",
+     "hoodUp"
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[\"stand\",\"hoodUp\"],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.365,0.13],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "clockwork-soldier-halberd",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.265,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.090635,-0.249019],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "cloth-hood",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.45,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.255,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "club",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.62,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     180
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.095424,0.262174],\"quaternion\":[-0.579228,-0.40558,0.579228,0.40558],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "compass",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.0445,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.0445,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "crossbow",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.05,
+     -0.07
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.0225,0.0315],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "crown",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.075,
+     0
+    ],
+    "fullHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.27,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "crystal-focus",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.06,
+     0
+    ],
+    "offset": [
+     -0.03,
+     -0.02,
+     0.03
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[-0.03,-0.047,0.03],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "dagger",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.096,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.014775,-0.040595],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "dragoon-helm",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.08980468750000004,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.105195,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "dragoon-lance",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.28,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.095766,-0.263114],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "druid-cap",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0.0042,
+     -0.0584,
+     -0.0166
+    ],
+    "rotate": [
+     18.98,
+     -0.98,
+     2.84
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[-0.001017,0.255759,0.006678],\"quaternion\":[-0.165028,0.004347,-0.025851,0.98594],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "druid-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.35977254262872826,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.123049,-0.338076],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "drum",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.17,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.076501,0],\"quaternion\":[0,0,0,1],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "duelist-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.0556,
+     -0.0085
+    ],
+    "rotate": [
+     8,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.251242,0.010679],\"quaternion\":[-0.069756,0,0,0.997564],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "duelist-rapier",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.075,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.025652,-0.070477],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "echo-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.47,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.072337,-0.198745],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "enchanter-scroll",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.3005,
+     0
+    ],
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "fitScale": 2.2222,
+    "offset": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.04,-0.135226,0],\"quaternion\":[0,-0.707107,0,0.707107],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "enchanter-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.278,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.095082,-0.261235],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "explorer-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.0681,
+     -0.0156
+    ],
+    "rotate": [
+     10,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.264774,0.013538],\"quaternion\":[-0.087156,0,0,0.996195],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "explorer-map",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.0445,
+     -0.045
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.0445,0.045],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "falchion",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.137,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.021086,-0.057932],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "fighter-buckler",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.133,
+     0.02
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.031708,-0.118958,0.027697],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "fighter-cap",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.042,
+     0
+    ],
+    "rotate": [
+     -20,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.155533,-0.004365],\"quaternion\":[0.173648,0,0,0.984808],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "fighter-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.07,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023941,-0.065778],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "fishing-pole",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.5,
+     0
+    ],
+    "offset": [
+     0,
+     0.02,
+     0
+    ],
+    "twoHanded": true,
+    "displayOnly": [
+     "line",
+     "float",
+     "floatcap",
+     "hook"
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[\"line\",\"float\",\"floatcap\",\"hook\"],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.070115,-0.192639],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "flail",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     -0.15,
+     0.024,
+     0
+    ],
+    "rotate": [
+     0,
+     -90,
+     -90
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0.0108,0.023086,0.063429],\"quaternion\":[0.40558,-0.40558,0.579228,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "flute",
+   "declaration": {
+    "slot": "mainhand",
+    "frame": "body",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.018,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.0081,0],\"quaternion\":[0,0,0,1],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "gauntlets",
+   "declaration": {
+    "slot": "hands",
+    "fitScale": 2,
+    "origin": [
+     0.15,
+     0.178,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[-0.05,-0.183,0.018],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[0.05,-0.183,0.018],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "gladiator-helmet",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.125,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.07,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "gladiator-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.136,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.043698,-0.123338,0.043383],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "gladiator-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.068,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023257,-0.063899],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "glaive",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.5,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.076955,-0.211431],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "gloves",
+   "declaration": {
+    "slot": "hands",
+    "fitScale": 2,
+    "origin": [
+     0.15,
+     0.118,
+     0
+    ],
+    "rotate": [
+     10.139552695804731,
+     2.680678097764075,
+     165.34438897759435
+    ]
+   },
+   "text": "{\"slot\":\"hands\",\"socket\":\"hands\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"forearm.L\",\"position\":[0.082569,-0.018657,0.007264],\"quaternion\":[-0.011841,0.090595,0.987418,-0.129062],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"forearm.R\",\"position\":[-0.082569,-0.018657,0.007264],\"quaternion\":[0.011841,0.090595,0.987418,0.129062],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "graveyard-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.47,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.072337,-0.198745],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "great-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.45,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.069259,-0.190288],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "greatsword",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.238,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.03663,-0.100641],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "greaves",
+   "declaration": {
+    "slot": "feet",
+    "fitScale": 2,
+    "origin": [
+     0.13,
+     0.14,
+     0
+    ],
+    "hides": [
+     "shoes"
+    ]
+   },
+   "text": "{\"slot\":\"feet\",\"socket\":\"feet\",\"fitScale\":2,\"hides\":[\"shoes\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"shin.L\",\"position\":[-0.05,-0.1325,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":\"+x\"},{\"bone\":\"shin.R\",\"position\":[0.05,-0.1325,0],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":\"+x\"}]}"
+  },
+  {
+   "asset": "grimoire",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.2,
+     0
+    ],
+    "displayOnly": [
+     "lectern"
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[\"lectern\"],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.09,0],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "guardian-hammer",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.086,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.029414,-0.080814],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "guardian-helm",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.03469531250000002,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.229695,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "guardian-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.36,
+     0
+    ],
+    "fitScale": 2.2222
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.041155,-0.149213,0.043074],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "halberd",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.8,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.123127,-0.338289],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "hand-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.19,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.029243,-0.080344],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "heavy-crossbow",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     -0.25,
+     0.064,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     -90
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.011414,0.115566],\"quaternion\":[-0.122788,-0.696364,0.122788,0.696364],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "horn",
+   "declaration": {
+    "slot": "mainhand",
+    "frame": "body",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.09,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.0405,0],\"quaternion\":[0,0,0,1],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "horned-helmet",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.15,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.045,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "iron-helmet",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.185,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.01,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "javelin",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.56,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.086189,-0.236803],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "katana",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.169,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.026011,-0.071464],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "kite-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.4,
+     -0.034
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.048791,-0.168191,0.054887],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "knight-helm",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.18500000000000005,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.01,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "lantern-handheld",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.34,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.153,0],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "leather-armor",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.34,
+     0
+    ],
+    "hides": [
+     "undershirt"
+    ],
+    "displayOnly": [
+     "stand"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[\"stand\"],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.348,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "leather-cap",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.06,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.255,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "lockpick",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.014,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.014,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "long-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.115,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.0177,-0.048629],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "longbow",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.65,
+     0.058
+    ],
+    "rotate": [
+     0,
+     -90,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.075515,-0.283787],\"quaternion\":[0.573576,0,0,0.819152],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "lute",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.05,
+     0
+    ],
+    "fitScale": 2.2222,
+    "offset": [
+     0,
+     0,
+     0.035
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[-0.035,-0.007696,-0.021143],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "mace",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.36,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     180
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.055407,0.15223],\"quaternion\":[-0.579228,-0.40558,0.579228,0.40558],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "mage-spellbook",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.0675,
+     0
+    ],
+    "rotate": [
+     0,
+     -90,
+     0
+    ],
+    "offset": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.04,-0.0675,0],\"quaternion\":[0,0.707107,0,0.707107],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "mage-wand",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.084,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.02873,-0.078934],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "magic-scepter",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023086,-0.063429],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "mantle",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.572,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.226,0.13],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "map",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.02,
+     0
+    ],
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "fitScale": 2.2222,
+    "offset": [
+     0.05,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.05,-0.009,0],\"quaternion\":[0,-0.707107,0,0.707107],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "maul",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.806,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     180
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.124051,0.340827],\"quaternion\":[-0.579228,-0.40558,0.579228,0.40558],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "mining-pick",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.061564,-0.169146],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "morningstar",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.16,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.024625,-0.067658],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "necklace",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 1,
+    "origin": [
+     0,
+     0.01,
+     0
+    ],
+    "rotate": [
+     90,
+     0,
+     0
+    ],
+    "offset": [
+     0,
+     0.2,
+     0.12
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,0.022,0.13],\"quaternion\":[-0.707107,0,0,0.707107],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "orb",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.06,
+     0
+    ],
+    "offset": [
+     0.04,
+     -0.02,
+     0.03
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.04,-0.047,0.03],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "paladin-hammer",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.123,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.042068,-0.115582],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "paladin-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.24,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.033525,-0.226832,0.042147],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "pendant",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.415,
+     0
+    ],
+    "offset": [
+     0,
+     0.3,
+     0.12
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.0855,0.12],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "pike",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.92,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.141596,-0.389033],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "plate-armor",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.052,
+     0
+    ],
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.204,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "quarterstaff",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.5,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.076955,-0.211431],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "quiver",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.581,
+     -0.05
+    ],
+    "rotate": [
+     0,
+     180,
+     0
+    ],
+    "offset": [
+     0.06,
+     0.05,
+     -0.12
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0.06,-0.1805,-0.015],\"quaternion\":[0,1,0,0],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "ranger-bow",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.223,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.07627,-0.209551],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "rapier",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023086,-0.063429],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "ritual-dagger",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     -0.09,
+     0.04,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     -90
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.003063,0.044214],\"quaternion\":[-0.122788,-0.696364,0.122788,0.696364],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "rogue-dagger",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.053,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.018127,-0.049804],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "rogue-hood",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.2448046875,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,-0.049805,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "round-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.3,
+     -0.04
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.05485,-0.123599,0.057545],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "rune-stone",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.265,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.11925,0],\"quaternion\":[0,0,0,1],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "samurai-katana",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.122,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.041726,-0.114642],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "satchel",
+   "declaration": {
+    "slot": "back",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.352,
+     -0.06
+    ],
+    "rotate": [
+     0,
+     180,
+     0
+    ],
+    "offset": [
+     0,
+     -0.08,
+     -0.12
+    ]
+   },
+   "text": "{\"slot\":\"back\",\"socket\":\"back\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"cloak\",\"position\":[0,-0.196,-0.02],\"quaternion\":[0,1,0,0],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "scabbard",
+   "declaration": {
+    "slot": "waist",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.5,
+     0
+    ],
+    "rotate": [
+     0,
+     0,
+     -8
+    ],
+    "offset": [
+     0.14,
+     0,
+     -0.09
+    ]
+   },
+   "text": "{\"slot\":\"waist\",\"socket\":\"waist\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hips\",\"position\":[0.174793,-0.157567,-0.09],\"quaternion\":[0,0,0.069756,0.997564],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "scale-armor",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.045,
+     0
+    ],
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.2005,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "scimitar",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.127,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.019546,-0.053703],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "scroll",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.04,
+     0
+    ],
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "fitScale": 2.2222,
+    "offset": [
+     0.05,
+     0,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.05,-0.018,0],\"quaternion\":[0,-0.707107,0,0.707107],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "scythe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.671,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.103273,-0.28374],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "shaman-cap",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.0895,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.2845,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "shaman-feather",
+   "declaration": {
+    "slot": "offhand",
+    "origin": [
+     0,
+     0.0462,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.015801,-0.043414],\"quaternion\":[0.40558,0.579228,0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "shaman-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.2591842051476853,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.088646,-0.243553],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "shield-maiden-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.03,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.010261,-0.028191],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "shield-maiden-helm",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.086,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.109,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "shield-maiden-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.163,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.041057,-0.150207,0.043062],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "short-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.106,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.016314,-0.044823],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "shortbow",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.45,
+     0.205
+    ],
+    "rotate": [
+     0,
+     -90,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,0.017428,-0.221839],\"quaternion\":[0.573576,0,0,0.819152],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "shoulder-armor",
+   "declaration": {
+    "slot": "shoulders",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.08,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"shoulders\",\"socket\":\"shoulders\",\"fitScale\":2,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"upperarm.L\",\"position\":[0,-0.04,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null},{\"bone\":\"upperarm.R\",\"position\":[0,-0.04,0],\"quaternion\":[0,0,0,1],\"scale\":[-0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "sickle",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.038477,-0.105715],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "skeleton-knight-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "origin": [
+     0,
+     0.238,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.033721,-0.224842,0.042171],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "sling",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.53,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.081572,-0.224117],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "spear-warden-crest",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.074,
+     0
+    ],
+    "rotate": [
+     -3.5,
+     0,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.121138,0.005482],\"quaternion\":[0.030539,0,0,0.999534],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "spear-warden-helm",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.074,
+     0
+    ],
+    "rotate": [
+     -3.5,
+     0,
+     0
+    ],
+    "tuckHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"tucked\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.121138,0.005482],\"quaternion\":[0.030539,0,0,0.999534],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "spear-warden-javelin",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.068404,-0.187939],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "spear-warden-spear",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.35,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.119707,-0.328892],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "spear",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.62,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.095424,-0.262174],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "spellbook",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.05,
+     -0.08
+    ],
+    "rotate": [
+     90,
+     0,
+     90
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[-0.0225,0.036,0],\"quaternion\":[-0.5,-0.5,-0.5,0.5],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "spyglass",
+   "declaration": {
+    "slot": "mainhand",
+    "frame": "body",
+    "fitScale": 2.2222,
+    "origin": [
+     0,
+     0.034,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.0153,0],\"quaternion\":[0,0,0,1],\"scale\":[0.450005,0.450005,0.450005],\"half\":null}]}"
+  },
+  {
+   "asset": "staff",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.47,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.072337,-0.198745],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "steel-helmet",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.163,
+     0
+    ],
+    "hides": [
+     "hair"
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[\"hair\"],\"hair\":\"hidden\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.032,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "studded-leather",
+   "declaration": {
+    "slot": "chest",
+    "fitScale": 2,
+    "origin": [
+     0,
+     0.053,
+     0
+    ],
+    "hides": [
+     "undershirt"
+    ]
+   },
+   "text": "{\"slot\":\"chest\",\"socket\":\"chest\",\"fitScale\":2,\"hides\":[\"undershirt\"],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"chest\",\"position\":[0,-0.2045,0],\"quaternion\":[0,0,0,1],\"scale\":[0.5,0.5,0.5],\"half\":null}]}"
+  },
+  {
+   "asset": "swashbuckler-bandana",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.026,
+     0
+    ],
+    "fullHair": true
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.169,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "swashbuckler-dagger",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.0545,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.01864,-0.051213],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "swashbuckler-sabre",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.0685,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023428,-0.064369],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "throwing-axe",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.023086,-0.063429],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "throwing-knife",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     -0.03,
+     0.01,
+     0
+    ],
+    "rotate": [
+     0,
+     -90,
+     -90
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0.0045,0.004617,0.012686],\"quaternion\":[0.40558,-0.40558,0.579228,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "tome",
+   "declaration": {
+    "slot": "offhand",
+    "fitScale": 2.2222222222222223,
+    "frame": "body",
+    "origin": [
+     0,
+     0.04,
+     -0.12
+    ],
+    "rotate": [
+     90,
+     0,
+     90
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[-0.018,0.054,0],\"quaternion\":[-0.5,-0.5,-0.5,0.5],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "tower-shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.5,
+     -0.1
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"shield\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"hand.L\",\"position\":[0.06263,-0.215044,0.077699],\"quaternion\":[0.021623,0.326323,-0.044333,0.94397],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "treasure-hunter-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     -0.055,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.25,0.01],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "treasure-hunter-torch",
+   "declaration": {
+    "slot": "offhand",
+    "origin": [
+     0,
+     0.0875,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.029927,-0.082223],\"quaternion\":[0.40558,0.579228,0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "treasure-hunter-whip",
+   "declaration": {
+    "slot": "mainhand",
+    "frame": "body",
+    "origin": [
+     -0.037,
+     0.038,
+     0.115
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0.037,-0.038,-0.115],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "trident",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.17600000000000002,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.027088,-0.074424],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "wand",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.015391,-0.042286],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "warhammer",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0,
+     0.133,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.02047,-0.056241],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "warlock-book",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.0685,
+     0
+    ],
+    "rotate": [
+     0,
+     -90,
+     0
+    ],
+    "offset": [
+     0.06,
+     -0.02,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0.06,-0.0885,0],\"quaternion\":[0,0.707107,0,0.707107],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "warrior-sword",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.14,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.047883,-0.131557],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "whip",
+   "declaration": {
+    "slot": "mainhand",
+    "fitScale": 2.2222222222222223,
+    "origin": [
+     0.215,
+     0.021,
+     0
+    ],
+    "rotate": [
+     0,
+     90,
+     90
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":2.2222222222222223,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0.00945,0.03309,0.090915],\"quaternion\":[0.579228,-0.579228,-0.40558,-0.40558],\"scale\":[0.45,0.45,0.45],\"half\":null}]}"
+  },
+  {
+   "asset": "witch-broom",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.364,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.124495,-0.342048],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "witch-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0.0122,
+     0.0097,
+     -0.0099
+    ],
+    "rotate": [
+     17.74,
+     -3.08,
+     9.52
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[-0.013085,0.191046,0.022414],\"quaternion\":[-0.155809,0.013671,-0.08609,0.983934],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "witch-potion",
+   "declaration": {
+    "slot": "offhand",
+    "frame": "body",
+    "origin": [
+     0,
+     0.05,
+     0
+    ]
+   },
+   "text": "{\"slot\":\"offhand\",\"socket\":\"grip.L\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"knife.L\",\"position\":[0,-0.05,0],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "wizard-hat",
+   "declaration": {
+    "slot": "head",
+    "origin": [
+     0,
+     0.1085,
+     0.0117
+    ]
+   },
+   "text": "{\"slot\":\"head\",\"socket\":\"head\",\"fitScale\":1,\"hides\":[],\"hair\":\"capped\",\"displayOnly\":[],\"twoHanded\":false,\"attach\":[{\"bone\":\"head\",\"position\":[0,0.0865,-0.0017],\"quaternion\":[0,0,0,1],\"scale\":[1,1,1],\"half\":null}]}"
+  },
+  {
+   "asset": "wizard-staff",
+   "declaration": {
+    "slot": "mainhand",
+    "origin": [
+     0,
+     0.33703313488490627,
+     0
+    ],
+    "twoHanded": true
+   },
+   "text": "{\"slot\":\"mainhand\",\"socket\":\"grip.R\",\"fitScale\":1,\"hides\":[],\"hair\":\"full\",\"displayOnly\":[],\"twoHanded\":true,\"attach\":[{\"bone\":\"knife.R\",\"position\":[0,-0.115272,-0.316708],\"quaternion\":[0.40558,-0.579228,-0.40558,0.579228],\"scale\":[1,1,1],\"half\":null}]}"
+  }
+ ],
+ "validate": [
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'hair'): fitScale 0.65 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'hair'): fitScale 1.25 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 2,
+   "outcome": "equip (slot 'hair'): fitScale 2 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'hair'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "hair",
+   "declaration": {
+    "slot": "hair"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'hair'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'head'): fitScale 0.65 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'head'): fitScale 1.25 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 2,
+   "outcome": "equip (slot 'head'): fitScale 2 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'head'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "head",
+   "declaration": {
+    "slot": "head"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'head'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 1."
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'chest'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'chest'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'chest'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "chest",
+   "declaration": {
+    "slot": "chest"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'chest'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'shoulders'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'shoulders'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'shoulders'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "shoulders",
+   "declaration": {
+    "slot": "shoulders"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'shoulders'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'back'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'back'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'back'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "back",
+   "declaration": {
+    "slot": "back"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'back'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'hands'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'hands'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'hands'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "hands",
+   "declaration": {
+    "slot": "hands"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'hands'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'waist'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'waist'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'waist'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "waist",
+   "declaration": {
+    "slot": "waist"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'waist'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'feet'): fitScale 0.65 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'feet'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 2,
+   "outcome": "ok"
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "equip (slot 'feet'): fitScale 2.2222222222222223 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "feet",
+   "declaration": {
+    "slot": "feet"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'feet'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 2, 1."
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'mainhand'): fitScale 0.65 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'mainhand'): fitScale 1.25 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 2,
+   "outcome": "equip (slot 'mainhand'): fitScale 2 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "ok"
+  },
+  {
+   "socket": "grip.R",
+   "declaration": {
+    "slot": "mainhand"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'mainhand'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'offhand'): fitScale 0.65 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'offhand'): fitScale 1.25 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 2,
+   "outcome": "equip (slot 'offhand'): fitScale 2 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "ok"
+  },
+  {
+   "socket": "grip.L",
+   "declaration": {
+    "slot": "offhand"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'offhand'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 0.65,
+   "outcome": "equip (slot 'offhand'): fitScale 0.65 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 1,
+   "outcome": "ok"
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 1.25,
+   "outcome": "equip (slot 'offhand'): fitScale 1.25 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 2,
+   "outcome": "equip (slot 'offhand'): fitScale 2 is not in the fit contract. Allowed: 1, 2.2222."
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 2.2222222222222223,
+   "outcome": "ok"
+  },
+  {
+   "socket": "shield",
+   "declaration": {
+    "slot": "offhand",
+    "hold": "shield"
+   },
+   "fitScale": 1.3888888888888888,
+   "outcome": "equip (slot 'offhand'): fitScale 1.3888888888888888 is not in the fit contract. Allowed: 1, 2.2222."
+  }
+ ],
+ "joints": [
+  {
+   "bone": "hips",
+   "text": "[0,0.2,0]"
+  },
+  {
+   "bone": "chest",
+   "text": "[0,0.33,0]"
+  },
+  {
+   "bone": "head",
+   "text": "[0,0.48,-0.01]"
+  },
+  {
+   "bone": "cloak",
+   "text": "[0,0.41,-0.13]"
+  },
+  {
+   "bone": "upperarm.L",
+   "text": "[0.13,0.385,0]"
+  },
+  {
+   "bone": "forearm.L",
+   "text": "[0.18,0.332,0.012]"
+  },
+  {
+   "bone": "hand.L",
+   "text": "[0.205,0.238,0.03]"
+  },
+  {
+   "bone": "knife.L",
+   "text": "[0.232,0.172,0.022]"
+  },
+  {
+   "bone": "shin.L",
+   "text": "[0.083,0.1325,0]"
+  },
+  {
+   "bone": "knife.R",
+   "text": "[-0.232,0.172,0.022]"
+  },
+  {
+   "bone": "hand.R",
+   "text": "[-0.205,0.238,0.03]"
+  },
+  {
+   "bone": "shin.R",
+   "text": "[-0.083,0.1325,0]"
+  },
+  {
+   "bone": "forearm.R",
+   "text": "[-0.18,0.332,0.012]"
+  },
+  {
+   "bone": "upperarm.R",
+   "text": "[-0.13,0.385,0]"
+  },
+  {
+   "bone": "no-such-bone",
+   "text": "throws: No joint position for bone 'no-such-bone'."
+  },
+  {
+   "bone": "chest.R",
+   "text": "throws: No joint position for bone 'chest.R'."
+  }
+ ]
+}
