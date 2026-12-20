@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T3 Port one chest piece and one helmet as the fit proof (Red: tests/riven-fit-proof.test.ts)
+status: pass
+run_id: 13327
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 3a47d49865631adbda5c7716c3cd097d4cc0e30d
+resulting_head: c90bccf4b71b264e4b1afc3c4f3fe84187bf8ec4
+commits:
+- f20bc588832ca573e6e4218b96aec5c05b02b502 (test(equip): red tests for the Riven fit proof of leather-armor and iron-helmet; the test file)
+- c90bccf4b71b264e4b1afc3c4f3fe84187bf8ec4 (docs(measure): record the Red evidence of the Phase 3 fit proof task; plan.md and evidence logs)
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- tests/riven-fit-proof.test.ts (owned test, new; no helper and no fixture file needed)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 3 marked [~], Red evidence added; Tasks 1 and 2 untouched, nothing marked [x])
+- measure/runs/riven_base_character_20261009/red-p3t3-3a47d49.{json,log}, red-p3t3-parse-3a47d49.txt, red-p3t3-regress-3a47d49.log, tsc-after-p3t3-red-3a47d49.log (evidence)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 1500 node node_modules/vitest/vitest.mjs run tests/riven-fit-proof.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-p3t3-3a47d49.json > measure/runs/riven_base_character_20261009/red-p3t3-3a47d49.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  29 failed | 5 passed (34)", "Test Files  1 failed (1)"
+- Red proof: rows_total=34 rows_real=29 rows_real_failed=29 rows_real_unlabeled=0 rows_real_crash=0 rows_guard=5 rows_fixture=0 rows_pin=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- every failed row fails first with "missing source: packs/riven-lands/assets/leather-armor.ts" or "missing source: packs/riven-lands/assets/iron-helmet.ts"; none fails with an import error or a TypeError
+- tests/equip.test.ts, tests/equip-pack.test.ts, tests/riven-fit-anchors.test.ts: regress_exit=0, "Tests  339 passed (339)"; sha256 of tests/equip.test.ts bac9eadfd8a3af84c822c8d4f64a2c8ebdcb8ef2e666a2e16baf265b00c524ae unchanged (equip_test_sha_equal=1)
+- tsc: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the new file; A9 grep for measure/(tracks|archive)/ prints nothing; sha256 of tests/riven-fit-proof.test.ts cf7978500d8c5028ffd7e3e4e8fff9dfd753828629f18fd9c1fdb7f8af716440
+- feasibility (not a Green): scratch copy of git archive HEAD with two crude pieces passes 31 of 34 rows; the 3 failures (FP-4, FP-5a, FP-11 of the helmet) are real fit failures of the crude helmet (the face skin shows through at 39 points), not test defects; mutations M25, M26, M27, M28, M29, and M1 each fail the rows named in plan.md
+- full suite not run (known baseline failures of other tracks: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write errors)
+exact_remaining_failures:
+- 29 [real] rows in tests/riven-fit-proof.test.ts, each with the label "missing source: packs/riven-lands/assets/<piece>.ts": FP-1, FP-2, FP-3, FP-4, FP-5a, FP-5b, FP-5c, FP-7, FP-8, FP-9, FP-11, FP-R1 (two rows each, leather-armor and iron-helmet); FP-6a, FP-6b (one row each); FP-10 (workers one, workers two, agreement). This is the expected Red state: the two Riven pieces do not exist yet.
+- 5 [guard] rows (FP-G1, FP-G2, FP-C1, FP-C2, FP-C3): 0 failed.
+handoff:
+- Next role: Green (non-Claude family). Create only packs/riven-lands/assets/leather-armor.ts and packs/riven-lands/assets/iron-helmet.ts (default export from defineAsset, name equal to the file name). Write nothing under tests/ and no src/ or sockets.ts change. Run ./measure/generate.sh afterwards (two sources join the asset inventory, A10).
+- leather-armor: equip slot chest, fitScale 1.25 (not 2), hides ['undershirt'], no rotate and no offset (FP-9 computes the attach by hand: socket point minus joint minus origin/fitScale, and the chest socket has no turn). Build it around the Riven torso (the torso revolve of packs/riven-lands/assets/parts/humanoid-kind.ts, RIVEN.torso.profile, scaled by 1.25 and grown). The worn bounds must reach down to the hem y plus 0.08 m (y 0.795 m or lower) and up to the shoulder y minus 0.08 m (y 1.18 m or higher).
+- iron-helmet: equip slot head, fitScale 1 or omitted, hides ['hair'], no rotate and no offset, origin as needed. The worn bounds top must lie within 0.005 m of the crown y 1.60 m and the bottom at or below the head center y 1.44 m. Strategy rule: the show-through points stay below 2 percent of the points for each base body (skin included). The face features (nose, cheeks) go beyond the head ellipsoid, so the helmet needs an open face or a cut that clears them (a crude ellipsoid shell failed on the face skin at 39 points).
+- Both pieces: the gap to the base at most 0.02 m, the lowest worn point at least -0.01 m, each attach bone and each bone tag exists in the Riven skeleton (never a bone such as plume), and the piece names no bone of its own. The Classes cell of the anchors table already lists each piece (FP-R1).
+- FP-10 builds the real command `./forge build avatar-base --wear iron-helmet --pack riven-lands --fast` with FORGE_WORKERS=1 and 2 in the real tree (out/riven-lands/avatar-base+iron-helmet/, git-ignored) and reads every mesh whose name starts with "iron-helmet:". FP-11 runs ./forge check <piece> --pack riven-lands and wants exit 0 and a last stdout line that starts with "fit     ok:" (five spaces).
+- Deviations from the strategy (recorded in plan.md): FP-10 reads all meshes with the prefix iron-helmet: and not only helm and helm-gold; FP-C1 floats the ball 0.65 m above the head center (a ball at the head center gives a negative gap); FP-C2 needs 100 points; FP-5 is split in three rows; FP-11 and FP-G2 are added rows.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
