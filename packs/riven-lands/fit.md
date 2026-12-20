@@ -60,3 +60,27 @@ The torso is a revolve of this profile, from the neck down to the hem. The build
 | 0.13 | 0.76 |
 | 0.12 | 0.72 |
 | 0 | 0.715 |
+
+## Display scale and anchors
+
+The table below gives each socket of the fit contract one row. A row names the equipment classes, the display scale, the fit shape, the anchor bone, the worn scales, and the measured reason. The `Worn scales` column is the Riven fit-scale list. Its values equal the scales of `packs/riven-lands/sockets.ts`, and `validateEquip` accepts each of them.
+
+The classes follow the fit contract of Chibi Quest in `docs/equipment-fit.md`. The display scale is the class factor. A class with a Chibi Quest display scale of 2x divides by 1.6, the height ratio of 1.6 m to 1.0 m, and rounds to 0.05. The result is 1.25. A class with a display scale of 1x keeps 1. The weapons and the shields keep 1 and the hand fit. The hand fit is the exact reciprocal of the Chibi Quest hand fit 1/0.45. It is the token 1/0.72, and it is never rounded.
+
+| Socket | Classes | Display scale | Fit shape | Anchor bone | Worn scales | Measured reason |
+| --- | --- | --- | --- | --- | --- | --- |
+| `hair` | hair: hair styles | 1 | the head ellipsoid of this table: radii 0.13, 0.16, 0.15 | head | 1 | the `head center` row: the point sits at y 1.44 |
+| `head` | head: helmets, hoods, caps, crowns, circlets (iron-helmet, knight-helm, cloth-hood, leather-cap) | 1 | the head ellipsoid of this table with 0.01 m of clearance: radii 0.14, 0.17, 0.16 | head | 1 | the `head center` row: the point sits at y 1.44 |
+| `chest` | chest: chest armor (leather-armor, chainmail, scale-armor, studded-leather, plate-armor), robes, mantles | 1.25, 1 | the torso revolve of this table: the hem sits at y 0.715 | chest | 1.25, 1 | the closing row of the torso table: the hem sits at y 0.715 |
+| `shoulders` | shoulders: shoulder armor | 1.25, 1 | the shoulder width of this table: the joint sits at x 0.165 and y 1.26 | upperarm.L | 1.25, 1 | the `shoulder` row: the point sits at y 1.26 |
+| `back` | back: capes, cloaks, mantles, backpacks, satchels, quivers | 1.25, 1 | the neck opening of the torso revolve: y 1.275 | cloak | 1.25, 1 | the first row of the torso table: the neck opening sits at y 1.275 |
+| `hands` | hands: gloves, gauntlets, bracers, bracelets | 1.25, 1 | the forearm from the elbow to the wrist of this table | forearm.L | 1.25, 1 | the `wrist` row: the point sits at y 0.76 |
+| `waist` | waist: belts, belt pouches, scabbards | 1.25, 1 | the narrowest row of the torso revolve between the hip and the chest: radius 0.108 at y 1.0 | hips | 1.25, 1 | the torso row with the smallest radius between the `bone chest` and the `hip`: radius 0.108 at y 1.0 |
+| `feet` | feet: boots, greaves | 1.25, 1 | the shin from the knee to the ankle, and the foot from the heel to the toe | shin.L | 1.25, 1 | the `ankle` row: the point sits at y 0.08 |
+| `grip.R` | grip.R: main-hand weapons and tools | 1 | the grip in the right fist of this table | knife.R | 1, 1/0.72 | the `grip` row, mirrored in x: the point sits at x -0.205 and y 0.7 |
+| `grip.L` | grip.L: off-hand weapons | 1 | the grip in the left fist of this table | knife.L | 1, 1/0.72 | the `grip` row: the point sits at x 0.205 and y 0.7 |
+| `shield` | shield: shields | 1 | the tower shield of Chibi Quest at the height ratio: 0.47 m becomes 0.752 m, so the half height is 0.376 m | hand.L | 1, 1/0.72 | the `wrist` row plus 1.6 times the chibi offset (0.057, 0.012, 0.045): ground clearance 0.403 m, chin clearance 0.125 m |
+
+The Riven fit-scale list is the `Worn scales` column above. It has three groups. Hair and head keep 1. The six armor sockets take 1.25 and 1. The two grips and the shield take 1 and the hand fit 1/0.72.
+
+Each socket point comes from the measure of this file that names it. The socket table of the pack derives its points from the same measures, and the guard rows of `tests/riven-fit-anchors.test.ts` compare the two. A change of a worn scale needs the same change in `packs/riven-lands/sockets.ts` and a measured reason here.
