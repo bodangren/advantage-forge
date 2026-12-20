@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 import { buildAsset, type AssetContext, type AssetDefinition, type BuildResult } from './asset.js';
+import type { SocketTable } from './equip.js';
 import { toGlb } from './gltf.js';
 import { REPO_ROOT, type ResolvedSourcePack } from './pack.js';
 
@@ -64,6 +65,7 @@ export async function buildToGlb(
   wear?: readonly { readonly name: string; readonly source: string }[],
   worn?: NonNullable<AssetContext['worn']>,
   errorScale?: number,
+  sockets?: SocketTable,
 ): Promise<{ result: BuildResult; glb: Uint8Array }> {
   const result = await buildAsset(def, {
     ...(source ? { source } : {}),
@@ -71,6 +73,7 @@ export async function buildToGlb(
     ...(wear && wear.length > 0 ? { wear } : {}),
     ...(worn ? { worn } : {}),
     ...(errorScale ? { errorScale } : {}),
+    ...(sockets ? { sockets } : {}),
   });
   const glb = await toGlb(result.root);
   return { result, glb };

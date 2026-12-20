@@ -1,6 +1,6 @@
 import { collectBodies, meshOptions, type AssetDefinition, type PendingBody } from './asset.js';
 import { checkClips, formatClipCheck, type ClipCheckResult } from './clip-check.js';
-import { SOCKETS, resolveEquip, socketOf, validateEquip, wearAsset, type BaseLayer, type ResolvedEquip, type WornPiece } from './equip.js';
+import { SOCKETS, resolveEquip, socketOf, validateEquip, wearAsset, type BaseLayer, type ResolvedEquip, type SocketTable, type WornPiece } from './equip.js';
 import type { Vec3 } from './sdf/core.js';
 import { meshSdf } from './sdf/mesher.js';
 
@@ -42,6 +42,8 @@ export interface EquipCheckOptions {
   readonly minPoints?: number;
   readonly fps?: number;
   readonly clips?: readonly string[];
+  /** The socket table of the pack (default: the Chibi Quest table). */
+  readonly sockets?: SocketTable;
 }
 
 export interface BodyContact {
@@ -100,9 +102,9 @@ export async function checkEquip(piece: WornPiece, base: AssetDefinition, option
   const tol = options.tolerance ?? 0.002;
   const gapLimit = options.gap ?? 0.02;
   const own = await collectBodies(piece.def);
-  validateEquip(eq, own.pending.map((b) => b.name));
-  const equip = resolveEquip(eq);
-  const worn = wearAsset(base, [piece]);
+  validateEquip(eq, own.pending.map((b) => b.name), options.sockets);
+  const equip = resolveEquip(eq, options.sockets);
+  const worn = wearAsset(base, [piece], options.sockets);
   const collected = await collectBodies(worn);
   const prefix = `${piece.name}:`;
   const pieceBodies = collected.pending.filter((b) => b.name.startsWith(prefix));

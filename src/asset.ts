@@ -10,7 +10,7 @@ import { openPool } from './workers.js';
 import { groundClip } from './grounding.js';
 import { buildRig, sampleAnimation, skinWeights, type AnimationDef, type SkeletonDef } from './rig.js';
 import { checkPresets, recolor, slotTable, type Slot, type VariantPresets, type VariantSlots } from './variants.js';
-import { resolveEquip, validateEquip, wornAs, type EquipDeclaration, type ResolvedEquip } from './equip.js';
+import { resolveEquip, validateEquip, wornAs, type EquipDeclaration, type ResolvedEquip, type SocketTable } from './equip.js';
 
 export interface BodyOptions {
   /** Base color where no paint covers the surface. Default '#cccccc'. */
@@ -306,6 +306,11 @@ export interface BuildOptions {
    * reduced output pass of the avatar pack uses `REDUCED_ERROR_SCALE`.
    */
   readonly errorScale?: number;
+  /**
+   * The socket table of the pack (default: the Chibi Quest table). It reaches `validateEquip`,
+   * `resolveEquip`, the worker threads, and `wearAsset`.
+   */
+  readonly sockets?: SocketTable;
 }
 
 /** The reduced output pass (`forge build <name> --reduced`): reduction error and atlas size. */
@@ -319,7 +324,7 @@ export async function buildAsset(asset: AssetDefinition, options: BuildOptions =
   const { root, pending, skeleton, animations } = await collectBodies(def);
   if (def.equip) {
     if (skeleton) throw new Error('An equipment piece (equip) has no skeleton: the avatar base moves it.');
-    validateEquip(def.equip, pending.map((b) => b.name));
+    validateEquip(def.equip, pending.map((b) => b.name), options.sockets);
   }
   const ctx = makeContext(def, root, pending);
   const rig = skeleton ? buildRig(skeleton) : null;
@@ -334,7 +339,7 @@ export async function buildAsset(asset: AssetDefinition, options: BuildOptions =
   }
   const threeSkeleton = rig ? new THREE.Skeleton([...rig.bones]) : null;
   const size = options.textureSize ?? (def.texture === false ? 0 : (def.texture?.size ?? 1024));
-  const pool = await openPool(ctx, options.source, pending.length, options.wear, options.worn);
+  const pool = await openPool(ctx, options.source, pending.length, options.wear, options.worn, options.sockets);
 
   let meshed: MeshResult[];
   let uvMeshes: UvMesh[] | null = null;
@@ -441,7 +446,7 @@ export async function buildAsset(asset: AssetDefinition, options: BuildOptions =
     bodies.push({ name: body.name, ...stats });
   });
   if (images) root.userData.forgeTextures = images;
-  const equip = def.equip ? resolveEquip(def.equip) : null;
+  const equip = def.equip ? resolveEquip(def.equip, options.sockets) : null;
   if (equip) root.userData.forgeEquip = equip;
   const table = slotTable(def.variants);
   if (table.length > 0) {

@@ -1,5 +1,8 @@
+import { lstatSync } from 'node:fs';
+import { join } from 'node:path';
 import * as THREE from 'three';
 import type { AssetContext, AssetDefinition, BodyOptions } from './asset.js';
+import { ContainedPathError, assertContainedPath, checkPackId, type ResolvedSourcePack } from './pack.js';
 import { mixRgb, rgb, type Rgb } from './sdf/color.js';
 import { halfSpace, type Sdf, type Vec3 } from './sdf/core.js';
 
@@ -140,6 +143,74 @@ export const SOCKETS = {
 
 export type SocketName = keyof typeof SOCKETS;
 
+/** The joints and the sockets of one source pack (the shapes of `BASE_JOINTS` and `SOCKETS`). */
+export interface SocketTable {
+  readonly joints: Readonly<Record<string, Vec3>>;
+  readonly sockets: Readonly<Record<string, Socket>>;
+}
+
+/** The Chibi Quest table: the default of every call that takes a table. */
+export const CHIBI_SOCKET_TABLE: SocketTable = { joints: BASE_JOINTS, sockets: SOCKETS };
+
+/** Load the module of a pack's `sockets.ts`: the absolute path in, a module with a `default` export out. */
+export type SocketTableLoader = (path: string) => Promise<unknown>;
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * Check a loaded socket table: the 11 sockets of the fit contract, each with a valid bone, point,
+ * turns, mirror, scales, and hides, and a joint for its bone (a `.R` bone uses the `.L` joint).
+ * The first problem throws, and the text names the pack, the socket, and the field.
+ */
+function checkSocketTable(id: string, raw: unknown): SocketTable {
+  const where = `Source pack '${id}' sockets.ts`;
+  if (!isRecord(raw) || !isRecord(raw.joints) || !isRecord(raw.sockets)) throw new Error(`${where} must default-export an object with joints and sockets.`);
+  const joints = raw.joints;
+  const sockets = raw.sockets;
+  for (const name of Object.keys(SOCKETS)) if (!Object.hasOwn(sockets, name)) throw new Error(`${where}: socket '${name}' is missing.`);
+  for (const key of Object.keys(sockets)) if (!Object.hasOwn(SOCKETS, key)) throw new Error(`${where}: socket '${key}' is not a socket of the fit contract.`);
+  const finite3 = (v: unknown): v is readonly [number, number, number] =>
+    Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  for (const name of Object.keys(SOCKETS)) {
+    const s = sockets[name];
+    const bad = (field: string) => new Error(`${where}: socket '${name}' field '${field}' is not valid.`);
+    if (!isRecord(s)) throw new Error(`${where}: socket '${name}' is not an object.`);
+    if (typeof s.bone !== 'string') throw bad('bone');
+    if (!finite3(s.at)) throw bad('at');
+    if (!Array.isArray(s.turns) || !s.turns.every((t) => Array.isArray(t) && t.length === 2 && ['x', 'y', 'z'].includes(t[0] as string) && typeof t[1] === 'number' && Number.isFinite(t[1]))) throw bad('turns');
+    if (s.mirror !== undefined && s.mirror !== 'pair' && s.mirror !== 'copy') throw bad('mirror');
+    if (!Array.isArray(s.scales) || s.scales.length === 0 || !s.scales.every((n) => typeof n === 'number' && Number.isFinite(n) && n > 0)) throw bad('scales');
+    if (!Array.isArray(s.hides) || !s.hides.every((h) => h === 'hair' || h === 'undershirt' || h === 'shoes')) throw bad('hides');
+    const left = Object.hasOwn(joints, s.bone) ? joints[s.bone] : s.bone.endsWith('.R') && Object.hasOwn(joints, s.bone.replace(/\.R$/, '.L')) ? joints[s.bone.replace(/\.R$/, '.L')] : undefined;
+    if (!finite3(left)) throw new Error(`${where}: socket '${name}' bone '${s.bone}' has no joint.`);
+  }
+  return raw as unknown as SocketTable;
+}
+
+/**
+ * The socket table of a pack. The default pack gets the Chibi Quest table and loads no file. Another
+ * pack loads `packs/<id>/sockets.ts` through `load` (the absolute path) after the pack id and the
+ * path are checked, and the loaded table is validated.
+ */
+export async function socketTableOf(pack: ResolvedSourcePack, load: SocketTableLoader): Promise<SocketTable> {
+  if (pack.isDefault) return CHIBI_SOCKET_TABLE;
+  checkPackId(pack.id);
+  const shown = `packs/${pack.id}/sockets.ts`;
+  const folder = join(pack.rootDir, 'packs', pack.id);
+  const file = join(folder, 'sockets.ts');
+  const st = lstatSync(file, { throwIfNoEntry: false });
+  if (st?.isSymbolicLink()) throw new Error(`Source pack '${pack.id}' has a link that leaves its folder: ${shown}.`);
+  if (!st?.isFile()) throw new Error(`Source pack '${pack.id}' has no sockets.ts at ${shown}.`);
+  try {
+    assertContainedPath(file, folder, { kind: 'file', repoRoot: pack.rootDir, rootLink: 'refuse' });
+  } catch (error) {
+    if (error instanceof ContainedPathError) throw new Error(`Source pack '${pack.id}' has a link that leaves its folder: ${shown}.`);
+    throw error;
+  }
+  const mod = (await load(file)) as { default?: unknown } | null;
+  return checkSocketTable(pack.id, mod?.default);
+}
+
 /** The socket of a declaration. */
 export function socketOf(eq: Pick<EquipDeclaration, 'slot' | 'hold'>): SocketName {
   if (eq.slot === 'mainhand') return 'grip.R';
@@ -175,14 +246,15 @@ export interface ResolvedEquip {
 const SLOTS: readonly EquipSlot[] = ['hair', 'head', 'chest', 'shoulders', 'back', 'hands', 'waist', 'feet', 'mainhand', 'offhand'];
 
 /** Check a declaration against the fit contract. `bodies`: the asset's body names. Throws on the first error. */
-export function validateEquip(eq: EquipDeclaration, bodies: readonly string[]): void {
+export function validateEquip(eq: EquipDeclaration, bodies: readonly string[], table: SocketTable = CHIBI_SOCKET_TABLE): void {
   const where = `equip (slot '${eq.slot}')`;
   if (!SLOTS.includes(eq.slot)) throw new Error(`equip: unknown slot '${eq.slot}'. Slots: ${SLOTS.join(', ')}.`);
   if (eq.hold !== undefined) {
     if (eq.slot !== 'mainhand' && eq.slot !== 'offhand') throw new Error(`${where}: 'hold' is only for mainhand and offhand.`);
     if (eq.hold === 'shield' && eq.slot !== 'offhand') throw new Error(`${where}: a shield is held in the offhand.`);
   }
-  const socket: Socket = SOCKETS[socketOf(eq)];
+  // Every table (the chibi table and a loaded one, which `checkSocketTable` checked) has every socket.
+  const socket: Socket = table.sockets[socketOf(eq)]!;
   const f = eq.fitScale ?? 1;
   if (!socket.scales.some((s) => Math.abs(s - f) <= s * 0.005))
     throw new Error(`${where}: fitScale ${f} is not in the fit contract. Allowed: ${socket.scales.map((s) => +s.toFixed(4)).join(', ')}.`);
@@ -217,8 +289,8 @@ const turnMatrix = (turns: readonly Turn[]): THREE.Matrix4 => {
  * meters) in the rest pose, one per bone. The second one, on a mirrored socket, is the mirror of
  * the first across x = 0 (a negative determinant).
  */
-export function wornMatrices(eq: EquipDeclaration): { bone: string; matrix: THREE.Matrix4; half: '+x' | null }[] {
-  const socket: Socket = SOCKETS[socketOf(eq)];
+export function wornMatrices(eq: EquipDeclaration, table: SocketTable = CHIBI_SOCKET_TABLE): { bone: string; matrix: THREE.Matrix4; half: '+x' | null }[] {
+  const socket: Socket = table.sockets[socketOf(eq)]!;
   const f = eq.fitScale ?? 1;
   const [ox, oy, oz] = eq.origin ?? [0, 0, 0];
   const [rx, ry, rz] = eq.rotate ?? [0, 0, 0];
@@ -237,18 +309,19 @@ export function wornMatrices(eq: EquipDeclaration): { bone: string; matrix: THRE
 }
 
 /** The rest position of a socket bone (the `.R` bones are the mirrors of the `.L` ones). */
-export function jointOf(bone: string): Vec3 {
-  const left = BASE_JOINTS[bone] ?? (bone.endsWith('.R') ? BASE_JOINTS[bone.replace(/\.R$/, '.L')] : undefined);
+export function jointOf(bone: string, table: SocketTable = CHIBI_SOCKET_TABLE): Vec3 {
+  const joints = table.joints;
+  const left = joints[bone] ?? (bone.endsWith('.R') ? joints[bone.replace(/\.R$/, '.L')] : undefined);
   if (!left) throw new Error(`No joint position for bone '${bone}'.`);
-  return BASE_JOINTS[bone] ? left : mirrorX(left);
+  return joints[bone] ? left : mirrorX(left);
 }
 
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6 + 0;
 
 /** Resolve a declaration into the record for the GLB extras: one bone-local transform per bone. */
-export function resolveEquip(eq: EquipDeclaration): ResolvedEquip {
-  const attach = wornMatrices(eq).map(({ bone, matrix, half }) => {
-    const [jx, jy, jz] = jointOf(bone);
+export function resolveEquip(eq: EquipDeclaration, table: SocketTable = CHIBI_SOCKET_TABLE): ResolvedEquip {
+  const attach = wornMatrices(eq, table).map(({ bone, matrix, half }) => {
+    const [jx, jy, jz] = jointOf(bone, table);
     const local = new THREE.Matrix4().makeTranslation(-jx, -jy, -jz).multiply(matrix);
     const p = new THREE.Vector3();
     const q = new THREE.Quaternion();
@@ -297,7 +370,7 @@ const toHex = (c: Rgb): string => {
  * adds the mirrored copy on the `.R` bone. Base bodies that a piece hides are left out. A piece's
  * color slots take their default colors (the base keeps its own slots).
  */
-export function wearAsset(base: AssetDefinition, pieces: readonly WornPiece[]): AssetDefinition {
+export function wearAsset(base: AssetDefinition, pieces: readonly WornPiece[], table: SocketTable = CHIBI_SOCKET_TABLE): AssetDefinition {
   const missing = pieces.filter((p) => !p.def.equip);
   if (missing.length > 0) throw new Error(`No equip block in: ${missing.map((p) => p.name).join(', ')}.`);
   const hidden = new Set(pieces.flatMap((p) => p.def.equip!.hides ?? []));
@@ -311,7 +384,7 @@ export function wearAsset(base: AssetDefinition, pieces: readonly WornPiece[]): 
     ...(base.presets ? { presets: base.presets } : {}),
     async build(k) {
       await base.build({ ...k, worn, body: (name, shape, options) => (hidden.has(name as BaseLayer) ? undefined : k.body(name, shape, options)) });
-      for (const piece of pieces) await wearPiece(k, piece, worn);
+      for (const piece of pieces) await wearPiece(k, piece, worn, table);
     },
   };
   return def;
@@ -346,11 +419,11 @@ export function tucksHair(pieces: readonly WornPiece[]): boolean {
   return pieces.some((p) => p.def.equip !== undefined && hairOf(p.def.equip) === 'tucked');
 }
 
-async function wearPiece(k: AssetContext, piece: WornPiece, wear: AssetContext['worn']): Promise<void> {
+async function wearPiece(k: AssetContext, piece: WornPiece, wear: AssetContext['worn'], table: SocketTable): Promise<void> {
   const eq = piece.def.equip!;
   const f = eq.fitScale ?? 1;
   const skip = new Set(eq.displayOnly ?? []);
-  const worn = wornMatrices(eq);
+  const worn = wornMatrices(eq, table);
   const slotColor = (slot: string): Rgb => {
     const options = piece.def.variants?.[slot];
     const first = options ? Object.values(options)[0] : undefined;

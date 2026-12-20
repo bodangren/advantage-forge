@@ -292,6 +292,15 @@ async function main(): Promise<void> {
       phase('render page ready');
     }
 
+    // The socket table of a non-default pack, loaded once per run: only for an asset with an equip
+    // block, a check of a piece, or --wear. The pack id and the path are checked inside socketTableOf.
+    let socketTable: Awaited<ReturnType<typeof Equip.socketTableOf>> | undefined;
+    const loadSocketTable = async () => {
+      if (pack.isDefault) return undefined;
+      const equipModule = (await server.ssrLoadModule('/src/equip.ts')) as typeof Equip;
+      socketTable ??= await equipModule.socketTableOf(pack, (path) => server.ssrLoadModule(path));
+      return socketTable;
+    };
     const run = async () => {
       const t0 = performance.now();
       const pipeline = (await server.ssrLoadModule('/src/pipeline.ts')) as typeof Pipeline;
@@ -302,12 +311,14 @@ async function main(): Promise<void> {
         if (def.equip) {
           // An equipment piece: the fit check, worn on the avatar base.
           const fit = (await server.ssrLoadModule('/src/equip-check.ts')) as typeof EquipCheck;
+          const table = await loadSocketTable();
           const base = pipeline.checkDefinition(
             await server.ssrLoadModule(assetPath('avatar-base', pack)),
             'avatar-base',
             pack,
           );
           const report = await fit.checkEquip({ name, def }, base, {
+            ...(table ? { sockets: table } : {}),
             ...(values.fps !== undefined ? { fps: num(values.fps, 60) } : {}),
             ...(values.clip !== undefined && values.clip !== 'all'
               ? { clips: String(values.clip).split(',') }
@@ -355,8 +366,9 @@ async function main(): Promise<void> {
             def: pipeline.checkDefinition(await server.ssrLoadModule(source), w, pack),
           });
         }
+        const table = def.equip || worn.length > 0 ? await loadSocketTable() : undefined;
         if (worn.length > 0)
-          def = ((await server.ssrLoadModule('/src/equip.ts')) as typeof Equip).wearAsset(def, worn);
+          def = ((await server.ssrLoadModule('/src/equip.ts')) as typeof Equip).wearAsset(def, worn, table);
         built = await pipeline.buildToGlb(
           def,
           file,
@@ -364,6 +376,7 @@ async function main(): Promise<void> {
           worn.map(({ name: n, source }) => ({ name: n, source })),
           values.tucked ? { capHair: true, tuckHair: true } : values.capped ? { capHair: true } : undefined,
           values.reduced ? REDUCED_ERROR_SCALE : undefined,
+          table,
         );
       } catch (error) {
         server.ssrFixStacktrace(error as Error);

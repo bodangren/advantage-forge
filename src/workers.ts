@@ -2,6 +2,7 @@ import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import { runTask, type Task, type TaskContext, type TaskResult } from './tasks.js';
 import type { AssetContext } from './asset.js';
+import type { SocketTable } from './equip.js';
 
 /** Runs tasks on worker threads (or in-process when threads are unavailable or not wanted). */
 export interface Pool {
@@ -19,6 +20,7 @@ export async function openPool(
   jobs: number,
   wear?: readonly { readonly name: string; readonly source: string }[],
   worn?: NonNullable<AssetContext['worn']>,
+  sockets?: SocketTable,
 ): Promise<Pool> {
   const size = Math.min(
     jobs,
@@ -30,7 +32,7 @@ export async function openPool(
     await Promise.all(
       Array.from({ length: size }, () => {
         const worker = new Worker(new URL('./mesh-worker.ts', import.meta.url), {
-          workerData: { source, wear: wear ?? [], worn: worn ?? null },
+          workerData: { source, wear: wear ?? [], worn: worn ?? null, sockets: sockets ?? null },
           execArgv: ['--import', 'tsx'],
         });
         workers.push(worker);
