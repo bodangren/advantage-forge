@@ -1,0 +1,24 @@
+# Review A log: Card2D over-tall card, Phase 1
+
+Run 13137, route claude-agent/opus#high. Audited head db5a70e86dde23ec2546d600a47637133d188894 (HEAD at the role start). Phase base aa3a74df182e3f667b6a43fc479694a5ae1e98ff. Role base db5a70e86dde23ec2546d600a47637133d188894.
+
+Verdict: pass. No blocking finding. Three Nit findings go to tech debt (F1, F2, F3 in review-a-db5a70e.json).
+
+Browser rerun at db5a70e8 through heavy-run.sh:
+- tests/host/card2d-overtall.browser.test.ts: `Test Files  1 passed (1)`, `Tests  10 passed (10)`, file1_exit=0, duration_seconds=149.
+- tests/host/card2d-overtall-sweep.browser.test.ts: `Test Files  1 passed (1)`, `Tests  5 passed (5)`, file2_exit=0, duration_seconds=165.
+
+Role gate (role-gate --role measure-review-a-correctness, the phase value with phase_base_sha, --baseline db5a70e8, this JSON and this log): gate_exit=1. The only output line is `FAIL: current phase still has 6 non-deferred incomplete tasks`. These are the open later-role tasks (Review A to Phase acceptance). The gate printed no feedback on the result JSON or on this block.
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
+commits: none
+tests_run: run 13137 at db5a70e8 through heavy-run.sh: card2d-overtall.browser.test.ts exit 0 (Test Files 1 passed (1), Tests 10 passed (10), 149 s); card2d-overtall-sweep.browser.test.ts exit 0 (Test Files 1 passed (1), Tests 5 passed (5), 165 s)
+files_changed: measure/runs/game_card2d_overtall_card_20261219/review-a-db5a70e.json; measure/runs/game_card2d_overtall_card_20261219/review-a-db5a70e.log
+plan_updates: none (audit-only role)
+known_failures: none in the audited rows; the review-a role gate reports the structural line for the open later-role tasks of the phase
+handoff: Review A passes on db5a70e8 with no blocker. Nits for tech debt: F1 buttons() with an open row orphans the old promise (card2d.ts:731-742); F2 openFeedback is cleared only by begin() and hide(), so a second feedback() or a feedback() before arrange() on one card is not handled (no shipped caller); F3 record drift (tracks.md says Green running; the plan's Green chain ran before commit fb543b21, and the role gate rerun covers the committed code). The Green gate claim holds. Red files keep their SHA-256. The five callers are unchanged.
+END_MEASURE_AGENT_RESULT
