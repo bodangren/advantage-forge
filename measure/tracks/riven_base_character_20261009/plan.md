@@ -363,6 +363,20 @@ Rules for every phase:
   Late finding ADV-19: tech-debt. The 16-anchor rule reports DRIFT on a correct bake when a shaded anchor meets a brighter option. The defect predates the track. The checker at 117567ea gives the same DRIFT. The 16 Riven slot rows pass.
   Late finding ADV-20: tech-debt. The formula rule cannot fail a slot with zero anchors. It is the documented F7 decision. No Riven slot has fewer than 16 anchors.
 
+  Round 6 evidence (head 1bd2763d):
+  - Review A, run 13187, status pass. The duel side b, run 13188, passed. The duel d-13187 ended in a tie.
+  - Review B, run 13189, status pass. Review C, run 13190, status pass.
+  - Phase 2 acceptance, run 13193, status pass. The role gate exited 0.
+  - Records: `review-a-1bd2763`, `review-a-duel-1bd2763`, `review-b-1bd2763`, `review-c-1bd2763`, and `phase-acceptance-1bd2763` (`.json` and `.log`) under `measure/runs/riven_base_character_20261009/`. Commit 5bfb2c78.
+  Late finding F11: tech-debt. The mean fallback of the low-anchor branch is dead code, and the checker header and the plan text still describe it.
+  Late finding F12: tech-debt. Two test titles describe the replaced rule: the ADV-P26 title, the ADV-P27 [probe] tag, and the missing header sentence on the shared-texel drift.
+  Late finding F13: tech-debt. The 16-anchor branch does not check the other texels against the formula. 16 exact anchors with 80 shaded texels 40/255 off the formula exit 0 with verdict ok.
+  Late finding F13b: tech-debt. Review C of round 5 found that the formula rule changes the output of other legacy assets. The byte-identity claim names only the delivered outputs.
+  Late finding F14: tech-debt. No test pins the printed `; shared formula residual R` note at `scripts/preset-colour-check.mjs`:214.
+  Late finding F31: tech-debt. The checker joins each asset argument with no asset-name rule (`scripts/preset-colour-check.mjs`:73,93 and `scripts/proportion-check.mjs`:1183). No row covers a hostile `--pack` value.
+  Late finding F32: tech-debt. The checker checks the pixel count of a preset atlas but not its channel count. An unknown slot channel name maps to channel R.
+  Late finding ADV-17: tech-debt. A pack JSON without an outDir field throws an uncaught TypeError at `scripts/preset-colour-check.mjs`:298.
+
 ## Phase 3: Fit contract and porting recipe
 
 - [ ] Task: Add the per-pack socket table: `packs/riven-lands/sockets.ts` and the optional `SocketTable` argument in `src/equip.ts`, `src/asset.ts`, `src/pipeline.ts`, `src/equip-check.ts`, `src/cli/forge.ts`, `src/workers.ts`, and `src/mesh-worker.ts` (spec FR-4). The chibi results stay byte-identical.
