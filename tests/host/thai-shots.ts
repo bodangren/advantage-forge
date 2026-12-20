@@ -675,19 +675,6 @@ export function rewritePack(pack: Record<string, unknown>): Record<string, unkno
   return { ...pack, source: { ...source, review: { approved: false } } };
 }
 
-/**
- * Pinned game seed for the 2D look-back rows. The game seed is random per page load
- * (`randomSeed()` in `src/host/main.ts` reads one Uint32Array(1) value from `crypto.getRandomValues`).
- * A random seed can place a sentence-challenge feedback card so tall that `Card2D.fit()` clamps it
- * to top 8 and its action row lands below the 480x960 canvas; on the phone (390x780) the look point
- * is then outside the viewport and a real tap cannot reach it. Pinning the seed makes the card
- * layout deterministic. The value was chosen by measurement (2D look-back path, phone 390x780 and
- * desktop 1280x720, real tap): seeds were tried in order; the first seed that passed the full
- * thai-lookback-2d.browser.test.ts was selected. This is a test-side pin only; the product defect
- * is recorded in plan.md.
- */
-export const PINNED_2D_LOOKBACK_SEED = 2;
-
 const seedInitScript = (seed: number): string => `{
   const real = crypto.getRandomValues.bind(crypto);
   crypto.getRandomValues = (array) => {
@@ -706,8 +693,9 @@ export interface DevOpts {
   query?: string;
   rewrites?: Rewrite[];
   /**
-   * Pin the random game seed (the one `Uint32Array(1)` draw in `randomSeed()`). Use only where a
-   * random seed makes a real-tap row unreachable; the 3D/read/warning rows do not need it.
+   * Pins the single game-seed draw (the one `Uint32Array(1)` draw in `randomSeed()`) for a row
+   * that needs a fixed seed, as Row b of the Card2D over-tall track does. The multi-entry draws
+   * always use the real generator.
    */
   seed?: number;
 }

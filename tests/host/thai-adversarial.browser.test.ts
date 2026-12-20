@@ -1,9 +1,9 @@
 /**
  * Adversarial browser rows of Phase 4 (track game_thai_localization_20260928).
  *
- * ADV-P4-B1: the 2D look-back rows pin the game seed in the browser context (`seedInitScript`
- * in tests/host/thai-shots.ts). That pin mitigates the known product defect TD-87 (an over-tall
- * 2D feedback card puts its action row below the canvas). ADV-P4-B1 asserts the pin: the
+ * ADV-P4-B1: `DevOpts.seed` pins the single game-seed draw in the browser context
+ * (`seedInitScript` in tests/host/thai-shots.ts), so a row that needs a fixed seed (Row b of the
+ * Card2D over-tall track) runs a deterministic draw. ADV-P4-B1 asserts the pin: the
  * single-entry draw returns the chosen seed, later draws stay pinned, and a multi-entry draw
  * still goes to the real generator.
  *
@@ -29,7 +29,6 @@ import {
   DEMO_DIR,
   FIXTURES_QUERY,
   FIXTURE_DIR,
-  PINNED_2D_LOOKBACK_SEED,
   baseLevel,
   captureProblems,
   countVisible,
@@ -74,6 +73,8 @@ const readThaiBoxStyles = (page: Page): Promise<ThaiBoxStyle[]> =>
   );
 
 let rig: Rig;
+/** The local seed of the ADV-P4-B1 probe: `DevOpts.seed` must make the single draw return it. */
+const SEED_PROBE = 2;
 
 beforeAll(async () => {
   rig = await startRig();
@@ -91,7 +92,7 @@ interface SeedDraws {
 }
 
 describe('Phase 4 adversarial browser rows', () => {
-  it('ADV-P4-B1 the 2D look-back seed pin is in effect and a multi-entry draw still uses the real generator', async () => {
+  it('ADV-P4-B1 DevOpts.seed pins a single-entry draw and a multi-entry draw still uses the real generator', async () => {
     const readDraws = async (seed: number): Promise<{ devSeed: number; draws: SeedDraws }> => {
       const dev = await rig.open('P', { seed });
       try {
@@ -106,15 +107,15 @@ describe('Phase 4 adversarial browser rows', () => {
         await dev.close();
       }
     };
-    const pinned = await readDraws(PINNED_2D_LOOKBACK_SEED);
-    expect(pinned.draws.one, 'the pinned single draw returns the seed').toBe(PINNED_2D_LOOKBACK_SEED);
-    expect(pinned.draws.again, 'a later single draw stays pinned').toBe(PINNED_2D_LOOKBACK_SEED);
+    const pinned = await readDraws(SEED_PROBE);
+    expect(pinned.draws.one, 'the pinned single draw returns the seed').toBe(SEED_PROBE);
+    expect(pinned.draws.again, 'a later single draw stays pinned').toBe(SEED_PROBE);
     expect(pinned.draws.twoIsArray, 'a two-entry draw returns a Uint32Array').toBe(true);
     expect(
-      pinned.draws.two.every((v) => v === PINNED_2D_LOOKBACK_SEED),
+      pinned.draws.two.every((v) => v === SEED_PROBE),
       'a two-entry draw is not pinned (the real generator is kept)',
     ).toBe(false);
-    const otherSeed = PINNED_2D_LOOKBACK_SEED + 5;
+    const otherSeed = SEED_PROBE + 5;
     const other = await readDraws(otherSeed);
     expect(other.draws.one, 'the pin follows the seed option, not a constant').toBe(otherSeed);
   }, 120000);

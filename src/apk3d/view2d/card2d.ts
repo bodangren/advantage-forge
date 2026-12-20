@@ -105,6 +105,19 @@ const ANSWER_MIN_CSS = 44;
 
 type Chip = Phaser.GameObjects.Container;
 
+/**
+ * The open feedback of the card: one explicit state of the card, from `feedback()` until the
+ * card starts again. `null` means no feedback is open. A redraw of `arrange()` lays this state
+ * out again from the new content height, so the box, its text, and the action row keep their
+ * gap and their pending result.
+ */
+interface OpenFeedback {
+  /** The feedback box and its text; `null` when `buttons()` ran without a box. */
+  box: { good: boolean; markup: string; objects: Phaser.GameObjects.GameObject[] } | null;
+  /** The action row while its promise waits; `null` after a tap took the row. */
+  row: { actions: readonly CardAction[]; resolve: (id: string) => void; chips: Chip[] } | null;
+}
+
 export class Card2D {
   private box: Phaser.GameObjects.Container | null = null;
   private bg: Phaser.GameObjects.Graphics | null = null;
@@ -112,6 +125,8 @@ export class Card2D {
   private readonly options = new Map<string, { chip: Chip; label: Phaser.GameObjects.Text }>();
   /** Tappable elements in card coordinates. */
   private local: CardTarget[] = [];
+  /** The open feedback (the explicit state of the feedback flow); `null` when none is open. */
+  private openFeedback: OpenFeedback | null = null;
   /** Native answer buttons over the canvas, so a keyboard user can reach every choice. */
   private answerLayer: HTMLDivElement | null = null;
   private answerButtons: HTMLButtonElement[] = [];
@@ -347,6 +362,7 @@ export class Card2D {
     this.bg = null;
     this.local = [];
     this.options.clear();
+    this.openFeedback = null;
   }
 
   /**
@@ -655,6 +671,8 @@ export class Card2D {
           this.tap();
           resolve([...chosen]);
         });
+        // A redraw moves the content height back to the tray: lay the open feedback out again.
+        this.relayoutFeedback();
         this.fit();
       };
       redraw();
@@ -666,16 +684,9 @@ export class Card2D {
    * with the tapped action's id; with none it resolves at once.
    */
   feedback(good: boolean, markup: string, actions: readonly CardAction[] = []): Promise<string | null> {
-    const top = this.y;
-    const back = this.scene.add.graphics();
-    this.add(back);
-    this.y += 10;
-    this.rich(markup, 17, good ? '#1f6b35' : '#8a2a1c');
-    const bottom = this.y;
-    back
-      .fillStyle(good ? 0xe3f6e8 : 0xfbe7e2, 1)
-      .fillRoundedRect(PAD - 4, top, this.width - 2 * PAD + 8, bottom - top, 12);
-    this.y += GAP;
+    const box = { good, markup, objects: [] as Phaser.GameObjects.GameObject[] };
+    this.openFeedback = { box, row: null };
+    this.layBox(box);
     if (!actions.length) {
       this.fit();
       return Promise.resolve(null);
@@ -683,35 +694,82 @@ export class Card2D {
     return this.buttons(actions);
   }
 
+  /** Draws the feedback box and its text at the current content height `this.y`. */
+  private layBox(box: NonNullable<OpenFeedback['box']>): void {
+    const top = this.y;
+    const back = this.scene.add.graphics();
+    this.add(back);
+    this.y += 10;
+    const before = this.box?.list.length ?? 0;
+    this.rich(box.markup, 17, box.good ? '#1f6b35' : '#8a2a1c');
+    const texts = (this.box?.list ?? []).slice(before);
+    const bottom = this.y;
+    back
+      .fillStyle(box.good ? 0xe3f6e8 : 0xfbe7e2, 1)
+      .fillRoundedRect(PAD - 4, top, this.width - 2 * PAD + 8, bottom - top, 12);
+    box.objects = [back, ...texts];
+    this.y += GAP;
+  }
+
+  /**
+   * Lays the open feedback out again from the current content height. A redraw of `arrange()`
+   * moves `this.y` back to the tray, so the box, its text, and the action row are drawn again
+   * from there: no old position stays, and the open row keeps its pending result.
+   */
+  private relayoutFeedback(): void {
+    const state = this.openFeedback;
+    if (!state) return;
+    const row = state.row;
+    if (row) for (const chip of row.chips) chip.destroy();
+    if (state.box) for (const obj of state.box.objects) obj.destroy();
+    this.local = this.local.filter((t) => t.kind !== 'action');
+    if (state.box) this.layBox(state.box);
+    if (row) this.layActions(row.actions, row.resolve, state);
+  }
+
   /** A row of action buttons under the content; resolves with the tapped action's id (the row goes). */
   buttons(actions: readonly CardAction[]): Promise<string> {
+    const state = this.openFeedback ?? (this.openFeedback = { box: null, row: null });
+    // The new row replaces an open row: no ghost chip keeps an old handler.
+    if (state.row) {
+      for (const chip of state.row.chips) chip.destroy();
+      state.row = null;
+    }
     this.local = this.local.filter((t) => t.kind !== 'action');
     return new Promise((resolve) => {
-      const top = this.y;
-      const w = (this.width - 2 * PAD - GAP * (actions.length - 1)) / actions.length;
-      const chips = actions.map((a, i) => {
-        const chip = this.chip(
-          a.label,
-          17,
-          a.soft ? 0xe9e4f5 : COLORS.gold,
-          a.soft ? COLORS.purple : COLORS.tagFill,
-          w,
-        );
-        chip.setPosition(PAD + i * (w + GAP) + w / 2, this.y + chip.height / 2);
-        this.add(chip);
-        this.target('action', a.id, chip);
-        chip.on('pointerup', () => {
-          this.tap();
-          chips.forEach((c) => c.destroy());
-          this.local = this.local.filter((t) => t.kind !== 'action');
-          this.y = top;
-          resolve(a.id);
-        });
-        return chip;
-      });
-      this.y += Math.max(...chips.map((c) => c.height)) + PAD;
+      this.layActions(actions, resolve, state);
       this.fit();
     });
+  }
+
+  /** Draws the action row at the current content height `this.y`; a tap resolves `resolve`. */
+  private layActions(actions: readonly CardAction[], resolve: (id: string) => void, state: OpenFeedback): Chip[] {
+    const top = this.y;
+    const w = (this.width - 2 * PAD - GAP * (actions.length - 1)) / actions.length;
+    const chips = actions.map((a, i) => {
+      const chip = this.chip(
+        a.label,
+        17,
+        a.soft ? 0xe9e4f5 : COLORS.gold,
+        a.soft ? COLORS.purple : COLORS.tagFill,
+        w,
+      );
+      chip.setPosition(PAD + i * (w + GAP) + w / 2, this.y + chip.height / 2);
+      this.add(chip);
+      this.target('action', a.id, chip);
+      chip.on('pointerup', () => {
+        this.tap();
+        chips.forEach((c) => c.destroy());
+        this.local = this.local.filter((t) => t.kind !== 'action');
+        state.row = null;
+        this.y = top;
+        resolve(a.id);
+      });
+      return chip;
+    });
+    state.row = { actions, resolve, chips };
+    this.y += Math.max(...chips.map((c) => c.height)) + PAD;
+    return chips;
   }
 
   /** Word chips that flow and wrap from the cursor; returns the chips. */
@@ -796,10 +854,13 @@ export class Card2D {
     const a = this.area();
     const h = this.y;
     const screenH = this.scene.scale.height;
-    const top =
+    let top =
       this.anchor === 'bottom'
         ? Math.max(8, a.y + a.height - h)
         : Math.max(8, Math.min(a.y, screenH - 8 - h));
+    // An over-tall card moves up until its bottom sits at the canvas edge, so the action row
+    // (the last element of the card) stays inside the screen. A card that fits keeps its top.
+    if (top + h > screenH) top = screenH - h;
     this.box.setPosition(a.x, top);
     this.bg.clear();
     this.bg.fillStyle(0x000000, 0.3).fillRoundedRect(0, 5, this.width, h, 18);

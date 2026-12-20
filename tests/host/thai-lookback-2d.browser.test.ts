@@ -13,7 +13,6 @@ import {
   DEMO_DIR,
   FIXTURE_DIR,
   OUT_ROOT,
-  PINNED_2D_LOOKBACK_SEED,
   baseLevel,
   captureProblems,
   casesOfPart,
@@ -64,10 +63,9 @@ beforeAll(async () => {
   capture = new Capture('lookback-2d', PART_CASES);
   rig = await startRig();
   const saved = savedState(STORY, LEVEL);
-  // Pin the seed: a random seed can place the sentence feedback action row below the 480x960 canvas.
-  P = await rig.open('P', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED });
-  L = await rig.open('L', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED });
-  F = await rig.open('P', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED, rewrites: plannedRewrites({ indexReviewed: false, packApproved: false }, STORY) });
+  P = await rig.open('P', { saved, query: QUERY });
+  L = await rig.open('L', { saved, query: QUERY });
+  F = await rig.open('P', { saved, query: QUERY, rewrites: plannedRewrites({ indexReviewed: false, packApproved: false }, STORY) });
 }, 240000);
 
 afterAll(async () => {
