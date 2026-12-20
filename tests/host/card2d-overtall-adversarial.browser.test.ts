@@ -725,6 +725,9 @@ async function tapFlow(s: Session, label: string, own = false): Promise<void> {
     await page.evaluate(([l, g]) => (window as any).__adv.buttons(l, g), [LOOK_LABEL, GO_LABEL] as [string, string]);
     expectReach(await reachOf(page, 'look', own), `${label} (second row)`);
     expectReach(await reachOf(page, 'go', own), `${label} (second row)`);
+    // The tap on a re-laid chip returns the content height to the top of THAT row (not the top of the
+    // first layout): the second row stands GAP under the feedback box, and one row of each kind stands.
+    expectGapAndCounts(await layoutOf(page, own), `${label} (second row)`);
   }
   const goTap = await tryTap(page, 'action', 'go', own);
   const second = await settledValue(page);
@@ -950,9 +953,16 @@ async function rowV8Go(s: Session, name: string, sentenceId: string): Promise<vo
     expect.soft(state.reader, `${label}: a reader opened during an injected row`).toBe(0);
     expect.soft(state.awaiting, `${label}: the game card state changed during an injected row`).toBe(s.awaiting0);
   };
-  // Generation 1: Clear, one token, then the Go chip first.
+  // Generation 1: Clear, one token, a second token (three redraws: an odd count, so a mutation that
+  // swaps the two ids once per re-layout does not cancel itself), then the Go chip first.
   await buildCard(s, sentence.words, sentence.text, name);
   await clearThenToken(s, name, 'gen1', n);
+  const second = (await layoutOf(page)).targets.find((t) => t.kind === 'token');
+  expect(second, `${name} gen1: no second token target`).toBeDefined();
+  await tapCard(page, 'token', second!.id);
+  const placed = await layoutOf(page);
+  expect(kindCount(placed, 'token'), `${name} gen1: ${kindCount(placed, 'token')} token targets after the second token, the redraw proof needs ${n - 2}`).toBe(n - 2);
+  expect(kindCount(placed, 'tray'), `${name} gen1: ${kindCount(placed, 'tray')} tray targets after the second token, the redraw proof needs 2`).toBe(2);
   await goFirst(`${name} generation 1`);
   // Generation 2: Look takes the first row, buttons() lays a second row, Clear and one token redraw it, then Go first.
   await buildCard(s, sentence.words, sentence.text, name);
