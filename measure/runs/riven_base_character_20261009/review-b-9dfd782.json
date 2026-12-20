@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "13076",
+  "role": "measure-review-b-security",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "audited_head_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "current_head_sha": "a0b370cea21af7a2abfe743535cfaa5a50920d26",
+  "audited_head_is_current": false,
+  "head_evidence": "git rev-parse 9dfd7827 returned 9dfd7827107b2324afe47435ae056e0a73d8afc8. Master HEAD is a0b370ce, five Card2D commits ahead. git diff --name-only 9dfd7827 HEAD lists only measure/runs/game_card2d_overtall_card_20261219/*, measure/tracks.md, measure/tracks/game_card2d_overtall_card_20261219/*, and tests/host/card2d-overtall*.browser.test.ts. git diff 9dfd7827 --stat over packs, docs/pack-layout.md, scripts/preset-colour-check.mjs, src/pack.ts, src/cli, src/pipeline.ts, src/equip.ts, src/asset.ts, assets, tests/preset-colour.test.ts, and the five tests/riven-*.test.ts files is empty (working tree equals the audited head), and git status shows no untracked file in those paths. The Riven code of the working tree is therefore the code of 9dfd7827.",
+  "security_applicability": "applicable",
+  "security_applicability_scope": "narrow: one file of product code (scripts/preset-colour-check.mjs) and the temporary-tree helpers of two test files",
+  "applicability_evidence": [
+    "test-strategy.md section 5 marks the security review of Phase 2 as 'no' (line 342). The strategy line assumed no external input. The actual diff adds to scripts/preset-colour-check.mjs a --pack option (line 253), a spawnSync child (line 269), an env copy (line 267), and a read path built from pack.outDir (line 298). Therefore the file is applicable. Review B reviewed it narrowly.",
+    "Product paths of the Riven track outside measure/ in 117567ea..9dfd7827 (union of git diff-tree over the commits tagged track_id riven_base_character_20261009): docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs, tests/preset-colour.test.ts, tests/riven-adversarial.test.ts, tests/riven-clips.test.ts, tests/riven-proportions.test.ts, tests/riven-skeleton.test.ts, tests/riven-variants.test.ts. The union holds exactly 10 paths.",
+    "Not applicable (grep evidence at 9dfd7827 for child_process, spawn, exec, eval, new Function, import(), require(), process.env, process.argv, fetch, http, node:fs, writeFile, rmSync, mkdir, node:net, node:os): packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts (they import only assets/parts/humanoid-kind.js and src/index.js), tests/riven-clips.test.ts, tests/riven-proportions.test.ts, tests/riven-skeleton.test.ts, tests/riven-variants.test.ts (no hit), docs/pack-layout.md (documentation, one table row and two sentences).",
+    "Applicable by grep hit: scripts/preset-colour-check.mjs (lines 41, 42, 267, 269) and the temporary-tree helpers of tests/preset-colour.test.ts (lines 199-212, 259-271) and tests/riven-adversarial.test.ts (lines 167-183, 200-212, 263, 275-291).",
+    "The 49 non-measure paths of the raw 117567ea..9dfd7827 diff include 39 paths of commits tagged track_id game_thai_localization_20260928 (scripts/apk3d-import-bank.ts, scripts/apk3d-import.ts, src/apk3d/contracts/story-input.ts, src/host/*, tests/apk3d/*, tests/host/*, demo/public/stories/*, docs/thai-*). They are out of scope by track attribution and were not audited here. None is a Riven, pack, or checker path, and src/index.ts reaches none of the apk3d or host files (grep apk3d|host|story-input exit 1). That track holds its own review-b records (measure/runs/game_thai_localization_20260928/review-b-d9f43bd.json and review-b-fad385e.json)."
+  ],
+  "status": "pass",
+  "summary": "Review B found no blocking finding on audited head 9dfd7827. The only security-relevant code that Phase 2 changed is scripts/preset-colour-check.mjs. Its new --pack value goes to a child process as one argv element, with no shell. The child is the repository's own ./forge pack-paths, and the unchanged resolver (src/pack.ts:27-34, 89-97, 347-402) refuses every id outside ^[a-z0-9-]+$, every reserved id, and every link. Probes confirmed exit 1 with the resolver text for --pack ../.., --pack 'riven-lands;id', --pack review, and FORGE_PACK=../.. . The checker writes no file and deletes no file. The two pack sources use no file, process, environment, network, or dynamic import. The tests delete only trees from mkdtemp, and a probe confirmed that rmSync leaves the target of a directory link. The diff holds no secret. Neither the consent gate (A2) nor the registry claim (A6) applies. Two Nits remain, both old behaviour that Phase 2 did not add: the asset argument skips the asset-name rule of the CLI, and preset atlases skip the channel check. Under the late-finding stop rule both go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F31 [Nit] review-b: scripts/preset-colour-check.mjs:73,93,258,301. The checker joins each asset argument into path.join(outRoot, asset, ...) with no asset-name rule, but the CLI refuses a separator, an absolute path, and a dot-dot name (src/pipeline.ts:30-39). Probe: node scripts/preset-colour-check.mjs ../../../../etc/zzz exits 2 with 'missing ../../../etc/zzz/textures/tint-mask.png', so the read leaves out/. The tool only reads <asset>/<asset>.glb and <asset>/textures/*.png and prints numbers plus the path that the user typed, so no data leaves and nothing is written. The risk is low: a local tool, and the user types the argument. scripts/proportion-check.mjs:1183 has the same pattern. Rationale: docs/pack-layout.md (Threat model, line 223) lists a path that leaves the repository or the pack as in scope. Repair: call the same rule as checkAssetName before the join. Add one row in tests/preset-colour.test.ts for a '../x' asset, a hostile --pack value, and a traversal FORGE_PACK, because the checker tests pin only an unknown pack (P8) and a missing value (P9).",
+    "F32 [Nit] review-b: scripts/preset-colour-check.mjs:79,96-97,110-115,148-149. The checker rejects a wrong channel count for tint-mask.png (4) and baseColor.png (3), but it checks only the pixel count of each baseColor.<preset>.png. A preset atlas with 4 channels would be read through raw.data[i * 3 + c], an interleaved layout, so the verdict could be wrong with no error. Line 79 also maps an unknown slot channel name to channel R (?? 0). Both inputs come from the Forge build, so a pipeline fault must come first, and no exploit exists. Static reading only: a probe was set up and stopped while the machine load held the heavy-run slot (see commands). The behaviour is the same at 117567ea (lines 68, 85-86, 99). Rationale: a checker that gives a verdict must reject malformed input. Repair: require channels === 3 for each preset atlas and throw on an unknown channel name; add one fixture row for each."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse 9dfd7827 returned 9dfd7827107b2324afe47435ae056e0a73d8afc8, equal to audited_head_sha and role_base_sha. phase_base_sha 117567ea7def924df8337daac97625050991f355 is the baseline of this review. Master HEAD a0b370ce differs from the audited head in Card2D paths only (head_evidence).",
+    "Path handling, pack id: src/pack.ts:27 PACK_ID_PATTERN = /^[a-z0-9-]+$/ (one segment, no dot, no slash), line 30 limit 64 characters, line 34 reserved ids packs, preview, review. checkPackId runs first (line 353), so a bad id never reaches the file system. outDir is join(rootDir, 'out', id) (line 397). forge pack-paths prints it repository-relative (src/cli/forge.ts:864-875). node -e check: /^[a-z0-9-]+$/.test() is false for a trailing LF, CR, and NUL, so there is no newline bypass of the id rule. git diff 117567ea..9dfd7827 --stat over src/pack.ts, src/cli, src/pipeline.ts, src/asset.ts, src/equip.ts, packs/riven-lands/pack.json, and packs/riven-lands/fit.md is empty: Phase 2 did not change the resolver.",
+    "assertContainedPath (src/pack.ts:141-179): the checker does not call it, and the guard is documented for a path that a tool deletes or overwrites (src/pack.ts:132-140, docs/pack-layout.md:229-243). The checker only reads, so no refusal is missing. The pack folder, the manifest, and the entries assets, scenes, reviews.json, and avatar-catalog.tsv are guarded by the resolver (src/pack.ts:373-388) before pack-paths prints. The checker reads out/<pack>/<asset>/ and the guard of the output root is not applied to a read. That is within the Threat model (a local tool of one user).",
+    "Child process: scripts/preset-colour-check.mjs:269 spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : [`--pack=${packId}`])], { cwd: ROOT, encoding: 'utf8', env }) has no shell option, so the argv is passed unparsed. The ./forge launcher ends in exec node --import tsx src/cli/forge.ts \"$@\" (forge line 38), which keeps each argument as one word. The --pack=<id> form keeps a leading dash inside the value. Probe C: --pack 'riven-lands;id' exits 1 with \"Invalid source pack id 'riven-lands;id': use lower-case letters, digits, and hyphens only.\" No command ran.",
+    "Environment: line 267-268 copies process.env and deletes FORGE_DEBUG only. The child is the repository's own launcher, so the copy passes no variable to a third party. FORGE_PACK is read by the resolver (src/pack.ts:352) and checked by the same id rule: Probe E (FORGE_PACK=../..) exits 1 with the invalid-id text.",
+    "Probes through heavy-run.sh (exit and text, in the tool output of run 13076): A asset '../../../../etc/zzz' exit 2 'missing ../../../etc/zzz/textures/tint-mask.png' (F31); B --pack ../.. exit 1 invalid id; C --pack 'riven-lands;id' exit 1 invalid id; D --pack riven-lands (the LF was stripped by the shell substitution, so the row ran a valid pack) exit 0 'result ok'; E FORGE_PACK=../.. exit 1 invalid id; F --pack review exit 1 \"'review' is reserved for the out/review/ folder.\"",
+    "Unsafe parse: GLB read (lines 65-70) checks the magic number, and a short buffer throws RangeError inside the try block (lines 300-305) and exits 2. JSON.parse of the chunk has no prototype effect. PNG decode uses sharp raw(), which keeps its default pixel limit (268 megapixels), and the code checks mask, base, and preset pixel counts (lines 100, 115). parsePackJson (lines 283-295) uses JSON.parse and indexOf/lastIndexOf, with no regular expression, so no regex denial of service. The only regular expressions in the changed files are in tests, run on the checker's own output, and their \\S+ and \\s+ classes are disjoint (tests/riven-adversarial.test.ts:311, 326).",
+    "File writes: scripts/preset-colour-check.mjs imports existsSync and readFileSync only (line 42). No write, delete, mkdir, or rename call exists. Phase 2 therefore writes nothing outside out/, because the checker writes nothing at all.",
+    "Tests delete and create files only in temporary trees: tests/preset-colour.test.ts:199 and tests/riven-adversarial.test.ts:169 and 201 take mkdtempSync(tmpdir()) roots. Every rmSync target is that root or join(root, 'out') (preset-colour.test.ts:211,261; riven-adversarial.test.ts:181,182,263,465,479,494,534). The stub forge writes only to ${STUB_DEBUG_FILE:-/dev/null}, and the marker path comes from the test's temporary tree. Each tree holds a symlink node_modules to the real folder. Probe: node -e made a temporary tree with a directory link to a second tree that held keep.txt, ran fs.rmSync(tree, { recursive: true, force: true }), and printed 'target survives rmSync of a tree that holds a dir symlink: true link tree gone: true'. A real node_modules is not at risk.",
+    "Secrets: a grep of the ten product paths at 9dfd7827 for api key, secret, password, token, bearer, BEGIN RSA/OPENSSH/PRIVATE/EC, AKIA, ghp_, sk-, xox, AIza, e-mail addresses, and /home/<user> found only the word 'token' in the sense of a command-line token (docs/pack-layout.md:389-391,403; tests/preset-colour.test.ts:344). A grep of the added lines of the complete non-measure diff (pnpm-lock.yaml excluded) for private-key headers, AKIA, ghp_, sk-, xox, AIza, api_key = '<12 chars>', and password = '...' printed nothing.",
+    "A2 (consent-blind publish gate): grep for draft, publish, consent, anonymi, school, student name, real name, and personal in the nine product and test files printed nothing. Phase 2 has no draft-to-published flip and no named subject. A2 does not apply.",
+    "A6 (registry overstatement): measure/tracks.md line 40-44 shows the Riven track as [~] with no security state. grep for security, resolved, hostile, traversal, symlink, confine, and injection in measure/tracks/riven_base_character_20261009/plan.md at 9dfd7827 returned one line (plan.md:365, a Phase 3 socket row outline, not a claim). No registry line says a security state is resolved, so A6 does not apply.",
+    "Commit scope: the commits tagged track_id riven_base_character_20261009 in 117567ea..9dfd7827 touch 10 non-measure paths and no file under src/, assets/, or packs/riven-lands/pack.json. Commits of game_thai_localization_20260928, game_card2d_overtall_card_20261219, and others make up the rest of the raw diff and touch no Riven path.",
+    "Late-finding stop rule: this audit is a late round of the phase (Review A and C ran on 0e6f977, 2b17e87, 39e3c88, and 9dfd782 before it). F31 and F32 concern a gate script (scripts/preset-colour-check.mjs), which the wrong-result exception excludes, and they state no wrong output that a user or consumer receives. They do not meet the wrong-result exception, so each goes to measure/tech-debt.md. The brief held no CONTEST item, so no withdrawn or kept item exists."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 9dfd7827 => a0b370cea21af7a2abfe743535cfaa5a50920d26; 9dfd7827107b2324afe47435ae056e0a73d8afc8",
+    "git diff 9dfd7827 HEAD --name-only | grep -Ei 'riven|packs/|preset-colour|^src/|^scripts/' => no line (grep exit 1)",
+    "git diff 117567ea..9dfd7827 --stat; git diff 117567ea..9dfd7827 --name-only | grep -v '^measure/' | sort | wc -l => 49 paths (10 Riven, 39 other tracks)",
+    "git log --format='%h %s' 117567ea..9dfd7827 and git diff-tree -r --root --no-commit-id --name-only over each commit with and without --grep=riven_base_character_20261009 => Riven union of 10 non-measure paths; no Riven, pack, or checker path in the other commits",
+    "git show 9dfd7827:scripts/preset-colour-check.mjs | nl -ba (read whole file, 310 lines); git show 117567ea:scripts/preset-colour-check.mjs | grep -n -E 'spawn|exec|process.env|readFileSync|JSON.parse|argv|parseArgs|path.(join|resolve)' => old file had the asset join at lines 62 and 82 and the preset atlas read at line 99",
+    "git show 9dfd7827:src/pack.ts | nl -ba (lines 1-420); sed -n 200,215p and 860-885p src/cli/forge.ts; grep -n -B2 -A14 'export function checkAssetName' src/pipeline.ts",
+    "git diff 117567ea..9dfd7827 --stat -- src/cli src/pack.ts src/asset.ts src/pipeline.ts src/equip.ts packs/riven-lands/pack.json packs/riven-lands/fit.md => empty",
+    "for f in the two pack sources and the checker: git show 9dfd7827:$f | grep -n -E 'child_process|spawn|exec|eval|new Function|import(|require(|process.env|process.argv|fetch(|http|node:fs|writeFile|rmSync|mkdir|node:net|node:os' => hits only in scripts/preset-colour-check.mjs lines 41, 42, 267, 269",
+    "for each of the six test files: grep -n -E 'child_process|spawnSync|execFileSync|rmSync|writeFileSync|mkdtemp|mkdirSync|symlinkSync|cpSync|process.env|FORGE_|tmpdir|fetch|eval|shell: true' => hits only in tests/preset-colour.test.ts and tests/riven-adversarial.test.ts (temporary-tree helpers); riven-clips, riven-proportions, riven-skeleton, riven-variants have no hit",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<six node scripts/preset-colour-check.mjs probes A-F>' => exit codes 2, 1, 1, 0, 1, 1 as listed in evidence",
+    "node -e '/^[a-z0-9-]+$/.test(...)' for LF, CR, NUL => false, false, false",
+    "node -e 'fs.rmSync of a tree that holds a dir symlink' => target survives: true, link tree gone: true",
+    "secret grep over the ten product paths and over the added lines of the non-measure diff => only the word 'token' in command-line sense (4 lines); no secret pattern",
+    "git diff 9dfd7827 --stat over the Riven product paths (working tree vs audited head); git status --short --untracked-files=all over the same paths => both empty",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c '<fixture probe for F32: 3-channel vs 4-channel preset atlas>' => NOT RUN: the heavy-run load hold (load 18 to 20, limit 18) kept the job waiting, and it was stopped (SIGTERM, exit 143). F32 rests on static reading of lines 96-97, 110-115, 148-149. No temporary directory was left (ls -d /tmp/f2probe-* printed nothing)."
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-b-9dfd782.json",
+    "measure/runs/riven_base_character_20261009/review-b-9dfd782.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The --pack id reaches the child as one argv element and the resolver (src/pack.ts:27,353) refuses ../.., 'riven-lands;id', 'review', and FORGE_PACK=../.. with exit 1 (probes B, C, E, F), but scripts/preset-colour-check.mjs:73,93 joins the asset argument with no name rule (probe A, F31)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "tests/preset-colour.test.ts P8 and P9 pin an unknown pack and a missing value, and the temporary trees are isolated (mkdtempSync at line 199), but no checker row pins a hostile --pack value, a traversal asset, or a 4-channel preset atlas (F31, F32)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff-tree over the commits tagged riven_base_character_20261009 gives exactly 10 non-measure paths and none under src/, assets/, or packs/riven-lands/pack.json; git diff 117567ea..9dfd7827 --stat over src/cli src/pack.ts src/pipeline.ts is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Six heavy-run probes (A-F), a regex probe, an rmSync-symlink probe, and file:line greps back each claim, but the F32 fixture probe did not run under the machine load and F32 rests on static reading."
+    }
+  ]
+}

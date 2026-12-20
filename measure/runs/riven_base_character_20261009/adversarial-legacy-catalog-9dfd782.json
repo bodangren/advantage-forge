@@ -1,0 +1,35 @@
+{
+ "run_id": 13085,
+ "method": "scripts/preset-colour-check.mjs at 6cd39b45 (old), 27c9c9a1 (min) and 9dfd7827 (new) run on every asset of out/ that has presets, read-only, in a scratch tree",
+ "assets_checked": 397,
+ "slot_rows": 3170,
+ "anchor_branch_drift_rows_with_formula_residual_le_8": 642,
+ "assets_with_such_rows": 308,
+ "low_anchor_rows": 90,
+ "assets_with_low_anchor_rows": 36,
+ "assets_flipped_exit1_to_exit0_old_to_new": [
+  "air-elemental",
+  "crystal-elemental",
+  "cultist",
+  "dark-mage",
+  "death-knight",
+  "earth-elemental",
+  "fire-elemental",
+  "ghost",
+  "ice-elemental",
+  "magma-elemental",
+  "mummy",
+  "necromancer",
+  "shadow-elemental",
+  "stone-golem",
+  "storm-elemental",
+  "warlock",
+  "water-elemental",
+  "wraith"
+ ],
+ "assets_flipped_exit0_to_exit1_old_to_new": [],
+ "phase_base_117567ea_same_anchor_drift_checked_on": [
+  "abyssal-beast",
+  "adventurer"
+ ]
+}

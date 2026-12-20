@@ -1,0 +1,158 @@
+diff --git a/tests/riven-adversarial.test.ts b/tests/riven-adversarial.test.ts
+index 4a330aa5..55d24411 100644
+--- a/tests/riven-adversarial.test.ts
++++ b/tests/riven-adversarial.test.ts
+@@ -920,6 +920,153 @@ describe('riven adversarial: the preset colour checker', () => {
+     expect(cloth!.residual, 'the printed formula residual of the cloth slot').toBe(8);
+     expect(cloth!.verdict, 'the verdict of the cloth slot').toBe('ok');
+   });
++
++  // Rows ADV-P31 to ADV-P35 (Phase 2 adversarial round 4) pin the rule that ADV-P27 and ADV-P30 test:
++  // a slot with fewer than 16 anchors decides on the formula residual alone, and a slot with 16
++  // anchors or more decides on the anchor error. Every preset atlas below is the output of the
++  // product recolour function of src/variants.ts, except the one texel that a row moves on purpose.
++
++  /**
++   * One cloth slot whose default is the moss green and whose chosen option is the brighter sky
++   * colour. `anchors` texels sit `shade`/255 off the default on blue, so they stay anchors, and the
++   * other texels of the 96 hold a painted surface. A shade of 6 gives these anchors an anchor error
++   * of 10 against the option, although the bake follows the formula: the brighter option amplifies
++   * the shade. `nudge` moves one painted texel, at a mask of 252/255, off the formula.
++   */
++  async function lowAnchorFixture(
++    anchors: number,
++    shade: number,
++    nudge?: { index: number; channel: 0 | 1 | 2; amount: number },
++  ): Promise<string> {
++    const slots = slotTable({ cloth: { moss: MOSS, sky: SKY } });
++    const moss = hexBytes(MOSS);
++    const painted = hexBytes('#8a8a7c');
++    const texels: Texel[] = [];
++    for (let i = 0; i < anchors; i++)
++      texels.push({ mask: [255, 0, 0, 0], base: [moss[0], moss[1], moss[2] + shade], preset: moss });
++    for (let i = anchors; i < 96; i++)
++      texels.push({ mask: [nudge && i === nudge.index ? 252 : 255, 0, 0, 0], base: painted, preset: moss });
++    const base = new Uint8Array(texels.flatMap((t) => [...t.base]));
++    const mask = new Uint8Array(texels.flatMap((t) => [...t.mask]));
++    const baked = recolor(base, mask, slots, { cloth: 'sky' });
++    const fixture = texels.map((t, i) => {
++      const preset: [number, number, number] = [baked[i * 3]!, baked[i * 3 + 1]!, baked[i * 3 + 2]!];
++      if (nudge && i === nudge.index) preset[nudge.channel] += nudge.amount;
++      return { ...t, preset };
++    });
++    const slot: FixtureSlot = { name: 'cloth', channel: 'R', default: 'moss', options: { moss: MOSS, sky: SKY } };
++    return setOut([slot], { cloth: 'sky' }, fixture, { chibi: true });
++  }
++
++  it('[checker] ADV-P31 15 shaded anchors decide on the formula and not on the anchor error', CHECKER_OPTS, async () => {
++    // The 15 anchors hold the anchor error 10, over the limit, and the bake follows the formula to
++    // the byte. A slot with fewer than 16 anchors decides on the formula residual alone, so it must
++    // not drift. A rule that adds the anchor error, or that moves the threshold down, drifts here.
++    const result = runCheck(await lowAnchorFixture(15, 6), [ASSET]);
++    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
++    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
++    expect(row!.anchors, 'the anchor count of the slot').toBe(15);
++    expect(row!.anchorError, 'the anchor error is over the limit, so an anchor rule would drift').toBeGreaterThan(8);
++    expect(row!.residual, 'the stored texels match the recolour formula').toBe(0);
++    expect(result.status, report(result)).toBe(0);
++    expect(row!.verdict, 'the verdict of the slot').toBe('ok');
++    expect(result.stdout, 'the printed basis names the formula').toContain('ok (no anchors (15); formula residual 0)');
++  });
++
++  it('[checker] ADV-P32 16 shaded anchors decide on the anchor error', CHECKER_OPTS, async () => {
++    // The same fixture with 16 anchors. The anchor error decides, so the slot drifts although the
++    // formula residual is 0. A threshold above 16 sends this slot to the formula, and so does a
++    // rule that decides the anchor branch with the formula residual. This row pins the documented
++    // anchor rule of the checker header. That rule reports a drift for a correct bake when a shaded
++    // anchor meets a brighter option (finding ADV-19 of run 13085, tech debt), so a change of the
++    // rule must change this row.
++    const result = runCheck(await lowAnchorFixture(16, 6), [ASSET]);
++    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
++    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
++    expect(row!.anchors, 'the anchor count of the slot').toBe(16);
++    expect(row!.residual, 'the stored texels match the recolour formula').toBe(0);
++    expect(row!.anchorError, 'the anchor error of the shaded anchors').toBeGreaterThan(8);
++    expect(result.status, report(result)).toBe(1);
++    expect(row!.verdict, 'the verdict of the slot').toBe('DRIFT');
++    expect(result.stdout, 'the printed basis names the anchor error').toContain(`DRIFT (anchor error ${row!.anchorError})`);
++    expect(result.stdout, 'the printed basis does not name the formula').not.toContain('no anchors');
++  });
++
++  it(
++    '[checker] ADV-P33 one painted texel 9/255 off the formula drifts a low-anchor slot on every channel',
++    CHECKER_OPTS,
++    async () => {
++      // 15 default texels hold the exact option, and 81 painted texels follow the formula except the
++      // texel at index 50 (mask 252/255), which is stored off the formula on one channel. The anchors
++      // hold no error, so only the formula residual of that painted texel can report it. The limit
++      // is 8/255, so 9 drifts on the red, the green and the blue channel and 8 does not.
++      for (const channel of [0, 1, 2] as const) {
++        const bad = runCheck(await lowAnchorFixture(15, 0, { index: 50, channel, amount: 9 }), [ASSET]);
++        const row = slotRows(bad.stdout).find((r) => r.slot === 'cloth');
++        expect(row, `channel ${channel}, the printed cloth row:\n${bad.stdout}`).toBeDefined();
++        expect(row!.anchors, `channel ${channel}: the default texels are the anchors`).toBe(15);
++        expect(row!.residual, `channel ${channel}: the printed residual is the painted texel`).toBe(9);
++        expect(bad.status, `channel ${channel}: ${report(bad)}`).toBe(1);
++        expect(bad.stdout, `channel ${channel}: the drift is reported`).toContain(`DRIFT: ${ASSET}/moss/cloth`);
++        expect(bad.stdout, `channel ${channel}: the printed basis`).toContain('DRIFT (no anchors (15); formula residual 9)');
++        const edge = runCheck(await lowAnchorFixture(15, 0, { index: 50, channel, amount: 8 }), [ASSET]);
++        expect(edge.status, `channel ${channel}, 8/255: ${report(edge)}`).toBe(0);
++      }
++    },
++  );
++
++  it('[checker] ADV-P34 a shared texel 9/255 off the blend drifts a slot with 16 anchors or more', CHECKER_OPTS, async () => {
++    // 63 texels belong to the cloth slot alone and sit on the default, so the cloth slot has 63
++    // anchors and an anchor error of 0. One texel is masked by the cloth and the trim slot and is
++    // stored 9/255 off the blend of the two. Only the shared residual can drift the cloth slot, and
++    // ADV-P8 cannot say so: its trim slot has a single texel and no anchors, so the trim slot drifts
++    // there whatever the shared rule does.
++    const slots = slotTable({ cloth: { sky: SKY, moss: MOSS }, trim: { sky: SKY, rose: ROSE } });
++    const sky = hexBytes(SKY);
++    const texels: Texel[] = [];
++    for (let i = 0; i < 63; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: hexBytes(MOSS) });
++    texels.push({ mask: [255, 255, 0, 0], base: sky, preset: hexBytes(MOSS) });
++    const base = new Uint8Array(texels.flatMap((t) => [...t.base]));
++    const mask = new Uint8Array(texels.flatMap((t) => [...t.mask]));
++    const baked = recolor(base, mask, slots, { cloth: 'moss', trim: 'rose' });
++    const fixture = texels.map((t, i) => ({
++      ...t,
++      preset: [baked[i * 3]! + (i === 63 ? 9 : 0), baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number],
++    }));
++    const fixtureSlots: FixtureSlot[] = [
++      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
++      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
++    ];
++    const root = await setOut(fixtureSlots, { cloth: 'moss', trim: 'rose' }, fixture, { chibi: true });
++    const result = runCheck(root, [ASSET]);
++    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
++    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
++    expect(cloth!.anchors, 'the owned texels are the anchors of the cloth slot').toBe(63);
++    expect(cloth!.anchorError, 'the anchors hold no error').toBeLessThan(2);
++    expect(cloth!.residual, 'the shared texel is 9/255 off the blend').toBe(9);
++    expect(result.status, report(result)).toBe(1);
++    expect(cloth!.verdict, 'the shared texel drifts the cloth slot').toBe('DRIFT');
++    expect(result.stdout, 'the drift is reported').toContain(`${ASSET}/moss/cloth`);
++  });
++
++  it('[checker] ADV-P35 a drift of 9/255 on the green or the blue channel of an anchor exits 1', CHECKER_OPTS, async () => {
++    // ADV-P1 drifts the red channel only. The anchor error is the largest error over the three
++    // channels, so a drift on the green or the blue channel of the anchors must report too.
++    const moss = hexBytes(MOSS);
++    for (const channel of [1, 2] as const) {
++      const preset: [number, number, number] = [moss[0], moss[1], moss[2]];
++      preset[channel] += 9;
++      const root = await setOut(ONE_SLOT, { cloth: 'moss' }, uniformTexels([255, 0, 0, 0], hexBytes(SKY), preset), {
++        chibi: true,
++      });
++      const result = runCheck(root, [ASSET]);
++      expect(result.status, `channel ${channel}: ${report(result)}`).toBe(1);
++      const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
++      expect(row, `channel ${channel}, the printed cloth row:\n${result.stdout}`).toBeDefined();
++      expect(row!.anchors, `channel ${channel}: every texel is an anchor`).toBe(64);
++      expect(row!.anchorError, `channel ${channel}: the anchor error`).toBe(9);
++    }
++  });
+ });
+ 
+ 

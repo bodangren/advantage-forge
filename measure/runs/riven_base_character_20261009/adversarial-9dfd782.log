@@ -1,0 +1,64 @@
+Adversarial testing Phase 2: Build the base, round 2 after the F4 remediation (run_id 13085). Verdict: pass. No live defect changes a delivered result. Five gap-closing test rows wait as a patch because the measure-guard blocked the commit.
+
+Phase base: 117567ea7def924df8337daac97625050991f355
+Role base (HEAD at the start of the run): a0b370cea21af7a2abfe743535cfaa5a50920d26
+Audited head: 9dfd7827107b2324afe47435ae056e0a73d8afc8 (the Riven product files are the same blobs at HEAD; HEAD at the end is ac78b822bcce3456231e08d764031b47bea77668, which adds Card2D work only)
+
+Question 1: does ADV-P27 pass for the right reason? Yes.
+- ADV-P27 asserts 8 anchors, a formula residual of 0, exit 0 and no DRIFT line, on a fixture baked by the product recolour function with 88 painted texels.
+- The checker of 6cd39b45 (the mean rule) fails it. The mutant L2 (the mean decides) fails it. The mutant R12 (the formula reads the slot default and not the texel base) fails it.
+- The pre-F4 and pre-F4b checkers fail the right rows: 6cd39b45 fails ADV-P14, P27, P30, P31 and P33; 27c9c9a1 (the min rule) fails ADV-P14, P30, P31 and P33; 9dfd7827 passes all 33.
+
+Question 2: does the F7 control kill the mutants that hide drift below 16 anchors? Partly.
+- Killed by ADV-P14 and ADV-P30: the old min rule (L1), the old mean rule (L2), the mean over every texel (L3), a rule that never drifts (L4), a low-anchor limit raised to 40 (L9), and the formula never marked known (L12).
+- Not killed by any existing row: the low-anchor limit raised from 8 to 9, 16 or 24 (L5, L6, L7); the 16-anchor threshold at 15 or 17 (T1, T2) or at 1, 0 or 32 (T3, T4, T6); the anchor error added to the low branch (L13); the anchor error alone in the low branch (L14); the anchor branch decided by the formula residual (A2); the anchor error on the red channel only (A4); the residual on red only or red and green only (R1, R2); the residual on anchor-like texels only (R7) or on mask 255 only (R8); the shared residual never drifting (K5); the mask divisor 254 (R14); and four changes of the printed basis (P1 to P4).
+- 57 mutants in all: 35 killed by the existing rows, 22 survived. Five new rows (ADV-P31 to ADV-P35) kill 21 of the 22. R14 is equivalent at the 8/255 limit.
+- ADV-P8 no longer proves the shared rule for a slot with 16 anchors or more, because its trim slot has one texel and drifts alone in the low branch. ADV-P34 closes that.
+
+Test rows (pending commit): measure/runs/riven_base_character_20261009/adversarial-9dfd782-rows.patch
+- ADV-P31: 15 shaded anchors (anchor error 10, formula residual 0) decide on the formula: exit 0, the basis prints "no anchors (15); formula residual 0".
+- ADV-P32: 16 shaded anchors decide on the anchor error: exit 1, the basis prints "anchor error 10". The row pins the documented anchor rule, so a fix of ADV-19 must change it.
+- ADV-P33: one painted texel (mask 252) stored 9/255 off the formula drifts a low-anchor slot on the red, the green and the blue channel, and 8/255 does not.
+- ADV-P34: a shared texel 9/255 off the blend drifts a slot with 63 anchors.
+- ADV-P35: a drift of 9/255 on the green or the blue channel of an anchor exits 1.
+- The patch applies clean to master (git apply --check exit 0). All five rows pass on the unmutated checker (33 passed, 5 skipped by the filter).
+- The commit did not happen. The measure-guard names Card2D as the active track, with no [~] task in its plan. That plan is another session's record, so this role did not mark it. This role also did not write the test file by another route.
+
+Findings (all nonblocking):
+- ADV-18 [Nit]: the test gaps above, closed by the patch once the orchestrator commits it.
+- ADV-19 [Nit]: the anchor rule of 16 anchors or more reports DRIFT for a correct bake when a shaded anchor meets a brighter option. 642 slot rows in 308 of 397 assets of out/ with presets, all with a formula residual of 8 or less. The checker at the phase base 117567ea gives the same DRIFT. The 16 Riven slot rows pass. Late-finding call: tech-debt.
+- ADV-20 [Nit]: the formula rule cannot fail a slot with no anchor. 90 slot rows in 36 assets print ok. 18 assets change from exit 1 to exit 0 against the old mean rule and none changes the other way. No Riven slot is in this branch. Late-finding call: tech-debt.
+- ADV-17 [Nit], carried from run 12645: a pack JSON without outDir gives an uncaught TypeError (scripts/preset-colour-check.mjs:298).
+- SURV-2: R14 survives and is equivalent at the limit.
+- Known Nits F11, F12, F13, F31 and F32 are not re-reported.
+
+Gates and claims:
+- The seven-file riven run through heavy-run.sh exits 0: 7 files, 360 tests (adversarial-gate7-9dfd782.log).
+- The plan.md line 289 six-file gate exits 0: 6 files, 327 tests (adversarial-gate6-9dfd782.log).
+- The delivered checker output is byte-identical to acfd1738: avatar-base --pack riven-lands 2977 bytes, the same with FORGE_DEBUG=1 2977 bytes, and ball kite paint-splash paint-pot 5684 bytes. cmp exits 0 for all three. None of the three has a "no anchors" line.
+- Across 397 assets with presets, the old, min and new checkers give exit codes 1/1/1 for 308 assets, 1/0/0 for 18 assets and 0/0/0 for 71 assets. No asset changes from ok to DRIFT.
+- A5 probe of the plan text: the colour check exit 0, the 360 and 327 counts, the preset-colour test (1 known failed pin row and 14 passed) and the typecheck (53 errors in 15 files, none in a riven file, lines equal to tsc-before-ee4f266.log) all hold. No false claim.
+- A4 and A7 of the anti-pattern catalog have no executable target in this repository.
+
+Role gate (measure_interphase_checks.py role-gate --role measure-adversarial-testing --phase "Phase 2: Build the base" --baseline a0b370ce --runner heavy-run.sh): exit 1 (adversarial-role-gate-9dfd782.log).
+- The only failure is PROJECT_TESTS, the full vitest suite: Test Files 1 failed | 362 passed | 4 skipped (367), Tests 1 failed | 5298 passed | 10 expected fail | 29 skipped (5338), 2892 seconds.
+- The one failed test is the known baseline row tests/preset-colour.test.ts "keeps every pinned asset, preset, and slot" (card tests_preset_colour_pin_20261216; science-p3-ben and science-p3-lily are not in the pin). It is not a Riven file.
+- The same gate with PROJECT_TESTS=true (a diagnostic that skips the suite) exits 0: "PASS: adversarial-testing gate passed". So the audit JSON and this log pass the gate, and the exit 1 comes only from the known baseline row.
+
+Evidence files in measure/runs/riven_base_character_20261009/: adversarial-role-gate-9dfd782.log, adversarial-9dfd782.json, adversarial-9dfd782-mutations.json, adversarial-legacy-catalog-9dfd782.json, adversarial-9dfd782-rows.patch, adversarial-gate7-9dfd782.log, adversarial-gate6-9dfd782.log, adversarial-colour-riven-9dfd782.log, adversarial-colour-riven-debug-9dfd782.log, adversarial-colour-legacy-9dfd782.log, adversarial-preset-colour-test-9dfd782.log, adversarial-tsc-9dfd782.log, adversarial-probe-adv31-9dfd782.log, adversarial-probe-adv32-9dfd782.log.
+
+Scratch: /home/daniebo/.cache/opencode-scratch/riven-adv-r2 (worktree at 9dfd7827 that held every mutant and the edited test file), riven-adv-r2-cmp (historical checkers, read-only on out/), riven-adv-r2-driver (scripts). The main tree kept no mutant and no edit. The dirty files scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to other work and stayed untouched.
+
+MEASURE_AGENT_RESULT
+run_id: 13085
+role: adversarial-testing
+status: partial
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (the five new rows wait as measure/runs/riven_base_character_20261009/adversarial-9dfd782-rows.patch because the measure-guard blocked the commit)
+tests_run: heavy-run.sh vitest run of the seven riven files (exit 0, 7 files, 360 tests); heavy-run.sh vitest run of the six files of plan.md line 289 (exit 0, 6 files, 327 tests); heavy-run.sh node scripts/preset-colour-check.mjs avatar-base --pack riven-lands (exit 0, 2977 bytes, cmp equal to acfd1738), the same with FORGE_DEBUG=1 (exit 0, 2977 bytes) and ball kite paint-splash paint-pot (exit 0, 5684 bytes); 57 mutants against the checker rows in a scratch worktree (35 killed, 22 survived; 21 of the 22 killed by the five new rows); vitest run tests/preset-colour.test.ts (exit 1, the known pin row, 14 passed); tsc --noEmit (exit 2, 53 errors in 15 files, none in a riven file); measure_interphase_checks.py role-gate --role measure-adversarial-testing (exit 1: the full suite has 1 failed test, the known baseline pin row, 5298 passed; the same gate with PROJECT_TESTS=true exits 0)
+files_changed: measure/runs/riven_base_character_20261009/adversarial-9dfd782.json, adversarial-9dfd782.log, adversarial-9dfd782-rows.patch, adversarial-9dfd782-mutations.json, adversarial-legacy-catalog-9dfd782.json and eight evidence logs; no source and no test file changed
+plan_updates: none (audit role; no plan checkbox and no plan text changed)
+known_failures: the five new test rows are not committed (measure-guard block, active track Card2D with no [~] task); the role gate exits 1 only because of the baseline preset pin row of the card tests_preset_colour_pin_20261216 (full suite: 1 failed, 5298 passed); tsc 53 errors in 15 files stay; the ADV-18 survivors stay open until the patch is committed
+handoff: The audit verdict in adversarial-9dfd782.json is pass at the audited head 9dfd7827 (phase base 117567ea); this block says partial because the five test rows are not committed and the role gate exits 1 on the known baseline row. Apply and commit the pending patch (git apply measure/runs/riven_base_character_20261009/adversarial-9dfd782-rows.patch, then git commit -- tests/riven-adversarial.test.ts with the trailer (track_id: riven_base_character_20261009)). A test-only commit does not invalidate Review A, B and C. HEAD moved to ac78b822 with the Card2D source commit fb543b21, so check that the prereq binding accepts it; the blobs of scripts/preset-colour-check.mjs and tests/riven-adversarial.test.ts are unchanged. Record in plan.md: Late finding ADV-19: tech-debt (the anchor rule is documented and predates the track; the checker at 117567ea gives the same DRIFT; the 16 Riven slot rows pass). Late finding ADV-20: tech-debt (the formula rule is the documented F7 decision; no Riven slot has fewer than 16 anchors).
+END_MEASURE_AGENT_RESULT

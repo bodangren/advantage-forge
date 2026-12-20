@@ -1,0 +1,49 @@
+Review B (security and data handling), run 13076, track riven_base_character_20261009, Phase 2: Build the base.
+Audited head 9dfd7827107b2324afe47435ae056e0a73d8afc8. Master HEAD a0b370ce is Card2D commits only (no Riven product path).
+Result file: measure/runs/riven_base_character_20261009/review-b-9dfd782.json
+
+Verdict: pass. No blocking finding. Two Nits (F31, F32), both old behaviour of scripts/preset-colour-check.mjs.
+They go to measure/tech-debt.md under the late-finding stop rule.
+
+security_applicability: applicable (narrow). The strategy marks the review "no" (test-strategy.md line 342).
+The actual diff adds --pack, a spawnSync child, an env copy, and a pack.outDir read path to scripts/preset-colour-check.mjs.
+All other Riven product paths (two pack sources, four test files, one doc) have no hit for fs, process, env, network, or dynamic import.
+
+Checks that passed:
+- --pack goes to the child as one argv element with no shell. The resolver (src/pack.ts, unchanged) refuses bad ids.
+  Probes: --pack ../.. exit 1; --pack 'riven-lands;id' exit 1; --pack review exit 1; FORGE_PACK=../.. exit 1.
+- The checker writes and deletes nothing. It reads under out/<pack>/<asset>/ only.
+- Test helpers delete only mkdtemp trees. A probe confirmed rmSync leaves the target of a directory symlink.
+- No secret in the ten product paths or in the added lines of the diff. A2 and A6 do not apply.
+
+Nits (tech debt):
+- F31: the asset argument skips the asset-name rule of the CLI (probe: ../../../../etc/zzz reads outside out/, exit 2). Read only, local tool.
+- F32: preset atlases skip the channel check, and an unknown slot channel name maps to R. Static reading; the fixture probe did not run (heavy-run load hold, stopped).
+
+Out of scope, not audited: 39 non-measure paths of other tracks in the raw diff (Thai track, Card2D track). None is a Riven path.
+
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none
+tests_run: no test suite run (static review; the test strategy gives no test gate to Review B). Six node scripts/preset-colour-check.mjs probes through heavy-run.sh gave exit 2 (asset ../../../../etc/zzz), 1 (--pack ../..), 1 (--pack 'riven-lands;id'), 0 (valid pack), 1 (FORGE_PACK=../..), 1 (--pack review). node -e regex probe: /^[a-z0-9-]+$/ rejects LF, CR, and NUL. node -e rmSync probe: the target of a directory symlink survives. The F32 fixture probe did not run (heavy-run load hold, stopped, exit 143).
+files_changed: measure/runs/riven_base_character_20261009/review-b-9dfd782.json, measure/runs/riven_base_character_20261009/review-b-9dfd782.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none blocking. Nits F31 and F32 (nonblocking). F32 has static evidence only.
+handoff: Pass with no blocking finding on audited head 9dfd7827107b2324afe47435ae056e0a73d8afc8 (master HEAD a0b370ce is five Card2D commits ahead; the Riven product-path diff between them is empty and the working tree equals the audited head on those paths). security_applicability is applicable and narrow: only scripts/preset-colour-check.mjs holds a security-relevant surface; the strategy line "no" understated it by the --pack child process, and this is a record note, not a defect. Two Nits go to measure/tech-debt.md, none meets the wrong-result exception: F31 scripts/preset-colour-check.mjs joins the asset argument with no checkAssetName rule (src/pipeline.ts:30) and has no hostile --pack row in tests/preset-colour.test.ts; F32 the checker skips the channel check of preset atlases and maps an unknown slot channel name to R. The same asset pattern exists in scripts/proportion-check.mjs:1183. The brief held no CONTEST item. Foreign: 39 non-measure paths of the Thai track in the raw 117567ea..9dfd7827 diff (apk3d import and story-input code) were not audited here; that track has its own review-b records. Scratch: no temporary directory left (the F32 probe tree was never created).
+run_id: 13076
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+audited_head_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+current_head_sha: a0b370cea21af7a2abfe743535cfaa5a50920d26
+audited_head_is_current: false (Card2D record and test commits only; Riven product paths identical)
+security_applicability: applicable (narrow: scripts/preset-colour-check.mjs and the temporary-tree helpers of two test files)
+blocking_findings: []
+nonblocking_findings: F31 [Nit] review-b asset argument joined with no asset-name rule in scripts/preset-colour-check.mjs; F32 [Nit] review-b preset atlas channel count and slot channel name unchecked in scripts/preset-colour-check.mjs
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

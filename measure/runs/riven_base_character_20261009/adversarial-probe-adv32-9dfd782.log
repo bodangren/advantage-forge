@@ -1,0 +1,8 @@
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      sky      #7a826c  #848773       #a094bf          96       16          10      82.5            0  DRIFT (anchor error 10)
+
+avatar-base: 1 drifting slot(s) over 8/255: avatar-base/moss/cloth
+
+DRIFT: avatar-base/moss/cloth

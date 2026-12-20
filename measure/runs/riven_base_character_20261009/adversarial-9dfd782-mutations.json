@@ -1,0 +1,654 @@
+{
+ "run_id": 13085,
+ "audited_head": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+ "target": "scripts/preset-colour-check.mjs",
+ "filter": "the preset colour checker (tests/riven-adversarial.test.ts)",
+ "mutants": 57,
+ "killed_by_existing_rows": 35,
+ "survived_existing_rows": [
+  "L5",
+  "L6",
+  "L7",
+  "L13",
+  "L14",
+  "A2",
+  "A4",
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T6",
+  "K5",
+  "R1",
+  "R2",
+  "R7",
+  "R8",
+  "R14",
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "survived_with_new_rows": [
+  "R14"
+ ],
+ "rows": [
+  {
+   "id": "L1",
+   "mutant": "old min rule: min(single-slot mean, residual)",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L2",
+   "mutant": "old mean rule: single-slot mean decides",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P27",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L3",
+   "mutant": "mean over every eligible texel decides",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P20",
+    "ADV-P23",
+    "ADV-P24",
+    "ADV-P26",
+    "ADV-P27",
+    "ADV-P30",
+    "ADV-P28",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L4",
+   "mutant": "low-anchor slot never drifts",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L5",
+   "mutant": "low-branch limit raised by 1 (9)",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "L6",
+   "mutant": "low-branch limit raised to 16",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "L7",
+   "mutant": "low-branch limit raised to 24",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "L8",
+   "mutant": "low-branch limit raised to 32",
+   "killed_by_existing_rows": [
+    "ADV-P14"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L9",
+   "mutant": "low-branch limit raised to 40",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L10",
+   "mutant": "low-branch limit lowered by 1 (7)",
+   "killed_by_existing_rows": [
+    "ADV-P23"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L11",
+   "mutant": "low branch drifts at 8 (>=)",
+   "killed_by_existing_rows": [
+    "ADV-P23"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L12",
+   "mutant": "formula never marked known (mean fallback always)",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P27",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "L13",
+   "mutant": "low branch adds the anchor error (max)",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "L14",
+   "mutant": "low branch uses the anchor error only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "A1",
+   "mutant": "anchor branch never drifts",
+   "killed_by_existing_rows": [
+    "ADV-P1",
+    "ADV-P2",
+    "ADV-P6",
+    "ADV-P10",
+    "ADV-P13"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "A2",
+   "mutant": "anchor branch decides with the formula residual",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P32"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "A3",
+   "mutant": "anchor error never updated",
+   "killed_by_existing_rows": [
+    "ADV-P1",
+    "ADV-P2",
+    "ADV-P6",
+    "ADV-P10",
+    "ADV-P12",
+    "ADV-P13"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "A4",
+   "mutant": "anchor error reads the red channel only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P32",
+    "ADV-P35"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "A5",
+   "mutant": "anchor error reads green and blue only",
+   "killed_by_existing_rows": [
+    "ADV-P1",
+    "ADV-P6",
+    "ADV-P10",
+    "ADV-P12",
+    "ADV-P13"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "A6",
+   "mutant": "anchor branch limit raised by 1",
+   "killed_by_existing_rows": [
+    "ADV-P1"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "A7",
+   "mutant": "anchor branch limit lowered by 1",
+   "killed_by_existing_rows": [
+    "ADV-P12",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "T1",
+   "mutant": "threshold 15",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "T2",
+   "mutant": "threshold 17",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P32"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "T3",
+   "mutant": "threshold 1",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "T4",
+   "mutant": "threshold 0 (anchors always decide)",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "T5",
+   "mutant": "threshold infinite (formula always decides)",
+   "killed_by_existing_rows": [
+    "ADV-P2"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "T6",
+   "mutant": "threshold 32",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P32"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "K1",
+   "mutant": "LIMIT 7",
+   "killed_by_existing_rows": [
+    "ADV-P12",
+    "ADV-P23",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "K2",
+   "mutant": "LIMIT 9",
+   "killed_by_existing_rows": [
+    "ADV-P1"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "K3",
+   "mutant": "decided drifts at the limit (>=)",
+   "killed_by_existing_rows": [
+    "ADV-P12",
+    "ADV-P23",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "K4",
+   "mutant": "shared residual drifts at the limit (>=)",
+   "killed_by_existing_rows": [
+    "ADV-P23"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "K5",
+   "mutant": "shared residual never drifts",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P34"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "R1",
+   "mutant": "residual reads the red channel only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "R2",
+   "mutant": "residual reads red and green only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "R3",
+   "mutant": "residual reads green and blue only",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P23",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R4",
+   "mutant": "residual reads the blue channel only",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P23",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R5",
+   "mutant": "residual skips shared texels",
+   "killed_by_existing_rows": [
+    "ADV-P8",
+    "ADV-P23"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R6",
+   "mutant": "residual reads shared texels only",
+   "killed_by_existing_rows": [
+    "ADV-P14",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R7",
+   "mutant": "residual reads anchor-like texels only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "R8",
+   "mutant": "residual reads fully masked (255) texels only",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "R9",
+   "mutant": "residual reads the first texel only",
+   "killed_by_existing_rows": [
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R10",
+   "mutant": "residual reads the last texel only",
+   "killed_by_existing_rows": [
+    "ADV-P8",
+    "ADV-P23",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R11",
+   "mutant": "residual is the minimum over texels",
+   "killed_by_existing_rows": [
+    "ADV-P8",
+    "ADV-P14",
+    "ADV-P23",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R12",
+   "mutant": "residual uses the slot default, not the texel base",
+   "killed_by_existing_rows": [
+    "ADV-P27"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R13",
+   "mutant": "formula ignores the other slots",
+   "killed_by_existing_rows": [
+    "ADV-P3",
+    "ADV-P20",
+    "ADV-P23",
+    "ADV-P24",
+    "ADV-P26",
+    "ADV-P28",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "R14",
+   "mutant": "formula mask divisor 254",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [],
+   "verdict_with_new_rows": "SURVIVED"
+  },
+  {
+   "id": "R15",
+   "mutant": "formula scaled by 1.02",
+   "killed_by_existing_rows": [
+    "ADV-P3",
+    "ADV-P20",
+    "ADV-P23",
+    "ADV-P24",
+    "ADV-P27",
+    "ADV-P30",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "E1",
+   "mutant": "MASK_IN 0.97",
+   "killed_by_existing_rows": [
+    "ADV-P11"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "E2",
+   "mutant": "MASK_IN 0.99",
+   "killed_by_existing_rows": [
+    "ADV-P10"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "E3",
+   "mutant": "ANCHOR 5",
+   "killed_by_existing_rows": [
+    "ADV-P2"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "E4",
+   "mutant": "ANCHOR 7",
+   "killed_by_existing_rows": [
+    "ADV-P16",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "E5",
+   "mutant": "anchor needs no purity",
+   "killed_by_existing_rows": [
+    "ADV-P8",
+    "ADV-P15",
+    "ADV-P20",
+    "ADV-P23",
+    "ADV-P24",
+    "ADV-P25",
+    "ADV-P26",
+    "ADV-P28",
+    "ADV-P29"
+   ],
+   "verdict_existing_rows": "KILLED"
+  },
+  {
+   "id": "P1",
+   "mutant": "basis prints the anchor error as the residual",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "P2",
+   "mutant": "basis prints the texel count as the anchors",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "P3",
+   "mutant": "basis says mean error in the low branch",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P31",
+    "ADV-P33"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "P4",
+   "mutant": "basis of the anchor branch prints the residual",
+   "killed_by_existing_rows": [],
+   "verdict_existing_rows": "SURVIVED",
+   "killed_by_new_rows": [
+    "ADV-P32"
+   ],
+   "verdict_with_new_rows": "KILLED"
+  },
+  {
+   "id": "X1",
+   "mutant": "a drift exits 0",
+   "killed_by_existing_rows": [
+    "ADV-P1",
+    "ADV-P2",
+    "ADV-P6",
+    "ADV-P8",
+    "ADV-P10",
+    "ADV-P13",
+    "ADV-P14",
+    "ADV-P30"
+   ],
+   "verdict_existing_rows": "KILLED"
+  }
+ ],
+ "historical_checkers_against_current_plus_new_rows": {
+  "6cd39b45 (mean rule)": {
+   "passed": 28,
+   "failed": [
+    "ADV-P14",
+    "ADV-P27",
+    "ADV-P30",
+    "ADV-P31",
+    "ADV-P33"
+   ]
+  },
+  "27c9c9a1 (min rule)": {
+   "passed": 29,
+   "failed": [
+    "ADV-P14",
+    "ADV-P30",
+    "ADV-P31",
+    "ADV-P33"
+   ]
+  },
+  "9dfd7827 (current)": {
+   "passed": 33,
+   "failed": []
+  }
+ },
+ "delivered_legacy_assets": {
+  "assets_with_presets": 397,
+  "exit_code_triples_old_min_new": {
+   "1/1/1": 308,
+   "1/0/0": 18,
+   "0/0/0": 71
+  }
+ }
+}

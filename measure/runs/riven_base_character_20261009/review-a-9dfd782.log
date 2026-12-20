@@ -1,0 +1,54 @@
+Measure Review A (correctness and architecture) - round 5 re-review after the F4b remediation.
+Track riven_base_character_20261009, Phase 2: Build the base.
+Audited head 9dfd7827107b2324afe47435ae056e0a73d8afc8 (equal to HEAD of the detached worktree at
+/home/daniebo/.cache/opencode-scratch/riven-ra-r5). phase_base_sha 117567ea7def924df8337daac97625050991f355.
+role_base_sha 9dfd7827107b2324afe47435ae056e0a73d8afc8. Run 13043. Route claude-agent/opus#high.
+Verdict: pass. No blocking finding. F7, F8, F9 and F10 are withdrawn. Three new nits are late findings.
+
+What the delta changes.
+- 3e482e7a tests/riven-adversarial.test.ts: ADV-P14 now expects exit 1 with DRIFT. ADV-P30 is the F7 probe.
+- 3c022d68 scripts/preset-colour-check.mjs: a slot with fewer than 16 anchors decides on the formula residual.
+- 9dfd7827 the track plan and the run records of the F4b round.
+
+Checks and their results.
+1. F7. Lines :204-213 decide a slot with fewer than 16 anchors on the formula residual alone. Probe: 15 default
+   texels 40/255 off the formula plus 81 formula-correct texels exit 1 at 9dfd7827. The checkers of ad37961b and
+   acfd1738 give exit 0 for the same fixture.
+2. F8. The ADV-P14 fixture exits 1 with formula residual 25 at 9dfd7827. The old checkers give exit 0.
+3. F9. The ADV-P30 fixture exits 1 at 9dfd7827 and exit 0 under the min rule and under acfd1738.
+4. F10. The header and the printed basis describe the formula rule.
+5. Delivered outputs. The 9dfd7827 and acfd1738 checkers give byte-identical stdout, stderr and exit status.
+   Riven call 2977 bytes, FORGE_DEBUG call 2977 bytes, legacy call 5684 bytes, all exit 0. No delivered row takes
+   the low-anchor branch. The delivered Riven formula residual is 1 or less.
+6. Boundary probes with zero anchors: +8/255 exits 0, +9 and -9 exit 1. Formula-correct shading exits 0.
+   Shared texels baked by the formula exit 0, and shared texels 20/255 off the blend exit 1.
+7. Tests. The 7 riven files: exit 0, 360 passed. The 6-file gate of plan.md:289: exit 0, 327 passed.
+8. Baselines. tests/preset-colour.test.ts (main repo): exit 1, only the pin row fails, 14 pass.
+   tsc --noEmit: 53 errors in 15 files, none in a riven file.
+9. Scope. Each commit touches only its planned files.
+
+Findings (all nonblocking, all late findings for measure/tech-debt.md).
+- F11 Nit. The mean fallback at :210-213 is dead code. formulaKnown is true for every eligible texel, and a missing
+  baseColor.png exits 2. The header at :37-39, plan.md:333 and plan.md:348 claim a fallback that cannot run.
+- F12 Nit. ADV-P26 keeps a title about the deciding mean, and ADV-P27 keeps the [probe] tag of an it.fails row.
+- F13 Nit. The 16-anchor branch does not check non-anchor texels: 16 exact anchors plus 80 texels 40/255 off the
+  formula exit 0, and 15 anchors exit 1. The behaviour is unchanged since acfd1738 and the delivered residual is 1.
+
+Late-finding calls:
+- Late finding F11: tech-debt (gate script, no wrong output)
+- Late finding F12: tech-debt (test titles, no wrong output)
+- Late finding F13: tech-debt (unchanged branch, delivered residual 1 or less, no wrong output)
+
+MEASURE_AGENT_RESULT
+run_id: 13043
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: 3e482e7a, 3c022d68, 9dfd7827 (audited head 9dfd7827107b2324afe47435ae056e0a73d8afc8)
+tests_run: heavy-run vitest 7 riven files: exit 0, 360 passed; heavy-run vitest 6 files of plan.md:289: exit 0, 327 passed; heavy-run vitest tests/preset-colour.test.ts: exit 1, only the known pin row fails, 14 passed; tsc --noEmit: 53 errors in 15 files, none in a riven file; probe: delivered checker output byte-identical to acfd1738 (2977, 2977, 5684 bytes, exit 0) and 14 fixtures under three checker versions
+files: measure/runs/riven_base_character_20261009/review-a-9dfd782.json, measure/runs/riven_base_character_20261009/review-a-9dfd782.log (untracked, no commit)
+plan_updates: none
+known_failures: tests_preset_colour_pin_20261216 pin row; 53 TypeScript baseline errors in 15 files
+handoff: F7 to F10 withdrawn. Record F11, F12 and F13 in measure/tech-debt.md as late findings. The orchestrator continues the Phase 2 chain.
+END_MEASURE_AGENT_RESULT

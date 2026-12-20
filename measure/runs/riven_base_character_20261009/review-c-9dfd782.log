@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none
+tests_run: plan gate (6 riven files) exit 0, 327 passed; seven-file command (adds riven-adversarial) exit 0, 360 passed; tests/preset-colour.test.ts exit 1, 1 failed (known pin row, card tests_preset_colour_pin_20261216) and 14 passed; node_modules/.bin/tsc --noEmit keeps the 53-error baseline (md5 of the sorted error lines equals tsc-before-ee4f266.log); preset-colour-check calls through heavy-run.sh: riven, riven with FORGE_DEBUG=1, and legacy ball kite paint-splash paint-pot give cmp exit 0 against the committed acfd1738 logs (2977, 2977, 5684 bytes); CLI exit codes 0/1/2 with the documented texts; ./forge pack-paths, list, and check for riven-lands and chibi-quest as documented; GLB slot-table parity probe PARITY OK; legacy sample of 84 of 419 assets: 74 identical, 28 DRIFT rows removed, 0 added, 5 exit flips 1 to 0
+files_changed: measure/runs/riven_base_character_20261009/review-c-9dfd782.json, measure/runs/riven_base_character_20261009/review-c-9dfd782.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none blocking. Nits F11, F12, F13 (nonblocking). Foreign: bash measure/doctor.sh exits 1 on game_card2d_overtall_card_20261219 only; tests/preset-colour.test.ts keeps the known pin row failure.
+handoff: Pass with no blocking finding on audited head 9dfd7827107b2324afe47435ae056e0a73d8afc8 (master HEAD a0b370ce is five Card2D commits ahead; the product-path diff is empty and the working tree runs the Riven code of 9dfd7827). Three Nits go to measure/tech-debt.md under the late-finding stop rule, none meets the wrong-result exception: F11 dead mean fallback in scripts/preset-colour-check.mjs:207-212 with its header text and the stale ADV-P26 title; F12 header lost the shared-texel sentence; F13 the plan record does not name that the formula rule removes legacy DRIFT rows beyond the three byte-identical calls (84-asset sample: 28 rows removed, 0 added, 5 assets flip from exit 1 to exit 0, intended). The brief held no CONTEST item. The earlier routed Review C Nits (F2 to F5) are unchanged and not re-reported. Method note: I used the working tree, not a worktree, because out/ and node_modules are untracked; the audited files equal 9dfd7827. Scratch: /home/daniebo/.cache/opencode-scratch/oldtree (symlinks only, made by the existing compare-checker.mjs) stays; the /tmp/opencode trees were removed.
+run_id: 13045
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+audited_head_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+current_head_sha: a0b370cea21af7a2abfe743535cfaa5a50920d26
+audited_head_is_current: false (record and Card2D commits only; product paths identical)
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: F11 [Nit] review-c dead mean fallback and stale ADV-P26 title; F12 [Nit] review-c header lost the shared-texel sentence; F13 [Nit] review-c plan record omits the catalog-wide legacy effect of the formula rule
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

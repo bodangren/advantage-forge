@@ -1,0 +1,8 @@
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      sky      #7a826c  #848773       #a094bf          96       15          10  83.40625            0  ok (no anchors (15); formula residual 0)
+
+avatar-base: every preset slot lands on its option within 8/255
+
+result ok: every checked preset slot lands on its option

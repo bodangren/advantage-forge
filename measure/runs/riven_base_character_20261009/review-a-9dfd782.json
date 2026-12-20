@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "audited_head_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+  "status": "pass",
+  "summary": "Pass. F7 to F10 are resolved. A slot with fewer than 16 anchors now decides on the formula residual alone (scripts/preset-colour-check.mjs:207-209). The rewritten ADV-P14 and the new ADV-P30 exit 1 at 9dfd7827 and exit 0 under the checker at ad37961b and at acfd1738, so both rows fail against the old rules. The delivered Riven call, the FORGE_DEBUG call and the legacy chibi call are byte-identical to acfd1738 (2977, 2977 and 5684 bytes, exit 0). The 7-file run gives 360 passed and the 6-file gate of plan.md:289 gives 327 passed. The two baselines stay separate: tests/preset-colour.test.ts fails only on the pin row, and tsc gives 53 errors in 15 files with no riven file. Three new nits are late findings for measure/tech-debt.md: the mean fallback is dead code, ADV-P26 and ADV-P27 keep stale titles, and the 16-anchor branch does not check non-anchor texels against the formula.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F11 [Nit] review-a: the mean fallback of the low-anchor branch is dead code. scripts/preset-colour-check.mjs:170 sets formulaKnown to true for every eligible texel, and :187 skips a slot with no eligible texel, so the else branch at :210-213 never runs. The values singleCount, sumSingle and singleError (:135, :138, :177-178, :196-197) only feed that branch. The header at :37-39, the comment at :198-201, plan.md:333 and plan.md:348 say that the mean decides when the checker has no base colour, but a missing baseColor.png exits 2 (probe: stderr 'preset-colour-check: missing out/avatar-base/textures/baseColor.png'). Rationale: no output is wrong, but the tool documents a fallback that cannot run, and the unused path can hide a future edit. Late finding (round 5): tech-debt, because the script is test tooling and not a product file of the phase.",
+    "F12 [Nit] review-a: two test titles describe the replaced rule. ADV-P26 at tests/riven-adversarial.test.ts:771-774 is titled 'the deciding mean runs over the texels one slot owns alone', but no mean decides a slot at 9dfd7827. ADV-P27 at :800 keeps the tag [probe], which the file header at :22-23 defines as an it.fails row, but the row is a plain it. The assertions of both rows hold. Rationale: a reader of the test list cannot tell which rule the rows pin. Late finding (round 5): tech-debt, because the item is a test record and not a product file.",
+    "F13 [Nit] review-a: the 16-anchor branch does not check non-anchor texels against the formula. Probe: 16 exact anchor texels plus 80 shaded texels 40/255 off the formula exit 0 with verdict ok (anchor error 0) and formula res 40, while the same fixture with 15 anchors exits 1 with DRIFT (no anchors (15); formula residual 40). The behaviour is the same at acfd1738 and at ad37961b, and the delivered Riven rows have a formula residual of 1 or less, so no delivered result is hidden. Rationale: the contract of docs/color-variants.md covers every texel, and the verdict of one stored error changes with the anchor count. Late finding (round 5): tech-debt, because the branch did not change in this remediation and the delivered output is correct."
+  ],
+  "evidence": [
+    "F7 withdrawn: scripts/preset-colour-check.mjs:204-213 at 9dfd7827 decides a slot with 16 anchors or more on the anchor error and a slot with fewer than 16 anchors on the formula residual alone. The Math.min of the single-slot mean and the residual is gone. Probe: 15 default texels 40/255 off the formula plus 81 shaded texels baked by the product recolour formula exit 1 with DRIFT (no anchors (15); formula residual 40) and mean err 1.1875. The same fixture exits 0 under the checker at ad37961b and at acfd1738.",
+    "F8 withdrawn: ADV-P14 at tests/riven-adversarial.test.ts:599-623 now asserts exit 1, 15 anchors, a mean error under 8, a residual over 8 and the DRIFT line. Probe of its fixture: exit 1 with DRIFT (no anchors (15); formula residual 25) at 9dfd7827, exit 0 with ok (mean error 3.125) under the checker at ad37961b and at acfd1738.",
+    "F9 withdrawn: ADV-P30 at tests/riven-adversarial.test.ts:832-864 uses 15 default texels 40/255 off a recolor() bake plus 81 formula-correct texels, and asserts a mean error under 8. Probe of its fixture: exit 1 at 9dfd7827, exit 0 under the min rule of ad37961b and under acfd1738. The row now separates the new rule from both replaced rules. Green's red-f4b-tests-ad37961.log shows the same: Tests 2 failed | 31 passed (33) with status 0 on both rows.",
+    "F10 withdrawn: the header at scripts/preset-colour-check.mjs:33-37 states that the formula decides a slot with fewer than 16 anchors, and the printed basis at :209 reads 'no anchors (N); formula residual R'. The extra fallback sentence at :37-39 is reported as F11.",
+    "Provenance: a detached worktree at /home/daniebo/.cache/opencode-scratch/riven-ra-r5 gives git rev-parse HEAD 9dfd7827107b2324afe47435ae056e0a73d8afc8, equal to audited_head_sha. The riven commits after round 4 are 3e482e7a (tests/riven-adversarial.test.ts only), 3c022d68 (scripts/preset-colour-check.mjs only) and 9dfd7827 (track plan and run records only). git diff 9dfd7827 a0b370ce touches only Card2D paths.",
+    "Delivered outputs: the checker of 9dfd7827 and the checker of acfd1738, run from one tree over the real out/ folder, give byte-identical stdout, stderr and exit status. Riven call: exit 0, 2977 bytes. FORGE_DEBUG=1 call: exit 0, 2977 bytes. Legacy call 'ball kite paint-splash paint-pot': exit 0, 5684 bytes. The run of scripts/preset-colour-check.mjs in the main repository gives the same bytes. No delivered row takes the low-anchor branch: the smallest anchor count is 64 for Riven and 24977 for the legacy assets.",
+    "Delivered residuals: the Riven rows of the four presets have a formula residual of 1 or less, and every row takes the 16-anchor branch (skin 671188 anchors, hair 81802, eyes 64, cloth 82165).",
+    "Boundary probes at 9dfd7827 with zero anchors: one texel +8/255 off the formula exits 0 (formula residual 8); +9 and -9 exit 1 with DRIFT (formula residual 9). A preset atlas left at the base colour exits 1 (formula residual 45). A formula-correct bake over shades 0.4x to 0.95x exits 0 with residual 0 and mean err 39. A mask of 250/255 baked by the formula exits 0 with residual 0.",
+    "Shared-texel probes at 9dfd7827: a two-slot fixture with 48 owned and 48 shared texels (trim mask 120/255) baked by the formula exits 0 with residual 0. The same fixture with the shared texels +20/255 off the blend exits 1 with DRIFT (formula residual 20).",
+    "ADV-P27 fixture: exit 0 with residual 0 at 9dfd7827 and at ad37961b, exit 1 with DRIFT (mean error 11.92) at acfd1738. The F4 correction stays in place.",
+    "Tests in the worktree: the 7 riven files exit 0 with Test Files 7 passed (7) and Tests 360 passed (360). The 6-file gate of plan.md:289 exits 0 with Test Files 6 passed (6) and Tests 327 passed (327). Both match plan.md:349.",
+    "Known baseline tests_preset_colour_pin_20261216: in the main repository, vitest run tests/preset-colour.test.ts exits 1 with Tests 1 failed | 14 passed (15). The only failing row is 'keeps every pinned asset, preset, and slot, and reports each change by name' (science-p3-ben and science-p3-lily are not in the pin). In the worktree a second row fails only because the untracked out/ball outputs are absent there.",
+    "Known baseline typecheck: tsc --noEmit in the worktree gives 53 error lines in 15 files (11 assets files and 4 test files), none in a riven file.",
+    "Plan evidence check: plan.md:343-355 matches the commits, the gate counts, the byte sizes and the baselines above. The one false statement is the fallback claim at plan.md:333 and plan.md:348 (F11).",
+    "Scope: no production file outside scripts/preset-colour-check.mjs and no test file outside tests/riven-adversarial.test.ts changed after round 4. The dirty cover-headroom scripts and Card2D files in the main checkout belong to other work.",
+    "Late-finding calls (proposed for the track plan): Late finding F11: tech-debt (gate script, no wrong output); Late finding F12: tech-debt (test titles, no wrong output); Late finding F13: tech-debt (unchanged branch, delivered residual 1 or less, no wrong output)."
+  ],
+  "commands": [
+    "git rev-parse HEAD (worktree at 9dfd7827)",
+    "git log --oneline 117567ea..9dfd7827",
+    "git show --stat 3e482e7a 3c022d68 9dfd7827",
+    "git show 3e482e7a 3c022d68",
+    "git show 9dfd7827 -- measure/tracks/riven_base_character_20261009/plan.md",
+    "git show 9dfd7827:scripts/preset-colour-check.mjs | nl -ba",
+    "git diff --stat 9dfd7827 a0b370ce",
+    "git worktree add --detach /home/daniebo/.cache/opencode-scratch/riven-ra-r5 9dfd7827107b2324afe47435ae056e0a73d8afc8",
+    "heavy-run.sh -c 'vitest run <7 riven files> --maxWorkers=1' -> exit 0, 360 passed",
+    "heavy-run.sh -c 'vitest run <6 files of plan.md:289> --maxWorkers=1' -> exit 0, 327 passed",
+    "heavy-run.sh -c 'vitest run tests/preset-colour.test.ts --maxWorkers=1' (main repo) -> exit 1, 1 failed | 14 passed",
+    "node node_modules/typescript/bin/tsc --noEmit -p . (worktree) -> 53 errors, 15 files",
+    "heavy-run.sh node --input-type=module -e '<probe>' -> delivered byte comparison of 9dfd7827 and acfd1738 checkers, 14 fixtures under the checkers of 9dfd7827, ad37961b and acfd1738, missing baseColor.png probe",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands (main repo) -> exit 0, formula residual 1 or less"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-9dfd782.json",
+    "measure/runs/riven_base_character_20261009/review-a-9dfd782.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Probes give exit 1 for 9/255 off the formula and exit 0 for 8/255 in the low-anchor branch, and the delivered outputs are byte-identical to acfd1738, but the 16-anchor branch skips non-anchor texels (F13)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "ADV-P14 and ADV-P30 exit 0 under the checkers of ad37961b and acfd1738 and exit 1 at 9dfd7827, so both fail first; ADV-P26 and ADV-P27 keep stale titles (F12)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat lists only tests/riven-adversarial.test.ts for 3e482e7a, scripts/preset-colour-check.mjs for 3c022d68 and measure/ files for 9dfd7827."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md:343-355 matches the rerun counts (360, 327), the byte sizes (2977, 2977, 5684) and the baselines, except the fallback claim at plan.md:333 and plan.md:348 (F11)."}
+  ]
+}
