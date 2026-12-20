@@ -2,9 +2,9 @@
 
 Track: `riven_base_character_20261009`. Role base: `078f60c338f418aba235b1959caa44be397f4305`.
 
-This file plans the tests of all five phases. Phase 1 ("Phase 1: Contract") has full cases. Phases 2 to 5 have outlines.
+This file plans the tests of all five phases. Phase 1 ("Phase 1: Contract") and Phase 3 ("Phase 3: Fit contract and porting recipe") have full cases. Phase 2 ran from its outline in section 5. Phases 4 and 5 have outlines.
 
-The strategy role refreshes each outline before the Red task of that phase. Gate G1 (the design pick) stays with Daniel.
+The strategy role refreshes each outline before the Red task of that phase. The Phase 3 refresh has the role base `0924901aebf210c668021a3f880c99fbc6aedb60`. Gate G1 (the design pick) stays with Daniel.
 
 Gates G2 to G5 are vision reviews. They are closeout items and not part of the Red and Green gates.
 
@@ -45,9 +45,25 @@ The full suite is `PROJECT_TESTS` of `measure/gates.json`.
 | --- | --- | --- | --- | --- |
 | 1 Contract | medium | `$VITEST tests/riven-fit-table.test.ts` | Same command exits 0. Flip line. Frozen check. Typecheck record. | The closeout list and section 4.4. |
 | 2 Build the base | high | T1 `tests/riven-skeleton.test.ts tests/riven-proportions.test.ts`; T3 `tests/riven-clips.test.ts`; T4 `tests/riven-variants.test.ts tests/preset-colour.test.ts` | The Red files of the phase exit 0. In `tests/preset-colour.test.ts` the new rows pass and the foreign row stays red (B0). Command checks of section 5. | The closeout list, and gates G2, G3, and G4. |
-| 3 Fit contract and recipe | high | T1 `tests/equip-pack.test.ts tests/equip.test.ts`; T2 `tests/riven-fit-anchors.test.ts`; T3 `tests/riven-fit-proof.test.ts`; T4 `tests/riven-port-parity.test.ts` | The Red files exit 0. `tests/equip.test.ts` is unchanged. The chibi pin holds. | The closeout list. |
+| 3 Fit contract and recipe | high | T1 `tests/equip-pack.test.ts`; T2 `tests/riven-fit-anchors.test.ts`; T3 `tests/riven-fit-proof.test.ts`; T4 `tests/riven-port-parity.test.ts` | The Red file of the task exits 0. The regression set of section 6.8 exits 0. `tests/equip.test.ts` is unchanged. The chibi pin holds. | The closeout list, and section 6.12. |
 | 4 Style proofs and review | high | T1 `tests/riven-knight.test.ts`; T2 `tests/riven-goblin.test.ts`; T4 `tests/apk3d/avatar-compose-riven.test.ts` | The Red files exit 0. Command checks of section 7. | The closeout list, and gate G5. |
 | 5 Close | low | None (records) | `./measure/generate.sh`, then `./measure/doctor.sh`. | Section 8. |
+
+### 2.1 Applicability of the audit roles
+
+The prerequisite checker (`~/.agents/skills/measure-orchestrator/scripts/measure_prereq.py`) reads the table below. It matches a row by the phase number in the first cell. A cell that starts with `Not applicable` removes the role from the check. Review A is the correctness review. Review B is the security review. Review C is the UX/API review. UX is the browser review.
+
+A phase without a row keeps the defaults of the checker. Reviews A, B, and C are then required. Adversarial testing and UX are not required. The refresh of each phase adds the row of that phase.
+
+| Phase | Review A | Review B | Review C | Adversarial | UX |
+| --- | --- | --- | --- | --- | --- |
+| Phase 1 | Yes | Not applicable (section 4.7) | Not applicable (section 4.7) | Yes (section 4.5) | Not applicable (TD-43) |
+| Phase 2 | Yes | Yes (the review ran and passed at `1bd2763d`) | Yes (API only) | Yes | Not applicable (TD-43) |
+| Phase 3 | Yes | Yes (a pack id leads to an import of `packs/<id>/sockets.ts`) | Yes (the `SocketTable` API, the CLI texts, and `PORTING.md`) | Yes (mutations M1 to M36) | Not applicable (TD-43; the phase has no browser surface) |
+| Phase 4 | Yes | Not applicable (section 7) | Yes (limited; the `PORTING.md` additions) | Yes | Not applicable (TD-43; gate G5 stands in) |
+| Phase 5 | Yes | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) |
+
+The Phase 2 outline in section 5 says "Security review: no". The Phase 2 run overrode it, and the row above records what ran. The lines of section 5 stay as they are. The checker reads this table and not those lines.
 
 ## 3. Rules for every phase
 
@@ -353,40 +369,453 @@ Anti-patterns:
 - A10: the asset inventory.
 - A11: the Tools table of `docs/pack-layout.md`.
 
-## 6. Phase 3: Fit contract and porting recipe (outline)
+## 6. Phase 3: Fit contract and porting recipe (full cases)
 
-The callers of `src/equip.ts` today (grep): `src/asset.ts` (`validateEquip`, `resolveEquip`), `src/equip-check.ts` (`validateEquip`, `resolveEquip`, `wearAsset`), `src/mesh-worker.ts` (`wearAsset`), `src/cli/forge.ts` (`wearAsset`), `src/index.ts` (`HAND_FIT`), and `tests/equip.test.ts`. At the base, 165 files under `assets/` declare an `equip` block and 52 import `HAND_FIT`. The change adds an optional trailing argument, so a call without it must behave as before. The A11 scan on `fit.md` skips a ratio token such as `1/0.72` (section 4.4).
+Phase 3 changes the shared equipment engine and adds four groups of pack files. The plan has four tasks. The records and the generated facts are items of the closeout list (section 6.12). Gate G5 and the composer test belong to Phase 4.
 
-| Task | Red | Cases to pin | Live proof |
+| Task | Red files | Green files |
+| --- | --- | --- |
+| T1 socket table | `tests/equip-pack.test.ts`, `tests/fixtures/equip-chibi-pin.json`, fixture sources under `tests/fixtures/equip-pack/` | `packs/riven-lands/sockets.ts` and the seven `src/` files of the plan |
+| T2 anchors | `tests/riven-fit-anchors.test.ts`, `tests/helpers/riven-fit-anchors.ts` | `packs/riven-lands/fit.md` |
+| T3 fit proof | `tests/riven-fit-proof.test.ts` | `packs/riven-lands/assets/leather-armor.ts`, `packs/riven-lands/assets/iron-helmet.ts` |
+| T4 recipe | `tests/riven-port-parity.test.ts`, `tests/helpers/port-parity.ts` | `packs/riven-lands/PORTING.md` |
+
+The callers of `src/equip.ts` today (grep): `src/asset.ts` (`validateEquip`, `resolveEquip`), `src/equip-check.ts` (`validateEquip`, `resolveEquip`, `wearAsset`, and `SOCKETS` for one output line), `src/mesh-worker.ts` (`wearAsset`), `src/cli/forge.ts` (`wearAsset`), `src/index.ts` (`HAND_FIT`), and `tests/equip.test.ts`. `tests/riven-skeleton.test.ts` and `tests/sprout-base.test.ts` import `SOCKETS`. `tests/pack-adversarial.test.ts` runs `--wear` through the CLI. `src/apk3d/avatar/compose.ts` reads only the `forgeEquip` record of a GLB. No script under `scripts/` calls the equipment functions.
+
+At the base, 165 files under `assets/` declare an `equip` block and 52 import `HAND_FIT`. The change adds an optional trailing argument, so a call without it must behave as before. The A11 scan on `fit.md` skips a ratio token such as `1/0.72` (section 4.4).
+
+### 6.1 Risks
+
+| Risk | Effect | Level | Falsifier |
 | --- | --- | --- | --- |
-| T1 socket table | `tests/equip-pack.test.ts`, with `tests/equip.test.ts` unchanged | Pin first (see below). `CHIBI_SOCKET_TABLE` equals `{ joints: BASE_JOINTS, sockets: SOCKETS }`. `socketTableOf` with a `vi.fn` loader: zero calls for the default pack and for a non-equip asset. The Riven table has the 11 socket names, each socket bone exists in the Riven skeleton, and the joints equal `RIVEN` within 1e-6. `validateEquip` passes 1.25 for `chest` with the Riven table and throws on 2. The table survives `structuredClone`. A missing, an unknown, or a bone-less socket throws and names it. | Worker rows (see gap 8 of section 10). `./forge check iron-helmet` and `./forge check avatar-base` print the same text as before. |
-| T2 anchors | `tests/riven-fit-anchors.test.ts` | One row for each socket of `SOCKETS`. Anchor bone and worn scales equal `sockets.ts`. Display scale 1.25 for 2x classes, 1 for 1x classes, 1/0.72 for the grip rows. `validateEquip` passes each listed scale. A head row of 0.65 and a grip row of 1.40 fail. | None. |
-| T3 fit proof | `tests/riven-fit-proof.test.ts` | `checkEquip` ok for `leather-armor` and `iron-helmet` on the Riven base. The `fitScale` is in the Riven list. The slot and `hides` equal the chibi piece. `fitScale: 2` on the Riven chest fails. | `./forge check <piece> --pack riven-lands` ends with `fit     ok:`. |
-| T4 recipe | `tests/riven-port-parity.test.ts` | `portParity` on the chibi and Riven `avatar-base`: no difference. Each omission, extra bone, clip, loop flag, slot, option, preset, and `equip` slot difference fails and names it. | None. |
+| A default-table regression | Every chibi equipment build changes. | high | EQ-P1 to EQ-P7, the GLB byte proof of section 6.3, and `tests/equip.test.ts` unchanged |
+| A worker thread builds without the table | A worn piece sits at the chibi socket, and only when workers run. | high | EQ-W4, EQ-X6 to EQ-X8, FP-10 |
+| The Riven table drifts from `RIVEN`, `fit.md`, or the built skeleton | Pieces sit off the body. | high | EQ-J rows (three sources), EQ-D1 |
+| The hand fit is rounded (1.40 or 1.39) | `validateEquip` rejects the exact reciprocal or accepts a wrong scale. | high | EQ-C rows, EQ-V3, EQ-V4, AN-4 |
+| `socketTableOf` loads `sockets.ts` through a link, or before the guard | A file outside the pack folder runs as code. | high | EQ-L4, EQ-L5, EQ-L7, EQ-X2 |
+| The default pack or a non-equip asset loads a table | A chibi build depends on a Riven file. | medium | EQ-L1, EQ-X3, EQ-X4 |
+| The table holds a value that `workerData` cannot clone | The worker run fails or drops a field. | medium | EQ-N1 |
+| The anchors table of `fit.md` disagrees with `sockets.ts` | One socket has two sources of truth. | high | AN-3 to AN-5 |
+| The shield point has no measured reason | A shield clips the body or floats. | medium | EQ-A11, AN-8 |
+| A fit proof piece passes because it is small, floats, or sits inside the body | The proof proves nothing. | high | FP-5, FP-6, FP-C1 to FP-C3 |
+| `portParity` accepts a hidden difference or an unused allowance | The recipe checks nothing. | high | PP-G rows, M30 to M34 |
+| `PORTING.md` and the transfer rules disagree | 15 later tracks port wrongly. | medium | PP-D rows |
+| Green edits a Red file | The gate proves nothing. | high | The frozen check |
+| Another session edits a shared `src/` file at the same time | A foreign hunk enters a Phase 3 commit. | medium | `git status --short src` before each Green edit, and the scope check of section 6.8 |
 
-Pin first. The Red role writes `tests/fixtures/equip-chibi-pin.json` from the unchanged `src/equip.ts` and commits it before any `src/` edit. A throwaway script under the scratchpad makes the file. Proofs:
+### 6.2 Interface between Red and Green
 
-- `git merge-base --is-ancestor <pin_commit> <first_src_commit>` exits 0, and the two commits differ (A5: a pin made after the change proves nothing).
-- An export of `phase_base_sha` (`git archive`) to a temp folder gives the same pin bytes. `diff` exits 0.
-- `sha256sum tests/equip.test.ts` is equal before and after. `git diff --name-only <phase_base_sha>..HEAD -- tests/equip.test.ts` prints nothing.
-- The outputs of `./forge check iron-helmet` and `./forge check avatar-base` are saved before the first `src/` edit. After Green, `diff` exits 0.
+The plan names the files but not every name. This table fixes the rest. Each default is reversible. The Red role may rename an item and records the change in the plan.
 
-Risk and reviews:
+| Id | Rule |
+| --- | --- |
+| I1 | The Red role writes tests, fixtures, the pin, and the two test helpers. The Green role writes the files of the table in section 6 and nothing under `tests/`. |
+| I2 | Names. `SocketTable`, `CHIBI_SOCKET_TABLE`, and `socketTableOf(pack, load)` are in `src/equip.ts`. `socketTableOf` returns a promise of a table. `load(path)` gets the absolute path of `packs/<id>/sockets.ts` and resolves a module with a `default` export. `BuildOptions.sockets` and `EquipCheckOptions.sockets` carry the table. A last optional `table` argument goes to `validateEquip`, `wornMatrices`, `jointOf`, `resolveEquip`, and `wearAsset`. |
+| I3 | Rows reach the worker pool only through `buildAsset` and the CLI, never through `openPool` directly. This keeps the argument order of `openPool` free. |
+| I4 | `src/pack.ts` and `src/index.ts` stay unchanged. `ResolvedSourcePack` keeps its eleven fields (PACK-01 of `tests/pack.test.ts`). `socketTableOf` builds the path `<rootDir>/packs/<id>/sockets.ts` from the pack. It calls `checkPackId` first. |
+| I5 | Exact texts (A7). No sockets.ts: `Source pack 'riven-lands' has no sockets.ts at packs/riven-lands/sockets.ts.` A link or a path with a link: `Source pack 'riven-lands' has a link that leaves its folder: packs/riven-lands/sockets.ts.` A bad id: `Invalid source pack id '<id>': use lower-case letters, digits, and hyphens only.` An unknown bone: `No joint position for bone '<bone>'.` A bad scale: `equip (slot 'chest'): fitScale 2 is not in the fit contract. Allowed: 1.25, 1.` The Allowed list of a hand socket reads `1, 1.3889`. |
+| I6 | The table checks name the socket and the field: `socket '<name>'` for a missing or unknown socket, and `socket '<name>' bone '<bone>'` for a bone without a joint. The Red role pins the full sentence and records it. |
+| I7 | `sockets.ts` default-exports one plain data object with no function, no class instance, and no side effect at import. It derives its joints from `RIVEN`. It may export named constants. |
+| I8 | CLI rows run the real `./forge` in a temporary tree. The precedent is `getTree` of `tests/preset-colour.test.ts`. The tree holds copies of `src/`, `forge`, `package.json`, and `tsconfig.json`, a link to `node_modules`, a copy of `packs/riven-lands/pack.json`, and fixture sources. A fixture `sockets.ts` appends one line to a marker file when it loads. A row counts the marker lines. |
+| I9 | Each `[real]` assertion carries a vitest message that starts with `missing source:`, `missing export:`, `no anchor table`, `no porting doc`, `table not applied:`, or `contract:`. The Red proof of section 6.8 reads these labels. |
+| I10 | Each CLI or worker row sets `FORGE_SLOTS=0` and has a timeout of 180 s. A row that builds a Riven piece has a timeout of 300 s. A row never reads a missing file in `beforeAll`. |
 
-- Risk `high`. A default-table regression changes every chibi equipment build, and the byte-identity pin is the only guard.
-- Security review: yes. A `--pack` id leads to an import of `packs/<id>/sockets.ts`. The load runs after `assertContainedPath`. Add a row that refuses a `sockets.ts` link that leaves the pack folder.
-- UX/API review: yes. The `SocketTable` API, the CLI text, and `PORTING.md`.
-- Adversarial testing: yes. Mutations: a worker that drops the table; `validateEquip` that ignores the table; `wornMatrices` that reads the chibi sockets; `jointOf` that reads the chibi joints for `.R`; a default pack that loads `sockets.ts`.
-- Browser review: no.
+### 6.3 The chibi pin (T1, pin first)
 
-Anti-patterns:
+The Red role writes `tests/fixtures/equip-chibi-pin.json` from the unchanged `src/equip.ts`. A throwaway script under the scratchpad makes the file. The Red commit holds the pin and the tests. The Red role never edits `src/`.
 
-- A3: labeled counts for the pin.
-- A4: the 11 sockets are counted before each loop.
-- A5: the pin proof above.
-- A7: exact error text, `Source pack '<id>' has no sockets.ts at packs/<id>/sockets.ts.`
-- A9: no test names a track path.
-- A10 and A11: the `fit.md` anchors table is checked against `sockets.ts`, and the A11 scan runs.
+The pin holds these parts. Each part has a labeled count.
+
+- `synthetic`: at least 20 declarations (`pin_synthetic`). There is one for each of the 11 sockets. Other entries cover a pair (`hands`) and a copy (`shoulders`). Others cover a `frame: 'body'` piece, a `twoHanded` weapon, and a `displayOnly` piece. The last entries cover a `fullHair` piece, a `tuckHair` piece, and a piece with `offset`, `rotate`, and `origin`. Each entry stores the declaration and its `resolveEquip` text.
+- `real`: the `equip` block of every file under `assets/` at the pin, with its `resolveEquip` text (`pin_real`, at least 165). The pin stores the declaration, so a later edit of an asset does not move the pin.
+- `validate`: the result `ok` or the exact error text for each pair of socket and fit scale (`pin_validate`, 66). The 11 sockets and the six scales 0.65, 1, 1.25, 2, 1/0.45, and 1/0.72 give the pairs.
+- `joints`: `jointOf` for the nine joints of `BASE_JOINTS`, for `knife.R`, `hand.R`, `shin.R`, `forearm.R`, and `upperarm.R`, and the text for an unknown bone.
+- `constants`: literal copies of `BASE_JOINTS`, `SOCKETS`, and `HAND_FIT`.
+
+Proofs. Each proof prints a labeled exit code.
+
+| Proof | Command shape | Pass |
+| --- | --- | --- |
+| Order (A5) | `git merge-base --is-ancestor <pin_commit> <first_equip_commit>`, where `<first_equip_commit>` is the first commit after `phase_base_sha` that changes `src/equip.ts`. | `pin_ancestor_exit=0`, and the two commits differ (`pin_commits_differ_exit=0`) |
+| Unchanged source | `git diff --name-only <phase_base_sha> <pin_commit> -- src/equip.ts src/asset.ts src/pipeline.ts src/equip-check.ts src/cli/forge.ts src/workers.ts src/mesh-worker.ts` | prints nothing |
+| Archive | Export `phase_base_sha` with `git archive` to a new folder under `/tmp/opencode`. Link `node_modules` into it. Run the throwaway script there. It reads the declarations of the committed pin and prints the pin text. `cmp` the output with the committed file. | `pin_archive_cmp_exit=0` |
+| Test file | `sha256sum tests/equip.test.ts` before the Red commit and at each Green head. `git diff --name-only <phase_base_sha>..HEAD -- tests/equip.test.ts` prints nothing. | `equip_test_sha_equal=1` |
+| Count | The role counts the `equip` blocks of `assets/` in two ways: a `git grep` of `^\s+equip:` and the count of imported definitions with `.equip`. The two numbers must agree and equal `pin_real`. | `pin_real_count_agree=1` |
+
+GLB byte proof. This proof shows that the chibi results stay byte-identical. It needs no change of the real `out/` folder.
+
+1. Export `phase_base_sha` and the Green head with `git archive` to two folders under `/tmp/opencode`. Link `node_modules` into both.
+2. In each folder, run `./forge build <name> --fast` for `iron-helmet`, `leather-armor`, `boots`, and `kite-shield`. Run `./forge build avatar-base --wear iron-helmet,kite-shield --fast` too. Use `FORGE_WORKERS=2`.
+3. Run the same commands twice in the base folder. The two sets of `sha256sum` values must match (`glb_deterministic=1`). If they differ, the role lists the volatile pieces and does not claim byte identity for them.
+4. The `sha256sum` of each GLB at the Green head equals the value at the base (`glb_sha_equal=1`, five files).
+
+Text proof. In the same two folders, run `./forge check iron-helmet` and `./forge check avatar-base`. The output at the Green head equals the output at the base after the lines that hold a duration are removed from both. The role lists the removed lines in the plan. `check_text_equal=1`.
+
+### 6.4 Socket points of the Riven table (gap 10)
+
+The spec gives a rule for the joints and for the scales. It gives no rule for the socket points. This strategy takes the points from the rows of `fit.md`, so the table cannot drift. The test reads `fit.md` and computes each point. The values below are the values of the table today.
+
+| Socket | Bone | `at` (m) | Source in `fit.md` |
+| --- | --- | --- | --- |
+| `hair`, `head` | `head` | (0, 1.44, 0) | the `head center` row |
+| `chest` | `chest` | (0, 0.715, 0) | the closing row of the torso table (the hem) |
+| `shoulders` | `upperarm.L` | (0.165, 1.26, 0) | the `shoulder` row |
+| `back` | `cloak` | (0, 1.275, 0) | the first row of the torso table (the neck opening) |
+| `hands` | `forearm.L` | (0.2, 0.76, 0.03) | the `wrist` row |
+| `waist` | `hips` | (0, 1.0, 0) | the torso row with the smallest radius between the `bone chest` y and the `hip` y |
+| `feet` | `shin.L` | (0.09, 0.08, 0) | the `ankle` row |
+| `grip.L` | `knife.L` | (0.205, 0.7, 0.04) | the `grip` row |
+| `grip.R` | `knife.R` | (-0.205, 0.7, 0.04) | the `grip` row, mirrored in x |
+| `shield` | `hand.L` | (0.291, 0.779, 0.102) | the `wrist` row plus 1.6 times the chibi offset (0.057, 0.012, 0.045), within 0.005 m |
+
+The joints are the nine keys of `BASE_JOINTS`. `hips`, `chest`, `head`, and `cloak` come from the `bone` rows. `upperarm.L`, `forearm.L`, `hand.L`, `knife.L`, and `shin.L` come from the `shoulder`, `elbow`, `wrist`, `grip`, and `knee` rows.
+
+The turns, the `mirror` value, and the `hides` list of each socket equal the chibi socket. The part frames of `docs/equipment-parts.md` stay the same in both packs, so a ported piece keeps its axes. A change needs a measured reason in `fit.md`.
+
+The shield measure. The reference shield is the chibi tower shield at the height ratio: 0.47 m worn in Chibi Quest, so 0.752 m worn (0.47 times 1.6) in Riven Lands. Its half height is 0.376 m. The ground clearance is the `at` y minus 0.376 (0.403 m today). The chin clearance is the chin y (1.28 m: head center y minus the head radius y) minus the `at` y plus 0.376 (0.125 m today). The limits come from the chibi record: 0.015 m and 0.03 m.
+
+### 6.5 Task 1: socket table
+
+Tags: `[pin]` rows pass at Red and at Green. `[real]` rows fail at Red and pass at Green. A table-driven row counts one row for each data row. Each `[real]` row that needs a new source or export fails with `missing source:` or `missing export:`.
+
+Pin rows (the proofs of section 6.3 hold the byte claim; each row reads the pin file):
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-P1 | pin | `resolveEquip` of each `synthetic` declaration gives the pinned text, byte for byte. | A changed socket point, turn, scale, mirror, or rounding passes. |
+| EQ-P2 | pin | `resolveEquip` of each `real` declaration gives the pinned text. The row asserts `pin_real` first. | The loop runs on zero entries. |
+| EQ-P3 | pin | `validateEquip` gives the pinned outcome for each of the 66 socket and scale pairs. | A changed allowed list or tolerance passes. |
+| EQ-P4 | pin | `jointOf` gives the pinned values, and the unknown-bone text is exact. | A `.R` mirror error passes. |
+| EQ-P5 | pin | `BASE_JOINTS`, `SOCKETS`, and `HAND_FIT` equal the literal copies. | A changed default constant passes. |
+| EQ-P6 | real | EQ-P1 to EQ-P4 again, with `CHIBI_SOCKET_TABLE` as the last argument. The output is the same as without it. | The default and the explicit table differ. |
+| EQ-P7 | real | `CHIBI_SOCKET_TABLE` deep-equals `{ joints: BASE_JOINTS, sockets: SOCKETS }`. `socketTableOf` returns it for the default pack with the same identity. | A copy with one changed value passes. |
+
+Loader rows. Each row uses a `vi.fn` loader and counts its calls. The pack of a row comes from `resolveSourcePack('riven-lands', <temp root>, {})` on a temporary tree. A precedent is `writePack` in `tests/pack.test.ts`.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-L1 | real | The default pack returns the chibi table. The loader has 0 calls. The row asserts the count `0`. | The default pack loads a file. |
+| EQ-L2 | real | A Riven pack with a `sockets.ts` file calls the loader once with the absolute path `<root>/packs/riven-lands/sockets.ts`. The result is the table of the module. | A wrong path, or two calls, passes. |
+| EQ-L3 | real | A Riven pack without the file throws the exact text of I5. The loader has 0 calls. | A vague text, or a load, passes. |
+| EQ-L4 | real | Security. `sockets.ts` is a link to an existing file outside the pack folder. The call throws the link text of I5. The loader has 0 calls. | The load runs before the guard. |
+| EQ-L5 | real | `sockets.ts` is a link to a file inside the pack folder. The call throws the link text. A link that points nowhere throws the link text too. | Only an escaping link is refused. |
+| EQ-L6 | real | `sockets.ts` is a folder. The call throws the no-file text. The loader has 0 calls. | A folder reaches the loader. |
+| EQ-L7 | real | Security. The ids `../x`, `a/b`, `A`, and the empty string each throw the bad-id text. The loader has 0 calls. | A bad id reaches an import path. |
+| EQ-L8 | real | A module with no `default`, a `null` default, and a default that is not an object each throw and name `sockets.ts`. | A bad module returns `undefined`. |
+| EQ-L9 | real | The check of the table. For each of the 11 sockets, a table without it throws and names the socket. A table with the extra socket `halo`, or with the own key `__proto__`, throws and names it. A socket bone without a joint throws and names the socket and the bone. `knife.R` needs the joint `knife.L` and passes with it. | A table with a hole loads. |
+| EQ-L10 | real | The check of the fields. `at` with 2 numbers, `at` with `NaN`, empty `scales`, a scale of 0 or below, a turn with the axis `w`, a `hides` value that is not a base layer, and a `mirror` value other than `pair` and `copy` each throw and name the socket and the field. | A field is not checked. |
+
+Riven table rows (each row reads `packs/riven-lands/sockets.ts` and builds the Riven base in process with `collectBodies`):
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-R0 | real | The table has 11 sockets, and the names equal the keys of `SOCKETS`. The row asserts the count `11` first. | A table with 10 sockets passes. |
+| EQ-R1 | real | One row for each socket: the bone equals the chibi bone, and the bone exists in the Riven skeleton. | A bone the Riven base lacks passes. |
+| EQ-J1 | real | One row for each of the 9 joints: the joint equals the `fit.md` row of section 6.4 and the built skeleton `at`, each within 1e-6 m. The key set equals the keys of `BASE_JOINTS` (count 9). | A stale table passes. |
+| EQ-A1 | real | One row for each socket: `at` equals the point of section 6.4 within 1e-6 m. The `shield` row uses the rule within 0.005 m. | A guessed point passes. |
+| EQ-A11 | real | The shield clearances of section 6.4 are at least 0.015 m (ground) and 0.03 m (chin). | A shield point that clips the ground or the chin passes. |
+| EQ-S1 | real | One row for each socket: `turns`, `mirror`, and `hides` deep-equal the chibi socket. | A changed turn passes. |
+| EQ-C1 | real | One row for each socket: `scales` equal the list of FR-4 in the same order. Hair and head: 1. Chest, shoulders, back, hands, waist, feet: 1.25, 1. Grips and shield: 1, 1/0.72. The reciprocal matches within 1e-12. | A rounded 1.39 or 1.40 passes. |
+| EQ-D1 | fixture | Derivation. With `vi.doMock` the `RIVEN` shoulder moves by 0.05 m and `RIVEN.headY` by 0.05 m. A fresh import of `sockets.ts` moves `upperarm.L`, `shoulders.at`, and `head.at` by the same amount. | Literal numbers in `sockets.ts` pass. |
+| EQ-N1 | real | `structuredClone(table)` deep-equals the table. A JSON round trip keeps every number. | A function or a class instance in the table passes. |
+| EQ-H1 | real | A head piece (origin 0, scale 1) resolves with the attach position (0, 0.14, 0.01) within 1e-6 m. This is the head center minus `bone head`. The chibi result (0, 0.195, 0.01) differs by at least 0.05 m. | The chibi socket passes. |
+| EQ-H2 | real | One row for each socket: the asset origin of `resolveEquip(<declaration>, table)` lands on `at` in the character frame within 1e-6 m. A mirrored socket lands on (-x, y, z) on the `.R` bone. | A wrong joint or mirror passes. |
+
+Scale rows (`validateEquip`):
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-V1 | real | A chest piece with the scale 1.25 passes with the Riven table and throws with the chibi table. The scale 2 throws with the Riven table (the text of I5) and passes with the chibi table. | The table argument is ignored. |
+| EQ-V2 | real | Hair and head: the scale 1 passes. The scale 1.25 throws with `Allowed: 1.`. | A 1x class changes its scale. |
+| EQ-V3 | real | `mainhand`, `offhand`, and the shield: 1/0.72 passes and 1.40 throws with `Allowed: 1, 1.3889.`. 1/0.45 throws with the Riven table and passes with the chibi table. | The Riven grip accepts the chibi hand fit. |
+| EQ-V4 | real | Edge of the 0.5 percent rule. 1/0.72 times 1.004 and 1.25 times 1.004 pass. The same numbers times 1.006 throw. | The tolerance is wider or smaller. |
+| EQ-V5 | fixture | The `hides` rule comes from the table. A fixture table with `chest.hides` empty rejects `hides: ['undershirt']` with the `cannot hide` text. | The `hides` rule reads the chibi table. |
+| EQ-V6 | real | Each Riven scale of each socket passes `validateEquip` with the Riven table (the declaration of each slot, `hold: 'shield'` for the shield). The row asserts the pair count first (14). | A listed scale fails the engine. |
+
+Build rows. The fixture assets are under `tests/fixtures/equip-pack/`. They are a rigged base with the bones `hips`, `chest`, and `head`, a head piece, and a chest piece. A fixture table moves the head point 2 m up.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-W1 | real | `wearAsset(base, [helm], table)` places the worn helm at the fixture head point. The bounds differ from the call without the table by at least 1.5 m. | `wornMatrices` reads the chibi sockets. |
+| EQ-W2 | real | `checkEquip(helm, base, { sockets: table })` reports bounds at the fixture head point. Without the option it reports the chibi point. | `checkEquip` ignores the table. |
+| EQ-W3 | real | `buildAsset(helm, { textureSize: 0, sockets: table })` writes `stats.equip.attach[0].position` at the fixture point. A chest piece with the scale 1.25 builds with the Riven table and throws with the chibi table. | The build validates with the table and resolves with the chibi table. |
+| EQ-W4 | real | `buildAsset(base, { source, wear, sockets })` with `FORGE_WORKERS=2` and with `FORGE_WORKERS=1` places the helm at the fixture point. The two runs agree within 1e-6 m. If a worker cannot start under vitest, the plan records the reason, and EQ-X6 to EQ-X8 are the worker proof. | A worker without the table passes. |
+
+CLI rows (the temporary tree of I8; each runs `./forge` as a child process):
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| EQ-X1 | real | `check <piece> --pack riven-lands` without `sockets.ts` exits 1 and prints the no-file text of I5. | The CLI builds under the chibi table. |
+| EQ-X2 | real | Security. `sockets.ts` is a link to a file outside the pack folder. `check <piece>` exits 1 and prints the link text. The marker file does not exist. | The CLI imports before the guard. |
+| EQ-X3 | real | `build <non-equip asset> --pack riven-lands --fast` exits 0 with a `sockets.ts` that throws at import. The marker does not exist. | A non-equip asset loads the table. |
+| EQ-X4 | real | The default pack: `build <fixture> --fast` exits 0 with a throwing `packs/chibi-quest/sockets.ts`. The GLB equals the GLB of a tree without that file. The marker does not exist. | The default pack loads `sockets.ts`. |
+| EQ-X5 | real | `build <helm> --pack riven-lands --fast` writes `stats.json` with the fixture attach position. The marker has 1 line. | An equip piece ignores the table, or loads it twice. |
+| EQ-X6 | real | With `FORGE_WORKERS=1`, `build <base> --wear <helm> --pack riven-lands --fast` places the helm at the fixture point within 0.005 m. The marker has 1 line. | The local pool drops the table. |
+| EQ-X7 | real | The same command with `FORGE_WORKERS=2` gives the same bounds. The marker has 1 line, so the worker thread does not import `sockets.ts`. | The worker drops the table, or imports the file itself. |
+| EQ-X8 | real | The bounds of EQ-X6 and EQ-X7 agree within 1e-6 m. | The two paths differ. |
+
+The wording "a `--wear` build of a non-equip asset does not load a table" is not clear (gap 15). This strategy reads it as a build of a non-equip asset without `--wear` (EQ-X3). A build with `--wear` loads the table once (EQ-X6, EQ-X7).
+
+### 6.6 Task 2: anchors table of `fit.md`
+
+The plan gives the column names but no heading and no grammar. These rules are the contract of the test helper `tests/helpers/riven-fit-anchors.ts` (gaps 16 and 17).
+
+| Id | Rule |
+| --- | --- |
+| A1 | The heading line is exactly `## Display scale and anchors`. The table is the first pipe table after it and before the next heading. The helper ignores fenced blocks. CRLF and LF give the same result. |
+| A2 | The header cells are `Socket`, `Classes`, `Display scale`, `Fit shape`, `Anchor bone`, `Worn scales`, and `Measured reason`, in this order. |
+| A3 | One data row for each key of `SOCKETS`, with 7 cells. The `Socket` cell loses its spaces and one pair of backticks. A missing, an unknown, or a duplicate socket fails and names the socket. |
+| A4 | A list cell holds items separated by `, `. An item is a plain number (the grammar C5 of section 4.2) or the token `1/0.72`. Any other text fails and names the socket, the column, and the cell. |
+| A5 | `Worn scales` equals the `scales` of `sockets.ts` in the same order within 1e-9. A hand row writes the token `1/0.72` and never a decimal. |
+| A6 | `Display scale` is the class factor. It comes from the chibi scales in order: 2 gives 1.25, 1 gives 1, and 1/0.45 gives 1 (real-world size). A repeated value drops. The result is `1` for hair, head, and the three hand sockets, and `1.25, 1` for the six armor sockets. |
+| A7 | `Classes`, `Fit shape`, and `Measured reason` are not empty and not `-`. |
+| A8 | The `Measured reason` of `shield` holds `ground clearance <n> m` and `chin clearance <n> m`. Each number equals the value of section 6.4 within 0.005 m and meets its limit. |
+| A9 | The plan words "display scale 0.65" and "display scale 1.40" mean worn scales. The fixture cases edit the `Worn scales` cell. |
+
+Red state: the real file has no such table, so each `[real]` row fails with `no anchor table`. The `[fixture]` and `[guard]` rows pass at Red.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| AN-1 | real | The real `fit.md` has the heading, the header, and 11 data rows. | The stub text passes. |
+| AN-2 | real | The row names equal the keys of `SOCKETS`. The row asserts the count `11` first. | A table with 10 rows passes. |
+| AN-3 | real | One row for each socket: `Anchor bone` equals the bone of `sockets.ts`. | A wrong bone passes. |
+| AN-4 | real | One row for each socket: `Worn scales` equals the scales of `sockets.ts` (rule A5), and a hand row holds the token. | A rounded 1.39 or 1.40 passes. |
+| AN-5 | real | One row for each socket: `Display scale` equals the list of rule A6. | A chibi 2 in the Riven table passes. |
+| AN-6 | real | One row for each socket: `Classes`, `Fit shape`, and `Measured reason` are not empty. The failure names the cell. | An empty cell passes. |
+| AN-7 | real | `validateEquip` with the Riven table passes each listed worn scale of each socket. | A listed scale fails the engine. |
+| AN-8 | real | The shield reason holds the two labeled numbers (rule A8). | A reason with no measure passes. |
+| AN-9 | real | No `Worn scales` list holds 2 or 1/0.45 (2.2222). | A chibi scale survives in the Riven list. |
+| AN-G1 | guard | The nine joints of `sockets.ts` equal the base rows of `fit.md` within 1e-6 m. The built skeleton joints equal them too. | `sockets.ts` and `fit.md` drift apart. |
+| AN-G2 | guard | The head radii of `RIVEN`, the hip joint, the ankle joint, and the torso profile equal the rows of `fit.md` within 1e-6 m. The built base follows the same rows (the crown by `sdf.raycast` within 1e-4). | A stale table passes. |
+| AN-G3 | guard | A fixture that changes one head radius in `fit.md` text, inside the range of the Measures, fails the direct comparison and names the radius. `rangeErrors` still passes on it. | Only the range check guards the radius. |
+| AN-F1 | fixture | Positive control: a complete valid fixture table passes every rule. | The helper rejects a valid table. |
+| AN-F2 | fixture | Rows in a shuffled order parse to the same values. Each row has distinct numbers. | A first-match lookup passes. |
+| AN-F3 | fixture | A CRLF copy equals the LF parse. | A pattern with `$` fails on `\r`. |
+| AN-F4 | fixture | Prose between the heading and the table, a fenced decoy table, and a table before the heading do not change the result. | The helper reads the first table of the file (M20). |
+| AN-F5 | fixture | A missing row, an unknown row `halo`, and a duplicate row each fail and name the socket. | A silent last-row-wins. |
+| AN-F6 | fixture | A header with a missing column, a swapped column, or a 6-cell data row fails and names the table. | The header is not checked. |
+| AN-F7 | fixture | The cells `1.40`, `1.39`, `1,25`, `1.25x`, an empty cell, and `-` in `Worn scales` each fail and name the socket and the column. | A decimal replaces the token. |
+| AN-F8 | fixture | A head row with the worn scale 0.65 and a grip row with 1.40 each fail at `validateEquip` and list the allowed values. | A bad scale reaches the contract. |
+| AN-F9 | fixture | `Worn scales` of `chest` in the order `1, 1.25` fails. | The helper compares sets (M21). |
+| AN-F10 | fixture | A shield reason with a wrong number, a missing label, or a clearance below its limit fails. | The reason is not checked (M24). |
+| AN-F11 | fixture | A fixture `sockets.ts` table with a different bone fails AN-3 and names the socket. | The bone is not compared. |
+
+### 6.7 Task 3: fit proof, and Task 4: recipe
+
+Task 3 rows (`tests/riven-fit-proof.test.ts`). Each `[real]` row fails at Red with `missing source: packs/riven-lands/assets/<piece>.ts`. A heavy row has a timeout of 300 s.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| FP-1 | real | One row for each of the two sources: the file exists, and the default export has an `equip` block. | A missing piece passes. |
+| FP-2 | real | One row for each piece: the slot and the `hides` equal the chibi piece (`chest` with `undershirt`, `head` with `hair`). | A changed slot or `hides` passes (M27). |
+| FP-3 | real | The `fitScale` of `leather-armor` is 1.25. The `fitScale` of `iron-helmet` is 1. Each is in the Riven list. | A scale of 1 on the chest piece passes (M25). |
+| FP-4 | real | `checkEquip(piece, rivenBase, { sockets: rivenTable })` returns `ok` for each piece. | A failing fit passes. |
+| FP-5 | real | For each piece, the row reads the three limits of `src/equip-check.ts` and asserts them: show-through points at most 2 percent of the points (and the `fails` flag is false for each contact), the gap at most 0.02 m, and the floor at least -0.01 m. | The row asserts only `ok`. |
+| FP-6 | real | Coverage. The chest piece bounds reach down to the hem y plus 0.08 m and up to the shoulder y minus 0.08 m. The helmet bounds reach the crown y within 0.005 m and start at or below the head center y. | A tiny or floating piece passes (M26). |
+| FP-7 | real | The worn helmet removes the base `hair` body and keeps `skin`, `undershirt`, `pants`, and `shoes`. The worn chest piece removes `undershirt`. | The `hides` list does not act. |
+| FP-8 | real | Each attach bone and each rigid bone of a worn piece body exists in the Riven skeleton. | A bone the Riven base lacks passes (M28). |
+| FP-9 | real | `buildAsset(piece, { textureSize: 0, sockets: rivenTable })` writes `stats.equip.attach` on the Riven socket bones at the Riven socket point. | The proof pieces use the chibi table (M29). |
+| FP-10 | real | Workers (gap 8). `./forge build avatar-base --wear iron-helmet --pack riven-lands --fast` with `FORGE_WORKERS=1` and with `FORGE_WORKERS=2` writes a GLB. The worn helmet bounds (`iron-helmet:helm` and `iron-helmet:helm-gold`) match an in-process oracle within 0.005 m on each axis. The two runs agree within 1e-6 m. The oracle differs from the chibi placement by at least 0.5 m in y. The row clears `out/riven-lands/avatar-base+iron-helmet/` first. | A worker that builds without the table passes (M1). |
+| FP-G1 | guard | A chibi-sized fixture piece fails `validateEquip` with `fitScale: 2` on the Riven chest and lists `Allowed: 1.25, 1.`. | The Riven table accepts the chibi scale. |
+| FP-C1 | guard | Control 1. A fixture helmet that is a ball of radius 0.30 m at the head center fails `checkEquip` on the Riven base with the gap above 0.02 m. | The check cannot fail on the Riven base. |
+| FP-C2 | guard | Control 2. A fixture helmet that is a ball of radius 0.05 m inside the head fails the show-through limit. | The same. |
+| FP-C3 | guard | Control 3. A fixture chest piece that hangs 0.1 m below the floor fails the floor limit. | The same. |
+| FP-R1 | real | The real `fit.md` anchors table (T2) lists the slot of each proof piece in its `Classes` cell. | The proof is not tied to the contract. |
+
+The wording of the plan says the fit proof builds "around the Riven body". FP-5 and FP-6 are the checks. A reviewer reads the pieces against `docs/equipment-fit.md`.
+
+Task 4 rows (`tests/riven-port-parity.test.ts`). The Red role writes `tests/helpers/port-parity.ts` (gap 14). The call is `portParity(chibi, riven, allowed?)`. The result holds `differences` (one line for each difference) and `compared` (counts of bodies, bones, clips, slots, options, and presets). The Red role may rename the fields and records it.
+
+The `[fixture]` rows prove the helper on small fixture assets. The `[guard]` row compares the two real bases. The `[real]` rows read `packs/riven-lands/PORTING.md`. Each `[real]` row fails at Red with `no porting doc`.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| PP-R1 | guard | The chibi and the Riven `avatar-base` give no difference. The row asserts `compared`: at least 20 bones, 8 clips, 4 slots, and 4 presets. | A comparison of nothing passes. |
+| PP-G0 | fixture | Positive control: two equal fixture rigs give no difference. | The helper reports a false difference. |
+| PP-G1 | fixture | A missing body fails and names it. An extra body fails unless it is listed. | A body check is missing. |
+| PP-G2 | fixture | A changed rigid bone of a body fails and names the body (for example `feathers`, `plume` to `head`). A `rigid` allowance for that body passes and for no other body (M30). | The rigid bone is not compared. |
+| PP-G3 | fixture | An extra bone fails and names the bone. An omitted bone fails and names the bone. Each passes only when listed. A changed parent fails and names the bone (M32). | An unlisted bone passes. |
+| PP-G4 | fixture | The five knight exceptions of spec FR-8 each pass alone on a fixture pair: omit `plume`; add `knife.L` and `knife.R`; add `rest`, `cheer`, and `cast`; bind `feathers` to `head`; rename `clothing` to `cloth`. Each fails when the list is empty. | A list accepts more than it names. |
+| PP-G5 | fixture | A missing clip, an extra unlisted clip, and a changed loop flag each fail and name the clip (M31). | A loop flag is not compared. |
+| PP-G6 | fixture | A renamed slot, a missing slot, a renamed option, a missing option, an extra option, and a changed first (default) option each fail and name the slot or the option. A slot map passes the rename. A changed option order fails (M34). | The order or a name is not compared. |
+| PP-G7 | fixture | A missing preset, an extra preset, and a changed pick each fail and name the preset and the slot. | A preset check is missing. |
+| PP-G8 | fixture | A different `equip` slot fails. An `equip` block on one side only fails. | The `equip` slot is not compared. |
+| PP-G9 | fixture | One asset with a skeleton and one without fails. Two assets without a skeleton give no difference and no crash. | A static prop crashes the helper. |
+| PP-G10 | fixture | The result does not depend on the order of the keys. Each line is one line of text with the name of the item. | An unstable result. |
+| PP-G11 | fixture | An allowance that matches no difference fails and names the allowance (for example `plumee`). A repeated allowance fails (M33). | An unused allowance widens the list silently. |
+| PP-D1 | real | `PORTING.md` exists and has the headings `## Route A`, `## Route B`, and `## Route C` in this order, and the heading `## Transfer table`. | A missing route passes (M35). |
+| PP-D2 | real | Each route section names `portParity`. Route A names `rivenHumanoid` and `extra`. Route C names `headSwell`, `stretch`, `legStretch`, `headSwellPoint`, `stretchPoint`, and `assets/parts/head-swell.ts`. | A route without its key symbols passes. |
+| PP-D3 | real | The transfer table holds 7 rows with the result `unchanged` and 7 rows with the result `new build`. The row names are exact. The `unchanged` rows are `bone names`, `clip names`, `loop flags`, `sockets`, `option names`, `preset names`, and `equip slot`. The `new build` rows are `sizes`, `joints`, `fit scale`, `palette`, `surface`, `extra bone for a kind user`, and `slot name that the kind demands`. The row asserts `transfer_unchanged=7` and `transfer_new=7`. | A flipped row passes (M36). |
+| PP-D4 | real | The file names `scripts/part-check.mjs` and `scripts/mesh-same.mjs` as refactor checks and not as port checks. | The two tools are misdescribed. |
+| PP-D5 | real | Each path-like token in backticks exists. The row asserts at least 3 tokens first (A4). | A planned file in backticks passes (A11). |
+| PP-D6 | real | The file names `tests/helpers/port-parity.ts` and the command `./forge check <name> --pack riven-lands`. | The check that closes the recipe is missing. |
+
+Phase 4 adds what it finds to `PORTING.md`. The transfer rows of PP-D3 stay exact, so a later edit cannot drop a row without a Red change.
+
+### 6.8 Red proof, Green proof, and gate commands
+
+Run each command through the heavy-run wrapper of section 2. The timeouts below hold for the inner command. `<json>` and `<log>` are paths under `measure/runs/riven_base_character_20261009/`.
+
+```text
+RED_T1: $HEAVY 'timeout -k 30 1800 $VITEST tests/equip-pack.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+RED_T2: $HEAVY 'timeout -k 30 600 $VITEST tests/riven-fit-anchors.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+RED_T3: $HEAVY 'timeout -k 30 1500 $VITEST tests/riven-fit-proof.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+RED_T4: $HEAVY 'timeout -k 30 600 $VITEST tests/riven-port-parity.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+GREEN_Tn: the same string as RED_Tn
+REGRESS: $HEAVY 'timeout -k 30 3000 $VITEST tests/equip.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/sprout-base.test.ts tests/part.test.ts tests/apk3d/avatar-compose.test.ts tests/apk3d/avatar-body.test.ts tests/maps/portrait-mask.test.ts tests/riven- > <log> 2>&1; echo regress_exit=$?'
+```
+
+`tests/riven-` is a path filter. It selects every `tests/riven-*` file, including the new ones. `tests/equip.test.ts` is not in the Red command, so the Red proof stays clean. It runs in `REGRESS`, and `equip_test_exit=0` holds at Red and at every Green.
+
+Red proof. Run the Red command with the JSON reporter. Then run this parse. It is a Measure checker in python3. The strategy role tested it on a fixture JSON with 9 rows. It printed `rows_real_unlabeled=2`, `rows_real_crash=1`, `rows_other_failed=1`, `rows_not_run=1`, `rows_untagged=1`, and `rows_multi_tag=1`, as the fixture required.
+
+```text
+python3 -I - <json> <<'PY'
+import json, re, sys
+r = json.load(open(sys.argv[1]))
+rows = [a for f in r["testResults"] for a in f["assertionResults"]]
+TAGS = ("real", "guard", "fixture", "pin")
+def has(t, x): return f"[{x}]" in t["title"]
+by = {x: [t for t in rows if has(t, x)] for x in TAGS}
+failed = lambda a: [t for t in a if t["status"] == "failed"]
+msg = lambda t: "\n".join(t["failureMessages"])
+LABEL = re.compile(r"missing (source|export|doc): |no anchor table|no porting doc|contract: |table not applied: ")
+CRASH = re.compile(r"TypeError|ReferenceError|SyntaxError|Cannot find (module|package)|is not a function|is not iterable")
+real = by["real"]
+other = sum(len(failed(by[x])) for x in TAGS if x != "real")
+tagged = lambda t: sum(has(t, x) for x in TAGS)
+out = [f"rows_total={len(rows)}"] + [f"rows_{x}={len(by[x])}" for x in TAGS]
+out += [f"rows_real_failed={len(failed(real))}",
+        f"rows_real_unlabeled={len([t for t in failed(real) if not LABEL.search(msg(t))])}",
+        f"rows_real_crash={len([t for t in failed(real) if CRASH.search(msg(t))])}",
+        f"rows_other_failed={other}",
+        f"rows_not_run={len([t for t in rows if t['status'] not in ('passed', 'failed')])}",
+        f"rows_untagged={len([t for t in rows if tagged(t) == 0])}",
+        f"rows_multi_tag={len([t for t in rows if tagged(t) > 1])}"]
+print(" ".join(out))
+PY
+```
+
+| Point | T1 | T2 | T3 | T4 |
+| --- | --- | --- | --- | --- |
+| Red exit | `vitest_exit=1` | `vitest_exit=1` | `vitest_exit=1` | `vitest_exit=1` |
+| `rows_real` | at least 100 | at least 30 | at least 24 | at least 14 |
+| `rows_real_failed` | equals `rows_real` | equals `rows_real` | equals `rows_real` | equals `rows_real` |
+| Rows that pass at Red | `rows_pin` at least 5 | `rows_fixture` at least 20; `rows_guard` at least 3 | `rows_guard` at least 4 | `rows_fixture` at least 40; `rows_guard` at least 1 |
+| `rows_real_unlabeled`, `rows_real_crash` | 0 and 0 | 0 and 0 | 0 and 0 | 0 and 0 |
+| `rows_other_failed`, `rows_not_run`, `rows_untagged`, `rows_multi_tag` | 0 each | 0 each | 0 each | 0 each |
+| Green exit | `vitest_exit=0` | `vitest_exit=0` | `vitest_exit=0` | `vitest_exit=0` |
+| Flip line | `rows_real_flipped` equals `rows_real` | same | same | same |
+
+The row counts are minimums. The Red role may split or merge rows and records the counts. The EQ-D1, EQ-V5, and AN-G rows carry the tag in the table above; the Red role keeps the tag of each row in its title.
+
+Green gate for each task (all must hold):
+
+1. `GREEN_Tn` exits 0 with the Green column above.
+2. T1 only: `REGRESS` exits 0 (`regress_exit=0`), the proofs of section 6.3 pass, and the pin text and the GLB text proofs print their labeled values.
+3. `git diff --name-only <red_sha>..HEAD` lists only the Green paths of the task, `plan.md`, files under `measure/runs/riven_base_character_20261009/`, and `measure/generated/status.md`. `frozen_changed=0` for the Red files and the pin. For T1 the Green paths are `packs/riven-lands/sockets.ts` and the seven `src/` files. `src/pack.ts` and `src/index.ts` are not Green paths.
+4. The typecheck record of section 3. The owned paths of Phase 3 are `src/`, `packs/`, `tests/equip-pack.test.ts`, `tests/riven-`, `tests/helpers/`, and `tests/fixtures/equip-`. The base values are `tsc_exit=2` and `tsc_errors=53` at the Phase 2 close. The role measures them again before the first edit and records any other value as the new base.
+5. T3 only: `./forge check leather-armor --pack riven-lands` and `./forge check iron-helmet --pack riven-lands` each exit 0, and the last line of each log starts with `fit     ok:` (five spaces). `./measure/generate.sh` runs, because two sources under `packs/riven-lands/assets/` change `measure/generated/asset-inventory.json` (A10).
+6. T4 only: the A11 scan of section 4.4 on `packs/riven-lands/PORTING.md` prints nothing. The Green role writes the prose in ASD-STE100.
+7. T2 only: the A11 scan on `packs/riven-lands/fit.md` prints nothing. Every backticked path of the anchors table exists.
+8. `grep -nE '\.(only|skip|todo)\b'` prints nothing on each new test file. `grep -nE 'measure/(tracks|archive)/'` prints nothing on each new test file and helper (A9).
+
+Before the first `src/` edit of T1, the Green role runs `git status --short src packs`. A file that the role did not change stays as it is. If one of the seven files is already modified by another session, the role stops and reports.
+
+### 6.9 Mutation probes
+
+The adversarial role (or the Red role) applies each mutation to a copy of the source under the scratchpad. It never edits the real tree. Each mutation must make at least the named row fail.
+
+| Mutation | Killed by |
+| --- | --- |
+| M1 The worker drops the table. | EQ-W4, EQ-X6, EQ-X7, FP-10 |
+| M2 The worker imports `sockets.ts` itself. | EQ-X7 (marker count) |
+| M3 `validateEquip` ignores the table. | EQ-V1 to EQ-V4, EQ-W3 |
+| M4 `wornMatrices` reads the chibi sockets. | EQ-H1, EQ-H2, EQ-W1 |
+| M5 `jointOf` reads the chibi joints for `.R`. | EQ-H2 on `knife.R`, EQ-J1 |
+| M6 The default pack loads `sockets.ts`. | EQ-L1, EQ-X4 |
+| M7 `socketTableOf` loads before the guard. | EQ-L4, EQ-X2 |
+| M8 `socketTableOf` skips the check of the table. | EQ-L9, EQ-L10 |
+| M9 `checkEquip` ignores `sockets`. | EQ-W2 |
+| M10 `buildAsset` validates with the table and resolves with the chibi table. | EQ-W3 |
+| M11 A `BASE_JOINTS` value changes by 0.001. | EQ-P1, EQ-P4, EQ-P5 |
+| M12 `HAND_FIT` changes. | EQ-P3, EQ-P5 |
+| M13 `CHIBI_SOCKET_TABLE` is a copy with one changed `hides`. | EQ-P6, EQ-P7 |
+| M14 `sockets.ts` holds literal joints and no `RIVEN`. | EQ-D1 |
+| M15 `sockets.ts` rounds the hand fit to 1.39. | EQ-C1, EQ-V3 |
+| M16 `sockets.ts` holds a function value. | EQ-N1 |
+| M17 The `waist` point is the belt center (0.965). | EQ-A1 |
+| M18 The table loads twice in one run. | EQ-X5 to EQ-X7 (marker count) |
+| M19 `socketTableOf` accepts an id with `..`. | EQ-L7 |
+| M20 The anchors helper reads the first table of the file. | AN-F4 |
+| M21 `Worn scales` compares as a set. | AN-F9 |
+| M22 The ratio token reads as 1.39. | AN-4, AN-F7 |
+| M23 A per-socket loop runs on zero rows. | AN-2 |
+| M24 The shield reason numbers are not checked. | AN-F10 |
+| M25 The chest piece uses `fitScale: 1`. | FP-3 |
+| M26 The helmet shrinks by 30 percent. | FP-5, FP-6 |
+| M27 The piece loses its `hides`. | FP-2, FP-7 |
+| M28 The piece binds a bone `plume`. | FP-8 |
+| M29 The proof pieces build with the chibi table. | FP-9, FP-10 |
+| M30 `portParity` ignores the rigid bone. | PP-G2 |
+| M31 `portParity` ignores loop flags. | PP-G5 |
+| M32 `portParity` accepts an unlisted extra bone. | PP-G3 |
+| M33 An unused allowance passes. | PP-G11 |
+| M34 Option order is ignored. | PP-G6 |
+| M35 `PORTING.md` lacks Route C. | PP-D1 |
+| M36 A transfer row flips (`bone names` as `new build`). | PP-D3 |
+
+One equivalent mutant is known. `formatEquipCheck` prints a bone name from the chibi `SOCKETS`. The Riven table holds the same bone names (EQ-R1), so the text is the same and no row can kill the mutation. The adversarial role records it as equivalent.
+
+### 6.10 Anti-pattern coverage, Phase 3
+
+| Id | Defense | Falsifier |
+| --- | --- | --- |
+| A2 | Not applicable. The phase publishes nothing and has no consent state. | None. |
+| A3 | Gates read labeled integers: `pin_real`, `pin_validate`, `rows_real_failed`, `regress_exit`, `transfer_unchanged`, `tsc_errors`. | A gate or a row accepts a bare digit. |
+| A4 | EQ-R0, AN-2, PP-D5, and EQ-P2 assert a count before a loop. EQ-L1 asserts the loader count `0`. PP-R1 asserts `compared`. FP-C1 to FP-C3 are negative controls on the Riven base. EQ-D1 and EQ-H1 are non-vacuous controls. | A loop passes on zero rows, or a check cannot fail. |
+| A5 | The pin proofs of section 6.3 (order, unchanged source, archive, count). The GLB byte proof. Each plan claim quotes its command, exit code, and label. The B0 wording of section 3 holds. | A pin made after the change, or a claim "all pass" over an exit 1. |
+| A6 | The registry keeps the track `[~]` until Phase 5. No file claims the fit contract is done before gate G5. | A "done" claim before the Phase 4 gates. |
+| A7 | Exact texts (I5). Distinct numbers in the fixture tables. Row names are exact, never a substring. The parse labels are anchored. | A filter drops a real row. |
+| A9 | `grep -nE 'measure/(tracks\|archive)/'` prints nothing on the new tests and helpers. | A test names a track path. |
+| A10 | `./measure/generate.sh` runs after T3, because two sources join `assets/` of the pack. `node measure/tools/generate.mjs --check` exits 0. | The check exits non-zero. |
+| A11 | The scan of section 4.4 runs on `fit.md` and `PORTING.md`. PP-D5 does the same inside the suite. The closeout lists `docs/pack-layout.md` and `docs/equipment-parts.md` (gap 19). | A `DRIFT candidate` line. |
+
+### 6.11 Risk and reviews, Phase 3
+
+- Risk `high`. A default-table regression changes every chibi equipment build. The pin and the GLB byte proof are the guards. The change touches seven shared `src/` files.
+- Security review: yes. A `--pack` id leads to an import of `packs/<id>/sockets.ts`. The load runs after `checkPackId` and `assertContainedPath`. The rows EQ-L4, EQ-L5, EQ-L7, and EQ-X2 cover a link that leaves the pack folder and a bad id. Forge is a local tool of one user, and a pack file runs as code like an asset file (`docs/pack-layout.md`, Threat model).
+- UX/API review: yes. The `SocketTable` API, the CLI texts of I5, and `PORTING.md`. 15 later tracks read the last one.
+- Adversarial testing: yes. Mutations M1 to M36 of section 6.9.
+- Browser review: no (TD-43). The phase has no browser surface. A worn render of the two proof pieces is advisory evidence for the reviewers: `./forge render avatar-base --wear iron-helmet,leather-armor --pack riven-lands --fast`. No vision gate belongs to Phase 3.
+- Phase acceptance: yes.
+
+### 6.12 Closeout, the PROJECT_TESTS override, and the red window
+
+Closeout list of Phase 3. It adds items to the list of section 3.
+
+1. The Green gate of each of the four tasks passes with labeled counts.
+2. The typecheck record shows `tsc_owned_errors=0` and `tsc_new_lines=0` against the base of Phase 3.
+3. The full suite fails a subset of B0 and no owned file. B0 is the first full run at `phase_base_sha`, with the JSON reporter and `env -u DISPLAY`. The B0 reuse rule of section 3 applies only when its `git diff` prints no path. `src/` and `tests/` changed since the Phase 2 close, so the role expects a new B0.
+4. `frozen_changed=0` for each Red file and for the pin.
+5. `./measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `./measure/doctor.sh --structural-only` exit 0.
+6. The plan quotes each command, its exit code, and its labeled counts (A5). It records the records of the phase: the pin counts, the GLB proof, the row counts of each Red proof, and the two `./forge check` last lines.
+7. The A11 scans of `fit.md` and `PORTING.md` print nothing.
+
+PROJECT_TESTS override. The full suite fails today for two reasons that other tracks own. The first is the pin row of `tests/preset-colour.test.ts` (card `tests_preset_colour_pin_20261216`). The second is the write errors of `tests/storytime-u2-delivery.test.ts` (named by the orchestrator in the brief of run 13252; the first full run records the exact failed names). Until both close, a role gate that needs `PROJECT_TESTS` to exit 0 uses this override:
+
+```text
+PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude tests/storytime-u2-delivery.test.ts'
+```
+
+The orchestrator confirms the `--exclude` form at its first use. The precedent is the override of the Phase 1 acceptance (`phase-acceptance-ab54e7a.log`). Four rules keep the override honest (A5):
+
+- The override is for the role gates only. The closeout still runs the full suite and compares the failed names with B0.
+- The role that uses the override runs `$VITEST tests/preset-colour.test.ts` on its own. The expected result is `Tests  1 failed | 14 passed (15)`, and the one failure is the pin row `keeps every pinned asset, preset, and slot, and reports each change by name`.
+- The role runs the Phase 3 files itself (`REGRESS` and the four Red files). It does not rely on the overridden aggregate.
+- A claim of a full suite pass is not allowed. The wording is "no new failure; <n> baseline failures remain" with the names (section 3).
+
+Intentionally red. From the Red commit of a task to its Green commit, the `[real]` rows of that task fail on purpose. The aggregate suite is red in that window. The window holds no push. `tests/equip.test.ts` and the `[pin]` rows stay green in every window.
 
 ## 7. Phase 4: Style proofs and review (outline)
 
@@ -465,7 +894,7 @@ The spec says "one JSON file for each round" and gives no schema. This strategy 
 
 ## 10. Open points and defaults
 
-Rows 1 to 3 concern Phase 1. This strategy settles them, so the Phase 1 Red task can start. Rows 4 to 13 concern later phases. Each row names a test that is impossible, or not runnable, as the plan states it today. The strategy role settles these rows again in the refresh before the phase. The orchestrator can reverse any default.
+Rows 1 to 3 concern Phase 1. Rows 4 to 7 concerned Phase 2, and the Phase 2 run used the defaults. Rows 8 to 10 and 14 to 19 concern Phase 3, and the Phase 3 refresh settles them (section 6). Rows 11 to 13 concern later phases. Each row names a test that is impossible, or not runnable, as the plan states it today. The strategy role settles the open rows again in the refresh before each phase. The orchestrator can reverse any default.
 
 | Id | Gap | Default |
 | --- | --- | --- |
@@ -476,12 +905,18 @@ Rows 1 to 3 concern Phase 1. This strategy settles them, so the Phase 1 Red task
 | 5 | Phase 2 T1 compares "the torso revolve profile". The plan does not say if the table holds the two closing rows of radius 0. | The table holds them (N12 and O4 enforce it). |
 | 6 | Phase 2 T4 `--pack` cases need `out/riven-lands/avatar-base/`, which Git ignores. | A temp tree with a copied script. |
 | 7 | Phase 2 T5 checks 128 x 128 for the 8 direction files only. | Check by the 8 names. |
-| 8 | Phase 3 T1 runs `--wear iron-helmet --pack riven-lands`. The Riven `iron-helmet` exists only after T3. | Move the two end-to-end worker rows to `tests/riven-fit-proof.test.ts` (T3 Red). T1 keeps the in-process rows and the `structuredClone` row. |
-| 9 | Phase 3 has no row for a `sockets.ts` link that leaves the pack folder. | Add one row (Review B). |
-| 10 | The spec gives no rule for the socket points `at` and `turns` of 10 of the 11 Riven sockets. Only the head socket and the joints have a check. | T1 pins each `at` to its `RIVEN` row (head center, torso hem, shoulder, torso top, wrist, waist ring, ankle, grip). The shield point gets a measured reason in `fit.md`. The Phase 3 refresh decides the rows. |
+| 8 | Phase 3 T1 runs `--wear iron-helmet --pack riven-lands`. The Riven `iron-helmet` exists only after T3. | Settled in section 6. The end-to-end worker rows with the real piece move to `tests/riven-fit-proof.test.ts` (FP-10, T3 Red). T1 keeps the in-process rows, the `structuredClone` row, and CLI worker rows on a fixture piece in a temp tree (EQ-W4, EQ-X6 to EQ-X8). |
+| 9 | Phase 3 has no row for a `sockets.ts` link that leaves the pack folder. | Settled in section 6. Rows EQ-L4, EQ-L5, and EQ-X2 refuse the link before any import, with the link text of the pack guard (I5). Row EQ-L7 refuses a bad pack id. |
+| 10 | The spec gives no rule for the socket points `at` and `turns` of 10 of the 11 Riven sockets. Only the head socket and the joints have a check. | Settled in section 6.4. Each `at` derives from a row of `fit.md` (head center, torso hem, shoulder, torso top, wrist, narrowest torso row, ankle, grip), checked by EQ-A1 and EQ-D1. The shield point is the wrist plus 1.6 times the chibi offset within 0.005 m, with ground and chin clearances in its measured reason (EQ-A11, AN-8). The turns, `mirror`, and `hides` equal the chibi socket (EQ-S1). |
 | 11 | G2 to G4 have no record schema. | Section 9. |
 | 12 | TD-43: the `ux-browser-review` role gate fails for asset or PNG changes while `PROJECT_DEV_URL` is unset. Phases 2 to 4 trigger it. | The PM recorded the gap on 2026-11-22. Browser review does not apply. |
 | 13 | The full suite is red at the base (one foreign test). The plan rule "the full suite passes" cannot hold. | The B0 rule of section 3. |
+| 14 | The plan names `portParity` but no signature, no file, and no owner. | The Red role writes `tests/helpers/port-parity.ts` with `portParity(chibi, riven, allowed?)` (section 6.7). The Green role writes only `packs/riven-lands/PORTING.md`. |
+| 15 | The plan says "a `--wear` build of a non-equip asset does not load a table". The words do not say which build. | A build of a non-equip asset without `--wear` loads no table (EQ-X3). A build with `--wear` loads the table once (EQ-X6, EQ-X7). |
+| 16 | The plan names the columns of the anchors table but no heading and no grammar. | Section 6.6, rules A1 to A9. |
+| 17 | The plan words "display scale 0.65" and "display scale 1.40" name no column. | They are worn scales (rule A9). The fixture cases edit the `Worn scales` cell. |
+| 18 | `src/pack.ts` has no field for the `sockets.ts` path. A new field breaks the 11-key pin of `tests/pack.test.ts`. | `socketTableOf` builds the path from the pack id and `rootDir` after `checkPackId`. `src/pack.ts` and `src/index.ts` stay unchanged (I4). |
+| 19 | `docs/pack-layout.md` and `docs/equipment-parts.md` do not list `sockets.ts` or `PORTING.md`. The plan does not change them in Phase 3. | The Phase 5 A11 scan covers `docs/pack-layout.md`. The closeout of Phase 3 lists both documents as a follow-up (section 6.10). |
 
 ## 11. Artifact tests, live tests, fixtures, and red windows
 
@@ -491,7 +926,7 @@ An artifact test proves a property of a file: a table, a document, a record. A l
 | --- | --- | --- | --- | --- |
 | 1 | All cases of section 4.3. They prove a table. | None. | Inline text. The golden table `GOOD`. The stub text, pinned by SHA-256. No mock. | The 15 real cases, from the Red commit to the Green commit. |
 | 2 | `fit.md` equality, option names, document scans. | In-process build (`collectBodies`, `buildAsset`), `checkGround`, `./forge check`, `animate`, `sprites`, `all`. Gates G2 to G4. | A temp tree with a copied script for `--pack` rows. A fixture clip that sinks 0.03 m. | Each task, from its Red commit to its Green commit. The foreign preset row stays red in B0. |
-| 3 | The chibi pin, the `fit.md` anchors table, `PORTING.md` scans. | `resolveEquip`, `validateEquip`, `wearAsset`, `checkEquip`, worker runs with `FORGE_WORKERS=1` and `2`, `./forge check`. | A `vi.fn` loader for `socketTableOf`. A temp-root pack tree (`writePack` in `tests/pack.test.ts` is the precedent). The pin JSON. | Each task. `tests/equip.test.ts` stays green in every window. |
+| 3 | The chibi pin (EQ-P rows), the `fit.md` anchors table (AN rows), `PORTING.md` rows (PP-D rows), and the `portParity` fixture rows. | `resolveEquip`, `validateEquip`, `wearAsset`, `checkEquip`, `buildAsset`, worker runs with `FORGE_WORKERS=1` and `2` (EQ-X6 to EQ-X8, FP-10), `./forge check`, and the GLB byte proof of section 6.3. | A `vi.fn` loader for `socketTableOf`. A temp-root pack tree (`writePack` in `tests/pack.test.ts` is the precedent). A temp tree with a copy of `src/` for CLI rows (`getTree` in `tests/preset-colour.test.ts`). `vi.doMock` of the Riven kind module (EQ-D1). The pin JSON. | Each task, from its Red commit to its Green commit. `tests/equip.test.ts` and the `[pin]` rows stay green in every window. |
 | 4 | The `reviews.json` check and the review JSON records. | Knight and goblin builds, `portParity`, `./forge check`, the composer with `composeAvatar`. Gate G5. | An `AvatarModel` that the test builds. No avatar pack exists. | Each task. |
 | 5 | All checks. | None. | None. | None. |
 
@@ -504,3 +939,5 @@ The value is `git rev-parse HEAD` at that point. This check must exit 0: `git me
 This file names no phase base SHA, because a SHA from before the strategy commit is not the phase base.
 
 Phases 2 to 5 follow the same rule. The orchestrator captures the value after the closeout commit of the previous phase and after the refresh commit of this file. It captures it before the Red role of that phase writes its first line.
+
+Phase 3 capture point. The refresh commit of Phase 3 holds this file and the files `strategy-p3-<short-head>.json` and `strategy-p3-<short-head>.log`. The orchestrator captures `phase_base_sha` of Phase 3 as `git rev-parse HEAD` after that commit, and after any later commit of the strategy log. It captures the value before the Red role of Task 1 writes its first line. The Red role of Task 1 writes the chibi pin (section 6.3) first, and commits it before any `src/` edit. The value must be a descendant of the refresh commit. This check must exit 0: `git merge-base --is-ancestor <refresh_commit> <phase_base_sha>`. This file names no SHA for it.

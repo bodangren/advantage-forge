@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "measure-strategy",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "run_id": "13252",
+  "status": "complete",
+  "provisional": false,
+  "role_base_sha": "0924901aebf210c668021a3f880c99fbc6aedb60",
+  "refresh_commit": "the commit that adds this file",
+  "summary": "Section 6 of test-strategy.md now holds full Phase 3 cases for four tasks (socket table, anchors table, fit proof, porting recipe) with row ids, labeled Red and Green proofs, 36 mutations, anti-pattern coverage, and the PROJECT_TESTS override. Section 2.1 holds a parsable applicability table for all five phases.",
+  "files_changed": [
+    "measure/tracks/riven_base_character_20261009/test-strategy.md",
+    "measure/runs/riven_base_character_20261009/strategy-p3-0924901.json",
+    "measure/runs/riven_base_character_20261009/strategy-p3-0924901.log"
+  ],
+  "checks": {
+    "generate_sh_exit": 0,
+    "generate_check_exit": 0,
+    "generated_status_clean": true,
+    "applicability_phase3": {
+      "review-a": true,
+      "review-b": true,
+      "review-c": true,
+      "adversarial-testing": true,
+      "ux-browser-review": false
+    },
+    "sentence_scan_prose_over_25_words": 0
+  },
+  "risk": { "phase_3": "high", "phase_4": "high", "phase_5": "low" },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "measure/anti-patterns.md is absent; the canonical catalog under the measure-orchestrator skill stands in.",
+    "The full suite has foreign failures (tests/preset-colour.test.ts pin row; tests/storytime-u2-delivery.test.ts write errors); the strategy sets a PROJECT_TESTS override and a B0 compare rule.",
+    "docs/pack-layout.md and docs/equipment-parts.md need a follow-up in Phase 5 (gap 19)."
+  ]
+}
