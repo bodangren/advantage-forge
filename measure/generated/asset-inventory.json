@@ -19175,6 +19175,24 @@
       "catalog_source_ids": []
     },
     {
+      "id": "iron-helmet",
+      "source_path": "packs/riven-lands/assets/iron-helmet.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/iron-helmet"
+      ]
+    },
+    {
+      "id": "leather-armor",
+      "source_path": "packs/riven-lands/assets/leather-armor.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/leather-armor"
+      ]
+    },
+    {
       "id": "pack-smoke",
       "source_path": "packs/riven-lands/assets/pack-smoke.ts",
       "pack": "riven-lands",
@@ -19991,9 +20009,11 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 2,
+      "asset_sources": 4,
       "scene_sources": 0,
-      "by_family": {}
+      "by_family": {
+        "equipment": 2
+      }
     }
   },
   "source_files": [
