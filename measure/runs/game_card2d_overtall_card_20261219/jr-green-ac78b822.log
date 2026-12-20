@@ -1,0 +1,131 @@
+# Green log: Card2D over-tall card, Phase 1
+
+Track: `game_card2d_overtall_card_20261219`. Phase: "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]".
+Role: jr-green (run 13013, route opencode-go/mimo-v2.6-flash). Phase base SHA: `aa3a74df182e3f667b6a43fc479694a5ae1e98ff`. Role base SHA: `a0b370cea21af7a2abfe743535cfaa5a50920d26` (Red's last commit; HEAD at the start of the role). Red model for this phase: claude-agent/sonnet#high (run 13001). No coder subagent was used.
+
+## What changed
+
+- `src/apk3d/view2d/card2d.ts` (code commit `fb543b21`):
+  1. Fix part 1: a new explicit state `openFeedback` (`box` + `row`), `layBox()`, `layActions()`,
+     and `relayoutFeedback()`. `feedback()` and `buttons()` store the box objects, the action
+     chips, and the pending resolver in that state. The `arrange()` redraw calls
+     `relayoutFeedback()` before `fit()`, so a redraw while the feedback is open destroys the old
+     box, text, and chips and lays them out again from the new `this.y`. Each row captures its own
+     `top` at lay time, so the tap handler never reuses a stale top (hazard R2/M12). `hide()`
+     clears the state. No public API change; the five callers are untouched.
+  2. Fix part 2: `fit()` computes `top` as before and then applies
+     `if (top + h > screenH) top = screenH - h`, so an over-tall card's bottom sits at the canvas
+     edge. A card with `top + h <= screenH` keeps its exact previous top (control row K-P).
+- Seed pin removal (same commit, plan step "Seed pin removal"): `PINNED_2D_LOOKBACK_SEED` and its
+  comment deleted from `tests/host/thai-shots.ts`; `seedInitScript` and `DevOpts.seed` stay, with
+  the reworded `DevOpts.seed` comment; the two live look-back files drop the import, the comment,
+  and the three `seed:` options; `tests/host/thai-adversarial.browser.test.ts` drops the import,
+  gains a local `SEED_PROBE = 2`, uses it in ADV-P4-B1, and carries the reworded title and header.
+- Debt commit `10adac9d`: TD-87 item text removed from the TD-81 row of `measure/tech-debt.md`;
+  one Resolved TD-87 row added to `measure/tech-debt-archive.md` naming code commit `fb543b21`,
+  the track, and the corrected cause (stale layout after an `arrange()` tray redraw while the
+  feedback is open, not the `fit()` top-8 clamp).
+- Plan-evidence commit `ac78b822`: Red task `[x]` (commits 0b23c62a, b142f43e, a0b370ce), Green
+  task `[x]` (code commit fb543b21; debt commit 10adac9d) with this result block under it, the
+  Green-running status line in `measure/tracks.md`, and the regenerated `measure/generated/status.md`.
+
+## Pre-fix proof (the targeted Red command before the fix)
+
+The Red command was rerun against the unfixed code at `a0b370ce` in a scratch worktree
+(`~/.cache/opencode-scratch/card2d-redcheck`, removed in the same turn):
+
+```
+HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 \
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1"
+```
+
+Result: `prefix_file1_exit=1`, `duration_seconds=182`,
+`Test Files  1 failed (1)`, `Tests  9 failed | 1 passed (10)` — the same rows and messages Red
+recorded (A-P, A-Q, D-L, C-P, C-L, V4-P, B-1 to B-3 fail; K-P passes; 109 AssertionError lines).
+Log: `/tmp/opencode/card2d/green-prefix-file1.log`.
+
+## Gates
+
+- GREEN_TEST_COMMAND (test-strategy section 4.3), one `heavy-run.sh` run with
+  `PROJECT_GATE_TIMEOUT_SECONDS=5400`, `CHAIN_OVERALL_EXIT=0`, `duration_seconds=2709`:
+  log `/tmp/opencode/card2d/green-chain.log`, exit file `/tmp/opencode/card2d/green-chain.exit` = 0.
+  - `tests/host/card2d-overtall.browser.test.ts`: `Test Files  1 passed (1)` / `Tests  10 passed (10)`, step exit 0.
+  - `tests/host/card2d-overtall-sweep.browser.test.ts`: `Test Files  1 passed (1)` / `Tests  5 passed (5)`, step exit 0.
+  - `tests/host/thai-lookback-2d.browser.test.ts`: `Test Files  1 passed (1)` / `Tests  8 passed (8)`, step exit 0.
+  - `tests/host/thai-lookback-2d-scroll.browser.test.ts`: `Test Files  1 passed (1)` / `Tests  6 passed (6)`, step exit 0.
+  - `tests/host/thai-adversarial.browser.test.ts`: `Test Files  1 passed (1)` / `Tests  5 passed | 1 expected fail (6)`, step exit 0.
+  - NODE5 (`env -u DISPLAY ... vitest run` on the five game folders): `Test Files  53 passed (53)` / `Tests  762 passed (762)`, step exit 0 (the B0 counts).
+- TSC before the first edit and after the last edit: `tsc_exit=2`, `tsc_errors=53`,
+  `tsc_files=15`, `tsc_new_lines=0`, `tsc_owned_errors=0`. Logs
+  `/tmp/opencode/card2d/green-tsc-before.log` and `green-tsc-after.log`.
+- FULL against B0 (both through `heavy-run.sh`): B0 exit 1 at `aa3a74df` with
+  `numFailedTests 3`; the final run exit 1 with `duration_seconds=2633` and `numFailedTests 1`.
+  The only final failure is B0's `tests/preset-colour.test.ts :: preset colour contract: the
+  pinned table of every variant asset keeps every pinned asset, preset, and slot, and reports
+  each change by name`. New failures against B0: 0. The two B0
+  `tests/games/magic-defense/views-thai-resize.test.ts` failures pass now. JSON:
+  `/tmp/opencode/card2d/full-b0.json` and `/tmp/opencode/card2d/full-final.json`.
+- Pin and artifact checks: `pin_refs=0` (base 15), `seed_option_refs=0` (base 8),
+  `grep -nE -e 'seedInitScript' -e 'seed\?: number' tests/host/thai-shots.ts` prints 3 lines;
+  P4, P6, P8, and A9 greps print nothing; no Thai character in the added lines;
+  `node measure/tools/generate.mjs --check` exits 0 after the plan commit; both frozen Red files
+  keep SHA-256 `0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84` and
+  `a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c`.
+- Debt checks of criterion 5 (after `10adac9d`): `grep -c 'TD-87 (Medium' measure/tech-debt.md` = 0;
+  `wc -l < measure/tech-debt.md` = 50; `grep -c 'TD-87' measure/tech-debt-archive.md` = 1 with
+  `Resolved`; `grep -c 'TD-93' measure/tech-debt.md` = 1; `grep -c 'D11 (Review C N1, Low)'` = 1;
+  `git cat-file -e fb543b21^{commit}` resolves and `git show --stat fb543b21` lists
+  `src/apk3d/view2d/card2d.ts`; the archive row names the track, `stale layout`, `arrange()`, and
+  "not the `fit()` top-8 clamp"; TD-81 stays Open.
+- `bash measure/doctor.sh` exits 1 with two findings that pre-date this role's edits:
+  `measure/tracks/game_card2d_overtall_card_20261219/plan.md: new track has started tasks` and
+  `measure/tracks.md: game_card2d_overtall_card_20261219 registry status differs from metadata`
+  (metadata `status: new` against the `[~]` task markers of Red; a metadata status change is
+  closeout work under the role contract). The strategy's documented live gate, the GREEN chain
+  above, passes.
+
+## Role gate
+
+Command (run after this log was written; output appended below):
+
+```
+GREEN_TEST_COMMAND="bash /tmp/opencode/card2d/green-chain.sh" PROJECT_GATE_TIMEOUT_SECONDS=5400 \
+HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 \
+python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate \
+  --repo /home/daniebo/Desktop/advantage-forge --role jr-green \
+  --track game_card2d_overtall_card_20261219 \
+  --phase "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]" \
+  --baseline a0b370cea21af7a2abfe743535cfaa5a50920d26 \
+  --log-file measure/runs/game_card2d_overtall_card_20261219/jr-green-ac78b822.log \
+  --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+```
+
+Run from 20:43:46 to 21:30:30 (`duration_seconds=2804`); the gate re-ran the whole GREEN chain
+inside the wrapper. Output (exit file `/tmp/opencode/card2d/role-gate-green.exit` = 1):
+
+```text
+FAIL: current phase still has 6 non-deferred incomplete tasks
+gate_exit=1
+```
+
+The incomplete tasks are Review A, Review B, Review C, adversarial testing, UX browser review,
+and phase acceptance: the six later-role tasks of the phase, which run after this Green handoff.
+The gate reported no other feedback: the track scope, the log block, the task SHA evidence, and
+`GREEN_TEST_COMMAND` all passed (a failing chain would print its exit line). Precedent for this
+exact structural line: `measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.log`,
+`green-5e60c86.log`, and `green-8e33899.log` (the last records `RESULT: PASS` with a role-gate
+table row "Only the incomplete PM-report task").
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
+commits: fb543b21 (code), 10adac9d (debt), ac78b822 (plan evidence)
+tests_run: pre-fix targeted Red command at a0b370ce exit 1 (9 failed | 1 passed (10)); GREEN_TEST_COMMAND chain exit 0 (file1 10 passed (10), file2 5 passed (5), thai-lookback-2d 8 passed (8), thai-lookback-2d-scroll 6 passed (6), thai-adversarial 5 passed | 1 expected fail (6), NODE5 53 files / 762 tests passed (762)); TSC 53 errors in 15 files, tsc_new_lines=0 before and after; FULL final numFailedTests 1 against B0's 3 with 0 new failures; generate --check exit 0; role gate exit 1 with the sole feedback "FAIL: current phase still has 6 non-deferred incomplete tasks", GREEN_TEST_COMMAND passed inside the gate (46m44s, no GREEN feedback line), output appended below
+files_changed: src/apk3d/view2d/card2d.ts; tests/host/thai-shots.ts; tests/host/thai-lookback-2d.browser.test.ts; tests/host/thai-lookback-2d-scroll.browser.test.ts; tests/host/thai-adversarial.browser.test.ts; measure/tech-debt.md; measure/tech-debt-archive.md; measure/tracks/game_card2d_overtall_card_20261219/plan.md; measure/tracks.md; measure/generated/status.md
+plan_updates: Red task [x] with commits 0b23c62a, b142f43e, a0b370ce (mid-red gate exit 0); Green task [x] with code commit fb543b21 and debt commit 10adac9d plus the Green result block; tracks.md Card2D entry carries the Green-running status line; no task flipped to [b]
+known_failures: tests/preset-colour.test.ts :: preset colour contract remains as the one B0 baseline failure in FULL; measure/doctor.sh exit 1 on two pre-existing findings (plan started tasks vs metadata status new, registry status vs metadata) that need a metadata status change owned by closeout; the jr-green role gate exits 1 with its sole feedback "current phase still has 6 non-deferred incomplete tasks" because the six later-role tasks (Review A, Review B, Review C, adversarial, UX, phase acceptance) are not run yet at the Green handoff, the same structural feedback the magic-defense Green runs recorded (green-9c1f61ed, green-5e60c86); every Green-owned check passes
+handoff: run 13013 (Green, opencode-go/mimo-v2.6-flash; Red run 13001 was claude-agent/sonnet#high, model independence kept, no coder used). Code commit fb543b21 fixes both parts of the fix policy (redraw re-layout via the openFeedback state; fit() bottom rule) and removes the Thai seed pin; debt commit 10adac9d resolves TD-87 and keeps TD-93 open; plan-evidence commit ac78b822 records both. New files: none (the two Red test files are unchanged, SHA-256 verified). Immutable phase_base_sha aa3a74df182e3f667b6a43fc479694a5ae1e98ff; final Green HEAD ac78b822bcce3456231e08d764031b47bea77668 before this log's commit. Reviews A, B, C, adversarial, UX, and phase acceptance remain to run. Doctor findings need a metadata.json status change (new to in_progress) by the orchestrator or closeout.
+END_MEASURE_AGENT_RESULT
