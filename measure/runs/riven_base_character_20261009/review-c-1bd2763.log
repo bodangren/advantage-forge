@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none
+tests_run: seven-file Riven command (riven-adversarial, riven-clips, riven-variants, riven-skeleton, riven-proportions, riven-fit-table, riven-fit-table.adversarial) exit 0, 7 files, 365 passed (360 of the earlier audit plus ADV-P31 to ADV-P35); plan gate command (six files, plan.md:289) exit 0, 327 passed; tests/preset-colour.test.ts exit 1, 1 failed (known pin row, card tests_preset_colour_pin_20261216) and 14 passed; node_modules/.bin/tsc --noEmit keeps the 53-error baseline (md5 2f35fa51 of the sorted error lines equals tsc-before-ee4f266.log); preset-colour-check calls through heavy-run.sh: riven, riven with FORGE_DEBUG=1, and legacy ball kite paint-splash paint-pot are byte-identical to the committed acfd1738 logs (2977, 2977, 5684 bytes, exit 0); old checker (acfd1738) versus HEAD checker identical for avatar-base (exit 1, 3266 bytes), avatar-base --pack chibi-quest, avatar-base --pack riven-lands, and the legacy briefs; CLI exit codes 0/1/2 with the documented texts; ./forge pack-paths, list, and check for riven-lands and chibi-quest as documented; GLB slot-table parity probe equal (slots, presets, mask); measure generate --check current; measure doctor no structural errors
+files_changed: measure/runs/riven_base_character_20261009/review-c-1bd2763.json, measure/runs/riven_base_character_20261009/review-c-1bd2763.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none blocking. Foreign: tests/preset-colour.test.ts keeps the known pin row failure (card tests_preset_colour_pin_20261216). Dirty scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to other work and stayed untouched.
+handoff: Pass with no blocking finding and no new Nit on HEAD 1bd2763d14f9fc3786296c00c78ed2e29cc1972e (the audited head is the current head). Every Riven product path has the same blob as at 9dfd7827: scripts/preset-colour-check.mjs (6cd47958), packs (278d3839), assets (a84f1d7c), src without src/apk3d/view2d/card2d.ts, docs/pack-layout.md, tests/preset-colour.test.ts, and the six older tests/riven* files. Only tests/riven-adversarial.test.ts changed (commit 81957b26, rows ADV-P31 to ADV-P35, +147 lines, test-only, all five pass). The Card2D fix fb543b21 changes src/apk3d/view2d/card2d.ts, which no Riven path imports (rg over the CLI, pack, variants, asset, pipeline, equip, workers, packs, assets, checker, and tests/riven* finds only the unrelated tests/riven-variants.test.ts import of src/apk3d/avatar/starters.ts). The delivered checker outputs stay byte-identical to acfd1738 (2977, 2977, 5684 bytes). The earlier points hold at this head: F11, F12, F13 (this review), F2 to F5 (earlier Review C rounds), and the registered F31, F32, ADV-17, ADV-19, ADV-20 are not re-reported. The brief held no CONTEST item, so no withdrawal entry applies. Method note: I ran the CLI and checker probes as inline node scripts through heavy-run.sh (the write tool refused a scratch file outside the repository). The scratch tree /home/daniebo/.cache/opencode-scratch/oldtree (symlinks and the acfd1738 checker) stays from the earlier audit.
+run_id: 13190
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+audited_head_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+current_head_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+audited_head_is_current: true
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

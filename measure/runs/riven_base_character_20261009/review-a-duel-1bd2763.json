@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "audited_head_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "status": "pass",
+  "summary": "Pass. No blocking finding. Every Riven product path has the same blob at HEAD 1bd2763d as at 9dfd7827: git diff 9dfd7827 HEAD is empty for scripts/preset-colour-check.mjs, packs/riven-lands, assets and tests/riven* except tests/riven-adversarial.test.ts, and the only src change is the Card2D file of another track. The one Riven delta is the test-only commit 81957b26, which adds ADV-P31 to ADV-P35; its added lines are byte-identical to the reviewed patch adversarial-9dfd782-rows.patch. The seven riven files give 365 passed (360 plus the 5 new rows) and the six-file gate of plan.md:289 gives 327 passed. The delivered checker outputs hash equal to the acfd1738 logs (2977, 2977 and 5684 bytes, exit 0). A probe of 17 checker mutants shows that each new row kills the mutants it names; one printed-text mutant survives (F14, nit, tech-debt). The earlier points F7 to F10 stay resolved.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F14 [Nit] review-a: no row pins the printed shared-residual note of the checker. scripts/preset-colour-check.mjs:214 appends '; shared formula residual R' to the basis of a slot that drifts only through a shared texel, and rg 'shared formula residual' over tests/ finds no match. ADV-P34 (tests/riven-adversarial.test.ts, the 63-anchor slot with one shared texel 9/255 off) asserts the status, the verdict, the residual and the slot name in the DRIFT line, but not the basis text. A mutant that removes line 214 (probe S1_shared_basis_note_off) passes all five new rows and the 365-row run. Rationale: the printed basis is the only text that tells a user why a 16-anchor slot with anchor error 0 reports DRIFT. No delivered result is wrong: the delivered Riven bytes are identical to acfd1738 and no Riven slot drifts. Late finding (re-review round 6): tech-debt, because the item is a test gap on tooling text and not a product file of the phase."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD gave 1bd2763d14f9fc3786296c00c78ed2e29cc1972e at the start of the run and equals audited_head_sha and role_base_sha. phase_base_sha is 117567ea7def924df8337daac97625050991f355. The role edited only measure/runs/**.",
+    "Blob check: git diff --stat 9dfd7827 HEAD is empty for scripts/preset-colour-check.mjs, packs/riven-lands, assets and docs. git rev-parse 9dfd7827:scripts/preset-colour-check.mjs and HEAD:scripts/preset-colour-check.mjs both give 6cd479582b32bc338fe8843a1da4fdf3fea96b0c. Under src the only changed path is src/apk3d/view2d/card2d.ts (commit fb543b21, track game_card2d_overtall_card_20261219). Under tests/riven* the only changed path is tests/riven-adversarial.test.ts (4a330aa5 to 55d24411, 147 insertions, commit 81957b26).",
+    "Commit 81957b26 against the reviewed patch: the added lines of git show 81957b26 and of measure/runs/riven_base_character_20261009/adversarial-9dfd782-rows.patch give the same sha256 (9a644b8f...) and 140 added lines each. The file has no .only, .skip or .todo.",
+    "Tests: HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh vitest run of the 7 riven files exits 0 with Test Files 7 passed (7) and Tests 365 passed (365). The earlier head 9dfd7827 gave 360; 365 = 360 + 5 new rows. The 6-file gate of plan.md:289 exits 0 with Test Files 6 passed (6) and Tests 327 passed (327).",
+    "Delivered checker bytes: heavy-run.sh node scripts/preset-colour-check.mjs avatar-base --pack riven-lands gives sha256 3396a06020ba521ed38a786f0c96b65aa61826bf303a77602c03f8f56205ae3b and 2977 bytes, equal to colour-acfd1738-riven-ad37961.log. The same call with FORGE_DEBUG=1 gives the same sha256. The legacy call 'ball kite paint-splash paint-pot' gives sha256 a1a8f3eef708301a3d033942aab9826a2d47480a3587d299c38c7cc0a3a0d316 and 5684 bytes, equal to colour-acfd1738-legacy-ad37961.log. The Riven call ends with 'result ok: every checked preset slot lands on its option' and the legacy call exits 0.",
+    "Delivered Riven rows are not vacuous: the four presets give 16 slot rows, each with 157 to 671214 texels and 64 to 671188 anchors, every one on the 16-anchor branch (smallest anchor count 64, eyes), anchor error 6 or less, formula residual 1 or less. This supports the plan.md claims for ADV-19 ('The 16 Riven slot rows pass') and ADV-20 ('No Riven slot has fewer than 16 anchors').",
+    "ADV-19 claim 'the checker at 117567ea gives the same DRIFT': git show 117567ea:scripts/preset-colour-check.mjs decides anchors >= 16 on anchorError (line 'const decided = anchors >= 16 ? anchorError : meanError'), so the 16-anchor fixture of ADV-P32 (anchor error 10) drifts there too.",
+    "Row ADV-P31 (15 shaded anchors, anchor error over 8, formula residual 0): passes, and probe mutants T1_threshold_15, T3_threshold_1, L13_low_adds_anchor_error, L14_low_anchor_error_alone, A4_anchor_error_red_only, A4b_anchor_error_red_green and X1_basis_text_changed fail it. The fixture is an output of the product recolor() in src/variants.ts, so the checker formula and the product formula agree (residual 0).",
+    "Row ADV-P32 (16 shaded anchors drift on the anchor error): mutants T2_threshold_17, T6_threshold_32, A2_anchor_by_residual, A4 and A4b fail it. The row pins the documented anchor rule and its comment says that a fix of ADV-19 must change the row; ADV-19 is a registered nit, so the row is a deliberate characterization and not a new defect.",
+    "Row ADV-P33 (one painted texel at mask 252 stored 9/255 off the formula, 15 anchors with no error): the 9/255 case exits 1 and the 8/255 case exits 0 on the red, green and blue channel. Mutants L5_low_limit_9, L6_low_limit_16, T1, T3, L14, R1_residual_red_only, R2_residual_red_green, R8_residual_mask255_only and X1 fail it. A write of 9 onto a baked byte cannot wrap past 255 in the fixture, because the row asserts a residual of exactly 9.",
+    "Row ADV-P34 (63 owned anchors plus one shared texel 9/255 off the blend): mutant K5_shared_never_drifts fails it, so the row proves the shared rule for a slot with 16 anchors or more. The claim in its comment about ADV-P8 holds: ADV-P8 (tests/riven-adversarial.test.ts:503-530) has a trim slot with one texel and no anchors, which drifts in the low-anchor branch whatever the shared rule does.",
+    "Row ADV-P35 (drift of 9/255 on the green or blue channel of 64 anchors): mutants A4_anchor_error_red_only and A4b_anchor_error_red_green fail it; ADV-P1 covers the red channel only, as the row comment states.",
+    "Mutant run summary (measure/runs/riven_base_character_20261009/review-a-duel-1bd2763-probe.mts, 17 mutants plus the original): M0_original passes every row; each of the 16 behaviour mutants fails at least one new row; S1_shared_basis_note_off survives (F14).",
+    "A4 (vacuous pass) probe of the checker: 'no presets in the GLB; nothing to check' (line 106) and the 'no fully masked texel' note (line 188) both exit 0 on a missing deliverable. Both lines exist in the checker at phase base 117567ea (lines 95 and 150), so this phase did not add them, and ADV-P11 pins the soft-edge note on purpose. The delivered Riven slots are present in the output (see the delivered rows above) and tests/riven-variants.test.ts pins the four slots and the presets. No blocking A4 hit.",
+    "A3 (digit-only count): the new rows read counts from the printed table with an anchored regex on the labeled columns (slotRows, tests/riven-adversarial.test.ts:308-342), not with a bare digit match. A5 (false-claim text): plan.md:357-364 (round 5 evidence) states no pass count; its ADV-19 and ADV-20 statements match the delivered rows above, and rg 'PASS=|FAIL=0|all checks pass' over plan.md finds nothing. The historical counts of earlier rounds (360 at 3c022d68) stay bound to their round; HEAD now gives 365.",
+    "Baselines: heavy-run.sh vitest run tests/preset-colour.test.ts exits 1 with Tests 1 failed | 14 passed (15). The one failing row is 'keeps every pinned asset, preset, and slot, and reports each change by name' (science-p3-ben and science-p3-lily are not in the pin; card tests_preset_colour_pin_20261216). tsc --noEmit gives the same sorted error lines as tsc-before-ee4f266.log (sha256 57d12d34... for both), 53 errors in 15 files, none in a riven file, so the five new rows add no type error.",
+    "Earlier points of the 9dfd7827 round: F7 to F10 stay withdrawn. ADV-P14, ADV-P26, ADV-P27 and ADV-P30 pass in the 365-row run on the unchanged checker blob. F11, F12, F13, F31, F32, ADV-17, ADV-19 and ADV-20 are registered nits and are not re-reported; the Card2D file and its tests belong to another track."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline 9dfd7827..HEAD",
+    "git diff 9dfd7827 HEAD --stat -- scripts/preset-colour-check.mjs packs/riven-lands src assets tests/riven*",
+    "git rev-parse 9dfd7827:scripts/preset-colour-check.mjs HEAD:scripts/preset-colour-check.mjs",
+    "git show 81957b26 -- tests/riven-adversarial.test.ts | grep '^+' | sha256sum (equals the rows patch)",
+    "heavy-run.sh -c 'vitest run <7 riven files> --maxWorkers=1' -> exit 0, 365 passed",
+    "heavy-run.sh -c 'vitest run <6 files of plan.md:289> --maxWorkers=1' -> exit 0, 327 passed",
+    "heavy-run.sh -c 'node scripts/preset-colour-check.mjs avatar-base --pack riven-lands | sha256sum' (also with FORGE_DEBUG=1 and | wc -c) -> 3396a060..., 2977 bytes",
+    "heavy-run.sh -c 'node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot | sha256sum' -> a1a8f3ee..., 5684 bytes, exit 0",
+    "heavy-run.sh node_modules/.bin/tsx measure/runs/riven_base_character_20261009/review-a-duel-1bd2763-probe.mts -> 17 mutants, S1 survives",
+    "heavy-run.sh -c 'vitest run tests/preset-colour.test.ts --maxWorkers=1' -> exit 1, 1 failed | 14 passed (known pin row)",
+    "heavy-run.sh node node_modules/typescript/bin/tsc --noEmit -p . | grep 'error TS' | sort | sha256sum -> equals tsc-before-ee4f266.log",
+    "rg 'shared formula residual' tests/ -> no match"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.json",
+    "measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.log",
+    "measure/runs/riven_base_character_20261009/review-a-duel-1bd2763-probe.mts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "scripts/preset-colour-check.mjs is the same blob (6cd47958) as at 9dfd7827 and the delivered output hashes equal the acfd1738 logs (3396a060 for Riven, a1a8f3ee for legacy), but the 16-anchor branch still skips non-anchor texels (registered F13)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 17-mutant probe fails each of ADV-P31 to ADV-P35 against the mutants it names (for example T2_threshold_17 fails ADV-P32 and K5_shared_never_drifts fails ADV-P34), but S1_shared_basis_note_off survives all rows (F14)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 9dfd7827 HEAD touches tests/riven-adversarial.test.ts only among Riven paths, and the added lines of 81957b26 equal the reviewed rows patch (sha256 9a644b8f)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "plan.md round 5 evidence names no count, and its ADV-19 and ADV-20 statements match the delivered 16 slot rows (smallest anchor count 64) and the 117567ea checker line; heavy-run vitest gives 365 and 327 passed."}
+  ]
+}

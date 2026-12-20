@@ -1,0 +1,48 @@
+Phase acceptance log: riven_base_character_20261009, Phase 2 (Build the base), HEAD 1bd2763d14f9fc3786296c00c78ed2e29cc1972e. run_id 13193. Route claude-agent/sonnet#xhigh.
+
+Verify results (run by this acceptance, all through heavy-run.sh, no shell redirection):
+- Gate 1, plan.md:289 six-file gate (riven-variants, riven-skeleton, riven-proportions, riven-clips, riven-fit-table, riven-fit-table.adversarial): Test Files 6 passed (6), Tests 327 passed (327), vitest_exit=0.
+- Gate 2, the seven tests/riven files (gate 1 plus riven-adversarial): Test Files 7 passed (7), Tests 365 passed (365), vitest_exit=0. The 365 equal the 360 of the F4b round plus the five rows ADV-P31 to ADV-P35 of commit 81957b26.
+- Gate 3, the three delivered checker outputs against the acfd1738 logs: Riven 2977 bytes sha256 3396a060, Riven with FORGE_DEBUG=1 2977 bytes sha256 3396a060, legacy ball kite paint-splash paint-pot 5684 bytes sha256 a1a8f3ee. All three equal the stored logs byte for byte. Exit 0 each. Last line of each: "result ok: every checked preset slot lands on its option".
+- tests/preset-colour.test.ts: vitest_exit=1, Tests 1 failed | 14 passed (15). The one failure is the foreign pin row (science-p3-ben, science-p3-lily; card tests_preset_colour_pin_20261216). The plan states the same at lines 327, 338 and 350.
+- Typecheck: 53 error lines, sorted lines equal to tsc-before-ee4f266.log (same sha256), 0 errors in owned paths (packs, tests/riven*, tests/helpers/riven*, scripts/preset-colour*).
+- node measure/tools/generate.mjs --check: "Measure facts are current (4 files).", exit 0. ./measure/doctor.sh --structural-only and ./measure/doctor.sh: "Measure doctor found no structural errors.", exit 0.
+- ./forge check avatar-base --pack riven-lands: exit 0, "ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)".
+- Build time at HEAD (probe measure/runs/riven_base_character_20261009/phase-acceptance-1bd2763-fasttime.mts, buildAsset with textureSize 0): fast_build_ms=2504,2318,2209, median_ms=2318, limit 10000. The plan Task 2 record (1807, 2022, 1962; median 1962) is arithmetically right.
+- Sprites on disk: 40 direction PNGs (8 base, 8 for each of 4 presets), 0 missing, 0 not 128 x 128, preview.png present.
+- Frozen Red files: the seven sha256 values equal the plan records; git diff from each Red commit to HEAD is empty. No .only, .skip or .todo; no measure/tracks or measure/archive path in the Riven tests (A9).
+
+Phase diff 117567ea..1bd2763d: git diff --name-only -- assets is empty, so the shared chibi kind and base are unchanged. The Riven-tagged commits change docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs, tests/preset-colour.test.ts and five Riven test files, which equals the plan file lists. The other src, docs and test paths belong to the Thai and Card2D tracks; no Riven path imports card2d, story-input, src/host, apk3d/view2d or apk3d/contracts.
+
+Tasks: Task 1 (e2365f06), Task 2 (e2365f06), Task 3 (86f198a5), Task 4 (cc16e930) and Task 5 (9e8b8463) are [x] with a commit and a recorded result. Gates: G2 pass round 3 (5 of 5), G3 pass round 2 (49 of 49), G4 pass round 3 (12 of 12). Each record has judge family claude, builder family deepseek, and existing inputs. The face changed after G2 round 3 (commit 9e8b8463); the G4 round 3 record holds an advisory g2_regression block (5 of 5, cue 3 a weak pass), disclosed at plan.md:302. Gate G1 stays pending with Daniel by design.
+
+Tech debt: TD-83 (measure/tech-debt.md:50) holds F11, F12, F13 (Review A), F31, F32, ADV-17, ADV-19 and ADV-20. Review C F13 (round 9dfd7827; same id as the Review A F13) and the duel F14 are not registered (PA-1). The plan holds Late finding lines for ADV-19 and ADV-20 only (PA-2). Both are Nits and do not block.
+
+Anti-patterns: A5 applies and holds. The phase diff changes no framework surface (measure/tools, gates.json) and no Riven line of measure/tracks.md, so A3, A4, A6 and A7 are not required. A11 scan of packs/riven-lands/fit.md prints nothing; the three candidates of docs/pack-layout.md exist at the phase base and are illustrative.
+
+Role gate: see the run recorded in the final message (python3 measure_interphase_checks.py role-gate --role measure-phase-acceptance).
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+run_id: 13193
+audited_head_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+retry_recommendation: none
+commits: none
+tests_run: six-file gate plan.md:289 pass (6 files, 327 tests, exit 0); seven tests/riven files pass (7 files, 365 tests, exit 0); three checker outputs byte-identical to acfd1738 (2977, 2977, 5684 bytes, exit 0); tests/preset-colour.test.ts 1 failed | 14 passed (foreign pin row only, baseline); tsc 53 errors equal to base, 0 owned; generate --check and doctor exit 0; ./forge check avatar-base --pack riven-lands exit 0 ground ok; in-process fast build median 2318 ms
+files_changed: measure/runs/riven_base_character_20261009/phase-acceptance-1bd2763.json, measure/runs/riven_base_character_20261009/phase-acceptance-1bd2763.log, measure/runs/riven_base_character_20261009/phase-acceptance-1bd2763-fasttime.mts
+plan_updates: none (gate-only role; PA-2 asks the orchestrator to add Late finding lines to plan.md)
+known_failures: none for Riven; baseline failures of other tracks stay: tests/preset-colour.test.ts pin row (card tests_preset_colour_pin_20261216, now naming science-p3-ben and science-p3-lily), tests/storytime-u2-delivery.test.ts (write error -122, environment), tsc 53 errors (TD-35, none in owned files)
+blocking_findings: 0
+nonblocking_findings: 2 (PA-1 two Nits not registered in TD-83: Review C F13 and duel F14; PA-2 plan.md lacks Late finding lines for F11, F12, F13 x2, F31, F32, ADV-17, F14)
+test_only_commits_allowed: head 1bd2763d14f9fc3786296c00c78ed2e29cc1972e; ancestor-ok binding adversarial-9dfd782.json at 9dfd7827 with test-only commit 81957b26 (rows ADV-P31 to ADV-P35)
+adversarial_testing_required: yes (passed, run 13085 at 9dfd7827)
+ux_browser_review_required: no (test-strategy.md: browser review does not apply, TD-43)
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-1bd2763.json
+notes: Prereq output came as prose in the brief; no prereq JSON file is stored. Full suite not run by instruction. Gate G1 pending with Daniel. The final face has no formal G2 round (advisory g2_regression only). The late-finding calls for ADV-19 and ADV-20 are accepted: no Riven slot takes either branch and the Riven output is byte-identical to acfd1738.
+handoff: No blocker. Phase 2 accepted at 1bd2763d (run_id 13193). Orchestrator: register Review C F13 and F14 in TD-83 with unique ids and add the Late finding lines to plan.md (a record commit touching only measure/ keeps this binding). Gate G1 (design C try 1) stays pending with Daniel; a reversal re-opens Phase 1 Task 2 and the G2 and G4 evidence. Next step: Phase 3 Task 1 (per-pack socket table).
+END_MEASURE_AGENT_RESULT

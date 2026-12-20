@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "13190",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "audited_head_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "current_head_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned 1bd2763d14f9fc3786296c00c78ed2e29cc1972e at the start and at the end of the audit. git status shows only scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs modified (other work, not touched). git diff --stat 9dfd7827 HEAD over scripts/preset-colour-check.mjs, packs, assets, src (minus src/apk3d/view2d/card2d.ts), docs, tests/riven*, and tests/preset-colour.test.ts lists one file: tests/riven-adversarial.test.ts (+147). git rev-parse of 9dfd7827 and HEAD gives equal blobs for scripts/preset-colour-check.mjs (6cd47958), packs (278d3839), and assets (a84f1d7c).",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md section 5 sets UX/API review yes (API only) for Phase 2: RIVEN, rivenHumanoid, and the CLI surface of the base.",
+    "scripts/preset-colour-check.mjs (commit 3c022d68, low-anchor rule) is the CLI under audit: usage, exit codes 0/1/2, messages, and the --pack and FORGE_PACK forms. Its blob is unchanged since 9dfd7827.",
+    "docs/pack-layout.md (pack-paths contract at lines 270-320, Tools table at line 387) is the contract for --pack forms, pack-paths JSON, and tool exit and error text. Its blob is unchanged since 9dfd7827."
+  ],
+  "status": "pass",
+  "summary": "Re-run of the Phase 2 contract audit on HEAD 1bd2763d after the audit of 9dfd7827 (run 13045). No blocking finding and no new Nit. Every Riven product path has the same blob at HEAD as at 9dfd7827 (scripts/preset-colour-check.mjs, packs, assets, src without card2d.ts, docs/pack-layout.md, tests/preset-colour.test.ts, and the six older tests/riven* files). Only tests/riven-adversarial.test.ts changed (commit 81957b26, rows ADV-P31 to ADV-P35, test-only). The Card2D change (fb543b21) touches src/apk3d/view2d/card2d.ts, which no Riven path imports. The three delivered checker calls are byte-identical to the committed acfd1738 logs (cmp-equivalent compare, stdout 2977, 2977, and 5684 bytes, exit 0). The chibi avatar-base call is byte-identical to the checker at acfd1738 (3266 bytes, exit 1 for both, the known baseline condition). The CLI keeps exit 0/1/2 and its pinned texts. The pack-paths, list, and check calls give the documented JSON and error text. The Riven GLB slot table equals the chibi GLB. The seven Riven files pass (365 tests: the 360 of the earlier audit plus ADV-P31 to ADV-P35). The plan gate command passes (327 tests). tsc keeps the 53-error baseline. The earlier points are unchanged: F11, F12, F13 (this review), F2 to F5 (earlier Review C rounds), and F31, F32, ADV-17, ADV-19, ADV-20 stay registered and are not re-reported. The brief held no CONTEST item.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD => 1bd2763d14f9fc3786296c00c78ed2e29cc1972e (equal to role_base_sha and audited_head_sha). phase_base_sha 117567ea7def924df8337daac97625050991f355 from the brief. git log 9dfd7827..HEAD lists 81957b26 (test(riven): rows ADV-P31 to ADV-P35), fb543b21 (fix(card2d)), the Card2D tests and records, and measure/ records.",
+    "Product-path identity: git diff --name-only 9dfd7827 HEAD -- scripts packs assets src docs tests lists src/apk3d/view2d/card2d.ts, tests/host/card2d-overtall*.browser.test.ts (3 files), tests/host/thai-* (4 files, another track), and tests/riven-adversarial.test.ts. git diff --stat over the Riven paths (scripts/preset-colour-check.mjs packs assets src without card2d.ts docs/pack-layout.md tests/riven* tests/preset-colour.test.ts) lists tests/riven-adversarial.test.ts only (+147 lines, no deletion). Tree and blob ids: scripts/preset-colour-check.mjs 6cd479582b32 at both commits; packs 278d38399458 at both; assets a84f1d7c0e1c at both.",
+    "Card2D isolation: rg for apk3d, view2d, and card2d over src/cli, src/index.ts, src/pack.ts, src/variants.ts, src/asset.ts, src/pipeline.ts, src/equip.ts, src/equip-check.ts, src/workers.ts, src/mesh-worker.ts, packs, assets/avatar-base.ts, scripts/preset-colour-check.mjs, and tests/riven* finds only tests/riven-variants.test.ts:7-8 (an import of src/apk3d/avatar/starters.ts, which has no import and did not change). rg -l card2d over src outside src/apk3d/view2d and src/host prints nothing. The Riven code path runs the same bytes as at 9dfd7827.",
+    "Byte identity (heavy-run, node script with spawnSync): scripts/preset-colour-check.mjs 'avatar-base --pack riven-lands' stdout 2977 bytes, identical=true to colour-acfd1738-riven-ad37961.log, exit 0, stderr 0; the same call with FORGE_DEBUG=1 stdout 2977 bytes, identical=true to colour-acfd1738-riven-debug-ad37961.log; 'ball kite paint-splash paint-pot' stdout 5684 bytes, identical=true to colour-acfd1738-legacy-ad37961.log, exit 0.",
+    "Old versus new (the checker of acfd1738 in /home/daniebo/.cache/opencode-scratch/oldtree, md5 394ddb93 equal to git show acfd1738:scripts/preset-colour-check.mjs): 'avatar-base' exit 1/1, 3266/3266 bytes, identical; 'avatar-base --pack chibi-quest' exit 1/1, 3266/3266, identical; 'avatar-base --pack riven-lands' exit 0/0, 2977/2977, identical; 'ball kite paint-splash paint-pot' exit 0/0, 5684/5684, identical.",
+    "CLI exit codes (heavy-run): '--pack' without a value, no argument, and 'avatar-base --bogus' exit 2 with 'usage: node scripts/preset-colour-check.mjs <asset> [<asset> ...] [--pack <id>]'. 'avatar-base --pack nope', '--pack nope avatar-base', and FORGE_PACK=nope exit 1 with 'Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.'. 'avatar-base --pack=' exits 1 with 'Invalid source pack id '': use lower-case letters, digits, and hyphens only.'. 'nosuch --pack riven-lands' exits 2 with 'preset-colour-check: missing out/riven-lands/nosuch/textures/tint-mask.png'. The texts match docs/pack-layout.md:270-282.",
+    "pack-paths and forge contract (heavy-run): './forge pack-paths --pack riven-lands' exit 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts; './forge pack-paths' exit 0 with id chibi-quest, isDefault true, assetsDir assets; '--pack=riven-lands --pack chibi-quest' exit 0 and the last value (chibi-quest) wins; 'pack-paths avatar-base --pack riven-lands' exit 1 with 'pack-paths takes no asset name.'; './forge list --pack riven-lands' exit 0 prints avatar-base and pack-smoke; './forge check avatar-base --pack riven-lands' exit 0 with 'ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)'; './forge check avatar-base' exit 0 with the same ground line; './forge check pack-smoke --pack riven-lands' exit 0; './forge check nosuch --pack riven-lands' exit 1 with 'No asset 'nosuch' in packs/riven-lands/assets/. Known assets: avatar-base, pack-smoke.'; './forge check avatar-base --pack nope' exit 1 with the pack text.",
+    "GLB slot-table parity (heavy-run, read-only node probe of extras.forgeVariants in out/riven-lands/avatar-base/avatar-base.glb and out/avatar-base/avatar-base.glb): slots skin:R:fair, hair:G:brown, eyes:B:brown, cloth:A:sky with equal option names and order in both; slots equal true; presets equal true (sunny, forest, night, frost); mask equal true.",
+    "Tests (heavy-run, --maxWorkers=1): seven-file command (tests/riven-adversarial.test.ts riven-clips riven-variants riven-skeleton riven-proportions riven-fit-table riven-fit-table.adversarial) exit 0, Test Files 7 passed (7), Tests 365 passed (365). The earlier audit of 9dfd7827 counted 360, so the 5 new rows ADV-P31 to ADV-P35 account for the difference. Plan gate command (plan.md:289, six files) exit 0, Test Files 6 passed (6), Tests 327 passed (327). tests/preset-colour.test.ts: Tests 1 failed | 14 passed (15); the one failure is the known pin row 'keeps every pinned asset, preset, and slot, and reports each change by name' (science-p3-ben and science-p3-lily are not in the pin, card tests_preset_colour_pin_20261216), unchanged from the audit of 9dfd7827.",
+    "Typecheck: node_modules/.bin/tsc --noEmit through heavy-run; md5 of the sorted 'error TS' lines is 2f35fa51a1156358a27131bc780f637b, equal to the md5 of the sorted lines of tsc-before-ee4f266.log. The 53-error baseline holds with no new line.",
+    "New rows ADV-P31 to ADV-P35 (git diff 9dfd7827 HEAD -- tests/riven-adversarial.test.ts): they call the checker through its CLI (runCheck) and assert exit codes and the printed basis texts 'ok (no anchors (15); formula residual 0)', 'DRIFT (anchor error N)', and 'DRIFT (no anchors (15); formula residual 9)'. All five pass at HEAD, so the printed texts match the checker. The rows add no product change and edit no checker output.",
+    "Measure facts: node measure/tools/generate.mjs --check prints 'Measure facts are current (4 files).' and bash measure/doctor.sh prints 'Measure doctor found no structural errors.' at HEAD. The Card2D doctor errors of the audit of 9dfd7827 are gone.",
+    "Earlier points re-checked and unchanged at this head: F11 (dead mean fallback at scripts/preset-colour-check.mjs:207-212 and the stale ADV-P26 title), F12 (the header lost the shared-texel sentence), F13 (the plan record omits the catalog-wide legacy effect of the formula rule), and the F2 to F5 Nits of earlier Review C rounds. The blob of scripts/preset-colour-check.mjs and of docs/pack-layout.md is equal at 9dfd7827 and HEAD, so the file:line evidence of the 9dfd7827 audit still holds. F11, F12, F13, F31, F32, ADV-17, ADV-19, and ADV-20 are registered Nits and are not re-reported. The brief held no CONTEST item, so no withdrawal entry applies."
+  ],
+  "commands": [
+    "git rev-parse HEAD 9dfd7827 117567ea acfd1738",
+    "git status --short | grep -v '^??'",
+    "git diff --stat 9dfd7827 HEAD -- scripts/preset-colour-check.mjs packs assets src docs tests",
+    "git diff 9dfd7827 HEAD -- tests/riven-adversarial.test.ts",
+    "git rev-parse 9dfd7827:<path> HEAD:<path> for scripts/preset-colour-check.mjs, packs, assets, src",
+    "rg -n 'apk3d|view2d|card2d' src/cli src/pack.ts src/variants.ts src/asset.ts packs assets/avatar-base.ts scripts/preset-colour-check.mjs tests/riven*",
+    "heavy-run.sh node --input-type=module -e <JS: spawnSync of scripts/preset-colour-check.mjs against the three acfd1738 logs, the CLI exit-code cases, and the forge pack-paths, list, and check cases> => identical=true x3, exit 2/2/2/1/1/1/1/2, forge cases as listed",
+    "heavy-run.sh node --input-type=module -e <JS: old checker (oldtree, md5 394ddb93) against the checker at HEAD for avatar-base, avatar-base --pack chibi-quest, avatar-base --pack riven-lands, and the legacy briefs> => identical=true x4",
+    "heavy-run.sh node --input-type=module -e <JS: extras.forgeVariants of both avatar-base GLBs> => slots, presets, mask equal",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 1500 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1' => 7 files, 365 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1' => 6 files, 327 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/preset-colour.test.ts --maxWorkers=1' => 1 failed (known pin row), 14 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 1200 node_modules/.bin/tsc --noEmit | rg error-TS-lines | sort | md5sum' versus tsc-before-ee4f266.log => equal md5 2f35fa51",
+    "heavy-run.sh -c 'node measure/tools/generate.mjs --check; bash measure/doctor.sh' => facts current; doctor found no structural errors",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-review-c-ux-api --track riven_base_character_20261009 --phase 'Phase 2: Build the base' --baseline 1bd2763d14f9fc3786296c00c78ed2e29cc1972e --result-file measure/runs/riven_base_character_20261009/review-c-1bd2763.json --log-file measure/runs/riven_base_character_20261009/review-c-1bd2763.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-1bd2763.json",
+    "measure/runs/riven_base_character_20261009/review-c-1bd2763.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The three delivered checker calls are byte-identical to acfd1738 (2977, 2977, 5684 bytes) and the CLI exit codes match docs/pack-layout.md:270-282, but the registered F11 branch at scripts/preset-colour-check.mjs:210-212 stays unreachable."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "ADV-P31 to ADV-P35 (tests/riven-adversarial.test.ts:924-1069) call the checker CLI and pin the 15 versus 16 anchor split, the 8/255 limit on all three channels, and the shared-texel residual; the seven-file command passes 365 tests."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 9dfd7827 HEAD over the Riven paths lists tests/riven-adversarial.test.ts only (+147, test-only); card2d.ts is imported by no Riven path."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim above has a heavy-run command result or a file:line, including identical=true against the committed acfd1738 logs and the old-versus-new checker compare."
+    }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

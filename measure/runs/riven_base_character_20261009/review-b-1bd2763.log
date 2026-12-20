@@ -1,0 +1,49 @@
+Review B (security and data handling), run 13189, track riven_base_character_20261009, Phase 2: Build the base.
+Re-run on HEAD 1bd2763d14f9fc3786296c00c78ed2e29cc1972e. The earlier round is review-b-9dfd782.json (pass, nits F31 and F32).
+Result file: measure/runs/riven_base_character_20261009/review-b-1bd2763.json
+
+Verdict: pass. No blocking finding and no new finding.
+
+What changed since 9dfd7827 (outside measure/):
+- src/apk3d/view2d/card2d.ts and the tests/host files of the Card2D track (commits 0b23c62a to fb543b21). Another track owns them. No Riven path imports card2d.
+- tests/riven-adversarial.test.ts: rows ADV-P31 to ADV-P35 (commit 81957b26), test only.
+Nothing else changed in a Riven product path. git rev-parse 9dfd7827:<path> equals HEAD:<path> for scripts/preset-colour-check.mjs, packs/riven-lands, assets, forge, package.json, docs/pack-layout.md, tests/preset-colour.test.ts, and six of the seven tests/riven files. Under src/, git diff shows card2d.ts only.
+
+security_applicability: applicable (narrow), as in the earlier round. The surface is scripts/preset-colour-check.mjs (blob unchanged) and the temporary-tree helpers of two test files. The delta adds no surface.
+
+Checks that passed:
+- The added test rows hold no spawn, file call, environment use, regular expression, or secret. They reach the file system and the child process only through the existing helpers (setOut, runCheck, getTree), which use a mkdtemp tree and a spawnSync argv without a shell.
+- The six path probes of the earlier round repeat: asset ../../../../etc/zzz exit 2 (registered F31); --pack ../.. exit 1; --pack 'riven-lands;id' exit 1; FORGE_PACK=../.. exit 1; --pack review exit 1.
+- The three delivered checker outputs stay byte-identical to acfd1738 (cmp exit 0 each; 2977, 2977, 5684 bytes).
+- The seven tests/riven files pass: 7 files, 365 tests, through heavy-run.sh.
+- No temporary tree is left in /tmp. A2 and A6 do not apply.
+
+Mistake of this run: the first test attempt died with exit 143 because my own pkill pattern matched its own shell. I ran the same command again from the start. The result above is the second, complete run.
+
+Registered Nits (not re-reported): F11, F12, F13, F31, F32, ADV-17, ADV-19, ADV-20 (measure/tech-debt.md, row TD-83).
+
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 1500 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-adversarial.test.ts --maxWorkers=1" => Test Files 7 passed (7), Tests 365 passed (365). Checker probes through heavy-run.sh: asset ../../../../etc/zzz exit 2; --pack ../.. exit 1; --pack 'riven-lands;id' exit 1; FORGE_PACK=../.. exit 1; --pack review exit 1; three cmp byte comparisons against the acfd1738 logs exit 0, 0, 0. No full suite run (known baseline failures of other tracks).
+files_changed: measure/runs/riven_base_character_20261009/review-b-1bd2763.json, measure/runs/riven_base_character_20261009/review-b-1bd2763.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none. Registered Nits F11, F12, F13, F31, F32, ADV-17, ADV-19, ADV-20 stay open in measure/tech-debt.md (TD-83) and change no delivered Riven result.
+handoff: Pass with no blocking finding on audited head 1bd2763d14f9fc3786296c00c78ed2e29cc1972e, which is current HEAD. Every Riven product path has the same blob at HEAD as at 9dfd7827 (the earlier Review B head); the only Riven change is the test-only commit 81957b26 (rows ADV-P31 to ADV-P35), which adds no spawn, file call, environment use, regular expression, or secret. src/apk3d/view2d/card2d.ts and the tests/host files belong to the Card2D track and no Riven path imports them. The prereq checker can bind this record to HEAD. No finding is routed to Green. Dirty scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs and the untracked bench and docs files belong to other work and stayed untouched. Scratch: none left.
+run_id: 13189
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+audited_head_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+current_head_sha: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e
+audited_head_is_current: true
+security_applicability: applicable (narrow: scripts/preset-colour-check.mjs and the temporary-tree helpers of two test files; the delta since 9dfd7827 adds no surface)
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

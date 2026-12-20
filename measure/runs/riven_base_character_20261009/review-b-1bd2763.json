@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "13189",
+  "role": "measure-review-b-security",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "audited_head_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "current_head_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned 1bd2763d14f9fc3786296c00c78ed2e29cc1972e at the start and again before the final write. The prior Review B record is review-b-9dfd782.json (audited head 9dfd7827, pass, nits F31 and F32). git diff 9dfd7827 HEAD --name-status lists, outside measure/, only src/apk3d/view2d/card2d.ts, tests/host/card2d-overtall*.browser.test.ts (3 files), tests/host/thai-adversarial.browser.test.ts, tests/host/thai-lookback-2d.browser.test.ts, tests/host/thai-lookback-2d-scroll.browser.test.ts, tests/host/thai-shots.ts (all touched by Card2D commits 0b23c62a to fb543b21), and tests/riven-adversarial.test.ts (commit 81957b26).",
+  "security_applicability": "applicable",
+  "security_applicability_scope": "narrow: scripts/preset-colour-check.mjs (unchanged since 9dfd7827) and the temporary-tree helpers of tests/preset-colour.test.ts and tests/riven-adversarial.test.ts. The delta since 9dfd7827 adds no surface.",
+  "applicability_evidence": [
+    "test-strategy.md line 342 marks the Phase 2 security review 'no'. The earlier round (review-b-9dfd782.json) found that the actual diff adds a --pack option, a spawnSync child, an env copy, and a pack.outDir read path to scripts/preset-colour-check.mjs, so the review is applicable and narrow. That finding stands: git rev-parse 9dfd7827:scripts/preset-colour-check.mjs and HEAD:scripts/preset-colour-check.mjs are both 6cd479582b32bc338fe8843a1da4fdf3fea96b0c.",
+    "Riven product paths of the phase diff 117567ea..HEAD outside measure/ (union of the commits tagged track_id riven_base_character_20261009, unchanged from the earlier round except one test file): docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs, tests/preset-colour.test.ts, tests/riven-adversarial.test.ts, tests/riven-clips.test.ts, tests/riven-proportions.test.ts, tests/riven-skeleton.test.ts, tests/riven-variants.test.ts. Commit 81957b26 changes tests/riven-adversarial.test.ts only.",
+    "Not applicable (no hit for child_process, spawn, exec, eval, new Function, import(), require(), process.env, fetch, node:fs writes, network at 9dfd7827, and the blob is unchanged): packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, tests/riven-clips.test.ts, tests/riven-proportions.test.ts, tests/riven-skeleton.test.ts, tests/riven-variants.test.ts, docs/pack-layout.md.",
+    "Out of scope by track attribution: src/apk3d/view2d/card2d.ts and the tests/host files of commits tagged track_id game_card2d_overtall_card_20261219. No Riven file, pack file, or checker imports card2d (grep -rn -i card2d over packs, assets, scripts/preset-colour-check.mjs, tests/riven-*.test.ts, tests/preset-colour.test.ts printed nothing). A scan of the added lines of the card2d.ts diff for innerHTML, eval, new Function, fetch, XMLHttpRequest, localStorage, document.cookie, postMessage, window.open, child_process, require(, import( printed nothing. That track holds its own review-b record (measure/runs/game_card2d_overtall_card_20261219/review-b-db5a70e.json)."
+  ],
+  "status": "pass",
+  "summary": "Review B found no blocking finding on HEAD 1bd2763d. Every Riven product path has the same blob at HEAD as at 9dfd7827 (scripts/preset-colour-check.mjs, packs/riven-lands, assets, forge, package.json, docs/pack-layout.md, tests/preset-colour.test.ts, and six of the seven tests/riven files). The only Riven change since then is commit 81957b26: rows ADV-P31 to ADV-P35 in tests/riven-adversarial.test.ts. The added lines use the existing helpers setOut, runCheck, getTree, and recolor. They add no spawn, no file call, no environment use, no regular expression, and no secret. All six path probes of the earlier round repeat with the same exit codes. The three delivered checker outputs stay byte-identical to acfd1738 (cmp exit 0 each; 2977, 2977, and 5684 bytes). The seven tests/riven files pass (7 files, 365 tests). The registered Nits (F11, F12, F13, F31, F32, ADV-17, ADV-19, ADV-20) are not re-reported. Neither the consent gate (A2) nor the registry claim (A6) applies.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD is 1bd2763d14f9fc3786296c00c78ed2e29cc1972e, equal to role_base_sha and audited_head_sha. phase_base_sha 117567ea7def924df8337daac97625050991f355 is the baseline of the phase diff.",
+    "Blob equality (git rev-parse 9dfd7827:<path> against HEAD:<path>): scripts/preset-colour-check.mjs 6cd47958 = 6cd47958; packs/riven-lands 2b6a8730 = 2b6a8730; assets a84f1d7c = a84f1d7c; forge 0e391485 = 0e391485; package.json 719df4db = 719df4db; docs/pack-layout.md 436ccb78 = 436ccb78; tests/preset-colour.test.ts 0e1a5c6d = 0e1a5c6d; tests/riven-clips.test.ts 804dec5b, riven-proportions 4ce37594, riven-skeleton e2e848c1, riven-variants 8f77c4e7, riven-fit-table b9e29144, riven-fit-table.adversarial 83ab89f8 all equal. The tree object of src differs (79e26760 against 6c4ca06b) and git diff 9dfd7827 HEAD --stat -- src ':!src/apk3d/view2d/card2d.ts' is empty, so card2d.ts is the only changed file under src/. git diff 9dfd7827 HEAD --stat over those product paths lists exactly src/apk3d/view2d/card2d.ts and tests/riven-adversarial.test.ts. git status --short --untracked-files=all over packs, src, assets, scripts/preset-colour-check.mjs, tests/riven-adversarial.test.ts, tests/preset-colour.test.ts, docs/pack-layout.md shows no Riven path (the only hits are docs/hero-mockups and docs/item-mockups images of other work).",
+    "New test rows (git diff 9dfd7827 HEAD -- tests/riven-adversarial.test.ts, 147 added lines, rows ADV-P31 to ADV-P35 and the helper lowAnchorFixture): a grep of the added lines for child_process, spawn, exec, eval, new Function, import(, require(, process.env, process.argv, fetch(, http, node:fs, writeFile, rmSync, mkdir, node:net, node:os, RegExp, symlink, cpSync, and tmpdir printed nothing. A grep for api key, secret, password, bearer, private-key headers, AKIA, ghp_, sk-, xox, AIza, e-mail addresses, and /home/ printed nothing. Every row reaches the file system and the child process only through the existing helpers: setOut (tests/riven-adversarial.test.ts:256-267, default root getTree(), which is a mkdtempSync tree at line 169 and clears only join(root, 'out') at line 263), runCheck (lines 275-293, spawnSync at line 280, spawnSync of process.execPath with a fixed script path and an argument array, no shell, cwd of the temporary tree, a 120 s timeout), and recolor from src/variants.ts (pure byte function). The args of the new rows are the constant ASSET 'avatar-base'. No row passes input from outside the test file.",
+    "Test helpers at HEAD (unchanged since 9dfd7827): rmSync targets are the two mkdtemp roots (lines 169, 201) and join(root, 'out'); the stub forge (lines 186-195) writes only to ${STUB_DEBUG_FILE:-/dev/null}; each tree links node_modules with a directory symlink, and the earlier probe showed that rmSync of a tree that holds a directory link leaves the link target. ls -d /tmp/riven-adversarial-* /tmp/opencode/riven-adversarial-* printed nothing after the run, so the afterAll hook removed the trees.",
+    "Path handling and child process re-check (scripts/preset-colour-check.mjs, blob unchanged): the --pack value goes to spawnSync(path.join(ROOT, 'forge'), ['pack-paths', '--pack=<id>'], { cwd: ROOT, encoding: 'utf8', env }) at line 269 as one argv element, with no shell option. The unchanged resolver (src/pack.ts:27 PACK_ID_PATTERN /^[a-z0-9-]+$/, line 34 reserved ids, line 353 checkPackId first) refuses every hostile id before it touches the file system. The checker imports existsSync and readFileSync only (line 42) and so writes and deletes nothing. Dynamic probes below repeat the earlier round with the same exit codes.",
+    "Probe results (tool output of the run, through heavy-run.sh): A asset ../../../../etc/zzz exit 2 'missing ../../../etc/zzz/textures/tint-mask.png' (registered F31); B --pack ../.. exit 1 \"Invalid source pack id '../..': use lower-case letters, digits, and hyphens only.\"; C --pack 'riven-lands;id' exit 1 with the same invalid-id text; E FORGE_PACK=../.. exit 1 with the invalid-id text; F --pack review exit 1 \"'review' is reserved for the out/review/ folder.\"",
+    "Byte-identity to acfd1738 (the logs of run 12682, sizes 2977, 2977, 5684 by wc -c): node scripts/preset-colour-check.mjs avatar-base --pack riven-lands piped to cmp against colour-acfd1738-riven-ad37961.log exit 0; the same call with FORGE_DEBUG=1 against colour-acfd1738-riven-debug-ad37961.log exit 0; node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot against colour-acfd1738-legacy-ad37961.log exit 0. The script ran with set -o pipefail, so each checker exit 0 is included.",
+    "Seven Riven test files through heavy-run.sh: timeout -k 30 1500 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-adversarial.test.ts --maxWorkers=1 => 'Test Files 7 passed (7)', 'Tests 365 passed (365)', duration 47.77 s. The first attempt of this run was stopped by my own pkill (exit 143, a mistake of the run: the pkill pattern matched its own shell) and was run again from the start, so the result above is the complete second run.",
+    "Secrets: git diff of the added Riven test rows has no secret pattern (grep exit 1). The product paths held no secret at 9dfd7827 and their blobs are unchanged.",
+    "A2 (consent-blind publish gate): grep for draft, publish, consent, anonymi, school, student name, real name, personal over tests/riven-adversarial.test.ts, scripts/preset-colour-check.mjs, packs/riven-lands/assets/avatar-base.ts, and packs/riven-lands/assets/parts/humanoid-kind.ts printed nothing (exit 1). No test flips a draft to published and no named subject exists. A2 does not apply.",
+    "A6 (registry overstatement): measure/tracks.md lists the Riven track as '[~] ... QUEUE item 7: the Riven Lands base character' with no security state. grep for security, resolved, hostile, traversal, symlink, confine, injection in measure/tracks/riven_base_character_20261009/plan.md at HEAD returns one line (plan.md:374, a Phase 3 socket row outline for socketTableOf, not a claim of a resolved state). test-strategy.md line 377 states a Phase 3 security row that is future work and not claimed done. A6 does not apply.",
+    "Registered Nits (not re-reported): F11, F12, F13, F31, F32, ADV-17, ADV-19, ADV-20, all in measure/tech-debt.md row TD-83. Probe A above reproduces F31 only as a re-check of the earlier round; its text is the same as in review-b-9dfd782.json and it changes no delivered Riven result.",
+    "Late-finding stop rule: this is a re-run on a later head with a test-only Riven delta. I found no new item, so the rule routes nothing. The brief held no CONTEST item, so no withdrawn or kept item exists."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 1bd2763d14f9fc3786296c00c78ed2e29cc1972e (twice)",
+    "git diff 9dfd7827 HEAD --stat -- scripts/preset-colour-check.mjs packs src assets tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-proportions.test.ts tests/riven-skeleton.test.ts tests/riven-variants.test.ts tests/preset-colour.test.ts docs/pack-layout.md => src/apk3d/view2d/card2d.ts, tests/riven-adversarial.test.ts only",
+    "git diff 9dfd7827 HEAD --stat -- src ':!src/apk3d/view2d/card2d.ts' packs assets scripts docs tests/riven-clips.test.ts tests/riven-proportions.test.ts tests/riven-skeleton.test.ts tests/riven-variants.test.ts tests/preset-colour.test.ts => empty",
+    "for p in <14 product paths>; git rev-parse 9dfd7827:$p; git rev-parse HEAD:$p => SAME for 13 paths; DIFF for src (card2d.ts only)",
+    "git diff 9dfd7827 HEAD --name-status | grep -v ' measure/' => card2d.ts, 7 tests/host files, tests/riven-adversarial.test.ts",
+    "git log --format='%h %s' 9dfd7827..HEAD -- tests/host tests/riven-adversarial.test.ts src => Card2D commits and 81957b26 (riven); the four thai-* files changed only in fb543b21 (Card2D)",
+    "git diff 9dfd7827 HEAD -- tests/riven-adversarial.test.ts (read the whole 147-line addition) and sed -n 150,300p tests/riven-adversarial.test.ts (helpers)",
+    "grep of the added test lines for sinks and secrets => exit 1 (no hit) for both patterns",
+    "grep -rn -i card2d over packs, assets, the checker, and the Riven tests => no hit; grep of the added card2d.ts lines for dangerous sinks => no hit",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<seven riven test files, --maxWorkers=1>' => 7 files, 365 tests passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c '<probes A, B, C, E, F and three cmp byte comparisons>' => exits 2, 1, 1, 1, 1; cmp exit 0, 0, 0",
+    "grep -n -E 'F31|F32|F11|F12|F13|ADV-17|ADV-19|ADV-20' measure/tech-debt.md => all eight ids are in row TD-83",
+    "ls -d /tmp/riven-adversarial-* /tmp/opencode/riven-adversarial-* => no directory left"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-b-1bd2763.json",
+    "measure/runs/riven_base_character_20261009/review-b-1bd2763.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Probes B, C, E, and F exit 1 with the resolver text and cmp exits 0 for the three delivered checker outputs at HEAD, but probe A (scripts/preset-colour-check.mjs:73,93, registered F31) still reads outside out/."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The seven riven files pass (7 files, 365 tests) and rows ADV-P31 to ADV-P35 pin the 16-anchor boundary through the product recolor function, but no row pins a hostile --pack or a traversal asset (registered F31)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 9dfd7827 HEAD --stat over the Riven product paths lists only tests/riven-adversarial.test.ts (commit 81957b26) besides the Card2D file of another track."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Blob ids for 14 paths, five probe exits, three cmp exits, and the vitest result (7 files, 365 tests) back each claim in this record."
+    }
+  ]
+}

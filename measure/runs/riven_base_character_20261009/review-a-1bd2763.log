@@ -1,0 +1,46 @@
+Measure Review A (correctness and architecture) - re-run on the new HEAD after round 5.
+Track riven_base_character_20261009, Phase 2: Build the base.
+Audited head 1bd2763d14f9fc3786296c00c78ed2e29cc1972e (equal to git rev-parse HEAD). phase_base_sha
+117567ea7def924df8337daac97625050991f355. role_base_sha 1bd2763d14f9fc3786296c00c78ed2e29cc1972e.
+Run 13187. Route claude-agent/opus#high. Duel d-13187 side a.
+Verdict: pass. No blocking finding. No new finding.
+
+Why the re-run. Review A passed at 9dfd7827. After that, HEAD got the Card2D fix fb543b21 of another track,
+the Riven test commit 81957b26 (ADV-P31 to ADV-P35), and measure/ records.
+
+Checks and their results.
+1. Product blobs. git diff 9dfd7827 HEAD on scripts/preset-colour-check.mjs, packs/riven-lands, assets, docs
+   and the six other tests/riven* files is empty. In src only src/apk3d/view2d/card2d.ts changed (Card2D).
+2. Test delta. 81957b26 adds 147 lines to tests/riven-adversarial.test.ts and removes none. Its +/- lines
+   have the same md5 as adversarial-9dfd782-rows.patch.
+3. Delivered outputs. The checkers of HEAD, 9dfd7827 and acfd1738 and the direct run give the same bytes.
+   Riven 2977 bytes, FORGE_DEBUG 2977 bytes, legacy 5684 bytes, all exit 0, all equal to the stored
+   colour-acfd1738-*-ad37961.log files. The 16 Riven slot rows: anchor error 6 or less, residual 1 or less.
+4. New rows.
+   - ADV-P31: 15 shaded anchors decide on the formula (exit 0). Correct for :204-209.
+   - ADV-P32: 16 shaded anchors decide on the anchor error (exit 1). Correct; it pins registered ADV-19.
+   - ADV-P33: one texel at mask 252 drifts at 9/255 and passes at 8/255 on each channel. Correct.
+   - ADV-P34: a shared texel 9/255 off the blend drifts a slot with 63 anchors. Only the shared residual
+     can drift the cloth row, and the row reads the cloth row only. Correct.
+   - ADV-P35: a green or blue anchor drift of 9/255 exits 1 with anchor error 9. Correct.
+   The mutation record of run 13085 shows that the rows kill 21 of the 22 earlier survivors. R14 is
+   equivalent. My own mutation run in a temporary tree was refused by the permission layer.
+5. Plan claims. plan.md:357-364 match the run ids 13076, 13045, 13085, the pass statuses and the head 9dfd7827.
+6. Earlier points. F7 to F10 stay withdrawn. F11, F12, F13 stay as registered (no change to the checker or to
+   the old rows).
+7. Tests. The seven riven files: exit 0, Test Files 7 passed (7), Tests 365 passed (365).
+8. Typecheck. 53 errors in 15 files, none in a riven file. Same as the baseline.
+
+MEASURE_AGENT_RESULT
+run_id: 13187
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (audited head 1bd2763d14f9fc3786296c00c78ed2e29cc1972e; Riven delta 81957b26 test-only)
+tests_run: heavy-run vitest 7 riven files: exit 0, 365 passed; heavy-run checker compare HEAD vs 9dfd7827 vs acfd1738: byte-identical, 2977/2977/5684 bytes, exit 0; heavy-run tsc --noEmit: 53 errors in 15 files, none riven
+files_changed: measure/runs/riven_base_character_20261009/review-a-1bd2763.json, measure/runs/riven_base_character_20261009/review-a-1bd2763.log (untracked, no commit)
+plan_updates: none
+known_failures: tests_preset_colour_pin_20261216 pin row (not run here); 53 TypeScript baseline errors in 15 files
+handoff: Pass on HEAD 1bd2763d. Riven product paths equal 9dfd7827. ADV-P31 to ADV-P35 are correct and meaningful. No new finding. Registered nits F11 F12 F13 ADV-19 ADV-20 unchanged. Continue the Phase 2 chain.
+END_MEASURE_AGENT_RESULT

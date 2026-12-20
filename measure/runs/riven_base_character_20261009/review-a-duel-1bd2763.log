@@ -1,0 +1,61 @@
+Measure Review A (correctness and architecture), duel side b, re-run on head 1bd2763d.
+Track riven_base_character_20261009, Phase 2: Build the base. Run 13188. Route claude-agent/sonnet#xhigh.
+audited_head_sha 1bd2763d14f9fc3786296c00c78ed2e29cc1972e (equal to HEAD at the start and at the end of the run).
+phase_base_sha 117567ea7def924df8337daac97625050991f355. role_base_sha 1bd2763d14f9fc3786296c00c78ed2e29cc1972e.
+Reason for the re-run: Review A passed at 9dfd7827 (review-a-9dfd782.json). The prereq checker is repo-wide and rejects the
+older audit after the Card2D fix fb543b21 and the test rows 81957b26.
+Verdict: pass. No blocking finding. One new nit (F14), a late finding for measure/tech-debt.md.
+
+What changed since 9dfd7827 (git log 9dfd7827..HEAD).
+- fb543b21 src/apk3d/view2d/card2d.ts and its tests: the Card2D track game_card2d_overtall_card_20261219. Out of scope.
+- 81957b26 tests/riven-adversarial.test.ts: the rows ADV-P31 to ADV-P35 (147 insertions). The only Riven product-side delta.
+- measure/ records of both tracks.
+
+Checks and their results.
+1. Blobs. git diff --stat 9dfd7827 HEAD is empty for scripts/preset-colour-check.mjs, packs/riven-lands, assets and docs.
+   scripts/preset-colour-check.mjs is blob 6cd479582b32 at both heads. Under src only card2d.ts changed. Under tests/riven* only
+   tests/riven-adversarial.test.ts changed.
+2. Provenance of the rows. The added lines of 81957b26 and of adversarial-9dfd782-rows.patch have the same sha256 (9a644b8f...), 140 lines
+   each. No .only, .skip or .todo in the file.
+3. Tests. The 7 riven files through heavy-run.sh: exit 0, Test Files 7 passed (7), Tests 365 passed (365) (360 earlier + 5 new rows).
+   The 6-file gate of plan.md:289: exit 0, Test Files 6 passed (6), Tests 327 passed (327).
+4. Delivered checker output. Riven call: sha256 3396a060... 2977 bytes, equal to colour-acfd1738-riven-ad37961.log. With FORGE_DEBUG=1: same
+   sha256. Legacy call: sha256 a1a8f3ee..., 5684 bytes, equal to colour-acfd1738-legacy-ad37961.log. Exit 0 for all.
+5. Judgment of the new rows (see the probe file review-a-duel-1bd2763-probe.mts, 17 mutants plus the original).
+   - ADV-P31: killed mutants T1, T3, L13, L14, A4, A4b, X1. ADV-P32: killed T2, T6, A2, A4, A4b. ADV-P33: killed L5, L6, T1, T3, L14, R1, R2, R8, X1.
+   - ADV-P34: killed K5 (the shared rule for a slot with 16 anchors or more). ADV-P35: killed A4 and A4b (green and blue channel).
+   - M0 (the original checker) passes all five rows. S1 (the printed shared-residual note removed) survives every row: F14.
+   - ADV-P32 pins the documented 16-anchor false positive (registered ADV-19). Its comment says that a fix must change the row. Not re-reported.
+6. Plan claims. plan.md:357-364 (round 5 evidence): the statements for ADV-19 and ADV-20 hold. The delivered Riven output has 16 slot rows, all
+   on the 16-anchor branch (smallest anchor count 64). The checker at 117567ea decides anchors >= 16 on anchorError, so it gives the same DRIFT.
+   No count or PASS/FAIL text in the new plan lines (A5 clear). Rows are read through a labeled column regex (A3 clear).
+   The checker lines 'nothing to check' and 'no fully masked texel' pass on a missing deliverable (A4 pattern) but exist at 117567ea
+   (lines 95 and 150), so this phase did not add them. No blocking A4 hit.
+7. Baselines. tests/preset-colour.test.ts: exit 1, 1 failed | 14 passed (the known pin row, card tests_preset_colour_pin_20261216).
+   tsc --noEmit: the sorted error lines equal tsc-before-ee4f266.log (sha256 57d12d34...), 53 errors in 15 files, none in a riven file.
+8. Earlier round. F7 to F10 stay withdrawn (ADV-P14, ADV-P26, ADV-P27, ADV-P30 pass on the same checker blob). F11, F12, F13, F31, F32, ADV-17,
+   ADV-19 and ADV-20 are registered and not re-reported.
+
+Finding (nonblocking, late).
+- F14 Nit. No row pins the printed '; shared formula residual R' note (scripts/preset-colour-check.mjs:214). rg over tests/ finds no match.
+  ADV-P34 asserts the verdict, the residual and the DRIFT line but not the basis text. The mutant S1 passes all rows. No delivered result is wrong.
+
+Late-finding call (proposed for the track plan):
+- Late finding F14: tech-debt (a test gap on the printed text of the gate script; no product file of the phase, no wrong output of the delivered work)
+
+Role gate: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-review-a-correctness --track riven_base_character_20261009 --phase "Phase 2: Build the base" --baseline 1bd2763d14f9fc3786296c00c78ed2e29cc1972e --result-file measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.json --log-file measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.log
+-> exit 0, 'PASS: review-a gate passed'. No open later-role plan task blocked it.
+
+MEASURE_AGENT_RESULT
+run_id: 13188
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (audited head 1bd2763d14f9fc3786296c00c78ed2e29cc1972e; phase_base_sha 117567ea7def924df8337daac97625050991f355)
+tests_run: heavy-run vitest 7 riven files: exit 0, 365 passed; heavy-run vitest 6 files of plan.md:289: exit 0, 327 passed; heavy-run node preset-colour-check Riven call, FORGE_DEBUG call and legacy call: sha256 equal to the acfd1738 logs (2977, 2977, 5684 bytes, exit 0); heavy-run tsx probe of 17 checker mutants: every new row kills its mutants, S1 survives (F14); heavy-run vitest tests/preset-colour.test.ts: exit 1, only the known pin row fails, 14 passed; tsc --noEmit: 53 errors in 15 files, same lines as tsc-before-ee4f266.log
+files_changed: measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.json, measure/runs/riven_base_character_20261009/review-a-duel-1bd2763.log, measure/runs/riven_base_character_20261009/review-a-duel-1bd2763-probe.mts (untracked, no commit)
+plan_updates: none
+known_failures: tests_preset_colour_pin_20261216 pin row (1 failed, 14 passed); 53 TypeScript baseline errors in 15 files, none in a riven file
+handoff: Pass at head 1bd2763d with no blocking finding. Record F14 in measure/tech-debt.md as a late finding (tech-debt). The Riven product blobs equal those reviewed at 9dfd7827, so Review B, Review C and adversarial results bound to 9dfd7827 stay valid for the Riven diff; run the prereq checker on HEAD.
+END_MEASURE_AGENT_RESULT
