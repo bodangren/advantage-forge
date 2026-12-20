@@ -1,0 +1,431 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-fit-proof.test.ts (34 tests | 29 failed) 270ms
+   ❯ the two Riven proof pieces: sources and declarations (6)
+     × [real] FP-1 leather-armor: the source file exists and its default export has an equip block and the piece name 5ms
+     × [real] FP-1 iron-helmet: the source file exists and its default export has an equip block and the piece name 0ms
+     × [real] FP-2 leather-armor: the slot and the hides equal those of the Chibi Quest piece 0ms
+     × [real] FP-2 iron-helmet: the slot and the hides equal those of the Chibi Quest piece 0ms
+     × [real] FP-3 leather-armor: the fitScale is the one of the Riven list, and it is a listed scale of its socket 0ms
+     × [real] FP-3 iron-helmet: the fitScale is the one of the Riven list, and it is a listed scale of its socket 0ms
+   ❯ the two Riven proof pieces: the fit check on the Riven base with the Riven table (10)
+     × [real] FP-4 leather-armor: checkEquip returns ok 0ms
+     × [real] FP-4 iron-helmet: checkEquip returns ok 0ms
+     × [real] FP-5a leather-armor: the show-through points are at most 2 percent of the points for each base body 0ms
+     × [real] FP-5a iron-helmet: the show-through points are at most 2 percent of the points for each base body 0ms
+     × [real] FP-5b leather-armor: the gap to the base is at most 0.02 m 0ms
+     × [real] FP-5b iron-helmet: the gap to the base is at most 0.02 m 0ms
+     × [real] FP-5c leather-armor: the lowest worn point is at least 0.01 m below the ground, no lower 0ms
+     × [real] FP-5c iron-helmet: the lowest worn point is at least 0.01 m below the ground, no lower 0ms
+     × [real] FP-6a leather-armor: the worn chest piece reaches down to the hem y plus 0.08 m and up to the shoulder y minus 0.08 m 0ms
+     × [real] FP-6b iron-helmet: the worn helmet reaches the crown y within 0.005 m and starts at or below the head center y 0ms
+   ❯ the two Riven proof pieces: the worn piece and the build (6)
+     × [real] FP-7 leather-armor: the worn piece removes the base body that it hides and keeps the others 0ms
+     × [real] FP-7 iron-helmet: the worn piece removes the base body that it hides and keeps the others 0ms
+     × [real] FP-8 leather-armor: each attach bone and each bone of a piece body exists in the Riven skeleton 0ms
+     × [real] FP-8 iron-helmet: each attach bone and each bone of a piece body exists in the Riven skeleton 0ms
+     × [real] FP-9 leather-armor: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point 0ms
+     × [real] FP-9 iron-helmet: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point 0ms
+   ❯ the worn helmet in the real CLI (strategy gap 8) (5)
+     × [real] FP-10 FORGE_WORKERS=one: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it 0ms
+     × [real] FP-10 FORGE_WORKERS=two: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it 0ms
+     × [real] FP-10 agreement: the worn helmet bounds of the local pool and of two workers agree within 1e-6 m 0ms
+     × [real] FP-11 leather-armor: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:" 0ms
+     × [real] FP-11 iron-helmet: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:" 0ms
+   ❯ the proof pieces and the anchors table of fit.md (2)
+     × [real] FP-R1 leather-armor: the Classes cell of its socket row lists the slot and the piece 0ms
+     × [real] FP-R1 iron-helmet: the Classes cell of its socket row lists the slot and the piece 0ms
+   ✓ guards: the Riven table and the limits of the fit check (5)
+     ✓ [guard] FP-G1 a chest piece with fitScale 2 fails validateEquip on the Riven chest and lists "Allowed: 1.25, 1." 12ms
+     ✓ [guard] FP-G2 the three limits of src/equip-check.ts are the ones that this proof asserts 0ms
+     ✓ [guard] FP-C1 control 1: a helmet that is a ball of radius 0.30 m floating 0.65 m above the head center fails the gap limit on the Riven base 127ms
+     ✓ [guard] FP-C2 control 2: a helmet that is a ball of radius 0.05 m inside the head fails the show-through limit on the Riven base 90ms
+     ✓ [guard] FP-C3 control 3: a chest piece that hangs 0.1 m below the floor fails the floor limit on the Riven base 26ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-1 leather-armor: the source file exists and its default export has an equip block and the piece name
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:181:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-1 iron-helmet: the source file exists and its default export has an equip block and the piece name
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:181:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-2 leather-armor: the slot and the hides equal those of the Chibi Quest piece
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:187:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-2 iron-helmet: the slot and the hides equal those of the Chibi Quest piece
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:187:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-3 leather-armor: the fitScale is the one of the Riven list, and it is a listed scale of its socket
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:198:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: sources and declarations > [real] FP-3 iron-helmet: the fitScale is the one of the Riven list, and it is a listed scale of its socket
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:198:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-4 leather-armor: checkEquip returns ok
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:217:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-4 iron-helmet: checkEquip returns ok
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:217:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5a leather-armor: the show-through points are at most 2 percent of the points for each base body
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:224:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5a iron-helmet: the show-through points are at most 2 percent of the points for each base body
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:224:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5b leather-armor: the gap to the base is at most 0.02 m
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:235:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5b iron-helmet: the gap to the base is at most 0.02 m
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:235:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5c leather-armor: the lowest worn point is at least 0.01 m below the ground, no lower
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:242:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-5c iron-helmet: the lowest worn point is at least 0.01 m below the ground, no lower
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:242:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-6a leather-armor: the worn chest piece reaches down to the hem y plus 0.08 m and up to the shoulder y minus 0.08 m
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:248:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the fit check on the Riven base with the Riven table > [real] FP-6b iron-helmet: the worn helmet reaches the crown y within 0.005 m and starts at or below the head center y
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ fitCheck tests/riven-fit-proof.test.ts:130:21
+ ❯ tests/riven-fit-proof.test.ts:257:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-7 leather-armor: the worn piece removes the base body that it hides and keeps the others
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:270:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-7 iron-helmet: the worn piece removes the base body that it hides and keeps the others
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:270:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-8 leather-armor: each attach bone and each bone of a piece body exists in the Riven skeleton
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:284:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-8 iron-helmet: each attach bone and each bone of a piece body exists in the Riven skeleton
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:284:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-9 leather-armor: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:304:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the two Riven proof pieces: the worn piece and the build > [real] FP-9 iron-helmet: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:304:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the worn helmet in the real CLI (strategy gap 8) > [real] FP-10 FORGE_WORKERS=one: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it
+ FAIL  tests/riven-fit-proof.test.ts > the worn helmet in the real CLI (strategy gap 8) > [real] FP-10 FORGE_WORKERS=two: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ wornRun tests/riven-fit-proof.test.ts:350:7
+ ❯ tests/riven-fit-proof.test.ts:376:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the worn helmet in the real CLI (strategy gap 8) > [real] FP-10 agreement: the worn helmet bounds of the local pool and of two workers agree within 1e-6 m
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ wornRun tests/riven-fit-proof.test.ts:350:7
+ ❯ tests/riven-fit-proof.test.ts:384:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the worn helmet in the real CLI (strategy gap 8) > [real] FP-11 leather-armor: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:"
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:390:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the worn helmet in the real CLI (strategy gap 8) > [real] FP-11 iron-helmet: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:"
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:390:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the proof pieces and the anchors table of fit.md > [real] FP-R1 leather-armor: the Classes cell of its socket row lists the slot and the piece
+Error: missing source: packs/riven-lands/assets/leather-armor.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:403:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯
+
+ FAIL  tests/riven-fit-proof.test.ts > the proof pieces and the anchors table of fit.md > [real] FP-R1 iron-helmet: the Classes cell of its socket row lists the slot and the piece
+Error: missing source: packs/riven-lands/assets/iron-helmet.ts
+ ❯ rivenPiece tests/riven-fit-proof.test.ts:62:57
+     60| /** The Riven piece. A missing file is the first failure of each [real…
+     61| function rivenPiece(name: PieceName): Promise<AssetDefinition> {
+     62|   if (!existsSync(resolve(ROOT, sourceOf(name)))) throw new Error(`${M…
+       |                                                         ^
+     63|   let promise = piecePromises.get(name);
+     64|   if (!promise) {
+ ❯ tests/riven-fit-proof.test.ts:403:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  29 failed | 5 passed (34)
+   Start at  04:15:11
+   Duration  666ms (tests 51%, import 27%, transform 21%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-p3t3-3a47d49.json
