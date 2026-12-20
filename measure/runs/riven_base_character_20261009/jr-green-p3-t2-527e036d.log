@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T2 Complete packs/riven-lands/fit.md with the display scale and anchor table (Green)
+status: pass
+run_id: 13322
+baseline_sha: dd1fb246d4581915c7cf09accf03780b290642e0
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: dd1fb246d4581915c7cf09accf03780b290642e0
+resulting_head: 527e036d98a451c7cbbd19ad36474c26cd7397d3
+commits:
+- 05342c2f (docs(riven): add the display scale and anchor table to the Riven fit contract; packs/riven-lands/fit.md only)
+- 527e036d (docs(measure): record the Green evidence of the Phase 3 anchors table task; plan.md and the evidence logs; Task 2 stays [~])
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- packs/riven-lands/fit.md (changed; the new section "## Display scale and anchors" with 11 rows and the Riven fit-scale list)
+- measure/tracks/riven_base_character_20261009/plan.md (Green evidence under Task 2; no checkbox changed)
+- measure/runs/riven_base_character_20261009/green-p3t2-dd1fb24.{log,json}, green-p3t2-parse-dd1fb24.txt, green-p3t2-combined-dd1fb24.log, green-p3t2-regress-dd1fb24.log, green-p3t2-fittable-dd1fb24.log, tsc-after-p3t2-green-dd1fb24.log (evidence)
+tests:
+- Start state: packs/riven-lands/fit.md had no "## Display scale and anchors" section. The Red command failed with 60 failed rows. The working tree held no draft of the section.
+- GREEN_T2 (strategy 6.8): vitest_exit=0, `Test Files  1 passed (1)`, `Tests  110 passed (110)`; rows_total=110 rows_real=60 rows_real_flipped=60 rows_real_failed=0 rows_guard=16 rows_fixture=34 rows_pin=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- Targeted command of the brief (tests/riven-fit-anchors.test.ts): exit 0, `Test Files  1 passed (1)`, `Tests  110 passed (110)`
+- Combined command of the brief (riven-fit-anchors + equip + equip-pack): exit 0, `Test Files  3 passed (3)`, `Tests  339 passed (339)`
+- REGRESS (strategy 6.8): regress_exit=0, `Test Files  15 passed | 1 skipped (16)`, `Tests  596 passed | 2 skipped (598)`
+- Phase 1 fit-table tests (tests/riven-fit-table.test.ts, tests/riven-fit-table.adversarial.test.ts): exit 0, `Tests  146 passed (146)`
+- Typecheck: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (the sorted error lines equal tsc-before-ee4f266.log)
+- A11 scan of fit.md: a11_drift_candidates=[], a11_scan_exit=0 (every backticked path of the file exists)
+- Frozen check: frozen_changed=0 (the SHA-256 of tests/riven-fit-anchors.test.ts and tests/helpers/riven-fit-anchors.ts equal the Red values); equip_test_sha_equal=1
+- Scope: git diff --name-only f61cb090..HEAD lists packs/riven-lands/fit.md, plan.md, and the files under measure/runs/riven_base_character_20261009/ only. No src/ file and no tests/ file changed.
+- Measure doctor: bash measure/doctor.sh exits 0 ("Measure doctor found no structural errors"). node measure/tools/generate.mjs --check prints "Measure facts are current (4 files)".
+exact_remaining_failures:
+- none in the owned files. The jr-green role gate exits 1 only because Phase 3 still has non-deferred incomplete tasks: Task 2 stays [~] (Task 3, Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow) and Tasks 3 and 4 stay [ ].
+handoff:
+- Next roles: the review roles of Phase 3 Task 2, then Task 3 (the fit proof) and Task 4 (the porting recipe).
+- The table contract: the exact heading "## Display scale and anchors", the header Socket | Classes | Display scale | Fit shape | Anchor bone | Worn scales | Measured reason, 11 rows, one per socket of SOCKETS. The Worn scales cell holds the Riven fit-scale list (1; 1.25, 1; 1, 1/0.72). The Display scale cell holds the class factor (1; 1.25, 1). The Anchor bone cell equals the bone of packs/riven-lands/sockets.ts. The Measured reason of the shield holds ground clearance 0.403 m and chin clearance 0.125 m.
+- The measured values: the shield point is the wrist row plus 1.6 times the chibi offset (0.057, 0.012, 0.045), so the point is (0.2912, 0.7792, 0.102). The half height of the reference shield is 0.376 m, the chin sits at y 1.28.
+- The first table and the torso table of fit.md stay as they are. The Phase 1 parser reads them by heading.
+- The Riven fit-scale list is the Worn scales column. No second table repeats the scales, so one socket keeps one source of truth.
+- The role gate: GREEN_TEST_COMMAND was set to `node node_modules/vitest/vitest.mjs run tests/riven-fit-anchors.test.ts tests/equip.test.ts tests/equip-pack.test.ts --maxWorkers=1`, which exits 0; the exit code is in the final message.
+END_MEASURE_AGENT_RESULT
