@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T3 Port one chest piece and one helmet as the fit proof (leather-armor, iron-helmet)
+status: pass
+run_id: 13342
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: d85e8bae6ba47a120c0ea6da761b40f84a5e8e99
+resulting_head: b651b8f7 (plan-evidence commit; the commit of this log follows and is the final HEAD)
+commits:
+- c053936d (forge(equip): port leather-armor and iron-helmet to the Riven body as the fit proof; the two asset files and measure/generated/asset-inventory.json)
+- b651b8f7 (docs(measure): record the Green evidence of the Phase 3 fit proof task; plan.md)
+- this log is committed as one follow-up commit
+files:
+- packs/riven-lands/assets/leather-armor.ts (new)
+- packs/riven-lands/assets/iron-helmet.ts (new)
+- measure/generated/asset-inventory.json (regenerated: two sources join the riven-lands inventory, A10)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 3 Green evidence added; the task stays [~])
+tests:
+- RED rerun check: the Red rows failed first with `missing source:` for both files; after the change every row passes (see below).
+- GREEN_TEST_COMMAND (strategy GREEN_T3): `HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 1500 node node_modules/vitest/vitest.mjs run tests/riven-fit-proof.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/green-p3t3-d85e8ba.json > measure/runs/riven_base_character_20261009/green-p3t3-d85e8ba.log 2>&1; echo vitest_exit=$?"`
+- targeted Red command output (the same file, before the change, first run of this role): vitest_exit=0 after the change; the pre-change state is the committed Red evidence (29 [real] rows failed with `missing source:`; sha256 of tests/riven-fit-proof.test.ts cf7978500d8c5028ffd7e3e4e8fff9dfd753828629f18fd9c1fdb7f8af716440, unchanged).
+- Green run: vitest_exit=0, `Test Files  1 passed (1)`, `Tests  34 passed (34)`; parse: rows_total=34 rows_real=29 rows_real_passed=29 rows_guard=5 rows_guard_passed=5 failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0. All 29 [real] rows flipped; the 5 [guard] rows stay green.
+- Command checks: `./forge check leather-armor --pack riven-lands` exits 0 and `./forge check iron-helmet --pack riven-lands` exits 0 (through heavy-run.sh); the last line of each starts with `fit     ok:` (five spaces). No `warning:` line in either check log, in either `--fast` render log, or in the FP-10 CLI builds.
+- Regression: tests/equip.test.ts, tests/equip-pack.test.ts, and tests/riven-fit-anchors.test.ts exit 0, `Tests  339 passed (339)` (regress_exit=0).
+- Typecheck: tsc exits 2 with 53 error lines; the sorted lines equal tsc-before-ee4f266.log (diff exit 0); none names the two new files (tsc_owned_errors=0).
+- Inventory and doctor: bash measure/generate.sh exit 0, node measure/tools/generate.mjs --check exit 0, bash measure/doctor.sh exit 0 after the implementation commit.
+- Design fixes during Green: the pauldron tubes of the chest piece got a flat bottom cut (their rounded cone ends dipped into the upper-arm skin: skin shows 86 points, after the fix 47 points at 0.9 percent, below the 2 percent limit). The helmet passes with the crown cap and the ears inside the dome wall (hidden contact only, reported, not a failure).
+- Frozen files untouched: tests/riven-fit-proof.test.ts (sha256 cf797850...16440), tests/equip.test.ts, packs/riven-lands/sockets.ts, packs/riven-lands/fit.md, and every src/ file.
+- New files for reviewer scope: the two asset files above; no other new files. No implementation-owned tests were added (the Red file is the only test of the task).
+handoff:
+- Next roles: Task 4 (PORTING.md and portParity), the Phase 3 reviews, the Phase 3 acceptance, and the closeout. plan.md Task 3 stays [~] with the Green evidence recorded under it (commit b651b8f7).
+- Nothing is [b] and nothing is deferred; no fabrication was needed.
+- Note for the Phase 4 review (not a gate of this task): the worn chest piece reports 47 skin show-through points (0.9 percent) from the neck-opening bore ceiling inside the solid vest, and the helmet reports 223 hidden-contact points (crown cap and ears inside the dome wall). Both are within the limits of src/equip-check.ts and read as `note`, not `FAIL`.
+- Immutable shas: phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703; role_base_sha d85e8bae6ba47a120c0ea6da761b40f84a5e8e99; final Green HEAD after this log's commit is in the role final message.
+END_MEASURE_AGENT_RESULT
