@@ -1,0 +1,416 @@
+--- a/src/equip.ts
++++ b/src/equip.ts
+@@ -2,6 +2,9 @@
+ import type { AssetContext, AssetDefinition, BodyOptions } from './asset.js';
+ import { mixRgb, rgb, type Rgb } from './sdf/color.js';
+ import { halfSpace, type Sdf, type Vec3 } from './sdf/core.js';
++import { ContainedPathError, assertContainedPath, checkPackId, type ResolvedSourcePack } from './pack.js';
++import { lstatSync } from 'node:fs';
++import { join } from 'node:path';
+ 
+ /**
+  * Equipment on the avatar (docs/avatar-system.md section 5; the sockets in docs/equipment-parts.md).
+@@ -140,6 +143,65 @@
+ 
+ export type SocketName = keyof typeof SOCKETS;
+ 
++/** The joints and the sockets of one source pack. */
++export interface SocketTable {
++  readonly joints: Readonly<Record<string, Vec3>>;
++  readonly sockets: Readonly<Record<SocketName, Socket>>;
++}
++
++/** The Chibi Quest table: the default of every call. */
++export const CHIBI_SOCKET_TABLE: SocketTable = { joints: BASE_JOINTS, sockets: SOCKETS };
++
++const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
++
++function checkSocketTable(id: string, raw: unknown): SocketTable {
++  const where = `Source pack '${id}' sockets.ts`;
++  if (!isRecord(raw) || !isRecord(raw.joints) || !isRecord(raw.sockets)) throw new Error(`${where} must default-export an object with joints and sockets.`);
++  const sockets = raw.sockets;
++  const joints = raw.joints;
++  for (const name of Object.keys(SOCKETS)) if (!Object.hasOwn(sockets, name)) throw new Error(`${where}: socket '${name}' is missing.`);
++  for (const key of Object.keys(sockets)) if (!Object.hasOwn(SOCKETS, key)) throw new Error(`${where}: socket '${key}' is not a socket of the fit contract.`);
++  const finite3 = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
++  for (const name of Object.keys(SOCKETS)) {
++    const s = sockets[name];
++    const bad = (field: string) => new Error(`${where}: socket '${name}' field '${field}' is not valid.`);
++    if (!isRecord(s)) throw new Error(`${where}: socket '${name}' is not an object.`);
++    if (typeof s.bone !== 'string') throw bad('bone');
++    if (!finite3(s.at)) throw bad('at');
++    if (!Array.isArray(s.turns) || !s.turns.every((t) => Array.isArray(t) && t.length === 2 && ['x', 'y', 'z'].includes(t[0] as string) && typeof t[1] === 'number' && Number.isFinite(t[1]))) throw bad('turns');
++    if (s.mirror !== undefined && s.mirror !== 'pair' && s.mirror !== 'copy') throw bad('mirror');
++    if (!Array.isArray(s.scales) || s.scales.length === 0 || !s.scales.every((n) => typeof n === 'number' && Number.isFinite(n) && n > 0)) throw bad('scales');
++    if (!Array.isArray(s.hides) || !s.hides.every((h) => h === 'hair' || h === 'undershirt' || h === 'shoes')) throw bad('hides');
++    const left = Object.hasOwn(joints, s.bone) ? joints[s.bone] : s.bone.endsWith('.R') && Object.hasOwn(joints, s.bone.replace(/\.R$/, '.L')) ? joints[s.bone.replace(/\.R$/, '.L')] : undefined;
++    if (!finite3(left)) throw new Error(`${where}: socket '${name}' bone '${s.bone}' has no joint.`);
++  }
++  return raw as unknown as SocketTable;
++}
++
++/**
++ * The socket table of a pack. The default pack gets the Chibi Quest table and loads no file. Another
++ * pack loads packs/<id>/sockets.ts through `load` (the absolute path) after the pack id and the path
++ * are checked, and the table is validated.
++ */
++export async function socketTableOf(pack: ResolvedSourcePack, load: (path: string) => Promise<unknown>): Promise<SocketTable> {
++  if (pack.isDefault) return CHIBI_SOCKET_TABLE;
++  checkPackId(pack.id);
++  const shown = `packs/${pack.id}/sockets.ts`;
++  const folder = join(pack.rootDir, 'packs', pack.id);
++  const file = join(folder, 'sockets.ts');
++  const st = lstatSync(file, { throwIfNoEntry: false });
++  if (st?.isSymbolicLink()) throw new Error(`Source pack '${pack.id}' has a link that leaves its folder: ${shown}.`);
++  if (!st?.isFile()) throw new Error(`Source pack '${pack.id}' has no sockets.ts at ${shown}.`);
++  try {
++    assertContainedPath(file, folder, { kind: 'file', repoRoot: pack.rootDir, rootLink: 'refuse' });
++  } catch (error) {
++    if (error instanceof ContainedPathError) throw new Error(`Source pack '${pack.id}' has a link that leaves its folder: ${shown}.`);
++    throw error;
++  }
++  const mod = (await load(file)) as { default?: unknown } | null;
++  return checkSocketTable(pack.id, mod?.default);
++}
++
+ /** The socket of a declaration. */
+ export function socketOf(eq: Pick<EquipDeclaration, 'slot' | 'hold'>): SocketName {
+   if (eq.slot === 'mainhand') return 'grip.R';
+@@ -175,14 +237,14 @@
+ const SLOTS: readonly EquipSlot[] = ['hair', 'head', 'chest', 'shoulders', 'back', 'hands', 'waist', 'feet', 'mainhand', 'offhand'];
+ 
+ /** Check a declaration against the fit contract. `bodies`: the asset's body names. Throws on the first error. */
+-export function validateEquip(eq: EquipDeclaration, bodies: readonly string[]): void {
++export function validateEquip(eq: EquipDeclaration, bodies: readonly string[], table: SocketTable = CHIBI_SOCKET_TABLE): void {
+   const where = `equip (slot '${eq.slot}')`;
+   if (!SLOTS.includes(eq.slot)) throw new Error(`equip: unknown slot '${eq.slot}'. Slots: ${SLOTS.join(', ')}.`);
+   if (eq.hold !== undefined) {
+     if (eq.slot !== 'mainhand' && eq.slot !== 'offhand') throw new Error(`${where}: 'hold' is only for mainhand and offhand.`);
+     if (eq.hold === 'shield' && eq.slot !== 'offhand') throw new Error(`${where}: a shield is held in the offhand.`);
+   }
+-  const socket: Socket = SOCKETS[socketOf(eq)];
++  const socket: Socket = table.sockets[socketOf(eq)];
+   const f = eq.fitScale ?? 1;
+   if (!socket.scales.some((s) => Math.abs(s - f) <= s * 0.005))
+     throw new Error(`${where}: fitScale ${f} is not in the fit contract. Allowed: ${socket.scales.map((s) => +s.toFixed(4)).join(', ')}.`);
+@@ -217,8 +279,8 @@
+  * meters) in the rest pose, one per bone. The second one, on a mirrored socket, is the mirror of
+  * the first across x = 0 (a negative determinant).
+  */
+-export function wornMatrices(eq: EquipDeclaration): { bone: string; matrix: THREE.Matrix4; half: '+x' | null }[] {
+-  const socket: Socket = SOCKETS[socketOf(eq)];
++export function wornMatrices(eq: EquipDeclaration, table: SocketTable = CHIBI_SOCKET_TABLE): { bone: string; matrix: THREE.Matrix4; half: '+x' | null }[] {
++  const socket: Socket = table.sockets[socketOf(eq)];
+   const f = eq.fitScale ?? 1;
+   const [ox, oy, oz] = eq.origin ?? [0, 0, 0];
+   const [rx, ry, rz] = eq.rotate ?? [0, 0, 0];
+@@ -237,18 +299,19 @@
+ }
+ 
+ /** The rest position of a socket bone (the `.R` bones are the mirrors of the `.L` ones). */
+-export function jointOf(bone: string): Vec3 {
+-  const left = BASE_JOINTS[bone] ?? (bone.endsWith('.R') ? BASE_JOINTS[bone.replace(/\.R$/, '.L')] : undefined);
++export function jointOf(bone: string, table: SocketTable = CHIBI_SOCKET_TABLE): Vec3 {
++  const joints = table.joints;
++  const left = joints[bone] ?? (bone.endsWith('.R') ? joints[bone.replace(/\.R$/, '.L')] : undefined);
+   if (!left) throw new Error(`No joint position for bone '${bone}'.`);
+-  return BASE_JOINTS[bone] ? left : mirrorX(left);
++  return joints[bone] ? left : mirrorX(left);
+ }
+ 
+ const r6 = (v: number) => Math.round(v * 1e6) / 1e6 + 0;
+ 
+ /** Resolve a declaration into the record for the GLB extras: one bone-local transform per bone. */
+-export function resolveEquip(eq: EquipDeclaration): ResolvedEquip {
+-  const attach = wornMatrices(eq).map(({ bone, matrix, half }) => {
+-    const [jx, jy, jz] = jointOf(bone);
++export function resolveEquip(eq: EquipDeclaration, table: SocketTable = CHIBI_SOCKET_TABLE): ResolvedEquip {
++  const attach = wornMatrices(eq, table).map(({ bone, matrix, half }) => {
++    const [jx, jy, jz] = jointOf(bone, table);
+     const local = new THREE.Matrix4().makeTranslation(-jx, -jy, -jz).multiply(matrix);
+     const p = new THREE.Vector3();
+     const q = new THREE.Quaternion();
+@@ -297,7 +360,7 @@
+  * adds the mirrored copy on the `.R` bone. Base bodies that a piece hides are left out. A piece's
+  * color slots take their default colors (the base keeps its own slots).
+  */
+-export function wearAsset(base: AssetDefinition, pieces: readonly WornPiece[]): AssetDefinition {
++export function wearAsset(base: AssetDefinition, pieces: readonly WornPiece[], table: SocketTable = CHIBI_SOCKET_TABLE): AssetDefinition {
+   const missing = pieces.filter((p) => !p.def.equip);
+   if (missing.length > 0) throw new Error(`No equip block in: ${missing.map((p) => p.name).join(', ')}.`);
+   const hidden = new Set(pieces.flatMap((p) => p.def.equip!.hides ?? []));
+@@ -311,7 +374,7 @@
+     ...(base.presets ? { presets: base.presets } : {}),
+     async build(k) {
+       await base.build({ ...k, worn, body: (name, shape, options) => (hidden.has(name as BaseLayer) ? undefined : k.body(name, shape, options)) });
+-      for (const piece of pieces) await wearPiece(k, piece, worn);
++      for (const piece of pieces) await wearPiece(k, piece, worn, table);
+     },
+   };
+   return def;
+@@ -346,11 +409,11 @@
+   return pieces.some((p) => p.def.equip !== undefined && hairOf(p.def.equip) === 'tucked');
+ }
+ 
+-async function wearPiece(k: AssetContext, piece: WornPiece, wear: AssetContext['worn']): Promise<void> {
++async function wearPiece(k: AssetContext, piece: WornPiece, wear: AssetContext['worn'], table: SocketTable): Promise<void> {
+   const eq = piece.def.equip!;
+   const f = eq.fitScale ?? 1;
+   const skip = new Set(eq.displayOnly ?? []);
+-  const worn = wornMatrices(eq);
++  const worn = wornMatrices(eq, table);
+   const slotColor = (slot: string): Rgb => {
+     const options = piece.def.variants?.[slot];
+     const first = options ? Object.values(options)[0] : undefined;
+--- a/src/asset.ts
++++ b/src/asset.ts
+@@ -10,7 +10,7 @@
+ import { groundClip } from './grounding.js';
+ import { buildRig, sampleAnimation, skinWeights, type AnimationDef, type SkeletonDef } from './rig.js';
+ import { checkPresets, recolor, slotTable, type Slot, type VariantPresets, type VariantSlots } from './variants.js';
+-import { resolveEquip, validateEquip, wornAs, type EquipDeclaration, type ResolvedEquip } from './equip.js';
++import { resolveEquip, validateEquip, wornAs, type EquipDeclaration, type ResolvedEquip, type SocketTable } from './equip.js';
+ 
+ export interface BodyOptions {
+   /** Base color where no paint covers the surface. Default '#cccccc'. */
+@@ -306,6 +306,8 @@
+    * reduced output pass of the avatar pack uses `REDUCED_ERROR_SCALE`.
+    */
+   readonly errorScale?: number;
++  /** The socket table of the pack (default: the Chibi Quest table). */
++  readonly sockets?: SocketTable;
+ }
+ 
+ /** The reduced output pass (`forge build <name> --reduced`): reduction error and atlas size. */
+@@ -319,7 +321,7 @@
+   const { root, pending, skeleton, animations } = await collectBodies(def);
+   if (def.equip) {
+     if (skeleton) throw new Error('An equipment piece (equip) has no skeleton: the avatar base moves it.');
+-    validateEquip(def.equip, pending.map((b) => b.name));
++    validateEquip(def.equip, pending.map((b) => b.name), options.sockets);
+   }
+   const ctx = makeContext(def, root, pending);
+   const rig = skeleton ? buildRig(skeleton) : null;
+@@ -334,7 +336,7 @@
+   }
+   const threeSkeleton = rig ? new THREE.Skeleton([...rig.bones]) : null;
+   const size = options.textureSize ?? (def.texture === false ? 0 : (def.texture?.size ?? 1024));
+-  const pool = await openPool(ctx, options.source, pending.length, options.wear, options.worn);
++  const pool = await openPool(ctx, options.source, pending.length, options.wear, options.worn, options.sockets);
+ 
+   let meshed: MeshResult[];
+   let uvMeshes: UvMesh[] | null = null;
+@@ -441,7 +443,7 @@
+     bodies.push({ name: body.name, ...stats });
+   });
+   if (images) root.userData.forgeTextures = images;
+-  const equip = def.equip ? resolveEquip(def.equip) : null;
++  const equip = def.equip ? resolveEquip(def.equip, options.sockets) : null;
+   if (equip) root.userData.forgeEquip = equip;
+   const table = slotTable(def.variants);
+   if (table.length > 0) {
+--- a/src/pipeline.ts
++++ b/src/pipeline.ts
+@@ -1,6 +1,7 @@
+ import { existsSync, readdirSync } from 'node:fs';
+ import { basename, isAbsolute, join } from 'node:path';
+ import { buildAsset, type AssetContext, type AssetDefinition, type BuildResult } from './asset.js';
++import type { SocketTable } from './equip.js';
+ import { toGlb } from './gltf.js';
+ import { REPO_ROOT, type ResolvedSourcePack } from './pack.js';
+ 
+@@ -64,6 +65,7 @@
+   wear?: readonly { readonly name: string; readonly source: string }[],
+   worn?: NonNullable<AssetContext['worn']>,
+   errorScale?: number,
++  sockets?: SocketTable,
+ ): Promise<{ result: BuildResult; glb: Uint8Array }> {
+   const result = await buildAsset(def, {
+     ...(source ? { source } : {}),
+@@ -71,6 +73,7 @@
+     ...(wear && wear.length > 0 ? { wear } : {}),
+     ...(worn ? { worn } : {}),
+     ...(errorScale ? { errorScale } : {}),
++    ...(sockets ? { sockets } : {}),
+   });
+   const glb = await toGlb(result.root);
+   return { result, glb };
+--- a/src/equip-check.ts
++++ b/src/equip-check.ts
+@@ -1,6 +1,6 @@
+ import { collectBodies, meshOptions, type AssetDefinition, type PendingBody } from './asset.js';
+ import { checkClips, formatClipCheck, type ClipCheckResult } from './clip-check.js';
+-import { SOCKETS, resolveEquip, socketOf, validateEquip, wearAsset, type BaseLayer, type ResolvedEquip, type WornPiece } from './equip.js';
++import { SOCKETS, resolveEquip, socketOf, validateEquip, wearAsset, type BaseLayer, type ResolvedEquip, type SocketTable, type WornPiece } from './equip.js';
+ import type { Vec3 } from './sdf/core.js';
+ import { meshSdf } from './sdf/mesher.js';
+ 
+@@ -42,6 +42,8 @@
+   readonly minPoints?: number;
+   readonly fps?: number;
+   readonly clips?: readonly string[];
++  /** The socket table of the pack (default: the Chibi Quest table). */
++  readonly sockets?: SocketTable;
+ }
+ 
+ export interface BodyContact {
+@@ -100,9 +102,9 @@
+   const tol = options.tolerance ?? 0.002;
+   const gapLimit = options.gap ?? 0.02;
+   const own = await collectBodies(piece.def);
+-  validateEquip(eq, own.pending.map((b) => b.name));
+-  const equip = resolveEquip(eq);
+-  const worn = wearAsset(base, [piece]);
++  validateEquip(eq, own.pending.map((b) => b.name), options.sockets);
++  const equip = resolveEquip(eq, options.sockets);
++  const worn = wearAsset(base, [piece], options.sockets);
+   const collected = await collectBodies(worn);
+   const prefix = `${piece.name}:`;
+   const pieceBodies = collected.pending.filter((b) => b.name.startsWith(prefix));
+--- a/src/workers.ts
++++ b/src/workers.ts
+@@ -2,6 +2,7 @@
+ import { Worker } from 'node:worker_threads';
+ import { runTask, type Task, type TaskContext, type TaskResult } from './tasks.js';
+ import type { AssetContext } from './asset.js';
++import type { SocketTable } from './equip.js';
+ 
+ /** Runs tasks on worker threads (or in-process when threads are unavailable or not wanted). */
+ export interface Pool {
+@@ -19,6 +20,7 @@
+   jobs: number,
+   wear?: readonly { readonly name: string; readonly source: string }[],
+   worn?: NonNullable<AssetContext['worn']>,
++  sockets?: SocketTable,
+ ): Promise<Pool> {
+   const size = Math.min(
+     jobs,
+@@ -30,7 +32,7 @@
+     await Promise.all(
+       Array.from({ length: size }, () => {
+         const worker = new Worker(new URL('./mesh-worker.ts', import.meta.url), {
+-          workerData: { source, wear: wear ?? [], worn: worn ?? null },
++          workerData: { source, wear: wear ?? [], worn: worn ?? null, sockets: sockets ?? null },
+           execArgv: ['--import', 'tsx'],
+         });
+         workers.push(worker);
+--- a/src/mesh-worker.ts
++++ b/src/mesh-worker.ts
+@@ -1,19 +1,20 @@
+ import { pathToFileURL } from 'node:url';
+ import { parentPort, workerData } from 'node:worker_threads';
+ import { collectBodies, type AssetContext, type AssetDefinition } from './asset.js';
+-import { wearAsset, wornAs } from './equip.js';
++import { wearAsset, wornAs, type SocketTable } from './equip.js';
+ import { makeContext, runTask, transferables, type Task } from './tasks.js';
+ 
+ const port = parentPort!;
+-const { source, wear, worn } = workerData as {
++const { source, wear, worn, sockets } = workerData as {
+   source: string;
+   wear: readonly { name: string; source: string }[];
+   worn: NonNullable<AssetContext['worn']> | null;
++  sockets: SocketTable | null;
+ };
+ const load = async (file: string) => ((await import(pathToFileURL(file).href)) as { default: AssetDefinition }).default;
+ // A base wearing equipment pieces is dressed here the same way as in the main thread.
+ const base = await load(source);
+-const dressed = wear.length > 0 ? wearAsset(base, await Promise.all(wear.map(async (w) => ({ name: w.name, def: await load(w.source) })))) : base;
++const dressed = wear.length > 0 ? wearAsset(base, await Promise.all(wear.map(async (w) => ({ name: w.name, def: await load(w.source) }))), sockets ?? undefined) : base;
+ // An asset built in a worn state (the capped hair of the avatar pack) is built the same way here.
+ const def = worn ? wornAs(dressed, worn) : dressed;
+ const { root, pending } = await collectBodies(def);
+--- a/src/cli/forge.ts
++++ b/src/cli/forge.ts
+@@ -292,6 +292,13 @@
+       phase('render page ready');
+     }
+ 
++    let socketTable: Awaited<ReturnType<typeof Equip.socketTableOf>> | undefined;
++    const loadSocketTable = async () => {
++      if (pack.isDefault) return undefined;
++      const equipModule = (await server.ssrLoadModule('/src/equip.ts')) as typeof Equip;
++      socketTable ??= await equipModule.socketTableOf(pack, (path) => server.ssrLoadModule(path));
++      return socketTable;
++    };
+     const run = async () => {
+       const t0 = performance.now();
+       const pipeline = (await server.ssrLoadModule('/src/pipeline.ts')) as typeof Pipeline;
+@@ -302,12 +309,14 @@
+         if (def.equip) {
+           // An equipment piece: the fit check, worn on the avatar base.
+           const fit = (await server.ssrLoadModule('/src/equip-check.ts')) as typeof EquipCheck;
++          const table = await loadSocketTable();
+           const base = pipeline.checkDefinition(
+             await server.ssrLoadModule(assetPath('avatar-base', pack)),
+             'avatar-base',
+             pack,
+           );
+           const report = await fit.checkEquip({ name, def }, base, {
++            ...(table ? { sockets: table } : {}),
+             ...(values.fps !== undefined ? { fps: num(values.fps, 60) } : {}),
+             ...(values.clip !== undefined && values.clip !== 'all'
+               ? { clips: String(values.clip).split(',') }
+@@ -355,8 +364,9 @@
+             def: pipeline.checkDefinition(await server.ssrLoadModule(source), w, pack),
+           });
+         }
++        const table = def.equip || worn.length > 0 ? await loadSocketTable() : undefined;
+         if (worn.length > 0)
+-          def = ((await server.ssrLoadModule('/src/equip.ts')) as typeof Equip).wearAsset(def, worn);
++          def = ((await server.ssrLoadModule('/src/equip.ts')) as typeof Equip).wearAsset(def, worn, table);
+         built = await pipeline.buildToGlb(
+           def,
+           file,
+@@ -364,6 +374,7 @@
+           worn.map(({ name: n, source }) => ({ name: n, source })),
+           values.tucked ? { capHair: true, tuckHair: true } : values.capped ? { capHair: true } : undefined,
+           values.reduced ? REDUCED_ERROR_SCALE : undefined,
++          table,
+         );
+       } catch (error) {
+         server.ssrFixStacktrace(error as Error);
+--- /dev/null
++++ b/packs/riven-lands/sockets.ts
+@@ -0,0 +1,41 @@
++import { BASE_JOINTS, SOCKETS, type SocketTable } from '../../src/equip.js';
++import type { Vec3 } from '../../src/sdf/core.js';
++import { RIVEN } from './assets/parts/humanoid-kind.js';
++
++const copy = (v: readonly number[]): Vec3 => [v[0]!, v[1]!, v[2]!];
++const profile = RIVEN.torso.profile;
++const hem = profile[profile.length - 1]![1];
++const neck = profile[0]![1];
++const band = profile.filter(([, y]) => y >= RIVEN.hip[1] && y <= RIVEN.bones.chest![1]!);
++const waist = band.reduce((best, row) => (row[0] < best[0] ? row : best));
++const chibiShield = SOCKETS.shield.at.map((v, i) => v - BASE_JOINTS['hand.L']![i]!);
++const shield: Vec3 = [RIVEN.wrist[0] + 1.6 * chibiShield[0]!, RIVEN.wrist[1] + 1.6 * chibiShield[1]!, RIVEN.wrist[2] + 1.6 * chibiShield[2]!];
++const SCALES = { one: [1], armor: [1.25, 1], hand: [1, 1 / 0.72] };
++
++const table: SocketTable = {
++  joints: {
++    hips: copy(RIVEN.bones.hips!),
++    chest: copy(RIVEN.bones.chest!),
++    head: copy(RIVEN.bones.head!),
++    cloak: copy(RIVEN.bones.cloak!),
++    'upperarm.L': copy(RIVEN.shoulder),
++    'forearm.L': copy(RIVEN.elbow),
++    'hand.L': copy(RIVEN.wrist),
++    'knife.L': copy(RIVEN.grip),
++    'shin.L': copy(RIVEN.knee),
++  },
++  sockets: {
++    hair: { ...SOCKETS.hair, at: [0, RIVEN.headY, 0], scales: SCALES.one },
++    head: { ...SOCKETS.head, at: [0, RIVEN.headY, 0], scales: SCALES.one },
++    chest: { ...SOCKETS.chest, at: [0, hem, 0], scales: SCALES.armor },
++    shoulders: { ...SOCKETS.shoulders, at: copy(RIVEN.shoulder), scales: SCALES.armor },
++    back: { ...SOCKETS.back, at: [0, neck, 0], scales: SCALES.armor },
++    hands: { ...SOCKETS.hands, at: copy(RIVEN.wrist), scales: SCALES.armor },
++    waist: { ...SOCKETS.waist, at: [0, waist[1], 0], scales: SCALES.armor },
++    feet: { ...SOCKETS.feet, at: copy(RIVEN.ankle), scales: SCALES.armor },
++    'grip.R': { ...SOCKETS['grip.R'], at: [-RIVEN.grip[0], RIVEN.grip[1], RIVEN.grip[2]], scales: SCALES.hand },
++    'grip.L': { ...SOCKETS['grip.L'], at: copy(RIVEN.grip), scales: SCALES.hand },
++    shield: { ...SOCKETS.shield, at: shield, scales: SCALES.hand },
++  },
++};
++export default table;

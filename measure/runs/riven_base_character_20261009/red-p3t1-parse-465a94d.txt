@@ -1,0 +1,1 @@
+rows_total=216 rows_real=180 rows_guard=6 rows_fixture=0 rows_pin=30 rows_real_failed=180 rows_real_unlabeled=0 rows_real_crash=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0

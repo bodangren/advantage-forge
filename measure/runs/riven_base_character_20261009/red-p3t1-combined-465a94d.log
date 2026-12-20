@@ -1,0 +1,1063 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/equip-pack.test.ts (216 tests | 180 failed) 16171ms
+   ❯ the explicit chibi table gives the same output as no table (29)
+     × [real] EQ-P6 resolveEquip of hair with CHIBI_SOCKET_TABLE gives the pinned text 13ms
+     × [real] EQ-P6 resolveEquip of head with CHIBI_SOCKET_TABLE gives the pinned text 1ms
+     × [real] EQ-P6 resolveEquip of chest with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of shoulders with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of back with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of hands with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of waist with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of feet with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of grip.R with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of grip.L with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of shield with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of pair hands 1x with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of pair feet 1x with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of copy shoulders 1x with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of frame body with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of frame body offhand with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of twoHanded with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of displayOnly with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of fullHair with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of tuckHair with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of capped default with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of origin rotate offset with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of rotate only chest with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 resolveEquip of grip rotate offset with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 each real declaration with CHIBI_SOCKET_TABLE gives the pinned text 0ms
+     × [real] EQ-P6 validateEquip with CHIBI_SOCKET_TABLE gives the pinned outcome for the 66 pairs 0ms
+     × [real] EQ-P6 jointOf with CHIBI_SOCKET_TABLE gives the pinned values and texts 0ms
+     × [real] EQ-P7 CHIBI_SOCKET_TABLE deep-equals { joints: BASE_JOINTS, sockets: SOCKETS } 0ms
+     × [real] EQ-P7 socketTableOf returns the chibi table for the default pack with the same identity 0ms
+   ❯ socketTableOf: the loader (39)
+     × [real] EQ-L1 the default pack returns the chibi table and the loader has 0 calls 0ms
+     × [real] EQ-L2 a Riven pack with a sockets.ts calls the loader once with the absolute path and returns the table of the module 0ms
+     × [real] EQ-L3 a Riven pack without a sockets.ts throws the exact text and the loader has 0 calls 0ms
+     × [real] EQ-L4 security: a sockets.ts link to a file outside the pack folder throws the link text and the loader has 0 calls 0ms
+     × [real] EQ-L5 a sockets.ts link to a file inside the pack folder throws the link text 0ms
+     × [real] EQ-L5 a sockets.ts link that points nowhere throws the link text 0ms
+     × [real] EQ-L6 a sockets.ts folder throws the no-file text and the loader has 0 calls 0ms
+     × [real] EQ-L7 security: the pack id "../x" throws the bad-id text and the loader has 0 calls 0ms
+     × [real] EQ-L7 security: the pack id "a/b" throws the bad-id text and the loader has 0 calls 0ms
+     × [real] EQ-L7 security: the pack id "A" throws the bad-id text and the loader has 0 calls 0ms
+     × [real] EQ-L7 security: the pack id "" throws the bad-id text and the loader has 0 calls 0ms
+     × [real] EQ-L8 a module with no default export throws and names sockets.ts 0ms
+     × [real] EQ-L8 a module with a null default throws and names sockets.ts 0ms
+     × [real] EQ-L8 a module with a default that is not an object throws and names sockets.ts 0ms
+     × [real] EQ-L9 the valid fixture table loads without an error 0ms
+     × [real] EQ-L9 a table without the socket hair throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket head throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket chest throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket shoulders throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket back throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket hands throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket waist throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket feet throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket grip.R throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket grip.L throws and names the socket 0ms
+     × [real] EQ-L9 a table without the socket shield throws and names the socket 0ms
+     × [real] EQ-L9 a table with the extra socket halo throws and names the socket 0ms
+     × [real] EQ-L9 a table with the own key __proto__ throws and names it 0ms
+     × [real] EQ-L9 a socket bone without a joint throws and names the socket and the bone 0ms
+     × [real] EQ-L9 the bone knife.R needs the joint knife.L: a table without it throws and names the bone 0ms
+     × [real] EQ-L9 the bone knife.R passes with the joint knife.L and no joint knife.R 0ms
+     × [real] EQ-L10 at with 2 numbers throws and names the socket and the field 0ms
+     × [real] EQ-L10 at with NaN throws and names the socket and the field 0ms
+     × [real] EQ-L10 empty scales throws and names the socket and the field 0ms
+     × [real] EQ-L10 a scale of 0 throws and names the socket and the field 0ms
+     × [real] EQ-L10 a negative scale throws and names the socket and the field 0ms
+     × [real] EQ-L10 a turn with the axis w throws and names the socket and the field 0ms
+     × [real] EQ-L10 a hides value that is not a base layer throws and names the socket and the field 0ms
+     × [real] EQ-L10 a mirror value other than pair and copy throws and names the socket and the field 0ms
+   ❯ the Riven table (packs/riven-lands/sockets.ts) (73)
+     × [real] EQ-R0 the table has 11 sockets, and the names equal the keys of SOCKETS 0ms
+     × [real] EQ-L11 socketTableOf of the real riven-lands pack returns the table of sockets.ts 0ms
+     × [real] EQ-R1 the socket hair keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket head keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket chest keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket shoulders keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket back keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket hands keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket waist keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket feet keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket grip.R keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket grip.L keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-R1 the socket shield keeps the chibi bone, and the bone exists in the Riven skeleton 0ms
+     × [real] EQ-J1 the joint key set equals the keys of BASE_JOINTS (count 9) 0ms
+     × [real] EQ-J1 the joint hips equals the fit.md row bone hips and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint chest equals the fit.md row bone chest and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint head equals the fit.md row bone head and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint cloak equals the fit.md row bone cloak and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint upperarm.L equals the fit.md row shoulder and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint forearm.L equals the fit.md row elbow and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint hand.L equals the fit.md row wrist and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint knife.L equals the fit.md row grip and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-J1 the joint shin.L equals the fit.md row knee and the built skeleton within 1e-6 m 0ms
+     × [real] EQ-A1 the socket hair point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket head point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket chest point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket shoulders point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket back point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket hands point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket waist point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket feet point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket grip.R point equals the point of the fit.md rows 2ms
+     × [real] EQ-A1 the socket grip.L point equals the point of the fit.md rows 0ms
+     × [real] EQ-A1 the socket shield point equals the point of the fit.md rows 0ms
+     × [real] EQ-A11 the shield keeps 0.015 m of ground clearance and 0.03 m of chin clearance 0ms
+     × [real] EQ-S1 the socket hair keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket head keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket chest keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket shoulders keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket back keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket hands keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket waist keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket feet keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket grip.R keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket grip.L keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-S1 the socket shield keeps the turns, the mirror, and the hides of the chibi socket 0ms
+     × [real] EQ-C1 the scales of the socket hair equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket head equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket chest equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket shoulders equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket back equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket hands equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket waist equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket feet equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket grip.R equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket grip.L equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-C1 the scales of the socket shield equal the Riven list of spec FR-4 in order 0ms
+     × [real] EQ-N1 the table survives structuredClone and a JSON round trip 0ms
+     × [real] EQ-H1 a head piece resolves at the attach position (0, 0.14, 0.01), not at the chibi position 0ms
+     × [real] EQ-H2 the asset origin of the socket hair lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket head lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket chest lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket shoulders lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket back lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket hands lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket waist lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket feet lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket grip.R lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket grip.L lands on its point in the character frame 0ms
+     × [real] EQ-H2 the asset origin of the socket shield lands on its point in the character frame 0ms
+     × [real] EQ-J2 jointOf mirrors hand.L for hand.R with the Riven table, and an unknown bone throws the exact text 0ms
+     × [real] EQ-J2 jointOf mirrors hand.L for hand.R with the explicit chibi table 0ms
+     × [real] EQ-D1 the table derives from RIVEN: a moved shoulder and head move upperarm.L, shoulders, and head by the same amount 0ms
+   ❯ validateEquip with a table (30)
+     × [real] EQ-V1 a chest piece passes 1.25 and throws 2 with the Riven table, and the chibi table does the reverse 0ms
+     × [real] EQ-V2 the slot hair passes 1 and throws 1.25 with Allowed: 1. 0ms
+     × [real] EQ-V2 the slot head passes 1 and throws 1.25 with Allowed: 1. 0ms
+     × [real] EQ-V3 the socket grip.R passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit 0ms
+     × [real] EQ-V3 the socket grip.L passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit 0ms
+     × [real] EQ-V3 the socket shield passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit 0ms
+     × [real] EQ-V4 the 0.5 percent edge of the socket grip.R: 1.004 times 1.3888888888888888 passes and 1.006 times it throws 0ms
+     × [real] EQ-V4 the 0.5 percent edge of the socket chest: 1.004 times 1.25 passes and 1.006 times it throws 0ms
+     × [real] EQ-V5 the hides rule comes from the table: a fixture table with chest.hides empty rejects undershirt 3ms
+     × [real] EQ-V6 the socket hair passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket head passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket chest passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket chest passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket shoulders passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket shoulders passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket back passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket back passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket hands passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket hands passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket waist passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket waist passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket feet passes validateEquip with the Riven scale 1.25 0ms
+     × [real] EQ-V6 the socket feet passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket grip.R passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket grip.R passes validateEquip with the Riven scale 1.3888888888888888 0ms
+     × [real] EQ-V6 the socket grip.L passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket grip.L passes validateEquip with the Riven scale 1.3888888888888888 0ms
+     × [real] EQ-V6 the socket shield passes validateEquip with the Riven scale 1 0ms
+     × [real] EQ-V6 the socket shield passes validateEquip with the Riven scale 1.3888888888888888 0ms
+   ❯ the table reaches every build path in process (4)
+     × [real] EQ-W1 wearAsset with a table places the worn helm at the fixture head point 1ms
+     × [real] EQ-W2 checkEquip with the sockets option reports the bounds at the fixture head point 113ms
+     × [real] EQ-W3 buildAsset with the sockets option writes the attach at the fixture point, and validates a 1.25 chest piece with the table 41ms
+     × [real] EQ-W4 the worker pool places the worn helm at the fixture point with FORGE_WORKERS=1 and with FORGE_WORKERS=2 511ms
+   ❯ the CLI loads the table once per run (8)
+     × [real] EQ-X1 check of a piece with --pack riven-lands and no sockets.ts exits 1 and prints the no-file text 1958ms
+     × [real] EQ-X2 security: a sockets.ts link to a file outside the pack folder exits 1, prints the link text, and loads nothing 1573ms
+     × [real] EQ-X5 build of a piece with --pack riven-lands writes the fixture attach position and loads the table once 1376ms
+     × [real] EQ-X6 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=1 1384ms
+     × [real] EQ-X7 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=2 1964ms
+     × [real] EQ-X8 the worn helm bounds of the local pool and of two workers agree within 1e-6 m 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 180 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of hair with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of head with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of chest with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of shoulders with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of back with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of hands with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of waist with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of feet with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of grip.R with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of grip.L with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of shield with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of pair hands 1x with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of pair feet 1x with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of copy shoulders 1x with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of frame body with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of frame body offhand with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of twoHanded with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of displayOnly with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of fullHair with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of tuckHair with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of capped default with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of origin rotate offset with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of rotate only chest with CHIBI_SOCKET_TABLE gives the pinned text
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 resolveEquip of grip rotate offset with CHIBI_SOCKET_TABLE gives the pinned text
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:381:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 each real declaration with CHIBI_SOCKET_TABLE gives the pinned text
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:386:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 validateEquip with CHIBI_SOCKET_TABLE gives the pinned outcome for the 66 pairs
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:393:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P6 jointOf with CHIBI_SOCKET_TABLE gives the pinned values and texts
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:400:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P7 CHIBI_SOCKET_TABLE deep-equals { joints: BASE_JOINTS, sockets: SOCKETS }
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:407:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the explicit chibi table gives the same output as no table > [real] EQ-P7 socketTableOf returns the chibi table for the default pack with the same identity
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:411:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L1 the default pack returns the chibi table and the loader has 0 calls
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:427:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L2 a Riven pack with a sockets.ts calls the loader once with the absolute path and returns the table of the module
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:436:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L3 a Riven pack without a sockets.ts throws the exact text and the loader has 0 calls
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:448:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L4 security: a sockets.ts link to a file outside the pack folder throws the link text and the loader has 0 calls
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:456:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L5 a sockets.ts link to a file inside the pack folder throws the link text
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:466:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L5 a sockets.ts link that points nowhere throws the link text
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:476:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L6 a sockets.ts folder throws the no-file text and the loader has 0 calls
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:485:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L7 security: the pack id "../x" throws the bad-id text and the loader has 0 calls
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L7 security: the pack id "a/b" throws the bad-id text and the loader has 0 calls
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L7 security: the pack id "A" throws the bad-id text and the loader has 0 calls
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L7 security: the pack id "" throws the bad-id text and the loader has 0 calls
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:494:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L8 a module with no default export throws and names sockets.ts
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L8 a module with a null default throws and names sockets.ts
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L8 a module with a default that is not an object throws and names sockets.ts
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:507:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 the valid fixture table loads without an error
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:524:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket hair throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket head throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket chest throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket shoulders throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket back throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket hands throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket waist throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket feet throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket grip.R throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket grip.L throws and names the socket
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table without the socket shield throws and names the socket
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:530:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table with the extra socket halo throws and names the socket
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:536:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a table with the own key __proto__ throws and names it
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:542:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 a socket bone without a joint throws and names the socket and the bone
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:548:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 the bone knife.R needs the joint knife.L: a table without it throws and names the bone
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:555:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L9 the bone knife.R passes with the joint knife.L and no joint knife.R
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:562:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 at with 2 numbers throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 at with NaN throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 empty scales throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 a scale of 0 throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 a negative scale throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 a turn with the axis w throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 a hides value that is not a base layer throws and names the socket and the field
+ FAIL  tests/equip-pack.test.ts > socketTableOf: the loader > [real] EQ-L10 a mirror value other than pair and copy throws and names the socket and the field
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ loadTable tests/equip-pack.test.ts:517:27
+ ❯ tests/equip-pack.test.ts:578:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R0 the table has 11 sockets, and the names equal the keys of SOCKETS
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:588:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-L11 socketTableOf of the real riven-lands pack returns the table of sockets.ts
+Error: missing export: src/equip.ts does not export socketTableOf
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:594:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket hair keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket head keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket chest keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket shoulders keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket back keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket hands keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket waist keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket feet keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket grip.R keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket grip.L keeps the chibi bone, and the bone exists in the Riven skeleton
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-R1 the socket shield keeps the chibi bone, and the bone exists in the Riven skeleton
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:605:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint key set equals the keys of BASE_JOINTS (count 9)
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:612:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint hips equals the fit.md row bone hips and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint chest equals the fit.md row bone chest and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint head equals the fit.md row bone head and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint cloak equals the fit.md row bone cloak and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint upperarm.L equals the fit.md row shoulder and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint forearm.L equals the fit.md row elbow and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint hand.L equals the fit.md row wrist and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint knife.L equals the fit.md row grip and the built skeleton within 1e-6 m
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J1 the joint shin.L equals the fit.md row knee and the built skeleton within 1e-6 m
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:618:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket hair point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket head point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket chest point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket shoulders point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket back point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket hands point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket waist point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket feet point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket grip.R point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket grip.L point equals the point of the fit.md rows
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A1 the socket shield point equals the point of the fit.md rows
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:628:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-A11 the shield keeps 0.015 m of ground clearance and 0.03 m of chin clearance
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:636:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket hair keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket head keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket chest keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket shoulders keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket back keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket hands keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket waist keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket feet keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket grip.R keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket grip.L keeps the turns, the mirror, and the hides of the chibi socket
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-S1 the socket shield keeps the turns, the mirror, and the hides of the chibi socket
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:646:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket hair equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket head equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket chest equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket shoulders equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket back equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket hands equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket waist equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket feet equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket grip.R equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket grip.L equal the Riven list of spec FR-4 in order
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-C1 the scales of the socket shield equal the Riven list of spec FR-4 in order
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:655:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-N1 the table survives structuredClone and a JSON round trip
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:663:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H1 a head piece resolves at the attach position (0, 0.14, 0.01), not at the chibi position
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:671:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket hair lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket head lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket chest lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket shoulders lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket back lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket hands lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket waist lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket feet lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket grip.R lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket grip.L lands on its point in the character frame
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-H2 the asset origin of the socket shield lands on its point in the character frame
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:679:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J2 jointOf mirrors hand.L for hand.R with the Riven table, and an unknown bone throws the exact text
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:696:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-J2 jointOf mirrors hand.L for hand.R with the explicit chibi table
+Error: missing export: src/equip.ts does not export CHIBI_SOCKET_TABLE
+ ❯ need tests/equip-pack.test.ts:74:34
+     72| function need<K extends keyof NewApi>(name: K): NewApi[K] {
+     73|   const value = (equipModule as unknown as Partial<NewApi>)[name];
+     74|   if (value === undefined) throw new Error(`${MISSING_EXPORT}src/equip…
+       |                                  ^
+     75|   return value as NewApi[K];
+     76| }
+ ❯ tests/equip-pack.test.ts:703:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the Riven table (packs/riven-lands/sockets.ts) > [real] EQ-D1 the table derives from RIVEN: a moved shoulder and head move upperarm.L, shoulders, and head by the same amount
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ tests/equip-pack.test.ts:710:57
+    708|   it('[real] EQ-D1 the table derives from RIVEN: a moved shoulder and …
+    709|     const kindPath = resolve(ROOT, 'packs/riven-lands/assets/parts/hum…
+    710|     if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${M…
+       |                                                         ^
+    711|     const socketsUrl = pathToFileURL(resolve(ROOT, SOCKETS_PATH)).href;
+    712|     const load = async (tag: string): Promise<Table> => ((await import…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V1 a chest piece passes 1.25 and throws 2 with the Riven table, and the chibi table does the reverse
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:737:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V2 the slot hair passes 1 and throws 1.25 with Allowed: 1.
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V2 the slot head passes 1 and throws 1.25 with Allowed: 1.
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:746:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V3 the socket grip.R passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V3 the socket grip.L passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V3 the socket shield passes 1/0.72, throws 1.40 with the Allowed list, and refuses the chibi hand fit
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:753:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V4 the 0.5 percent edge of the socket grip.R: 1.004 times 1.3888888888888888 passes and 1.006 times it throws
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V4 the 0.5 percent edge of the socket chest: 1.004 times 1.25 passes and 1.006 times it throws
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:766:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V5 the hides rule comes from the table: a fixture table with chest.hides empty rejects undershirt
+AssertionError: table not applied: the hides rule reads the chibi table: expected 'equip (slot \'chest\'): fitScale 1.25…' to be 'equip (slot \'chest\'): cannot hide \…' // Object.is equality
+
+Expected: "equip (slot 'chest'): cannot hide 'undershirt'. This slot hides: nothing."
+Received: "equip (slot 'chest'): fitScale 1.25 is not in the fit contract. Allowed: 2, 1."
+
+ ❯ tests/equip-pack.test.ts:775:182
+    773|     const table = looseTable();
+    774|     table.sockets.chest!.hides = [];
+    775|     expect(thrown(() => validate({ slot: 'chest', fitScale: 1.25, hide…
+       |                                                                                                                                                                                      ^
+    776|       "equip (slot 'chest'): cannot hide 'undershirt'. This slot hides…
+    777|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket hair passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket head passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket chest passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket chest passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket shoulders passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket shoulders passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket back passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket back passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket hands passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket hands passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket waist passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket waist passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket feet passes validateEquip with the Riven scale 1.25
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket feet passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket grip.R passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket grip.R passes validateEquip with the Riven scale 1.3888888888888888
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket grip.L passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket grip.L passes validateEquip with the Riven scale 1.3888888888888888
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket shield passes validateEquip with the Riven scale 1
+ FAIL  tests/equip-pack.test.ts > validateEquip with a table > [real] EQ-V6 the socket shield passes validateEquip with the Riven scale 1.3888888888888888
+Error: missing source: packs/riven-lands/sockets.ts
+ ❯ rivenTable tests/equip-pack.test.ts:209:55
+    207| let rivenPromise: Promise<Table> | undefined;
+    208| async function rivenTable(): Promise<Table> {
+    209|   if (!existsSync(resolve(ROOT, SOCKETS_PATH))) throw new Error(`${MIS…
+       |                                                       ^
+    210|   rivenPromise ??= import(pathToFileURL(resolve(ROOT, SOCKETS_PATH)).h…
+    211|   return rivenPromise;
+ ❯ tests/equip-pack.test.ts:786:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the table reaches every build path in process > [real] EQ-W1 wearAsset with a table places the worn helm at the fixture head point
+AssertionError: table not applied: the worn helm differs by 2 m: expected 0 to be greater than or equal to 1.5
+ ❯ tests/equip-pack.test.ts:800:107
+    798|     const withTable = (await collectBodies(wearT(fixtureBase, [helmPie…
+    799|     const without = (await collectBodies(wearT(fixtureBase, [helmPiece…
+    800|     expect(lowest(withTable.shape) - lowest(without.shape), `${NOT_APP…
+       |                                                                                                           ^
+    801|     expect(wornT(fixtureHelm.equip!, table)[0]!.matrix.elements[13], `…
+    802|   }, LONG);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the table reaches every build path in process > [real] EQ-W2 checkEquip with the sockets option reports the bounds at the fixture head point
+AssertionError: table not applied: checkEquip ignores the sockets option: expected 0 to be greater than or equal to 1.5
+ ❯ tests/equip-pack.test.ts:808:116
+    806|     const withTable = await checkT(helmPiece, fixtureBase, { sockets: …
+    807|     const without = await checkT(helmPiece, fixtureBase);
+    808|     expect(withTable.bounds.min[1] - without.bounds.min[1], `${NOT_APP…
+       |                                                                                                                    ^
+    809|   }, LONG);
+    810|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the table reaches every build path in process > [real] EQ-W3 buildAsset with the sockets option writes the attach at the fixture point, and validates a 1.25 chest piece with the table
+AssertionError: table not applied: attach [0,-0.005,0.01]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/equip-pack.test.ts:815:107
+    813|     const { stats } = await buildT(fixtureHelm, { textureSize: 0, sock…
+    814|     const position = stats.equip!.attach[0]!.position;
+    815|     expect(closeTo(position, [0, 1.995, 0.01], 1e-6), `${NOT_APPLIED}a…
+       |                                                                                                           ^
+    816|     expect(Math.abs(position[1] - resolveEquip(fixtureHelm.equip!).att…
+    817|     expect(await rejected(buildT(plateAsset, { textureSize: 0, sockets…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the table reaches every build path in process > [real] EQ-W4 the worker pool places the worn helm at the fixture point with FORGE_WORKERS=1 and with FORGE_WORKERS=2
+AssertionError: table not applied: the local pool places the helm at the chibi height: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:828:92
+    826|     const one = await run(1);
+    827|     const two = await run(2);
+    828|     expect(one.min[1], `${NOT_APPLIED}the local pool places the helm a…
+       |                                                                                            ^
+    829|     expect(two.min[1], `${NOT_APPLIED}a worker without the table place…
+    830|     expect(closeTo(two.min, one.min, 1e-6) && closeTo(two.max, one.max…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X1 check of a piece with --pack riven-lands and no sockets.ts exits 1 and prints the no-file text
+AssertionError: contract: exit code
+status 0
+equip  helm: slot head, socket head, fit scale 1; hides hair; on head
+       worn size 0.460 x 0.220 x 0.416 m, from (-0.23, 0.675, -0.208) to (0.23, 0.895, 0.208); 3627 points
+  skin       ok   nearest 0.0 cm
+  torso      ok   nearest 23.6 cm
+  gap        ok   the piece comes within 0.0 cm of the base (limit 2.0 cm)
+  floor      ok   the lowest worn point is at y 67.5 cm (limit -1.0 cm)
+fit     ok: helm fits the avatar base in the head socket
+: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/equip-pack.test.ts:900:70
+    898|     const marker = reset();
+    899|     const result = run(['check', 'helm', '--pack', PACK]);
+    900|     expect(result.status, `${CONTRACT}exit code\n${report(result)}`).t…
+       |                                                                      ^
+    901|     expect(result.output, `${CONTRACT}the no-file text\n${report(resul…
+    902|     expect(markerLines(marker)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X2 security: a sockets.ts link to a file outside the pack folder exits 1, prints the link text, and loads nothing
+AssertionError: contract: exit code
+status 0
+equip  helm: slot head, socket head, fit scale 1; hides hair; on head
+       worn size 0.460 x 0.220 x 0.416 m, from (-0.23, 0.675, -0.208) to (0.23, 0.895, 0.208); 3627 points
+  skin       ok   nearest 0.0 cm
+  torso      ok   nearest 23.6 cm
+  gap        ok   the piece comes within 0.0 cm of the base (limit 2.0 cm)
+  floor      ok   the lowest worn point is at y 67.5 cm (limit -1.0 cm)
+fit     ok: helm fits the avatar base in the head socket
+: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/equip-pack.test.ts:911:70
+    909|     symlinkSync(join(root, 'outside.ts'), join(root, 'packs', PACK, 's…
+    910|     const result = run(['check', 'helm', '--pack', PACK]);
+    911|     expect(result.status, `${CONTRACT}exit code\n${report(result)}`).t…
+       |                                                                      ^
+    912|     expect(result.output, `${CONTRACT}the link text\n${report(result)}…
+    913|     expect(markerLines(marker), `${CONTRACT}marker_lines: the CLI impo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X5 build of a piece with --pack riven-lands writes the fixture attach position and loads the table once
+AssertionError: table not applied: attach [0,-0.005,0.01]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/equip-pack.test.ts:945:107
+    943|     expect(result.status, `${CONTRACT}exit code\n${report(result)}`).t…
+    944|     const position = statsOf('helm').equip.attach[0]!.position;
+    945|     expect(closeTo(position, [0, 1.995, 0.01], 1e-6), `${NOT_APPLIED}a…
+       |                                                                                                           ^
+    946|     expect(markerLines(marker), `${NOT_APPLIED}marker_lines`).toBe(1);
+    947|   }, CLI);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X6 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=1
+AssertionError: table not applied: the worn helm stands at the chibi height with FORGE_WORKERS=1: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:977:120
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X7 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=2
+AssertionError: table not applied: the worn helm stands at the chibi height with FORGE_WORKERS=2: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:977:120
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/54]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X8 the worn helm bounds of the local pool and of two workers agree within 1e-6 m
+AssertionError: table not applied: the local pool places the helm at the chibi height: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:985:99
+    983|     const one = await wornRun(1);
+    984|     const two = await wornRun(2);
+    985|     expect(one.bounds.min[1], `${NOT_APPLIED}the local pool places the…
+       |                                                                                                   ^
+    986|     expect(closeTo(one.bounds.min, two.bounds.min, 1e-6) && closeTo(on…
+    987|   }, CLI * 3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/54]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  180 failed | 49 passed (229)
+   Start at  03:05:01
+   Duration  17.54s (tests 96%, import 2%, transform 1%, worker 1%)
+

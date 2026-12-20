@@ -1,0 +1,56 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/red-p3t1/green
+
+ ❯ tests/equip-pack.test.ts (216 tests | 3 failed) 11785ms
+   ❯ the table reaches every build path in process (4)
+     × [real] EQ-W4 the worker pool places the worn helm at the fixture point with FORGE_WORKERS=1 and with FORGE_WORKERS=2 474ms
+   ❯ the CLI loads the table once per run (8)
+     × [real] EQ-X7 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=2 1756ms
+     × [real] EQ-X8 the worn helm bounds of the local pool and of two workers agree within 1e-6 m 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/equip-pack.test.ts > the table reaches every build path in process > [real] EQ-W4 the worker pool places the worn helm at the fixture point with FORGE_WORKERS=1 and with FORGE_WORKERS=2
+AssertionError: table not applied: a worker without the table places the helm at the chibi height: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:829:104
+    827|     const two = await run(2);
+    828|     expect(one.min[1], `${NOT_APPLIED}the local pool places the helm a…
+    829|     expect(two.min[1], `${NOT_APPLIED}a worker without the table place…
+       |                                                                                                        ^
+    830|     expect(closeTo(two.min, one.min, 1e-6) && closeTo(two.max, one.max…
+    831|   }, LONG);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X7 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=2
+AssertionError: table not applied: the worn helm stands at the chibi height with FORGE_WORKERS=2: expected 0.675000011920929 to be greater than 2
+ ❯ tests/equip-pack.test.ts:977:120
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/equip-pack.test.ts > the CLI loads the table once per run > [real] EQ-X8 the worn helm bounds of the local pool and of two workers agree within 1e-6 m
+AssertionError: table not applied: {"min":[-0.22979827225208282,2.674999952316284,-0.2083585411310196],"max":[0.22999995946884155,2.8949999809265137,0.2083585411310196]} vs {"min":[-0.22979825735092163,0.675000011920929,-0.2083585411310196],"max":[0.23000000417232513,0.8949999809265137,0.2083585411310196]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/equip-pack.test.ts:986:188
+    984|     const two = await wornRun(2);
+    985|     expect(one.bounds.min[1], `${NOT_APPLIED}the local pool places the…
+    986|     expect(closeTo(one.bounds.min, two.bounds.min, 1e-6) && closeTo(on…
+       |                                                                                                                                                                                            ^
+    987|   }, CLI * 3);
+    988| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 213 passed (216)
+   Start at  03:03:16
+   Duration  12.12s (tests 98%, import 1%, transform 1%)
+
