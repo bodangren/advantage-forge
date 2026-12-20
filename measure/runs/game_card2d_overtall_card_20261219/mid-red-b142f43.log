@@ -1,0 +1,73 @@
+Red run 13001 (route claude-agent/sonnet#high), track game_card2d_overtall_card_20261219, Phase 1: Fix the over-tall card.
+Task: "Red: failing phone and desktop rows for the tallest card" (plan.md, left at [~]: the mid-red gate needs a [~] task).
+
+role_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff (git rev-parse HEAD at the first step)
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+red commit (tests): 0b23c62adac9515bd2dc6af9a5d1e9c98b65507b
+final commit (plan and tracks.md evidence): b142f43e (this log is named after it)
+
+dirty tree before editing (git status --short):
+  M scripts/cover-headroom-local.mjs, M scripts/cover-headroom-repair-local.mjs, untracked bench/**, docs/hero-mockups, docs/item-mockups,
+  download.html, measure/graph.db, measure/runs/* of other tracks: unrelated user or other-session work. Never touched, never staged.
+  measure/tracks.md: one line of this track changed from [ ] to [~] (the measure-guard names the active track from that marker); committed by path.
+
+files:
+  tests/host/card2d-overtall.browser.test.ts (new, 779 lines): A-P, A-Q, D-L, C-P, C-L, K-P, V4-P, B-1 to B-3
+  tests/host/card2d-overtall-sweep.browser.test.ts (new, 224 lines): B-4 to B-8
+  measure/tracks/game_card2d_overtall_card_20261219/plan.md (Phase 1 heading carries phase_base_sha; Red task [~] with the Red result block)
+  measure/tracks.md (one line)
+  no production file, no edit of tests/host/thai-shots.ts
+
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1"
+  file1_exit=1  Test Files  1 failed (1)  Tests  9 failed | 1 passed (10)  duration_seconds=208.41
+file 2 (same command, tests/host/card2d-overtall-sweep.browser.test.ts):
+  file2_exit=1  Test Files  1 failed (1)  Tests  5 failed (5)  duration_seconds=150.23
+rows_wrong_reason=0 (all 154 failure messages are AssertionError; no null capture, no timeout, no load error)
+
+failing assertions (first message of each row):
+  A-P   look action game {x:130,y:1059}: the look point lies outside the canvas rectangle (game y 1059 against game height 960)
+  A-Q   the same, PHONE_780
+  D-L   after Clear look game y 502 and go game y 494 against game height 480 (first layout passes)
+  C-P   the card bottom 969 (box top 8 plus height 961) lies below the game height 960 (height exactly H+1)
+  C-L   the card bottom 504 (box top 8 plus height 496) lies below the game height 480 (H+1 out of reach; nearest above is 496)
+  V4-P  after the second Clear look and go at game y 1059, outside the canvas
+  B-1..B-8 every seed: sentence card at turn 1; after Clear look and go at game y 1034, outside the canvas
+  K-P   passes (control): box top 637, targets o1 (130,768) o2 (350,768) o3 (130,818) look (130,915) go (350,915), no .apk2d-answers
+Row b per seed: sentence_card_turn=1 and reachability_checks=4 for seeds 1 to 8. No seed reaches no sentence card: no blocking question.
+
+baselines B0 at aa3a74df:
+  TSC: tsc_exit=2 tsc_errors=53 files_with_errors=15; after the new files tsc_errors=53 tsc_new_lines=0 tsc_owned_errors=0
+  NODE5 (env -u DISPLAY form works): node5_exit=0  Test Files  53 passed (53)  Tests  762 passed (762)  duration_seconds=2126.75
+  FULL: started in the background at aa3a74df; output /tmp/opencode/card2d/full-b0.json, exit file /tmp/opencode/card2d/full-b0.exit (pending)
+tallest card: DEVICES.P 438 (six cards), DEVICES.L 479 (s-1, s-7, s-10; bottom 487 over the 480 canvas)
+checks: P4, P6, P8, A9 print nothing; Thai characters in both files: 0
+sha256: card2d-overtall.browser.test.ts 0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84
+        card2d-overtall-sweep.browser.test.ts a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c
+
+role gate (run after the final commit b142f43; RED_TEST_COMMAND = the file 1 command above, expecting exit 1):
+  python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-mid-red \
+    --track game_card2d_overtall_card_20261219 --phase "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]" \
+    --baseline aa3a74df182e3f667b6a43fc479694a5ae1e98ff --log-file measure/runs/game_card2d_overtall_card_20261219/mid-red-b142f43.log
+  output: PASS: mid-red gate passed    exit code: 0
+  note: with --phase "Phase 1: Fix the over-tall card" (no tag) the gate prints "could not find phase" and exits 1. phase_blocks strips only
+  [checkpoint:...] and [final-verification:...] from a heading, so every role-gate call for this plan must pass the heading text with the
+  [phase_base_sha: ...] tag, or the tag must move off the heading.
+  this log is committed in a follow-up commit (find it with: git log -1 --format=%H -- measure/runs/game_card2d_overtall_card_20261219/mid-red-b142f43.log)
+
+MEASURE_AGENT_RESULT
+run_id: 13001
+role: measure-mid-red
+status: complete
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+baseline_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+resulting_head: b142f43e
+commits: 0b23c62a (tests), b142f43e (plan and tracks.md evidence)
+tests_run: file 1 exit 1 (Tests 9 failed | 1 passed (10), 208.41 s); file 2 exit 1 (Tests 5 failed (5), 150.23 s); tsc 53 errors, 0 new; NODE5 exit 0 (762 passed)
+files_changed: tests/host/card2d-overtall.browser.test.ts, tests/host/card2d-overtall-sweep.browser.test.ts, measure/tracks/game_card2d_overtall_card_20261219/plan.md, measure/tracks.md
+plan_updates: Phase 1 heading carries phase_base_sha; Red task [~] with the Red result block (rows, durations, failing assertions, B0, tallest card, SHA-256); Red stays [~] for the mid-red gate
+known_failures: A-P, A-Q, D-L, C-P, C-L, V4-P, B-1 to B-8 fail on purpose at Red (look and go below the canvas; card bottom below the game height); K-P passes
+handoff: Green fixes card2d.ts only (a redraw re-lays the whole card from the new this.y whichever call made the action row; the buttons handler must not reuse a stale top; fit() keeps top plus height inside the canvas). Red files are frozen (SHA-256 above). Row b seeds split 1 to 3 (file 1) and 4 to 8 (file 2); every seed reaches a sentence card at turn 1. FULL B0 is still running in the background (see above). The measure-guard needed tracks.md [~] on this track. Green must keep the TD-93 text and run the debt commit last.
+END_MEASURE_AGENT_RESULT
