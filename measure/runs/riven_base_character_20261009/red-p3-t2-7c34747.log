@@ -1,0 +1,48 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T2 Complete packs/riven-lands/fit.md (Red: tests/riven-fit-anchors.test.ts, tests/helpers/riven-fit-anchors.ts)
+status: pass
+run_id: 13310
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 7c34747e42f42048a553f6218b677e95e0f05e16
+resulting_head: f61cb090cd1e0ea55085d0fb9bce1237210d28fb
+commits:
+- 2833ca36 (test(equip): red tests for the Riven fit anchors table; the test and the helper)
+- f61cb090cd1e0ea55085d0fb9bce1237210d28fb (docs(measure): record the Red evidence of the Phase 3 anchors table task; plan.md and evidence logs)
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- tests/riven-fit-anchors.test.ts (owned test, new)
+- tests/helpers/riven-fit-anchors.ts (owned helper, new)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 2 marked [~], Red evidence added; Task 1 and the other tasks untouched)
+- measure/runs/riven_base_character_20261009/red-p3t2-7c34747.{json,log}, red-p3t2-parse-7c34747.txt, red-p3t2-equip-regress-7c34747.log, tsc-after-p3t2-red-7c34747.log (evidence)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/riven-fit-anchors.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-p3t2-7c34747.json > measure/runs/riven_base_character_20261009/red-p3t2-7c34747.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  60 failed | 50 passed (110)", "Test Files  1 failed (1)"
+- Red proof: rows_total=110 rows_real=60 rows_real_failed=60 rows_real_unlabeled=0 rows_real_crash=0 rows_guard=16 rows_fixture=34 rows_pin=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- every failed row reads the anchors table first and fails with "no anchor table: missing exact heading line "## Display scale and anchors""; none fails with an import error or a TypeError
+- tests/equip.test.ts and tests/equip-pack.test.ts: equip_regress_exit=0, "Tests  229 passed (229)"; sha256 of tests/equip.test.ts bac9eadfd8a3af84c822c8d4f64a2c8ebdcb8ef2e666a2e16baf265b00c524ae unchanged (equip_test_sha_equal=1)
+- tsc: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (the sorted error lines equal tsc-before-ee4f266.log)
+- no .only, .skip, or .todo in the new files; A9 grep for measure/(tracks|archive)/ prints nothing
+- feasibility (not a Green): a scratch copy of git archive HEAD with a valid anchors table appended to fit.md passes the same file, "Tests  110 passed (110)", rows_real_failed=0; nine mutations of that table each fail at least one [real] row and no other row
+- no src/ file, no packs/ file, and no fit.md change in any commit of this role
+- role gate: python3 measure_interphase_checks.py role-gate --repo . --role mid-red --track riven_base_character_20261009 --phase "Phase 3: Fit contract and porting recipe" --baseline 7c34747e42f42048a553f6218b677e95e0f05e16 --log-file measure/runs/riven_base_character_20261009/red-p3-t2-7c34747.log exits 0 (role_gate_exit=0, "PASS: mid-red gate passed"). The gate RED_TEST_COMMAND was the heavy-run command without the echo and without the reporter options.
+- full suite not run (known baseline failures of other tracks: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write errors)
+exact_remaining_failures:
+- 60 [real] rows in tests/riven-fit-anchors.test.ts, each with the label "no anchor table": AN-1, AN-2, AN-8, AN-9, AN-A11 (one row each), and AN-3 to AN-7 (11 rows each, one for each socket). This is the expected Red state: packs/riven-lands/fit.md has no "## Display scale and anchors" section yet.
+- 16 [guard] rows and 34 [fixture] rows: 0 failed.
+handoff:
+- Next role: Green (non-Claude family). Change only packs/riven-lands/fit.md. Write nothing under tests/ and no src/ or sockets.ts change.
+- Table contract: the exact heading line "## Display scale and anchors"; the first pipe table after it, with the header Socket | Classes | Display scale | Fit shape | Anchor bone | Worn scales | Measured reason and a separator line; one row for each of the 11 keys of SOCKETS (hair, head, chest, shoulders, back, hands, waist, feet, grip.R, grip.L, shield); the Socket cell may hold one pair of backticks; 7 cells in each row.
+- List cells (Display scale, Worn scales): numbers separated by ", " (a comma and one space); a plain number such as 1.25, or the token 1/0.72 for the hand fit; nothing else (no unit, no decimal comma, no lone dash, no empty cell). The Worn scales cell equals the scales of packs/riven-lands/sockets.ts in order: hair and head "1"; chest, shoulders, back, hands, waist, feet "1.25, 1"; grip.R, grip.L, shield "1, 1/0.72" (the token, never 1.39 or 1.40). The Display scale cell: "1" for hair, head, grip.R, grip.L, shield; "1.25, 1" for the six armor sockets.
+- Anchor bone cell equals the bone of sockets.ts: hair and head "head"; chest "chest"; shoulders "upperarm.L"; back "cloak"; hands "forearm.L"; waist "hips"; feet "shin.L"; grip.R "knife.R"; grip.L "knife.L"; shield "hand.L".
+- Classes, Fit shape, and Measured reason must be non-empty and not "-". The Measured reason of shield must hold "ground clearance <n> m" and "chin clearance <n> m" (lower case labels, a number, a space, and m), each within 0.005 m of the value computed from sockets.ts and the fit.md base rows (about 0.403 m and 0.125 m today) and at least 0.015 m and 0.03 m.
+- The Riven fit-scale list is the Worn scales column of this table. No separate heading is tested.
+- A11: every backticked token in fit.md that looks like a path (letters, digits, dot, dash, underscore, then "/") must exist in the repository. The ratio 1/0.72 is skipped. Name a planned file in words, without backticks.
+- Keep the Phase 1 base rows and the torso table exactly as they are (AN-G rows and tests/riven-fit-table.test.ts read them). Write prose in ASD-STE100.
+- Reasons for the Measured reason column should cite the rows of fit.md or sockets.ts (strategy section 6.4).
+- Deviations from the strategy (recorded in plan.md): none. AN-A11 is an added [real] row (the A11 scan of fit.md inside the suite). AN-G1 and AN-G2 build the Riven base in process; each such row has a timeout of 300 s.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
