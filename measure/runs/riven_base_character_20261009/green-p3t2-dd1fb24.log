@@ -1,0 +1,11 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-fit-anchors.test.ts (110 tests) 72ms
+
+ Test Files  1 passed (1)
+      Tests  110 passed (110)
+   Start at  04:04:28
+   Duration  311ms (import 46%, tests 32%, transform 20%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-p3t2-dd1fb24.json
