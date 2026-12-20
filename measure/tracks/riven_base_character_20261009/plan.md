@@ -354,6 +354,15 @@ Rules for every phase:
   - ADV-P26 keeps its Red title about the deciding mean. Its assertions of 15 anchors, verdict ok and exit 0 hold under the formula rule, and this round did not edit it.
   - No task checkbox changed. New files: the fourteen evidence logs listed above, `jr-green-remediation-f4b-ad37961.json` and `.log`, and the two Review A round 4 files `review-a-ad37961.json` and `.log` (all under `measure/runs/riven_base_character_20261009/`). The dirty `scripts/cover-headroom-local.mjs` and `scripts/cover-headroom-repair-local.mjs` belong to other work and stayed untouched.
 
+  Round 5 evidence (head 9dfd7827, runs 13043 to 13085):
+  - Review A, run 13043, status pass. Record: `measure/runs/riven_base_character_20261009/review-a-9dfd782.json` and `review-a-9dfd782.log`.
+  - Review B, run 13076, status pass. Record: `review-b-9dfd782.json` and `review-b-9dfd782.log`.
+  - Review C, run 13045, status pass. Record: `review-c-9dfd782.json` and `review-c-9dfd782.log`.
+  - Adversarial testing, run 13085, audit verdict pass. Record: `adversarial-9dfd782.json` and `adversarial-9dfd782.log`.
+  - The rows ADV-P31 to ADV-P35 arrived in commit 81957b26, which changes `tests/riven-adversarial.test.ts` only. The patch `adversarial-9dfd782-rows.patch` applied clean on master before that commit.
+  Late finding ADV-19: tech-debt. The 16-anchor rule reports DRIFT on a correct bake when a shaded anchor meets a brighter option. The defect predates the track. The checker at 117567ea gives the same DRIFT. The 16 Riven slot rows pass.
+  Late finding ADV-20: tech-debt. The formula rule cannot fail a slot with zero anchors. It is the documented F7 decision. No Riven slot has fewer than 16 anchors.
+
 ## Phase 3: Fit contract and porting recipe
 
 - [ ] Task: Add the per-pack socket table: `packs/riven-lands/sockets.ts` and the optional `SocketTable` argument in `src/equip.ts`, `src/asset.ts`, `src/pipeline.ts`, `src/equip-check.ts`, `src/cli/forge.ts`, `src/workers.ts`, and `src/mesh-worker.ts` (spec FR-4). The chibi results stay byte-identical.
