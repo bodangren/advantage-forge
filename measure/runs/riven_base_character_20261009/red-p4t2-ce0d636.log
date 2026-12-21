@@ -1,0 +1,131 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-goblin.test.ts (32 tests | 30 failed) 82ms
+   ✓ [guard] GB-G1 chibi contract 74ms
+   ✓ [fixture] GB-F1 count head bodies but not the dagger 0ms
+   × [real] GB-1a kind source 3ms
+   × [real] GB-1b warrior name 1ms
+   × [real] GB-2 kind exports 0ms
+   × [real] GB-3 full parity without exceptions 0ms
+   × [real] GB-4a exact rig 0ms
+   × [real] GB-4b bone ear.L 0ms
+   × [real] GB-4b bone ear.R 0ms
+   × [real] GB-4b bone knot 0ms
+   × [real] GB-4b bone dagger 0ms
+   × [real] GB-5 clip attack 0ms
+   × [real] GB-5 clip death 0ms
+   × [real] GB-5 clip hit 0ms
+   × [real] GB-5 clip idle 0ms
+   × [real] GB-5 clip run 0ms
+   × [real] GB-5 clip taunt 0ms
+   × [real] GB-5 clip walk 0ms
+   × [real] GB-6a slots 0ms
+   × [real] GB-6b presets 0ms
+   × [real] GB-7a height 0ms
+   × [real] GB-7b ground 0ms
+   × [real] GB-8 split shin.L 0ms
+   × [real] GB-8 split shin.R 0ms
+   × [real] GB-9 rest joints match the table 0ms
+   × [real] GB-10 adult head joint 0ms
+   × [real] GB-11 turnaround 0ms
+   × [real] GB-12a check exit 0ms
+   × [real] GB-12b ground and clip result 0ms
+   × [real] GB-12c no warnings 0ms
+   × [real] GB-N1 missing knot 0ms
+   × [real] GB-N2 missing taunt 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-goblin.test.ts > [real] GB-1a kind source
+Error: missing source: packs/riven-lands/assets/parts/goblin-kind.ts
+ ❯ requireSource tests/riven-goblin.test.ts:24:47
+     22|
+     23| function requireSource(path: string): void {
+     24|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     25| }
+     26|
+ ❯ tests/riven-goblin.test.ts:129:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/riven-goblin.test.ts > [real] GB-1b warrior name
+ FAIL  tests/riven-goblin.test.ts > [real] GB-3 full parity without exceptions
+ FAIL  tests/riven-goblin.test.ts > [real] GB-4a exact rig
+ FAIL  tests/riven-goblin.test.ts > [real] GB-4b bone ear.L
+ FAIL  tests/riven-goblin.test.ts > [real] GB-4b bone ear.R
+ FAIL  tests/riven-goblin.test.ts > [real] GB-4b bone knot
+ FAIL  tests/riven-goblin.test.ts > [real] GB-4b bone dagger
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip attack
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip death
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip hit
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip idle
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip run
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip taunt
+ FAIL  tests/riven-goblin.test.ts > [real] GB-5 clip walk
+ FAIL  tests/riven-goblin.test.ts > [real] GB-6a slots
+ FAIL  tests/riven-goblin.test.ts > [real] GB-6b presets
+ FAIL  tests/riven-goblin.test.ts > [real] GB-7a height
+ FAIL  tests/riven-goblin.test.ts > [real] GB-7b ground
+ FAIL  tests/riven-goblin.test.ts > [real] GB-8 split shin.L
+ FAIL  tests/riven-goblin.test.ts > [real] GB-8 split shin.R
+ FAIL  tests/riven-goblin.test.ts > [real] GB-10 adult head joint
+ FAIL  tests/riven-goblin.test.ts > [real] GB-11 turnaround
+ FAIL  tests/riven-goblin.test.ts > [real] GB-N1 missing knot
+ FAIL  tests/riven-goblin.test.ts > [real] GB-N2 missing taunt
+Error: missing source: packs/riven-lands/assets/goblin-warrior.ts
+ ❯ requireSource tests/riven-goblin.test.ts:24:47
+     22|
+     23| function requireSource(path: string): void {
+     24|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     25| }
+     26|
+ ❯ tests/riven-goblin.test.ts:53:3
+ ❯ tests/riven-goblin.test.ts:18:26
+ ❯ tests/riven-goblin.test.ts:130:59
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/riven-goblin.test.ts > [real] GB-2 kind exports
+ FAIL  tests/riven-goblin.test.ts > [real] GB-9 rest joints match the table
+Error: missing source: packs/riven-lands/assets/parts/goblin-kind.ts
+ ❯ requireSource tests/riven-goblin.test.ts:24:47
+     22|
+     23| function requireSource(path: string): void {
+     24|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     25| }
+     26|
+ ❯ tests/riven-goblin.test.ts:46:3
+ ❯ tests/riven-goblin.test.ts:18:26
+ ❯ tests/riven-goblin.test.ts:131:57
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/riven-goblin.test.ts > [real] GB-12a check exit
+ FAIL  tests/riven-goblin.test.ts > [real] GB-12b ground and clip result
+ FAIL  tests/riven-goblin.test.ts > [real] GB-12c no warnings
+Error: missing source: packs/riven-lands/assets/goblin-warrior.ts
+ ❯ requireSource tests/riven-goblin.test.ts:24:47
+     22|
+     23| function requireSource(path: string): void {
+     24|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     25| }
+     26|
+ ❯ tests/riven-goblin.test.ts:93:7
+ ❯ tests/riven-goblin.test.ts:92:5
+ ❯ tests/riven-goblin.test.ts:18:26
+ ❯ tests/riven-goblin.test.ts:181:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  30 failed | 2 passed (32)
+   Start at  14:55:39
+   Duration  402ms (import 43%, tests 34%, transform 22%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-p4t2-ce0d636.json
