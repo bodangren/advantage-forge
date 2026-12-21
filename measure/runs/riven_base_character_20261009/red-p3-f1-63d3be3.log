@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: red
+run_id: 13605
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+status: complete
+red_kind: failing_first
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 296f1b15615faf68824326a49c90f0de8bba3ebb
+head_sha: 63d3be3bd19da5a9efddcbbf325d57de83987f0f
+commits: 63d3be3b test(riven): align the adversarial head fit shape row with the helmet contract
+files: tests/riven-phase3-adversarial.test.ts (row ADV3-22 only)
+tests: With the working tree (Green's fit.md head row): vitest run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 exit 0, 65 passed, 6 expected fail. tsc: 53 errors, baseline kept.
+red_proof: ADV3-22 now requires head fit shape radii equal to the fit table head radii (0.13, 0.16, 0.15), no '0.01 m of clearance' text, and the crown rule 'top within 0.005 m of the crown at y 1.6 m' matching the crown row. Against the committed old fit.md head row it fails on all three: radii 0.14, 0.17, 0.16, the clearance text is present, and the crown rule is absent. A head shape with radii plus 0.01 m fails the radii assertion.
+mid_red_gate: not run. The update changes one row of an existing file and the passing state depends on the uncommitted Green fit.md. Red at committed HEAD is proven above by quoted assertions.
+remaining_failures: none against the working tree. At committed HEAD, ADV3-22 fails until the Green commits the fit.md head row.
+handoff: Green (run 13600 session) commits fit.md head row, then re-runs the full suite and the phase gate. Do not stage other dirty files.
+END_MEASURE_AGENT_RESULT
