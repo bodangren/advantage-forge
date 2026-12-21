@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "13621",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "baseline_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "audited_head_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "current_head_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned 016023520c6494ca0535dd57714739637f14671a at audit start and at write time. The audit reads the remediation diff e260d948..01602352: packs/riven-lands/fit.md (1 line), tests/riven-phase3-adversarial.test.ts (+45), and measure records.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md sets Review C to Yes for Phase 3 (round 1, review-c-c018edc.json).",
+    "The remediation changes packs/riven-lands/fit.md:73, the head socket contract row that porters and tests/helpers/riven-fit-anchors.ts read."
+  ],
+  "status": "pass",
+  "summary": "Round 3. Round 2 F1 and F2 are fixed. The head row of fit.md:73 now states the cavity radii 0.138, 0.152, 0.156, the dome radii 0.16, 0.1615, 0.17, wall 0.022 m along X, centers y 1.4395, and a largest side gap of 0.008 m. These values equal iron-helmet.ts:33,35. The live check gives nearest -1.5 cm, 223 hidden-contact points, and a top at 1.601 m, as the row says. The ear claim holds: the ear ellipsoid at x 0.122 with radius 0.026 reaches about x 0.147, past the cavity (about x 0.133 at y 1.40). The crown rule is now scoped to the iron helmet. Both Riven checks, the chibi check, and the --wear render exit 0. The row stays wired to sockets.ts, the hair row, and the anchor parser. One late nit goes to tech-debt: the CAV comment in iron-helmet.ts keeps the old false range.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Nit] review-c: packs/riven-lands/assets/iron-helmet.ts:34 (the CAV doc comment) still says 'the head room, 0.006 to 0.022 m clear of the skin everywhere but the crown cap', and the design note at iron-helmet.ts:12-13 says 'a wall of 0.014 to 0.022 m'. The constants at :33 and :35 give a largest side gap of 0.008 m and a wall of 0.0095 m at the top (0.1615 - 0.152). The corrected fit.md:73 contradicts the comment. A porter who copies this file for knight-helm reads the false range. Late finding F3: tech-debt (the lines come from c053936d0, not from the remediation; a code comment gives no wrong output to a user or a consumer, so the wrong-result exception does not apply). Route to measure/tech-debt.md: align the two comments with fit.md:73."
+  ],
+  "evidence": [
+    "F1 (round 2) fixed: fit.md:73 no longer says 'clears the sides by 0.006 to 0.022 m'. It states the largest side gap of 0.008 m (CAV rx 0.138 - head rx 0.13) and the wall 0.022 m along X (DOME rx 0.16 - CAV rx 0.138), from iron-helmet.ts:33,35.",
+    "F1: the live check output 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)' and the worn top 1.601 equal the row text.",
+    "F1: 'enters the wall ... near the crown' holds: cavity top 1.4395 + 0.152 = 1.5915 m, below the head crown 1.60 m. 'at the ears' holds: assets/parts/humanoid-kind.ts:630-636 ear ellipsoid 0.026 x 0.044 x 0.032 at packs/riven-lands/assets/parts/humanoid-kind.ts:31 earAt x 0.122.",
+    "F2 (round 2) fixed: fit.md:73 says 'Keep the iron helmet top within 0.005 m' and 'Other head items need not reach the crown'. FP-6b applies to iron-helmet only.",
+    "Wiring: the head row radii 0.13, 0.16, 0.15 and y 1.44 equal the fit table rows (fit.md:15-16), the hair row (fit.md:72), and sockets.ts head at pt(0, RIVEN.headY, 0) with SCALES.one. AN- rows pass.",
+    "Porter view: the row gives knight-helm, cloth-hood, and leather-cap the head ellipsoid, the scale 1, and the anchor. It names the iron helmet departure from the 0.01 m clearance of docs/equipment-fit.md:29, so other items keep that rule. PORTING.md is unchanged since e260d94 and still matches fit.md (it names the Riven fit-scale list and the forge check exit 0).",
+    "Chibi path: no src/ or assets/ file changed in e260d94..01602352. The default './forge check iron-helmet' exits 0 with 'fit     ok:'.",
+    "Round 1 nits are not re-reported; the delta does not change them."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 016023520c6494ca0535dd57714739637f14671a",
+    "git diff e260d94 HEAD -- tests packs (read)",
+    "heavy-run.sh -c './forge check iron-helmet --pack riven-lands' => helmet_exit=0, worn (-0.179, 1.324, -0.177) to (0.179, 1.601, 0.182), 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)', 'fit     ok: iron-helmet fits the avatar base in the head socket'",
+    "heavy-run.sh -c './forge check leather-armor --pack riven-lands' => armor_exit=0, fit scale 1.25, 'fit     ok: leather-armor fits the avatar base in the chest socket'",
+    "heavy-run.sh -c './forge check iron-helmet' (chibi default) => chibi_exit=0, 'fit     ok:'",
+    "heavy-run.sh -c 'env FORGE_WORKERS=2 ./forge render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast' => wear_exit=0, 35,582 triangles, 0.494 x 1.601 x 0.378 m",
+    "heavy-run.sh -c \"npx vitest run tests/riven-fit-anchors.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-fit-proof.test.ts -t 'ADV3-22|FP-6b|AN-'\" => 3 files passed, 114 passed, 103 skipped"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-0160235.json",
+    "measure/runs/riven_base_character_20261009/review-c-0160235.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "fit.md:73 numbers equal iron-helmet.ts:33,35 and the live check (-1.5 cm, 223 points, top 1.601); the CAV comment at iron-helmet.ts:34 is still stale."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "ADV3-22b reads CAV and DOME from iron-helmet.ts and mutates them; ADV3-22c pins 223 points and 1.5 cm as literals, not from a live check."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff e260d94..01602352 changes only fit.md:73, tests/riven-phase3-adversarial.test.ts, and measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "measure/runs/.../f1b-13600-final-helmet.log equals this run's live forge check output line for line."
+    }
+  ]
+}

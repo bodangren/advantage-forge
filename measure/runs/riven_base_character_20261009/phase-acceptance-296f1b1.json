@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "baseline_sha": "296f1b15615faf68824326a49c90f0de8bba3ebb",
+  "audited_head_sha": "296f1b15615faf68824326a49c90f0de8bba3ebb",
+  "status": "fail",
+  "summary": "The proof helmet passes the live fit command but violates the published clearance. FP-6b rejects a helmet that would meet that clearance.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: P3-A-F1 blocks Tasks 2 and 3. fit.md:73 places the inner crown at 1.61 m. FP-6b caps the outer crown at 1.605 m. The worn helmet shell starts at 1.5915 m, inside the 1.60 m skull. The live fit check reports 223 hidden skin contacts and still exits 0. Owner: the Phase 3 plan and test-strategy owner and Green. Exit: align FP-6b and the proof asset with the documented 0.01 m inner clearance. Test the actual cavity and show that the current undersized cavity fails."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] phase-acceptance: ADV3-F1 stays open. FR-7 names equip.slot in the helper contract, and both delivered pieces retain their effective sockets. ADV3-29 shows that the recipe does not verify the unchanged socket for shield ports. Before a shield port relies on the recipe, require an explicit effective-socket comparison and make ADV3-29 a plain test.",
+    "F3 [Nit] phase-acceptance: P3-B-F2 stays open. The shipped Riven table is plain data and gives equal worker results. The loader does not enforce the plain-data rule for future tables; ADV3-13 to ADV3-15 are explicit expected failures.",
+    "F4 [Nit] phase-acceptance: fit.md:68 calls 1/0.72 the reciprocal of 1/0.45. The table and runtime both use the correct 1/0.72. State the reciprocal of 0.72, or state the division of 1/0.45 by 1.6.",
+    "F5 [Nit] phase-acceptance: PORTING.md:40 says the helper prints differences; tests/helpers/port-parity.ts:228-237 returns them. TD-83 already records this and the other review notes."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 296f1b15615faf68824326a49c90f0de8bba3ebb.",
+    "PREREQ PASS (exit 0); head: 296f1b15615faf68824326a49c90f0de8bba3ebb; problems: []; warnings: []; UX browser review: not applicable.",
+    "review-a ancestor-ok: audited c018edc39ce6106cca9b408d8606d296d5226a11; c018edc3 to 296f1b15 touches only test files or measure/runs",
+    "review-b ancestor-ok: audited c018edc39ce6106cca9b408d8606d296d5226a11; c018edc3 to 296f1b15 touches only test files or measure/runs",
+    "review-c ancestor-ok: audited c018edc39ce6106cca9b408d8606d296d5226a11; c018edc3 to 296f1b15 touches only test files or measure/runs",
+    "adversarial-testing ancestor-ok: audited 72b476d67e7cf8f3c90b27cfa09c303a21f1a93a; 72b476d6 to 296f1b15 touches only test files or measure/runs",
+    "The only intervening commit that changes test files is 813d6ea3 (adds tests/riven-phase3-adversarial.test.ts and updates the plan). The other intervening commits are Measure records.",
+    "Prerequisite rerun output: {\"checks\":[{\"bound\":{\"audited\":\"c018edc39ce6106cca9b408d8606d296d5226a11\",\"detail\":\"c018edc3 to 296f1b15 touches only test files or measure/runs\",\"kind\":\"ancestor-ok\"},\"file\":\"measure/runs/riven_base_character_20261009/review-a-c018edc.json\",\"fix\":null,\"ok\":true,\"problem\":null,\"role\":\"review-a\"},{\"bound\":{\"audited\":\"c018edc39ce6106cca9b408d8606d296d5226a11\",\"detail\":\"c018edc3 to 296f1b15 touches only test files or measure/runs\",\"kind\":\"ancestor-ok\"},\"file\":\"measure/runs/riven_base_character_20261009/review-b-c018edc.json\",\"fix\":null,\"ok\":true,\"problem\":null,\"role\":\"review-b\"},{\"bound\":{\"audited\":\"c018edc39ce6106cca9b408d8606d296d5226a11\",\"detail\":\"c018edc3 to 296f1b15 touches only test files or measure/runs\",\"kind\":\"ancestor-ok\"},\"file\":\"measure/runs/riven_base_character_20261009/review-c-duel-c018edc.json\",\"fix\":null,\"ok\":true,\"problem\":null,\"role\":\"review-c\"},{\"bound\":{\"audited\":\"72b476d67e7cf8f3c90b27cfa09c303a21f1a93a\",\"detail\":\"72b476d6 to 296f1b15 touches only test files or measure/runs\",\"kind\":\"ancestor-ok\"},\"file\":\"measure/runs/riven_base_character_20261009/adversarial-72b476d.json\",\"fix\":null,\"ok\":true,\"problem\":null,\"role\":\"adversarial-testing\"},{\"ok\":true,\"role\":\"ux-browser-review\",\"skipped\":\"not applicable by test-strategy.md or not required\"}],\"for\":\"phase-acceptance\",\"head\":\"296f1b15615faf68824326a49c90f0de8bba3ebb\",\"phase\":\"Phase 3: Fit contract and porting recipe\",\"phase_base_sha\":\"465a94d09c75ae8fadf1474c490f3bddcea58703\",\"problems\":[],\"role_base_sha\":\"296f1b15615faf68824326a49c90f0de8bba3ebb\",\"schema_version\":1,\"strict_binding\":false,\"track\":\"riven_base_character_20261009\",\"tracked_tree_dirty\":true,\"verdict\":\"PASS\",\"warnings\":[]}\nPREREQ PASS",
+    "Task 1 / FR-4: commits 1e66a070 and b41e3ff0 carry the table through the CLI, pipeline, pool, and worker. EQ-P pins the default results; EQ-L validates loading; EQ-W and EQ-X exercise worker and CLI paths. The builtins regression passed.",
+    "The pin at 33f52ac7 predates 1e66a070. A git grep counts 165 declarations at phase base. Diffs show no changes to the frozen Red files or pin. src/pack.ts, src/index.ts, and tests/equip.test.ts are unchanged from phase base.",
+    "The two chibi CLI check texts match the earlier base records. The two base runs and the Green record list the same five GLB hashes. The guard blocked a new scratch archive, so I did not repeat the byte comparison.",
+    "Task 2 / FR-4: commit 05342c2f gives fit.md all 11 names and exact scales. AN-3 to AN-8 check the table against the loader and the measured shield clearances. The head fit shape has the blocking contradiction F1.",
+    "Task 3: commit c053936d adds both pieces. Both live fit commands exit 0 with fit     ok:. Leather armor uses scale 1.25, and the helmet uses scale 1 and hides hair. FP-10 measures real worn GLBs at worker counts 1 and 2. Exit 0 does not prove helmet cavity clearance.",
+    "docs/equipment-fit.md:29 identifies 0.01 m as inner clearance. fit.md:73 carries that clearance to Riven. FP-6b measures only the maximum outer y.",
+    "A live wearAsset and collectBodies probe found the shell at 1.5915 m on the centerline. At 1.598 m, both the skin and helmet signed distances are negative.",
+    "Task 4 / FR-7: commit 426c2073 gives PORTING.md three routes and the transfer table. PP-D checks path and text contracts; PP-G tests comparison behavior; PP-R1 compares both live base definitions. ADV3-29 checks the known shield gap.",
+    "FR-5: the current variants tests pass on unchanged Phase 2 base source. They check slot and option order, preset names and picks, starter tints, and saturation.",
+    "FR-6: sharp read 40 existing direction PNGs at 128 x 128 and found five previews. Phase 2 acceptance records G4 round 3 with all 12 feature checks passing. The Phase 3 diff does not change the base, its tint data, or the sprite implementation.",
+    "The live preset checker reads all four Riven presets and exits 0. Its last line is result ok: every checked preset slot lands on its option.",
+    "The composer fixture and G5 belong to Phase 4 (strategy section 6). The Riven base ground check exits 0. This phase adds no avatar pack.",
+    "Targeted run: 9 files passed, 704 passed, 6 expected fail, exit 0. The six expected failures are explicitly named debt probes, not passing proof of the affected cases.",
+    "The supplemental REGRESS run exited 0: 11 files passed, one skipped; 300 tests passed and two skipped. The targeted run covers the other REGRESS paths.",
+    "Preset-colour side check: exit 1, 14 passed. The only failed row is keeps every pinned asset, preset, and slot, and reports each change by name.",
+    "The strategy 6.12 aggregate run exited 0 with 366 files passed, four skipped, 5786 tests passed, 16 expected failures, and 29 skipped.",
+    "The aggregate started at 11:15:48 and ran for 2535.44 s on the shared checkout. Commit 63d3be3b changed an included test at 11:32:36. I do not bind this aggregate result to either HEAD.",
+    "The checkout now reports HEAD 016023520c6494ca0535dd57714739637f14671a. The audit and role gate remain bound to 296f1b15615faf68824326a49c90f0de8bba3ebb.",
+    "Typecheck: exit 2, 53 errors in 15 files, no owned or new diagnostic. Every sorted diagnostic header matches the Phase 2 baseline.",
+    "A5: the targeted commands support the current-phase Green claims. The plan labels the six expected failures. The track diff changes no Measure framework gate, filter, or registry entry.",
+    "git diff --check for src, packs/riven-lands, and tests exits 0. measure/doctor.sh --structural-only exits 0. The generator check reports four current facts.",
+    "The phase-acceptance role gate read both artifacts and returned role_gate_exit=1. It rejected the fail status and printed F1."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track riven_base_character_20261009 --phase \"Phase 3: Fit contract and porting recipe\" --phase-base 465a94d09c75ae8fadf1474c490f3bddcea58703 --for phase-acceptance",
+    "git diff --check 465a94d0 HEAD -- src packs/riven-lands tests; git merge-base --is-ancestor 33f52ac7 1e66a070; git diff --exit-code for frozen files against the task Red commits",
+    "heavy-run.sh: node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts tests/riven-variants.test.ts tests/riven-fit-table.test.ts",
+    "heavy-run.sh: node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts tests/pack-adversarial.test.ts tests/sprout-base.test.ts tests/part.test.ts tests/apk3d/avatar-compose.test.ts tests/apk3d/avatar-body.test.ts tests/maps/portrait-mask.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-adversarial.test.ts",
+    "heavy-run.sh: node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/preset-colour.test.ts",
+    "heavy-run.sh: node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude tests/storytime-u2-delivery.test.ts --reporter=dot (DISPLAY unset)",
+    "heavy-run.sh: node node_modules/typescript/bin/tsc --noEmit --pretty false; compare sorted diagnostic headers to tsc-before-ee4f266.log",
+    "heavy-run.sh: ./forge check leather-armor --pack riven-lands; ./forge check iron-helmet --pack riven-lands; ./forge check iron-helmet; ./forge check avatar-base; ./forge check avatar-base --pack riven-lands",
+    "./measure/doctor.sh --structural-only",
+    "heavy-run.sh: node measure/tools/generate.mjs --check; node scripts/preset-colour-check.mjs avatar-base --pack riven-lands; node with sharp metadata checks for eight directions per set",
+    "heavy-run.sh: node --import tsx --input-type=module -e <wearAsset and collectBodies probe of the worn helmet and skin at the centerline>",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase \"Phase 3: Fit contract and porting recipe\" --baseline 296f1b15615faf68824326a49c90f0de8bba3ebb --log-file measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.log --result-file measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.json --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The live fit check passes both pieces, but the helmet shell violates the clearance in fit.md:73."},
+    {"axis": "test_meaning", "score": 3, "evidence": "FP-10 checks both worker paths, but FP-6b checks outer coverage with a limit that contradicts the minimum inner clearance."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show on 1e66a070, 05342c2f, c053936d, 426c2073, and b41e3ff0 shows only the planned product paths and asset inventory."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The live helmet check records 223 hidden contacts, and a new GLB byte replay was unavailable under the guard."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": false, "score": 2, "evidence": "F1 identified the contradiction at fit.md:73 correctly but treated fit-command exit 0 as sufficient."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "EQ-L and ADV3-4 and ADV3-5 support the guard verdict, and ADV3-13 to ADV3-15 reproduce the known plain-data gap."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/opus#medium", "agreed": true, "score": 4, "evidence": "PORTING.md:40 describes printing, while portParity returns the list at tests/helpers/port-parity.ts:229."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/iceman-free", "agreed": true, "score": 3, "evidence": "The duel identifies ambiguity in the sockets row at PORTING.md:28 but misses the inaccurate printing instruction at line 40."},
+    {"reviewer_role": "adversarial", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "ADV3-29 confirms the shield gap, while FR-7 limits the helper's equipment comparison to the slot."}
+  ]
+}

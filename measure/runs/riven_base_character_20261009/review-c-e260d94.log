@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: fail
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (the role does not commit; the orchestrator commits the two result files)
+tests_run: run 13614 duel d-13614 side a; heavy-run forge check iron-helmet --pack riven-lands exit 0 fit ok; forge check leather-armor --pack riven-lands exit 0 fit ok; forge check iron-helmet (chibi) exit 0; FORGE_WORKERS=2 forge render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast exit 0; vitest riven-fit-anchors, riven-phase3-adversarial, riven-fit-proof -t ADV3-22|FP-6b|AN- 112 passed
+files_changed: measure/runs/riven_base_character_20261009/review-c-e260d94.json, measure/runs/riven_base_character_20261009/review-c-e260d94.log
+plan_updates: none
+known_failures: none in scope
+handoff: fail, 1 blocker to Green: F1 packs/riven-lands/fit.md:73 head row says the iron helmet cavity clears the sides by 0.006 to 0.022 m and meets the skin only at the crown cap; iron-helmet.ts:34-36 gives at most 0.008 m (0.022 is the wall thickness), the skin is inside the wall from y 1.54 m up, and forge check reports hidden contact up to 1.5 cm; fix the numbers or the cavity and pin them in a test. Nit F2: the iron-helmet crown rule sits in the class cell of all head items. Wiring, sockets.ts, PORTING.md, and the chibi path are unchanged and pass. audited_head_sha e260d94886a4411083f5483cd9246663ebac8c04, phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "run_id": 13612,
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "baseline_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "audited_head_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "status": "fail",
+  "summary": "Fail. The remediation removed the contradiction with FP-6b, and the centerline numbers 1.5915 and 1.601 are true. But the new head row says the iron helmet cavity clears the sides by 0.006 to 0.022 m. A probe of the built skin gives 0.0024 to 0.0072 m at the back, skin inside the wall by up to 0.013 to 0.018 m at the ears, and skin inside the wall above about y 1.55. 0.022 m is the wall thickness. The contract row again states numbers that the proof helmet does not have. ADV3-22 is meaningful for the radii and the crown rule but pins no clearance number. Targeted tests 531 passed and 6 expected fail, tsc 53 baseline errors, both Riven checks fit ok.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: packs/riven-lands/fit.md:73 (the `head` row that 7998c562 changed) says 'The iron helmet cavity clears the sides by 0.006 to 0.022 m' and 'At the crown cap, the cavity ends at y 1.5915 m and the helmet wall meets the skin'. A probe of the worn helmet on the built Riven skin (wearAsset plus collectBodies, rays from the head center (0, 1.44, 0)) contradicts both statements. At the back and the back sides (azimuth 120 to 240 degrees, y 1.36 to 1.52) the gap is 0.0024 to 0.0072 m. At the ears (azimuth 60 to 120 and 240 to 300, elevation -30 to 10 degrees) the skin is inside the wall by up to 0.0128 m on the cardinal rays and 0.0178 m in the dense scan. The skin enters the wall from elevation 45 to 50 degrees (about y 1.55) up to the crown, by 0.0084 m at the centerline, so the wall does not only 'meet' the skin. Against the table ellipsoid the largest cavity gap is 0.008 m (x 0.138 - 0.13); 0.022 m is the wall thickness (DOME rx 0.16 - CAV rx 0.138, iron-helmet.ts:33-35), not a clearance. The live check './forge check iron-helmet --pack riven-lands' reports 'hidden contact at 223 points (up to 1.5 cm)'. The centerline numbers are true: cavity top 1.5916, helmet top 1.6011. This reopens acceptance F1 in the lines that the remediation changed: the contract row again states numbers that the proof helmet does not have. Route to Green: state only measured facts, name the reference surface (the table ellipsoid or the built skin), and state the ear and upper-band contact, or change the cavity so the numbers are true. ADV3-22 pins the radii and the crown rule only, so a test must pin the clearance numbers (Red). Review C run 13614 found the same defect on this head; this is an independent measurement."
+  ],
+  "nonblocking_findings": [
+    "F2 [Minor] review-a: packs/riven-lands/fit.md:68 says that the classes follow the Chibi Quest contract in docs/equipment-fit.md, and docs/equipment-fit.md:29 gives helmets 'the head ellipsoid + 0.01 m clearance'. The new Riven head row drops that clearance (the plan, plan.md:505, records 'We kept FP-6b and the helmet'), but fit.md does not record the departure or its reason (FP-6b caps the top at the crown plus 0.005 m). Rationale: a porter who reads both contracts cannot tell which rule wins for knight-helm, cloth-hood, and leather-cap. Fix in the same Green pass as F1."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD = e260d94886a4411083f5483cd9246663ebac8c04 at the start. At the finish HEAD is 9ec3cd1d53b918c1a43519d928591974c5b1a6f5: git diff --stat e260d948..9ec3cd1d changes only measure/tracks/riven_base_character_20261009/plan.md (Task 3 reopened to [~] after Review C). The audit stays bound to e260d948.",
+    "Working tree: tests/riven-phase3-adversarial.test.ts has an uncommitted change (ADV3-22b and ADV3-22c, mtime 11:42:19) from another role. My vitest run started at 11:40:52 and ran 42.83 s, so it ran the committed content. I did not audit the uncommitted change.",
+    "Remediation diff 296f1b15..e260d948: packs/riven-lands/fit.md one row (:73), tests/riven-phase3-adversarial.test.ts ADV3-22 only, plan.md :504-510, and measure/runs logs. No src, asset, sockets.ts, or PORTING.md file changed.",
+    "Probe centerline: skinTop 1.5999, cavityTop 1.5916, helmetTop 1.6011. The row values 1.5915 and 1.601 are true (iron-helmet.ts:33-35: CAV y 0.0995 + ry 0.152 = 0.2515, worn 1.5915; DOME y 0.0995 + ry 0.1615 = 0.261, worn 1.601).",
+    "Probe gap table (skin exit to helmet entry along rays from (0, 1.44, 0)): az 180 elev -30..40: +0.0030, +0.0046, +0.0056, +0.0060, +0.0054, +0.0042, +0.0024, +0.0000; az 90 elev -30..10: -0.0128, -0.0078, -0.0114, -0.0060, -0.0006; every azimuth at elev 50: -0.0024..+0.0000; elev 90: -0.0084.",
+    "Probe horizontal scans: at y 1.44 the skin reaches x 0.1439 (ears) and the cavity x 0.1380 (gap -0.0059); toward -z the gap is 0.0059; at y 1.56 the gap is -0.0018 to -0.0042 in every direction.",
+    "Origin of the false range: iron-helmet.ts:34 comment 'the head room, 0.006 to 0.022 m clear of the skin everywhere but the crown cap' (since c053936d). The row copied the comment. 0.022 = DOME rx 0.16 - CAV rx 0.138 (the wall at the sides, iron-helmet.ts:14 'a wall of 0.014 to 0.022 m').",
+    "FP-6b (tests/riven-fit-proof.test.ts:256-263) is unchanged and agrees with the new row: the top 1.601 is within 0.005 m of the crown 1.6. The row no longer contradicts FP-6b.",
+    "ADV3-22 (tests/riven-phase3-adversarial.test.ts:433-454): requires the head radii equal to the `head radii` row, no '0.01 m of clearance' text, and the crown rule 'top within 0.005 m of the crown at y N m' with N equal to the `crown` row. By reading, the old row (radii 0.14, 0.17, 0.16 and the clearance text, no crown rule) fails all three, and radii plus 0.01 m fails the radii check. The Red log red-p3-f1-63d3be3.log records the same. It pins no clearance number, so the false range passed.",
+    "No test weakened: git diff 296f1b15..e260d948 -- tests/ changes only ADV3-22. The old expectation (radii plus 0.01 m) was replaced by the new contract value; the change follows the plan decision at plan.md:505. No new it.fails, skip, or only.",
+    "ASD-STE100 of the head row: five sentences, each 18 words or less, active voice. The row holds no backticked path. The plan evidence path measure/runs/riven_base_character_20261009/f1-13600-retry-*.log matches nine files.",
+    "A5 check: the plan claims at plan.md:507-510 (531 passed, 6 expected failures; both checks fit ok; tsc 53 baseline errors) match my fresh runs.",
+    "Rest of Phase 3 unchanged: the targeted seven files pass, both Riven checks exit 0 with the same text as f1-13600-retry-armor.log and f1-13600-retry-helmet.log, and the delta touches no wiring file. The round-1 nonblocking findings (TD-83) are not re-reported; the delta does not change them."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start) = e260d94886a4411083f5483cd9246663ebac8c04; (finish) = 9ec3cd1d53b918c1a43519d928591974c5b1a6f5 (plan.md only)",
+    "git diff 296f1b15..e260d948 -- packs/ tests/ src/ measure/tracks measure/tech-debt.md (exit 0)",
+    "heavy-run.sh node --import tsx --input-type=module -e '<wearAsset plus collectBodies probe of the worn iron-helmet and the Riven skin: centerline, rays per elevation and azimuth, horizontal scans>' (exit 0, two runs)",
+    "heavy-run.sh node node_modules/vitest/vitest.mjs run tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=2: exit 0, Test Files 7 passed (7), Tests 531 passed | 6 expected fail (537)",
+    "heavy-run.sh node node_modules/typescript/bin/tsc --noEmit --pretty false: 53 'error TS' lines in 15 files (assets/airship, longship, merchant-cart, mushroom-cap, plank, rowboat, storytime-crayon-box, storytime-nut, storytime-picture-book, waterskin, wool; tests/games/castle-defense/rules.adversarial, part, primary-covers-muse, storytime-faces-r2-guards), none owned",
+    "heavy-run.sh ./forge check leather-armor --pack riven-lands: exit 0, last line 'fit     ok: leather-armor fits the avatar base in the chest socket'",
+    "heavy-run.sh ./forge check iron-helmet --pack riven-lands: exit 0, 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)', last line 'fit     ok: iron-helmet fits the avatar base in the head socket'",
+    "rg -n '0.022|0.006 to|1.5915' over the pack, tests, plan, and runs (exit 0)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role review-a --track riven_base_character_20261009 --phase 'Phase 3: Fit contract and porting recipe' --baseline e260d94886a4411083f5483cd9246663ebac8c04 --log-file .../review-a-e260d94.log --result-file .../review-a-e260d94.json --runner heavy-run.sh: exit 1 (audit status fail with F1; the current phase has 1 incomplete task, Task 3 reopened at 9ec3cd1d)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-e260d94.json",
+    "measure/runs/riven_base_character_20261009/review-a-e260d94.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "packs/riven-lands/fit.md:73 head row: the clearance 0.006 to 0.022 m and contact only at the crown cap contradict the built iron-helmet and the live check (F1)."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "fit.md:73 states a 0.006 to 0.022 m side clearance, but the probe gives 0.0024 to 0.0072 m at the back and up to -0.0128 m at the ears."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "ADV3-22 fails on the old row and on radii plus 0.01 m, but it pins no clearance number, so the false range passed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 296f1b15..e260d948 changes only the fit.md head row, ADV3-22, plan.md, and run logs."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The test, tsc, and check claims at plan.md:507-510 match fresh runs, but the clearance range has no measurement behind it."
+    }
+  ]
+}

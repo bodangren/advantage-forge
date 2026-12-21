@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "run_id": "13614",
+  "duel": "d-13614 side a",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "baseline_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "audited_head_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "current_head_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned e260d94886a4411083f5483cd9246663ebac8c04 at audit start. The audit reads the remediation diff c018edc3..e260d948.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md sets Review C to Yes for Phase 3 (round 1, review-c-c018edc.json).",
+    "The remediation diff c018edc3..e260d948 changes packs/riven-lands/fit.md:73 (the head socket contract row) and adds tests/riven-phase3-adversarial.test.ts ADV3-22, which parses that row."
+  ],
+  "status": "fail",
+  "summary": "The wiring holds: the head row radii 0.13, 0.16, 0.15 and center y 1.44 equal the hair row, the fit table rows, and packs/riven-lands/sockets.ts:40 (RIVEN.headY); the helmet top 1.601 m equals the row; both Riven checks and the FORGE_WORKERS=2 --wear render exit 0; the delta changes no src, asset, sockets.ts, or PORTING.md file, and the chibi iron-helmet check exits 0. One blocker: the new head row states a side clearance of 0.006 to 0.022 m and contact only at the crown cap. The built cavity gives at most 0.008 m, the skin enters the wall above y 1.54 m, and 0.022 m is the wall thickness. One Nit: the iron-helmet crown rule sits in the class cell of all head items.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: packs/riven-lands/fit.md:73 (the `head` row, changed by 7998c562) states 'The iron helmet cavity clears the sides by 0.006 to 0.022 m' and 'At the crown cap, the cavity ends at y 1.5915 m and the helmet wall meets the skin'. The built helmet contradicts both statements. packs/riven-lands/assets/iron-helmet.ts:34-36 gives the cavity radii 0.138, 0.152, 0.156 at worn y 1.4395 and the dome radii 0.16, 0.1615, 0.17. Against the head ellipsoid 0.13, 0.16, 0.15 at y 1.44, the normal gap is 0.006 to 0.008 m at the equator, at most 0.008 m anywhere, and below 0.006 m at 7236 of 9288 sampled points. The gap is 0 or negative from y 1.541 up to the crown (down to -0.0085 m), so the skin enters the wall over the whole upper band, not only at a crown cap. The value 0.022 m is the wall thickness (dome rx 0.16 minus cavity rx 0.138), not a clearance. The live check './forge check iron-helmet --pack riven-lands' reports 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)'. A porter who builds knight-helm, cloth-hood, or leather-cap from this row gets a false clearance. Route to Green: state the measured clearance (0.006 to 0.008 m at the head equator, the skin inside the wall above y 1.54 m by up to 0.0085 m on the ellipsoid and 1.5 cm on the built skin), or change the cavity so the stated numbers become true. ADV3-22 does not pin the clearance numbers, so add a row that does. Re-review scope: a defect in the lines that the remediation changed, not a late finding."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-c: packs/riven-lands/fit.md:73 puts the iron-helmet measures and the rule 'Keep the worn helmet top within 0.005 m of the crown at y 1.60 m' in the class cell of the whole `head` socket (hoods, caps, crowns, circlets). A circlet or a cap does not reach the crown, and FP-6b (tests/riven-fit-proof.test.ts:256) applies the rule to iron-helmet only. Route to Green with F1: scope the crown rule to helmets, or move the iron-helmet measures to the measured reason."
+  ],
+  "evidence": [
+    "packs/riven-lands/fit.md:15-17 head center y 1.44, head radii 0.13 0.16 0.15, crown y 1.6; fit.md:72 hair row radii 0.13, 0.16, 0.15; fit.md:73 head row the same radii and center.",
+    "packs/riven-lands/sockets.ts:39-40 hair and head sockets at pt(0, RIVEN.headY, 0) with scales one; packs/riven-lands/assets/parts/humanoid-kind.ts:21-22 headY 1.44, head [0.13, 0.16, 0.15].",
+    "packs/riven-lands/assets/iron-helmet.ts:34 DOME y HC-0.0005, ry 0.1615 -> worn top 1.601 (row: 'dome reaches y 1.601 m', true); :36 CAV ry 0.152 -> worn top 1.5915 (row: true).",
+    "Ellipsoid gap sample (python3, 9288 points on the head ellipsoid above the rim y 1.34, normal ray to the cavity): min -0.0085 m at the crown, max 0.008 m at the equator, gap <= 0 for y 1.541 to 1.600.",
+    "tests/riven-phase3-adversarial.test.ts:433-454 ADV3-22 checks the head radii, the absence of '0.01 m of clearance', and the crown rule y; it does not check the clearance numbers.",
+    "tests/helpers/riven-fit-anchors.ts:167 parses the Fit shape cell as free text; AN-6 only requires it to be non-empty, so the longer cell parses.",
+    "PORTING.md names no head clearance and does not repeat fit.md numbers; rg finds no other '0.01 m of clearance' or 'radii 0.14' text outside measure/runs, so no doc contradicts the new row except the row itself.",
+    "git diff --quiet c018edc3..e260d948 -- src assets packs/riven-lands/sockets.ts packs/riven-lands/assets packs/riven-lands/PORTING.md docs tests/helpers => exit 0: the chibi default path and the wiring did not change in the delta."
+  ],
+  "commands": [
+    "git rev-parse HEAD => e260d94886a4411083f5483cd9246663ebac8c04",
+    "git diff c018edc3..e260d948 -- packs tests docs src assets (read)",
+    "heavy-run.sh -c './forge check iron-helmet --pack riven-lands' => helmet_exit=0, worn y 1.324 to 1.601, 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)', 'fit     ok: iron-helmet fits the avatar base in the head socket'",
+    "heavy-run.sh -c './forge check leather-armor --pack riven-lands' => armor_exit=0, fit scale 1.25, 'fit     ok: leather-armor fits the avatar base in the chest socket'",
+    "heavy-run.sh -c './forge check iron-helmet' (chibi default) => chibi_helmet_exit=0, 'fit     ok:'",
+    "heavy-run.sh -c 'env FORGE_WORKERS=2 ./forge render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast' => wear_exit=0, 35,582 triangles, 0.494 x 1.601 x 0.378 m",
+    "heavy-run.sh -c \"npx vitest run tests/riven-fit-anchors.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-fit-proof.test.ts -t 'ADV3-22|FP-6b|AN-'\" => 3 files passed, 112 passed, 103 skipped"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-e260d94.json",
+    "measure/runs/riven_base_character_20261009/review-c-e260d94.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "packs/riven-lands/fit.md:73 head row clearance 0.006 to 0.022 m and crown-cap-only contact contradict iron-helmet.ts:34-36 and the live forge check (F1)."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "fit.md:73 states a 0.006 to 0.022 m side clearance, but iron-helmet.ts:34-36 gives at most 0.008 m and skin contact above y 1.54 m."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "ADV3-22 (tests/riven-phase3-adversarial.test.ts:433) pins the radii and crown rule but not the clearance numbers that F1 finds wrong."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The remediation changes only fit.md:73 among product files (git diff c018edc3..e260d948)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The row numbers 1.5915 and 1.601 trace to iron-helmet.ts:34-36, but the clearance range has no measurement behind it."
+    }
+  ]
+}

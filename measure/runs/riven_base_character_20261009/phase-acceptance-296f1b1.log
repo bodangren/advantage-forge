@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 13597
+role: phase-acceptance
+status: fail
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none
+tests_run: PREREQ PASS; targeted Vitest exit 0 (704 passed, 6 expected failures); supplemental regressions exit 0 (300 passed, 2 skipped); preset-colour side check exit 1 (known pin only); both Riven proof checks exit 0; tsc exit 2 (53 baseline errors, no new or owned errors); role gate exit 1 (F1); aggregate exit 0 with two exclusions (5786 passed, 16 expected failures, 29 skipped), not bound because HEAD moved during the run
+files: measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.json, measure/runs/riven_base_character_20261009/phase-acceptance-296f1b1.log
+plan_updates: none
+known_failures: F1: The proof helmet does not meet the published 0.01 m clearance, and FP-6b cannot accept a helmet that meets it. TD-83 ADV3-F1 and P3-B-F2 remain open without blocking this phase.
+handoff: Phase 3 plan and strategy owner and Green: align the fit contract, proof asset, and FP-6b. Add a live cavity check that rejects the undersized cavity. Rerun acceptance on the new HEAD.
+END_MEASURE_AGENT_RESULT

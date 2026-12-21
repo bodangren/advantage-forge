@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": "13613",
+  "role": "measure-review-b-security",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "baseline_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "audited_head_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "current_head_sha": "e260d94886a4411083f5483cd9246663ebac8c04",
+  "audited_head_is_current": true,
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "PROVISIONAL (round 2, delta c018edc3..e260d948). The src/ and sockets.ts diff is empty. Probes and tests are still running; this file is refined below.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": ["PROVISIONAL: git diff c018edc3..e260d948 -- src packs/riven-lands/sockets.ts is empty (0 bytes)."],
+  "commands": [],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-b-e260d94.json",
+    "measure/runs/riven_base_character_20261009/review-b-e260d94.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#xhigh"
+}

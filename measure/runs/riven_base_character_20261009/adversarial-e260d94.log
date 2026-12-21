@@ -1,0 +1,15 @@
+Adversarial testing round 2, Phase 3: Fit contract and porting recipe (run_id 13616). Provisional: the run is in progress.
+
+MEASURE_AGENT_RESULT
+run_id: 13616
+role: adversarial-testing
+status: partial
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none
+tests_run: in progress
+files_changed: measure/runs/riven_base_character_20261009/adversarial-e260d94.json, measure/runs/riven_base_character_20261009/adversarial-e260d94.log
+plan_updates: none (audit role)
+known_failures: in progress
+handoff: provisional record; the final record replaces it.
+END_MEASURE_AGENT_RESULT

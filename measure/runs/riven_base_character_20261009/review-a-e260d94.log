@@ -1,0 +1,29 @@
+Measure Review A (correctness and architecture), round 2. Track riven_base_character_20261009, Phase 3: Fit contract and porting recipe.
+Audited head e260d94886a4411083f5483cd9246663ebac8c04 (equal to HEAD at the start; at the finish HEAD is 9ec3cd1d, a plan.md-only commit). phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703.
+Run 13612. Route claude-agent/opus#high.
+Verdict: fail. One blocking finding (F1), one nonblocking finding (F2).
+
+Checks and their results.
+1. F1 of the acceptance: the row no longer contradicts FP-6b. The centerline numbers are true: cavity top 1.5916, helmet top 1.6011 (probe). The side clearance 0.006 to 0.022 m is false.
+2. ADV3-22: fails on the old row and on radii plus 0.01 m; passes now. It pins no clearance number. No other test changed.
+3. ASD-STE100: the row holds the rules. The row has no backticked path; the plan log glob matches nine files.
+5. Role gate: exit 1 (status fail with F1; Task 3 is open again at 9ec3cd1d).
+4. Targeted seven files: exit 0, 531 passed, 6 expected fail (537). tsc: 53 errors in 15 files, none owned. Both Riven checks: exit 0, fit ok.
+
+Findings.
+F1 [Blocker] fit.md:73 head row: 'clears the sides by 0.006 to 0.022 m' is false. Built skin: 0.0024 to 0.0072 m at the back, skin in the wall by up to 0.013 to 0.018 m at the ears, skin in the wall above about y 1.55 (0.0084 m at the centerline). 0.022 m is the wall thickness. Live check: hidden contact at 223 points, up to 1.5 cm. Route Green (text) and Red (a pin of the numbers).
+F2 [Minor] fit.md:68 follows docs/equipment-fit.md, which gives helmets 0.01 m clearance (:29). fit.md does not record that the Riven head row departs from it, or why (FP-6b).
+
+MEASURE_AGENT_RESULT
+run_id: 13612
+role: measure-review-a-correctness
+status: fail
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (audited head e260d94886a4411083f5483cd9246663ebac8c04; the orchestrator commits the two result files)
+tests_run: heavy-run vitest 7 targeted files: exit 0, 531 passed, 6 expected fail (537); heavy-run tsc --noEmit: 53 errors in 15 files, none owned; heavy-run ./forge check leather-armor and iron-helmet --pack riven-lands: exit 0, fit ok; heavy-run tsx probe of the worn helmet on the Riven skin: exit 0
+files_changed: measure/runs/riven_base_character_20261009/review-a-e260d94.json, measure/runs/riven_base_character_20261009/review-a-e260d94.log
+plan_updates: none
+known_failures: 53 TypeScript baseline errors in 15 files; 6 named expected failures in tests/riven-phase3-adversarial.test.ts
+handoff: Fail on e260d94. F1 Blocker to Green: fit.md:73 head row side clearance 0.006 to 0.022 m is false (built skin: 0.0024 to 0.0072 m at the back, ears inside the wall by up to 0.013 to 0.018 m, skin inside the wall above about y 1.55; 0.022 m is the wall); centerline 1.5915 and 1.601 are true. State measured facts with the reference surface named, and let Red pin them (the uncommitted ADV3-22c '0.008 m largest side gap' is true only against the table ellipsoid; on the built skin the largest gap is about 0.018 m near the face opening). F2 Minor: record in fit.md the departure from the 0.01 m helmet clearance of docs/equipment-fit.md:29. HEAD moved to 9ec3cd1d (plan.md only) during the audit.
+END_MEASURE_AGENT_RESULT

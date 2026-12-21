@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "run_id": 13619,
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "baseline_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "audited_head_sha": "016023520c6494ca0535dd57714739637f14671a",
+  "status": "pass",
+  "summary": "Pass. Each number of the corrected head row of packs/riven-lands/fit.md:73 is true, and the row names its reference surface. A fresh probe of the worn iron helmet on the built Riven skin, the analytic table-ellipsoid gap, and the live './forge check iron-helmet --pack riven-lands' agree with the row. ADV3-22b and ADV3-22c fail on the round 1 and round 2 text, on a CAV or DOME rx mutation, on a changed wall, and on the removed phrases. They pass now. No other test changed. The seven targeted files pass (533 passed, 6 expected fail), tsc has the 53 baseline errors in 15 files, and both Riven checks print fit ok. Round 2 F1 and F2 are closed. Four late nonblocking findings go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-a: packs/riven-lands/assets/iron-helmet.ts:34 still says 'the head room, 0.006 to 0.022 m clear of the skin everywhere but the crown cap', and iron-helmet.ts:14 says 'a wall of 0.014 to 0.022 m'. The probe gives skin inside the wall at the ears (to -0.0126 m) and above elevation 45 to 50 degrees, and the wall along Y is 0.0095 m (DOME ry 0.1615 - CAV ry 0.152). Both comments contradict the corrected fit.md row. A porter of knight-helm who copies iron-helmet.ts (Route A) reads the false range. Late finding: tech-debt (the comment changes no built output; the contract row and the asset are correct).",
+    "N2 [Nit] review-a: ADV3-22c (tests/riven-phase3-adversarial.test.ts:493-499) pins '0.008 m', '223 points', and '1.5 cm' as literals. No row derives 0.008 from CAV rx minus the `head radii` x, and no row ties 223 to the live check. A change of the Riven skin can make the row stale while ADV3-22c passes. A DOME ry change is caught only by FP-6b, not by ADV3-22b. Late finding: tech-debt (test tooling).",
+    "N3 [Nit] review-a: the head cell of packs/riven-lands/fit.md:73 has 12 sentences, above the ASD-STE100 limit of 6 for a descriptive paragraph. It names 'this FP-6b limit' without its path tests/riven-fit-proof.test.ts. 'near the crown' gives no y bound: the probe finds the skin in the wall on every azimuth above about y 1.55 m. Late finding: tech-debt (no number in the cell is false).",
+    "N4 [Nit] review-a: measure/tech-debt.md:50 (TD-83) still lists P3-A-F1 (Major, Open) for the old 0.01 m clearance text of fit.md:73. Its exit condition now holds: the plan (plan.md F1b lines), the strategy (no 0.01 m helmet clearance; FP-6 at test-strategy.md:614), fit.md:73, and FP-6b agree. Close P3-A-F1 in the registry at Phase 3 acceptance. Late finding: tech-debt (a record)."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD = 016023520c6494ca0535dd57714739637f14671a at the start, equal to role_base_sha.",
+    "Delta c018edc3..HEAD: packs/riven-lands/fit.md (one row, :73), tests/riven-phase3-adversarial.test.ts (new file since c018edc3; since 63d3be3b only ADV3-22b and ADV3-22c were added), plan.md, measure/tech-debt.md (TD-83 extended), and measure/runs logs. git diff --stat e260d948..HEAD -- packs src assets docs: only packs/riven-lands/fit.md. No asset, src, sockets.ts, or PORTING.md change.",
+    "Row numbers against iron-helmet.ts:31-35: HC 0.10 worn at 1.44, so the centers DOME.y = CAV.y = 0.0995 sit at worn y 1.4395 (true). CAV radii 0.138, 0.152, 0.156 and DOME radii 0.16, 0.1615, 0.17 (true). Wall along X 0.16 - 0.138 = 0.022 (true, labeled 'along X'). Dome top 1.4395 + 0.1615 = 1.601 (true). The cavity top 1.5915 is no longer in the row.",
+    "Table ellipsoid gap (analytic, normal rays from the head ellipsoid 0.13, 0.16, 0.15 at y 1.44, above the rim y 1.34): max 0.0081 m at (0.130, 1.437, 0.005), the X extreme; min -0.0085 m at the crown; gap zero or less from y 1.5407. The row 'largest side gap is 0.008 m at its widest point' against the table ellipsoid is true.",
+    "Built-skin probe (collectBodies of packs/riven-lands/assets/avatar-base.ts body 'skin' and of iron-helmet.ts body 'iron' offset by +1.34 m, rays from (0, 1.44, 0), step 0.0002 m): ears (az 90 and 270, elev -30 to 10) gap -0.0126, -0.0076, -0.0112, -0.0058, -0.0004; elev 45 to 90 gap -0.0010 to -0.0082 at az 0 and 180, every azimuth negative from elev 60; centerline skinTop 1.6000, cavity entry 1.5916, helmetTop 1.6011. The row 'The built skin enters the wall at the ears and near the crown' is true.",
+    "Live check (heavy-run ./forge check iron-helmet --pack riven-lands, exit 0): 'worn size 0.358 x 0.277 x 0.359 m, from (-0.179, 1.324, -0.177) to (0.179, 1.601, 0.182)', 'skin ok nearest -1.5 cm; hidden contact at 223 points (up to 1.5 cm)', last line 'fit     ok: iron-helmet fits the avatar base in the head socket'. The row numbers -1.5 cm, 223 points, 1.5 cm, and 1.601 m are true.",
+    "Porter claims: 'Keep the iron helmet top within 0.005 m of the crown at y 1.60 m' scopes the FP-6b rule to the iron helmet (closes Review C F2 of round 2). 'the Riven iron helmet departs from the 0.01 m helmet clearance in docs/equipment-fit.md' names a real rule (docs/equipment-fit.md:29) and its reason (closes Review A F2 of round 2). With fit.md:68 the other head items (knight-helm, cloth-hood, leather-cap) keep the Chibi Quest 0.01 m clearance, and 'Other head items need not reach the crown' is permissive. No claim is false for a porter.",
+    "Test meaning (in-memory replica of the ADV3-22, 22b, 22c assertions on fit.md and iron-helmet.ts variants, heavy-run node, exit 0): now: all pass; round 1 text: all three FAIL; round 2 text: 22b and 22c FAIL; cell CAV rx 0.139, source CAV rx 0.139, source CAV rz 0.157, source DOME rx 0.17, cell wall 0.023, added 'clears the sides by 0.006 to 0.022 m': 22b FAIL; 223 to 220, 0.008 to 0.009, 'iron helmet top' to 'worn helmet top': 22c FAIL; head radii plus 0.01: ADV3-22 FAIL; source DOME ry 0.17: no row of 22/22b/22c fails (FP-6b covers the top).",
+    "Red log red-p3-f1b-58e237e9.log and f1b-13600-red.log: ADV3-22b and ADV3-22c failed on the round 2 text with assertion errors, not import errors.",
+    "No test weakened: git diff c018edc3..HEAD --stat -- tests/ lists only tests/riven-phase3-adversarial.test.ts; git diff 63d3be3b..HEAD -- tests/ only adds ADV3-22b, ADV3-22c, and two helpers. No new it.fails, skip, or only.",
+    "A5 check: plan.md F1b lines claim 533 passed and 6 expected failures, both checks fit ok, and 53 identical baseline tsc errors. My fresh runs give the same numbers. The f1b-13600-final-*.log files exist (armor, check, doctor, generate, helmet, tests, tsc).",
+    "ASD-STE100: each sentence of the cell has 19 words or less, in the active voice. The one path, docs/equipment-fit.md, exists. See N3 for the sentence count and the test ID without a path.",
+    "Rest of Phase 3 unchanged: the seven targeted files pass, both Riven checks exit 0 with fit ok, and the delta touches no wiring file. The TD-83 findings of round 1 are not re-reported; the delta does not change them.",
+    "Late findings (contracts.md Late-finding stop rule, round 3): Late finding N1: tech-debt (a source comment, not a wrong output that a user or consumer receives). Late finding N2: tech-debt (test tooling). Late finding N3: tech-debt (prose form; no number is false). Late finding N4: tech-debt (a record)."
+  ],
+  "commands": [
+    "git rev-parse HEAD = 016023520c6494ca0535dd57714739637f14671a",
+    "git diff c018edc3..HEAD --stat; git diff c018edc3..HEAD -- packs/riven-lands/fit.md; git diff 63d3be3b..HEAD -- tests/; git diff e260d948..HEAD -- measure/tracks measure/tech-debt.md; git diff --stat e260d948..HEAD -- packs src assets docs (exit 0)",
+    "heavy-run.sh -c './forge check iron-helmet --pack riven-lands; ./forge check leather-armor --pack riven-lands': helmet_exit=0, armor_exit=0, both last lines 'fit     ok:'",
+    "heavy-run.sh node node_modules/vitest/vitest.mjs run tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=2: exit 0, Test Files 7 passed (7), Tests 533 passed | 6 expected fail (539)",
+    "heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit --pretty false | grep error TS ...': 53 errors in 15 files (assets/airship 7, longship 1, merchant-cart 1, mushroom-cap 3, plank 6, rowboat 8, storytime-crayon-box 1, storytime-nut 3, storytime-picture-book 1, waterskin 3, wool 1; tests/games/castle-defense/rules.adversarial 2, part 1, primary-covers-muse 2, storytime-faces-r2-guards 13), none owned",
+    "heavy-run.sh node --import tsx --input-type=module -e '<probe: worn iron-helmet versus the built Riven skin, rays and centerline; analytic table ellipsoid gap>' (exit 0)",
+    "heavy-run.sh node --input-type=module -e '<replica of the ADV3-22, 22b, 22c assertions on 14 variants>' (exit 0)",
+    "rg -n 'FP-6b|riven-fit-proof' packs/riven-lands/fit.md packs/riven-lands/PORTING.md; rg -n '0.006 to 0.022|0.014 to 0.022' packs/ measure/tech-debt.md; rg clearance terms in test-strategy.md and spec.md (exit 0)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role review-a --track riven_base_character_20261009 --phase 'Phase 3: Fit contract and porting recipe' --baseline 016023520c6494ca0535dd57714739637f14671a --log-file measure/runs/riven_base_character_20261009/review-a-0160235.log --result-file measure/runs/riven_base_character_20261009/review-a-0160235.json --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh: exit 0, 'PASS: review-a gate passed'; HEAD at the finish 016023520c6494ca0535dd57714739637f14671a"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-0160235.json",
+    "measure/runs/riven_base_character_20261009/review-a-0160235.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Each number of fit.md:73 matches iron-helmet.ts:33-35, the analytic gap max 0.0081 m, the built-skin probe, and the live check 'hidden contact at 223 points (up to 1.5 cm)'."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "ADV3-22b and ADV3-22c fail on both old texts and on CAV, DOME rx, and wall mutations (in-memory replica), but ADV3-22c pins the check numbers as literals (N2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat e260d948..HEAD -- packs src assets docs changes only packs/riven-lands/fit.md."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The plan F1b claims (533 passed, 6 expected fail, fit ok, 53 tsc errors) match fresh heavy-run results, and the f1b-13600-final-*.log files exist."
+    }
+  ]
+}

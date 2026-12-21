@@ -1,0 +1,60 @@
+Review B (security and data handling), run 13620, round 3 of Phase 3 (narrow re-review of the delta c018edc3..016023520).
+Audited head 016023520c6494ca0535dd57714739637f14671a (current). Phase base 465a94d09c75ae8fadf1474c490f3bddcea58703.
+Result file: measure/runs/riven_base_character_20261009/review-b-0160235.json
+
+Verdict: pass. No blocking finding. One Nit (F1), a late finding with disposition tech-debt.
+
+security_applicability: applicable (narrow, the same scope as round 1). The delta adds no security-relevant surface.
+- git diff --exit-code c018edc3..HEAD -- src packs/riven-lands/sockets.ts printed nothing and exited 0.
+  The widened list (tests/helpers, tests/equip-pack.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-port-parity.test.ts,
+  tests/fixtures, packs/riven-lands/assets, packs/riven-lands/PORTING.md) also exited 0.
+- The delta outside measure/ is two paths: packs/riven-lands/fit.md (one row) and tests/riven-phase3-adversarial.test.ts (new, 687 lines, 73 rows).
+- Product code never reads fit.md content (fitContractPath is a string field: src/pack.ts:41, :53).
+
+Check 1 (new file read from an untrusted path): none. ADV3-22b reads packs/riven-lands/assets/iron-helmet.ts (6,912 bytes) as text by a fixed path under ROOT.
+  The other reads are PORTING.md and the pin JSON, also fixed. The dynamic imports use fixed repository paths.
+  The temporary trees of ADV3-4 and ADV3-5 are mkdtemp roots. A probe of the same two shapes showed that rmSync does not follow the link.
+Check 2 (executable text in fit.md): none. No parser evaluates doc text: no eval, no new Function. The three new RegExp calls use constants or a toFixed(3) number.
+  The head cell holds 772 characters, no pipe, no URL, no secret, and one backticked path (docs/equipment-fit.md) that exists. The A11 scan checks existence only.
+Check 3 (parser with the long head cell), probe_exit=0:
+  1 MB head cell: 11 rows in 0.55 ms, anchor_errors [], base table 17 rows in 0.27 ms.
+  A pipe or an escaped pipe: fails closed, 'row "head" has 8 cells; the header has 7'. A cell of 1,000,000 pipes: throws in 35 ms.
+  A row named __proto__, constructor, toString, hasOwnProperty, __defineGetter__, or valueOf: anchorTextErrors names it 'not a socket of the fit contract' and does not throw.
+  A direct rowErrors call on such a row throws a TypeError (fails closed; the helper is unchanged since round 1). Base-table extra rows with those names parse and shadow no required row.
+Check 4 (regex safety), 16 regexes x 15 hostile shapes at 1,000,000 characters, one child process per pair, 15 s kill, 240 pairs, 0 errors:
+  Regexes that read the head cell: ADV3-22 radii 3.47 ms, crown rule 2.34 ms, ADV3-22b wall regex 1.32 ms, the 8 string checks of ADV3-22b and ADV3-22c 3.43 ms. All linear.
+  Other regexes of the new file stay under 2 ms (A11 backtick scan 44 ms). Three are quadratic on contrived text (F1): see below.
+Check 5 (tests): vitest run of the four files through heavy-run.sh: Test Files 4 passed; Tests 475 passed | 6 expected fail (481); vitest_exit=0.
+  The six expected failures are the it.fails rows ADV3-13, 14, 15 (TD-83 P3-B-F2) and ADV3-29, 33, 34.
+
+Round 1 findings: F1 (no row for the linked-folder guard) is closed by ADV3-4 and ADV3-5. F2 (plain data) stays open as TD-83 P3-B-F2 and is pinned by three it.fails rows. The brief held no CONTEST item.
+
+F1 [Nit] (late finding: tech-debt). tests/riven-phase3-adversarial.test.ts:460-462 and 485 (ADV3-22b CAV read and replace, added by 58e237e9) and :384 (ADV3-19, added by 813d6ea3).
+  Quadratic backtracking on contrived text: the CAV read took 26 ms at 25,000 characters, 443 ms at 100,000, and more than 15 s at 1,000,000.
+  The ADV3-19 regex took 564 ms at 25,000 and more than 15 s at 200,000 (a digit run).
+  Real inputs: iron-helmet.ts 6,908 characters 0.056 ms; the shield row 286 characters 0.043 ms. No untrusted text reaches either regex.
+  The CAV lines are inside the remediation (58e237e9). I rate the item a Nit: the regex gives the right result on every real input and no consumer sees a wrong output.
+  Plan line: Late finding review-b-0160235 F1: tech-debt (test tooling regex, trusted 6.9 KB input, no wrong output reaches a consumer)
+  Optional repair: a lookbehind (?<![\d.]) before ([\d.]+) in ADV3-19, and [^,]{1,40} in place of [^,]+ in the CAV and DOME regexes.
+
+A2 (consent-blind publish gate) does not apply: no draft-to-published flip and no named subject (grep over the added lines printed nothing).
+A6 (registry overstatement) does not apply: measure/tracks.md, metadata.json, and index.md hold no security state, and the registry has no diff in the delta.
+  The two titles that say 'closes the test gap of review B F1' are backed by green rows. F2 is written as open in TD-83.
+
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (the shell denies git add and git commit; the two result files are untracked and the orchestrator must commit them)
+tests_run: heavy-run.sh vitest run tests/equip-pack.test.ts tests/riven-fit-anchors.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-port-parity.test.ts --maxWorkers=1 => 4 files passed, 475 passed | 6 expected fail, vitest_exit=0. heavy-run.sh node probes: parser, pipes, hostile socket names, A11 scan, temp trees (probe_exit=0); 240 regex timing pairs at 1,000,000 characters (probe_exit=0); real-size timing of the CAV read and the ADV3-19 regex (probe_exit=0). git diff --exit-code c018edc3..HEAD -- src packs/riven-lands/sockets.ts => exit 0, no output.
+files_changed: measure/runs/riven_base_character_20261009/review-b-0160235.json, measure/runs/riven_base_character_20261009/review-b-0160235.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited)
+known_failures: none blocking. Nit F1 (quadratic regexes on contrived text; trusted input). Known open debt, not raised again: TD-83 P3-B-F2 (plain-data rule), pinned by it.fails rows ADV3-13 to ADV3-15.
+handoff: Pass with no blocking finding on audited head 016023520c6494ca0535dd57714739637f14671a (HEAD is current; no product path is dirty). The delta adds no security-relevant surface: src/ and packs/riven-lands/sockets.ts are unchanged (git diff --exit-code exit 0), the new head cell of fit.md is plain text that no product code reads, and the new test file reads only fixed repository paths. The anchor parser handles a 1 MB head cell in 0.55 ms, fails closed on a pipe, and does not throw on a __proto__ socket name. The regexes that read the head cell stay at 3.5 ms or less at 1,000,000 characters. One Nit, F1 (late finding, route to tech-debt, not to Green): three regexes of the new test file are quadratic on contrived text, but their inputs are trusted and small (0.056 and 0.043 ms). Add this line to plan.md under Phase 3 - Late finding review-b-0160235 F1: tech-debt (test tooling regex, trusted 6.9 KB input, no wrong output reaches a consumer). Round 1 F1 is closed by ADV3-4 and ADV3-5; round 1 F2 stays open as TD-83. A2 and A6 do not apply. The brief held no CONTEST item. Scratch: the temp tree and its folder under ~/.cache/opencode-scratch were removed. Gate: the command with --log-file and --result-file (review-b-0160235.log and review-b-0160235.json) exits 0 with 'PASS: review-b gate passed'. Commit: git add and git commit are denied in this role; commit the two files with an explicit-path commit whose message ends with (track_id: riven_base_character_20261009).
+run_id: 13620
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 016023520c6494ca0535dd57714739637f14671a
+audited_head_sha: 016023520c6494ca0535dd57714739637f14671a
+END_MEASURE_AGENT_RESULT

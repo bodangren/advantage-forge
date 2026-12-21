@@ -1,0 +1,32 @@
+Measure Review A (correctness and architecture), round 3. Track riven_base_character_20261009, Phase 3: Fit contract and porting recipe.
+Audited head 016023520c6494ca0535dd57714739637f14671a (equal to HEAD at the start). phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703.
+Run 13619. Route claude-agent/opus#high.
+Verdict: pass. No blocking finding. Four late nonblocking findings go to measure/tech-debt.md.
+
+Checks and their results.
+1. Head row numbers: all true, and the reference surface is named. Centers 1.4395, radii, wall 0.022 along X, dome top 1.601 come from iron-helmet.ts:31-35. The table-ellipsoid gap max is 0.0081 m at the X extreme. The built skin is in the wall at the ears (to -0.0126 m) and above elevation 45 degrees. The live check gives nearest -1.5 cm and hidden contact at 223 points (up to 1.5 cm).
+2. Porter claims: the crown rule is scoped to the iron helmet, and the departure from docs/equipment-fit.md:29 is recorded with its reason. No claim is false for knight-helm, cloth-hood, or leather-cap.
+3. ADV3-22b and ADV3-22c fail on the round 1 and round 2 text, on CAV and DOME rx mutations, on a changed wall, and on the removed phrases. They pass now. No other test changed.
+4. ASD-STE100: each sentence has 19 words or less. The path docs/equipment-fit.md exists. See N3.
+5. Seven targeted files: exit 0, 533 passed, 6 expected fail (539). tsc: 53 errors in 15 files, none owned. Both Riven checks: exit 0, fit ok.
+6. Role gate (review-a, baseline 0160235, both flags): exit 0, "PASS: review-a gate passed". HEAD at the finish is 0160235.
+
+Late nonblocking findings (tech-debt).
+N1 [Minor] iron-helmet.ts:34 and :14 comments still state the false 0.006 to 0.022 m clearance and a 0.014 to 0.022 m wall (the Y wall is 0.0095 m).
+N2 [Nit] ADV3-22c pins 0.008 m, 223 points, and 1.5 cm as literals with no derivation or live tie.
+N3 [Nit] the head cell has 12 sentences, names FP-6b without its path, and gives no y bound for "near the crown" (about y 1.55 m).
+N4 [Nit] TD-83 still lists P3-A-F1 as Open; its exit condition now holds.
+
+MEASURE_AGENT_RESULT
+run_id: 13619
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (audited head 016023520c6494ca0535dd57714739637f14671a; the orchestrator commits the two result files)
+tests_run: heavy-run vitest 7 targeted files: exit 0, 533 passed, 6 expected fail (539); heavy-run tsc --noEmit: 53 errors in 15 files, none owned; heavy-run ./forge check iron-helmet and leather-armor --pack riven-lands: exit 0, fit ok; heavy-run tsx probe of the worn helmet on the Riven skin: exit 0; heavy-run node replica of ADV3-22, 22b, 22c on 14 variants: exit 0
+files_changed: measure/runs/riven_base_character_20261009/review-a-0160235.json, measure/runs/riven_base_character_20261009/review-a-0160235.log
+plan_updates: none
+known_failures: 53 TypeScript baseline errors in 15 files; 6 named expected failures in tests/riven-phase3-adversarial.test.ts
+handoff: Pass on 0160235. The fit.md:73 head row is true against iron-helmet.ts, the table ellipsoid, the built skin probe, and the live check; round 2 F1 and F2 are closed. Late findings to measure/tech-debt.md: N1 (iron-helmet.ts:14 and :34 comments keep the false clearance and wall ranges), N2 (ADV3-22c literal pins), N3 (head cell form: 12 sentences, FP-6b without a path, no y bound for near the crown), N4 (close TD-83 P3-A-F1 at acceptance).
+END_MEASURE_AGENT_RESULT
