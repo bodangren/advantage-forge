@@ -167,8 +167,8 @@ function checkSocketTable(id: string, raw: unknown): SocketTable {
   if (!isRecord(raw) || !isRecord(raw.joints) || !isRecord(raw.sockets)) throw new Error(`${where} must default-export an object with joints and sockets.`);
   const joints = raw.joints;
   const sockets = raw.sockets;
-  for (const name of Object.keys(SOCKETS)) if (!Object.hasOwn(sockets, name)) throw new Error(`${where}: socket '${name}' is missing.`);
-  for (const key of Object.keys(sockets)) if (!Object.hasOwn(SOCKETS, key)) throw new Error(`${where}: socket '${key}' is not a socket of the fit contract.`);
+  for (const name of Object.keys(SOCKETS)) if (!Object.prototype.hasOwnProperty.call(sockets, name)) throw new Error(`${where}: socket '${name}' is missing.`);
+  for (const key of Object.keys(sockets)) if (!Object.prototype.hasOwnProperty.call(SOCKETS, key)) throw new Error(`${where}: socket '${key}' is not a socket of the fit contract.`);
   const finite3 = (v: unknown): v is readonly [number, number, number] =>
     Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
   for (const name of Object.keys(SOCKETS)) {
@@ -181,7 +181,7 @@ function checkSocketTable(id: string, raw: unknown): SocketTable {
     if (s.mirror !== undefined && s.mirror !== 'pair' && s.mirror !== 'copy') throw bad('mirror');
     if (!Array.isArray(s.scales) || s.scales.length === 0 || !s.scales.every((n) => typeof n === 'number' && Number.isFinite(n) && n > 0)) throw bad('scales');
     if (!Array.isArray(s.hides) || !s.hides.every((h) => h === 'hair' || h === 'undershirt' || h === 'shoes')) throw bad('hides');
-    const left = Object.hasOwn(joints, s.bone) ? joints[s.bone] : s.bone.endsWith('.R') && Object.hasOwn(joints, s.bone.replace(/\.R$/, '.L')) ? joints[s.bone.replace(/\.R$/, '.L')] : undefined;
+    const left = Object.prototype.hasOwnProperty.call(joints, s.bone) ? joints[s.bone] : s.bone.endsWith('.R') && Object.prototype.hasOwnProperty.call(joints, s.bone.replace(/\.R$/, '.L')) ? joints[s.bone.replace(/\.R$/, '.L')] : undefined;
     if (!finite3(left)) throw new Error(`${where}: socket '${name}' bone '${s.bone}' has no joint.`);
   }
   return raw as unknown as SocketTable;
