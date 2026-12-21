@@ -501,7 +501,7 @@ Rules for every phase:
   - Look check (the forge loop): `./forge render leather-armor --pack riven-lands --fast` and `./forge render iron-helmet --pack riven-lands --fast` exit 0 with no `warning:` line; the renders were inspected (silhouette, proportions, and the ported identity read; the views live under `out/riven-lands/<piece>/`, git-ignored).
   - Scope: this role's paths are the two asset files, `measure/generated/asset-inventory.json`, `plan.md`, and the files under `measure/runs/riven_base_character_20261009/`. Other commits between the Red head and this role's work (the `game_card2d_overtall_card` track and `measure/tech-debt.md`) belong to other sessions; the role touched none of them.
   - The task stays `[~]`: Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow.
-- [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
+- [~] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
   Red: `tests/riven-port-parity.test.ts`.
   Normal cases: The Chibi Quest `avatar-base` and the Riven `avatar-base` give no difference. A source pair with a listed omission or a listed extra bone gives no difference.
