@@ -45,8 +45,9 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [ ] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
 
-- [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
+- [~] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
+  *Status: Phase 1 started 2026-12-22. Task 1 in progress: pack in the launch context contract and the model-pack manifest.*
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
   *Link: [./tracks/riven_heroes_20261009/](./tracks/riven_heroes_20261009/)*

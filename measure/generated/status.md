@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 71.
-Tracks by status: new: 19; in_progress: 50; completed: 2.
+Tracks by status: new: 18; in_progress: 51; completed: 2.
 Tracks by workstream: assets: 32; games: 36; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -64,7 +64,7 @@ Tracks by workstream: assets: 32; games: 36; foundation: 3.
 | [riven_equipment_20261009](../tracks/riven_equipment_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_fx_geometry_20261009](../tracks/riven_fx_geometry_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_game_set_20261009](../tracks/riven_game_set_20261009/) | new | assets | 0/21 | 21 | — |
-| [riven_game_skin_20261009](../tracks/riven_game_skin_20261009/) | new | games | 0/14 | 14 | — |
+| [riven_game_skin_20261009](../tracks/riven_game_skin_20261009/) | in_progress | games | 0/14 | 14 | — |
 | [riven_heroes_20261009](../tracks/riven_heroes_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_items_20261009](../tracks/riven_items_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_monsters_20261009](../tracks/riven_monsters_20261009/) | new | assets | 0/9 | 9 | — |
