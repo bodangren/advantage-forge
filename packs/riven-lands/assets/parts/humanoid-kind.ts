@@ -51,7 +51,7 @@ export const RIVEN: HumanoidProportions = {
   knee: [0.088, 0.43, 0.01],
   ankle: [0.09, 0.08, 0],
   split: 0.03,
-  limb: { upper: [0.034, 0.028], fore: [0.028, 0.024], thigh: 0.026, shin: 0.03 },
+  limb: { upper: [0.039, 0.035], fore: [0.038, 0.024], thigh: 0.026, shin: 0.03 },
   fist: {
     palmSize: [0.042, 0.05, 0.048],
     palmAt: [0.205, 0.725, 0.035],
@@ -111,7 +111,7 @@ export const RIVEN: HumanoidProportions = {
   },
   clips: {
     leg: 0.79,
-    stride: 2.2,
+    stride: 3.2,
     lift: 2,
     foreSwing: 0,
     heelZ: -0.055,
@@ -122,20 +122,6 @@ export const RIVEN: HumanoidProportions = {
 
 // ----------------------------------------------------------------------------- Riven face
 
-const FACE = {
-  lid: '#2a1c16',
-  white: '#fbf8f2',
-  rim: '#2b1c14',
-  pupil: '#14100e',
-  // Fixed muted brown and rose-brown so the brow and the lip keep contrast in every hair and skin
-  // option. A hair-following brow blends into the fringe shadow on the blond sunny preset.
-  brow: '#2c1d15',
-  mouth: '#2a100c',
-  nostril: '#3a2318',
-  noseShade: '#8a5f47',
-  noseStroke: '#2d1b13',
-  noseLight: '#f4d7b4',
-};
 
 /**
  * Cut the underside of the head to a jaw line (about y 1.303) outside the neck column. The pinned
@@ -149,72 +135,29 @@ function carveJaw(skin: Sdf): Sdf {
   return skin.smoothSubtract(0.008, sdf.subtract(jaw, neck));
 }
 
-/**
- * Repaint the face as an adult face: smaller eyes and brows, a grown nose, a visible smile, no big
- * blush. The shared nose is a 2 cm chibi bump that the 128 px three-quarter sprites do not show, so
- * the Riven face unions a longer, forward nose in the head bone and paints its underside and sides.
- */
 function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
-  const [eyeX, eyeY] = h.joints.EYE;
-  const at = (s: Sdf, x: number, y: number): Sdf => h.onFace(s, x, y);
-  const noseZ = h.faceZ(0, RIVEN.face.noseY);
-  // The grown nose: a narrow bridge and a tip that reaches about 5.8 cm in front of the face plane.
-  // The forward tip breaks the 45 degree silhouette by about 1 px in the SW and SE sprites.
-  const tipZ = noseZ + 0.034;
-  const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, RIVEN.face.noseY + 0.014, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.008);
-  const tip = sdf.ellipsoid([0.023, 0.018, 0.024]).at(0, RIVEN.face.noseY + 0.002, tipZ);
-  const nose = sdf.smoothUnion(0.005, bridge, tip).bone('head');
-  const shaped = skin.smoothUnion(0.008, nose);
-  // Erase the shared face paint (eyes, lids, lashes, shine, brows, mouth, blush).
-  const erase = sdf.box([0.32, 0.26, 0.3]).at(0, 1.415, 0.16);
-  const eyeWhite = pair(at(sdf.ellipsoid([0.028, 0.021, 0.06]), eyeX, eyeY));
-  const irisRim = pair(at(sdf.ellipsoid([0.016, 0.017, 0.06]), eyeX, eyeY - 0.001));
-  const iris = pair(at(sdf.ellipsoid([0.013, 0.0135, 0.06]), eyeX, eyeY - 0.002));
-  const irisLow = iris.intersect(sdf.halfSpace([0, 1, 0], eyeY - 0.006));
-  const pupil = pair(at(sdf.ellipsoid([0.0075, 0.0085, 0.06]), eyeX, eyeY));
-  const shine = sdf.union(
-    ...[eyeX, -eyeX].flatMap((x) => [
-      at(sdf.sphere(0.004), x + 0.006, eyeY + 0.008),
-      at(sdf.sphere(0.002), x - 0.005, eyeY - 0.008),
-    ]),
-  );
-  const lid = pair(sdf.extrude(profile.arc(0.028, 0.005, 30, 150), 0.3).at(eyeX, eyeY - 0.004, 0.1));
-  // Arched brows: 6.2 cm long and 18 mm thick. The arc sits under the fringe and leaves a skin gap
-  // above the lid, so the brow covers two sprite rows in the front and 3/4 views.
-  const brows = pair(sdf.extrude(profile.arc(0.042, 0.018, 42, 138), 0.3).at(0.062, 1.434, 0.1));
-  // A wide shallow smile: 13 cm across and 28 mm thick, wrapping around the lower face so the near
-  // half reads in the three-quarter views. Its bottom sits 1.5 cm below smileY so the nose and the
-  // mouth keep a skin gap between them in the 128 px sprites.
-  const mouth = sdf.extrude(profile.arc(0.16, 0.028, 246, 294), 0.3).at(0, RIVEN.face.smileY + 0.145, 0.1);
-  // Nose shading: the underside carries a muted skin shadow, the near side carries a dark stroke
-  // from the bridge to the tip with a light ridge beside it, and two dark nostril dots sit at the
-  // base. The stroke and the ridge give the 3/4 sprites the same contrast the front sprite has.
-  const noseUnder = sdf.ellipsoid([0.02, 0.006, 0.018]).at(0, RIVEN.face.noseY - 0.012, tipZ + 0.004);
-  const noseSideTip = pair(sdf.ellipsoid([0.008, 0.022, 0.014]).at(0.017, RIVEN.face.noseY, tipZ + 0.01));
-  const noseSideBridge = pair(
-    sdf.ellipsoid([0.006, 0.012, 0.009]).at(0.011, RIVEN.face.noseY + 0.018, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.018),
-  );
-  const noseLight = sdf.union(
-    sdf.ellipsoid([0.005, 0.014, 0.009]).at(0.002, RIVEN.face.noseY + 0.018, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.018),
-    sdf.ellipsoid([0.006, 0.014, 0.009]).at(0.002, RIVEN.face.noseY - 0.001, tipZ + 0.023),
-  );
-  const nostrils = pair(sdf.ellipsoid([0.006, 0.004, 0.012]).at(0.007, RIVEN.face.noseY - 0.007, tipZ + 0.018));
-  return shaped
-    .paintWhere(erase, h.tint.skin!, 0.002)
-    .paintWhere(noseSideTip, FACE.noseStroke, 0.001)
-    .paintWhere(noseSideBridge, FACE.noseStroke, 0.001)
-    .paintWhere(noseLight, FACE.noseLight, 0.001)
-    .paintWhere(noseUnder, FACE.noseShade, 0.003)
-    .paintWhere(nostrils, FACE.nostril, 0.001)
-    .paintWhere(eyeWhite, FACE.white)
-    .paintWhere(irisRim, FACE.rim)
+  // Taper the jaw below the cheekbones. Keep the crown and the neck intact.
+  const jaw = pair(sdf.box([0.15, 0.17, 0.18], 0.035).rotateZ(-30).at(0.169, 1.307, 0.159));
+  const face = skin.smoothSubtract(0.018, jaw);
+  const [x, y] = h.joints.EYE;
+  const eye = pair(sdf.ellipsoid([0.026, 0.011, 0.08]).rotateZ(7).at(x, y, 0.132));
+  const iris = pair(sdf.ellipsoid([0.014, 0.015, 0.08]).at(x, y + 0.002, 0.132)).intersect(eye);
+  const lid = pair(sdf.chain([[0.031, 1.43, 0.14, 0.002], [0.052, 1.441, 0.13, 0.004],
+    [0.073, 1.44, 0.12, 0.004], [0.084, 1.436, 0.115, 0.002]], 0.003).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
+  const brow = pair(sdf.chain([[0.019, 1.455, 0.14, 0.006], [0.062, 1.465, 0.13, 0.006],
+    [0.092, 1.456, 0.11, 0.004]], 0.004).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
+  const mouth = sdf.ellipsoid([0.033, 0.003, 0.045]).at(0, 1.352, 0.12);
+  const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, 1.404, h.faceZ(0, 1.404) + 0.008).bone('head');
+  return face.smoothUnion(0.008, bridge)
+    .paintWhere(sdf.box([0.32, 0.26, 0.3]).at(0, 1.415, 0.16), h.tint.skin!)
+    .paintWhere(eye, '#e2d4bf')
     .paintWhere(iris, h.tint.iris!)
-    .paintWhere(irisLow, h.tint.irisLow!, 0.003)
-    .paintWhere(pupil, FACE.pupil)
-    .paintWhere(lid, FACE.lid)
-    .paintWhere(shine, '#ffffff')
-    .paintWhere(brows, FACE.brow, 0.001)
-    .paintWhere(mouth, FACE.mouth, 0.001);
+    .paintWhere(pair(sdf.ellipsoid([0.007, 0.009, 0.06]).at(x, y + 0.002, 0.13)), '#211713')
+    .paintWhere(lid, '#2a1c16')
+    .paintWhere(pair(sdf.ellipsoid([0.003, 0.003, 0.05]).at(x + 0.004, y + 0.005, 0.13)), '#fff5de')
+    .paintWhere(brow, '#39261b')
+    .paintWhere(sdf.ellipsoid([0.032, 0.009, 0.04]).at(0, 1.351, 0.12), '#996052', 0.004)
+    .paintWhere(mouth, '#502d27');
 }
 
 // ----------------------------------------------------------------------------- Riven tunic
@@ -259,60 +202,46 @@ function skinSurfaceTags(skin: Sdf): Sdf['tags'] {
   }));
 }
 
-/**
- * The Riven tunic: the pinned torso revolve, short sleeves, and a painted belt band. The shared
- * undershirt paints a fixed saturated blue trim at the collar and hem and a soft belt edge; on the
- * taller figure that trim covers the sleeve caps and the under-hem surface, and the soft belt paint
- * smears after triangle reduction. This body keeps the cloth slot colour on every surface and
- * paints the belt with a crisp edge (soft 0), so the paint seams split cleanly at the belt lines.
- * The tunic takes the skin body's weights, so each cloth vertex follows the skin surface beneath
- * it and the skin torso cannot move through the cloth in a pose.
- */
 function rivenTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
-  const s = RIVEN.shirt;
-  const sleeveEnd = (j: ArmJoints): V3 =>
-    j.ELBOW === RIVEN.elbow ? s.sleeveEnd : [j.ELBOW[0] - 0.008, j.ELBOW[1] + 0.016, j.ELBOW[2] - 0.002];
-  const sleeves = h.perArm((j) => sdf.cone(s.sleeveStart, sleeveEnd(j), ...s.sleeveR).bone('upperarm.L'));
-  const body = sdf.smoothUnion(0.012, h.weighted(h.torso), sleeves);
-  const [belt0, belt1] = s.belt;
-  const tunic = body.paintWhere(h.band(belt0, belt1), BELT);
+  const sleeves = h.perArm((j: ArmJoints) => {
+    const [x, y, z] = j.ELBOW;
+    const roll = (dy: number, angle: number) => sdf.cylinder(0.063, 0.035, 0.01)
+      .rotateZ(angle).at(x, y + dy, z);
+    return sdf.union(sdf.cone(RIVEN.shoulder, j.ELBOW, 0.049, 0.051),
+      roll(0.04, 12).paint('#a1937a'), roll(0.013, -4).paint('#847762'),
+      roll(-0.014, 9).paint('#b0a087')).bone('upperarm.L');
+  });
+  const skirt = sdf.revolve(profile.polygon([[0, 0.72], [0.184, 0.72], [0.14, 0.94],
+    [0.126, 0.97], [0.137, 1.04], [0.137, 1.205], [0.103, 1.25], [0, 1.26]]))
+    .scale([1, 1, 0.91]).round(0.005);
+  const hem = sdf.cylinder(0.184, 0.144, 0.009).at(0, 0.707, 0)
+    .scale([1, 1, 0.76]).paint('#998a73');
+  const rope = (y: number, angle: number) => sdf.torus(0.143, 0.012)
+    .scale([1, 1, 0.93]).rotateZ(angle).at(0, y, 0);
+  const pouch = sdf.box([0.093, 0.127, 0.05], 0.019).at(-0.104, 0.71, 0.14).paint('#633e28');
+  const flap = sdf.box([0.098, 0.061, 0.026], 0.012).at(-0.104, 0.744, 0.164).paint('#865735');
+  const belt = sdf.union(rope(0.957, 2), rope(0.938, -3),
+    sdf.torus(0.151, 0.009).scale([1, 1, 0.94]).rotateZ(11).at(0, 0.906, 0),
+    sdf.chain([[-0.044, 0.947, 0.13, 0.018], [-0.085, 0.874, 0.127, 0.01],
+      [-0.105, 0.762, 0.153, 0.008]], 0.006)).paint('#977346');
+  const tunic = sdf.union(sdf.smoothUnion(0.033, h.weighted(h.torso), skirt, sleeves),
+    hem, belt, pouch, flap, sdf.sphere(0.012).at(-0.104, 0.733, 0.178).paint('#c79752'),
+    sdf.torus(0.077, 0.012).rotateX(-19).at(0, 1.256, 0.014).paint(BELT));
   return skin ? new Sdf(tunic.dist, tunic.bounds, tunic.color, skinSurfaceTags(skin)) : tunic;
 }
 
-// ----------------------------------------------------------------------------- Riven hair
-
-/**
- * The Riven hair body: a slim cap that hugs the skull, a small tie at the nape, a braid down the
- * back, and two slim locks framing the face (design C try 1). The cap bulge behind the head is
- * kept to about 1 cm beyond the skull.
- */
 function rivenHair(): Sdf {
-  const faceMask = sdf.ellipsoid([0.128, 0.135, 0.135]).at(0, 1.392, 0.1);
-  const cap = sdf.ellipsoid([0.139, 0.168, 0.158]).at(0, 1.444, -0.004).smoothSubtract(0.018, faceMask);
-  const knot = sdf.ellipsoid([0.038, 0.03, 0.03]).at(0, 1.34, -0.132);
-  const backBraid = sdf.chain(
-    [
-      [0, 1.33, -0.13, 0.024],
-      [0.012, 1.27, -0.142, 0.023],
-      [-0.01, 1.21, -0.136, 0.02],
-      [0.01, 1.155, -0.126, 0.017],
-      [-0.006, 1.105, -0.12, 0.013],
-      [0.003, 1.06, -0.116, 0.009],
-      [0, 1.03, -0.114, 0.005],
-    ],
-    0.01,
-  );
-  const lock = sdf.chain(
-    [
-      [0.106, 1.375, 0.045, 0.02],
-      [0.116, 1.31, 0.052, 0.019],
-      [0.115, 1.24, 0.058, 0.016],
-      [0.11, 1.16, 0.06, 0.012],
-      [0.105, 1.1, 0.057, 0.007],
-    ],
-    0.01,
-  );
-  return sdf.smoothUnion(0.012, cap, knot, backBraid, pair(lock));
+  const mask = sdf.ellipsoid([0.135, 0.146, 0.136]).at(0, 1.397, 0.1);
+  const cap = sdf.ellipsoid([0.139, 0.168, 0.158]).at(0, 1.444, -0.004).smoothSubtract(0.018, mask);
+  const knot = sdf.ellipsoid([0.065, 0.068, 0.056]).at(0, 1.361, -0.146);
+  const braid = sdf.chain([[0, 1.343, -0.152, 0.034], [0.08, 1.332, -0.094, 0.03],
+    [0.108, 1.333, 0.01, 0.026], [0.11, 1.305, 0.088, 0.027],
+    [0.093, 1.26, 0.115, 0.025], [0.105, 1.22, 0.124, 0.023],
+    [0.084, 1.18, 0.132, 0.021], [0.096, 1.14, 0.13, 0.018],
+    [0.084, 1.11, 0.134, 0.012], [0.079, 1.079, 0.14, 0.021],
+    [0.09, 1.03, 0.143, 0.003]], 0.007);
+  return sdf.smoothUnion(0.012, cap, knot, braid)
+    .paintWhere(sdf.box([0.075, 0.017, 0.08]).at(0.084, 1.11, 0.134), BELT);
 }
 
 /** The Riven humanoid kind: every Chibi Quest kind option, on the Riven proportions and face. */
