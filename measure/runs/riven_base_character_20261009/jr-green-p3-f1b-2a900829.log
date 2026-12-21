@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 13600
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+status: pass
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 7f46fae6951feccb17d09c3876bcae6ca8822091
+head_sha: 2a9008292a2cebaaf7f3c7c279972dfd2223ad71
+commits: 15f9296a 2a900829
+tests: ADV3-22b and ADV3-22c failed before the fix. Seven files exited 0 after the fix: 533 passed, 6 expected failures. Both Forge checks exited 0 with fit ok. TypeScript exited 2 with 53 unchanged baseline errors. Generate, check and doctor exited 0.
+dispositions: F1=FIX; F2=FIX
+handoff: Reviews A and C: the head row separates the ellipsoid gap from built skin contact and scopes FP-6b to the iron helmet. Task 3 returned to [x] with 15f9296. No deferrals. New logs: f1b-13600-*.log and jr-green-p3-f1b-2a900829.log.
+END_MEASURE_AGENT_RESULT

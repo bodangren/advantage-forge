@@ -1,0 +1,9 @@
+equip  leather-armor: slot chest, socket chest, fit scale 1.25; hides undershirt; on chest
+       worn size 0.440 x 0.726 x 0.266 m, from (-0.22, 0.627, -0.133) to (0.22, 1.353, 0.133); 5191 points
+  skin       note nearest -2.1 cm; shows through at 47 points (up to 1.7 cm: chest 47 near (0.01, 1.201, 0.007)); hidden contact at 13 points (up to 1.6 cm)
+  pants      note nearest -3.0 cm; shows through at 5 points (up to 0.8 cm: leg.L 2 near (0.112, 0.709, 0.007), leg.R 2 near (-0.112, 0.708, 0.007), hips 1 near (0, 0.695, -0.001)); hidden contact at 13 points (up to 3.0 cm)
+  shoes      ok   nearest 51.6 cm
+  hair       note nearest -1.3 cm; shows through at 1 points (up to 0.9 cm: head 1 near (0.114, 1.181, 0.057)); hidden contact at 16 points (up to 1.3 cm)
+  gap        ok   the piece comes within 0.0 cm of the base (limit 2.0 cm)
+  floor      ok   the lowest worn point is at y 62.7 cm (limit -1.0 cm)
+fit     ok: leather-armor fits the avatar base in the chest socket

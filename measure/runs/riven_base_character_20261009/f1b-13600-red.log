@@ -1,0 +1,48 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-phase3-adversarial.test.ts (73 tests | 2 failed | 70 skipped) 30ms
+   ❯ adversarial: the fit anchors of fit.md and sockets.ts agree (8)
+     × [adv] ADV3-22b the head fit shape names the iron helmet cavity radii and the wall thickness of iron-helmet.ts, and no longer claims a clearance range 18ms
+     × [adv] ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-phase3-adversarial.test.ts > adversarial: the fit anchors of fit.md and sockets.ts agree > [adv] ADV3-22b the head fit shape names the iron helmet cavity radii and the wall thickness of iron-helmet.ts, and no longer claims a clearance range
+AssertionError: cavity radii: expected 'The head ellipsoid has radii 0.13, 0.…' to contain 'radii 0.138, 0.152, 0.156'
+
+Expected: "radii 0.138, 0.152, 0.156"
+Received: "The head ellipsoid has radii 0.13, 0.16, 0.15 m and a center at y 1.44 m. The iron helmet cavity clears the sides by 0.006 to 0.022 m. At the crown cap, the cavity ends at y 1.5915 m and the helmet wall meets the skin. Keep the worn helmet top within 0.005 m of the crown at y 1.60 m. The iron helmet dome reaches y 1.601 m."
+
+ ❯ tests/riven-phase3-adversarial.test.ts:480:34
+    478|     const wants = headCellWants(source);
+    479|     expect(wants.radii).toBe('radii 0.138, 0.152, 0.156');
+    480|     expect(cell, 'cavity radii').toContain(wants.radii);
+       |                                  ^
+    481|     expect(cell, 'wall thickness').toMatch(wants.wall);
+    482|     expect(cell).not.toContain('clears the sides by');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/riven-phase3-adversarial.test.ts > adversarial: the fit anchors of fit.md and sockets.ts agree > [adv] ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only
+AssertionError: largest side gap: expected 'The head ellipsoid has radii 0.13, 0.…' to contain '0.008 m'
+
+Expected: "0.008 m"
+Received: "The head ellipsoid has radii 0.13, 0.16, 0.15 m and a center at y 1.44 m. The iron helmet cavity clears the sides by 0.006 to 0.022 m. At the crown cap, the cavity ends at y 1.5915 m and the helmet wall meets the skin. Keep the worn helmet top within 0.005 m of the crown at y 1.60 m. The iron helmet dome reaches y 1.601 m."
+
+ ❯ tests/riven-phase3-adversarial.test.ts:495:38
+    493|   it('[adv] ADV3-22c the head fit shape states the largest side gap, t…
+    494|     const cell = headCellOf();
+    495|     expect(cell, 'largest side gap').toContain('0.008 m');
+       |                                      ^
+    496|     expect(cell, 'hidden contact points').toContain('223 points');
+    497|     expect(cell, 'hidden contact depth').toContain('1.5 cm');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 70 skipped (73)
+   Start at  11:44:00
+   Duration  487ms (import 65%, transform 23%, tests 10%, worker 2%)
+
