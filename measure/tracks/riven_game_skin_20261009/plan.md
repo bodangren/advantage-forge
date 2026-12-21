@@ -4,7 +4,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 
 ## Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]
 
-- [x] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`.
+- [x] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`. (5a2d6a4b)
   Evidence: path_rule_failed=0; docs/pack-layout.md, docs/apk3d-cartridge.md
 - [x] Task: Add `pack` to the launch context contract and to the model-pack manifest (`src/apk3d/contracts/`); write the contract tests (default `chibi-quest`; no hash field).
   - Contract file: NEW `src/apk3d/contracts/source-pack.ts`, exported through `src/apk3d/contracts/index.ts`; it imports only `zod`.
@@ -18,7 +18,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
   - Red rows: T1-01 to T1-16 of `measure/runs/riven_game_skin_20261009/spec-review-a2914e14.json`.
   Red evidence: 0aaaa270, RED exit 1, 14 failed / 7 passed
   Evidence: 9d9a2b19; GREEN exit 0 (447/447), tsc 53/15/0, mutations M1 to M6 killed
-- [x] Task: Record the first game: Labyrinth.
+- [x] Task: Record the first game: Labyrinth. (5a2d6a4b)
   Default of 2026-12-22. The owner has not confirmed it. Daniel can change it before Phase 3 Task 2.
 
 ## Phase 2: Generators and packs

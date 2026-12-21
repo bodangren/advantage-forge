@@ -31,7 +31,6 @@ files_changed: src/apk3d/contracts/source-pack.ts (new), src/apk3d/contracts/ind
 plan_updates: Task 1 [x] with 9d9a2b19 and one evidence line; no other checkbox changed
 known_failures: tsc baseline 53 errors in 15 files (TD-35), none owned by this task
 handoff: Review A scope is b31ae069..HEAD (four source files; the Red file is unchanged since 0aaaa270). No task flipped to [b]. New source file: src/apk3d/contracts/source-pack.ts. launchPackOf and readLaunchPack have no caller yet (Phase 3 Task 1). The monorepo barrel is monorepo-owned and does not yet export source-pack (F21, Phase 4).
-dispositions: none (no routed findings)
 phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6
 role_base_sha: 70d57a188f85e0284b502b502328f385e7d34d68
 resulting_head_sha: 9d9a2b195e006d32f118c9d527a4ac4f63d0dc3d
