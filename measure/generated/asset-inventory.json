@@ -19175,6 +19175,15 @@
       "catalog_source_ids": []
     },
     {
+      "id": "goblin-warrior",
+      "source_path": "packs/riven-lands/assets/goblin-warrior.ts",
+      "pack": "riven-lands",
+      "family": "enemies",
+      "catalog_source_ids": [
+        "enemies/humanoid/goblin-warrior"
+      ]
+    },
+    {
       "id": "iron-helmet",
       "source_path": "packs/riven-lands/assets/iron-helmet.ts",
       "pack": "riven-lands",
@@ -19204,6 +19213,13 @@
     {
       "id": "pack-smoke",
       "source_path": "packs/riven-lands/assets/pack-smoke.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "goblin-kind",
+      "source_path": "packs/riven-lands/assets/parts/goblin-kind.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
@@ -20039,9 +20055,10 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 5,
+      "asset_sources": 6,
       "scene_sources": 0,
       "by_family": {
+        "enemies": 1,
         "equipment": 2,
         "heroes": 1
       }

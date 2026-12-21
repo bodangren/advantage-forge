@@ -1,0 +1,12 @@
+check  goblin-warrior: held items wraps (forearm.L) (forearm.L), wraps (forearm.R) (forearm.R), blade (dagger), hilt (dagger)
+       head parts: skin, teeth; body parts: skin, tunic, scarf, leather, pouch, brass, pants
+  rest       ok, nothing within 5.0 cm of the head
+  idle       ok, nothing within 5.0 cm of the head
+  walk       ok, nothing within 5.0 cm of the head
+  run        ok, nothing within 5.0 cm of the head
+  attack     ok, nothing within 5.0 cm of the head
+  hit        ok, nothing within 5.0 cm of the head
+  death      ok, nothing within 5.0 cm of the head
+  taunt      ok, closest to the head 3.7 cm (blade to skin at phase 0.80)
+result  ok: no held item passes through the head (contact limit 0.3 cm; closest 3.7 cm, blade in taunt)
+ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)

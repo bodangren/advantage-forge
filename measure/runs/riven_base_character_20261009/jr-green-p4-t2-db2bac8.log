@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 13853
+route: claude-agent/haiku
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+task: T2 Route B goblin warrior
+status: pass
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: db2bac8edf858f0d0d0ae082b679f5561f372c67
+resulting_head: see the plan-evidence commit named in plan.md Task 2
+commits: f7e723f9 (implementation: goblin kind, goblin warrior, PORTING.md); plan-evidence commit (plan.md, asset-inventory.json, this log and the green-p4t2 logs)
+files_changed: packs/riven-lands/assets/parts/goblin-kind.ts (new); packs/riven-lands/assets/goblin-warrior.ts (new); packs/riven-lands/PORTING.md (one paragraph under Route B); measure/tracks/riven_base_character_20261009/plan.md; measure/generated/asset-inventory.json
+tests_run: GREEN_T2 exit 0, 32 passed (30 real, 1 guard, 1 fixture). REGRESS_P4 (no excludes) exit 0, 21 files, 1096 passed, 6 expected fail. CHECK goblin-warrior exit 0, ground ok 1, result ok 1, warnings 0. RENDER goblin-warrior --fast exit 0, warnings 0. tsc exit 2, 53 errors, 0 new, 0 owned.
+known_failures: none in the rows. Visual gap: the scaled copy keeps the chibi head and body ratios. It does not read as the wiry, hunched turnaround. The rows check height, joints, and parity, not the look. Routed to the Phase 4 review (G5) and a later shape task.
+plan_updates: T2 stays [~] with Green evidence. T1 unchanged. No task flipped to [x] or [b].
+handoff: Review: the goblin shapes need a reshape to match the turnaround (wiry, hunched, adult proportions). The head joint is 0.79 m (the test floor is 0.765 m). The Chibi Quest files did not change.
+frozen_changed: 0 (tests/helpers/port-parity.ts, tests/riven-port-parity.test.ts, tests/riven-goblin.test.ts, assets/goblin-warrior.ts, assets/parts/goblin-kind.ts)
+END_MEASURE_AGENT_RESULT
