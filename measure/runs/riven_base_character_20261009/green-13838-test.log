@@ -1,0 +1,15 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-knight.test.ts (57 tests) 18979ms
+   ✓ KN-12 ./forge check knight --pack riven-lands (3)
+     ✓ [real] KN-12a the check exits 0 11331ms
+   ✓ KN-13 one in-process build without textures (2)
+     ✓ [real] KN-13 the top of the skin mesh equals the top of the Riven base skin mesh within 0.005 m 7417ms
+
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  14:39:25
+   Duration  19.51s (tests 98%, transform 2%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-13838.json

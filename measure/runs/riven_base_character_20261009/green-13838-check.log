@@ -1,0 +1,22 @@
+check  knight: held items gauntlets (hand.R) (hand.R), gauntlets (hand.L) (hand.L), gauntlets (forearm.R) (forearm.R), gauntlets (forearm.L) (forearm.L), sword (hand.R), hilt (hand.R), grip (hand.R), shield (forearm.L), shield-face (forearm.L), shield-gold (forearm.L)
+       head parts: skin, helm, helm-gold, feathers, hair; body parts: skin, cuirass, mail, belt, trim, scarf
+  rest       ok, nothing within 5.0 cm of the head
+  attack2    nothing within 5.0 cm of the head
+  attack2    body: gauntlets (forearm.L) goes 0.5 cm into belt at phase 0.09-0.27
+  death      ok, nothing within 5.0 cm of the head
+  victory    ok, nothing within 5.0 cm of the head
+  idle       nothing within 5.0 cm of the head
+  idle       body: gauntlets (forearm.R) goes 0.1 cm into belt at phase 0.00-0.04
+  idle       body: gauntlets (forearm.R) goes 0.0 cm into belt at phase 0.99-1.00
+  walk       ok, nothing within 5.0 cm of the head
+  run        ok, nothing within 5.0 cm of the head
+  attack     nothing within 5.0 cm of the head
+  attack     body: gauntlets (forearm.R) goes 1.7 cm into scarf at phase 0.57-0.64
+  hit        ok, nothing within 5.0 cm of the head
+  rest       ok, nothing within 5.0 cm of the head
+  cheer      ok, nothing within 5.0 cm of the head
+  cast       nothing within 5.0 cm of the head
+  cast       body: hilt goes 0.7 cm into mail at phase 0.04-0.07
+  cast       body: hilt goes 0.9 cm into mail at phase 0.94-0.98
+result  ok: no held item passes through the head (contact limit 0.3 cm; closest more than 5.0 cm)
+ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)
