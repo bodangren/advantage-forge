@@ -1,0 +1,70 @@
+{
+  "gate": "G5",
+  "round": 1,
+  "head": "67f34a318f25c9d3c54b7d70c4c8e4d98b14618c",
+  "notice_each_build": "Some extensions were not registered for I/O, and will not be written.",
+  "cards": {
+    "command": "python3 scripts/review-cards.py out/riven-lands/g5-cards-r1 avatar-base knight goblin-warrior --pack riven-lands",
+    "exit_code": 0,
+    "duration_seconds": 11.009
+  },
+  "rows": [
+    {
+      "name": "avatar-base",
+      "built_by_commit": "9e8b8463d8721c12d131c79eb93f43b467215892",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all avatar-base --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 103.811,
+      "warnings": [],
+      "output": "out/riven-lands/avatar-base",
+      "card": "out/riven-lands/g5-cards-r1/avatar-base.png",
+      "sha256": "2b6203354b6a0ed670c2283b761bebc06a04ca2477dbe789eeb32f05ae2c7bfd",
+      "identity_reference": "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+      "last_5_lines": [
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/attack/preview.png  (1409 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/hit/preview.png  (1520 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/rest/preview.png  (1489 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/cheer/preview.png  (1557 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/cast/preview.png  (1482 ms)"
+      ]
+    },
+    {
+      "name": "knight",
+      "built_by_commit": "35673b9abf6a643c939cde56e844739de1f9aa82",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all knight --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 145.612,
+      "warnings": [],
+      "output": "out/riven-lands/knight",
+      "card": "out/riven-lands/g5-cards-r1/knight.png",
+      "sha256": "175d55b8169f43c1be5b119d0768395e5ab4a95abef5aa9d0433ff88e84eb8a0",
+      "identity_reference": "docs/hero-mockups/knight_001.jpg",
+      "last_5_lines": [
+        "sprites  out/riven-lands/knight/sprites/presets/champion/attack/preview.png  (2084 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/hit/preview.png  (1925 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/rest/preview.png  (1888 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/cheer/preview.png  (2179 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/cast/preview.png  (1984 ms)"
+      ]
+    },
+    {
+      "name": "goblin-warrior",
+      "built_by_commit": "f7e723f9f74ed75a051322244571d9b30f960a58",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all goblin-warrior --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 95.106,
+      "warnings": [],
+      "output": "out/riven-lands/goblin-warrior",
+      "card": "out/riven-lands/g5-cards-r1/goblin-warrior.png",
+      "sha256": "9c184af62e15dd8c5356383bf0d3728b47c1a5c61d33fa9cdc0686772c42c085",
+      "identity_reference": "reference-designs/riven-goblin-warrior-20260925/",
+      "last_5_lines": [
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/run/preview.png  (1774 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/attack/preview.png  (1898 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/hit/preview.png  (1815 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/death/preview.png  (2707 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/taunt/preview.png  (1764 ms)"
+      ]
+    }
+  ]
+}
