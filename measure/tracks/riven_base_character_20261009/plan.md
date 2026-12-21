@@ -514,7 +514,7 @@ Rules for every phase:
   - The live check measured a nearest distance of -1.5 cm to the built skin and hidden contact at 223 points (up to 1.5 cm). The dome reached y 1.601 m. FP-6b replaces the Chibi Quest clearance rule for the Riven iron helmet only.
   - ADV3-22b and ADV3-22c failed before the fix. The seven-file command above exited 0 after the fix: 533 passed and 6 expected failures. Both Forge checks exited 0 with `fit     ok:`. TypeScript exited 2 with 53 identical baseline errors and no owned error. See `measure/runs/riven_base_character_20261009/f1b-13600-final-*.log`.
   - `bash measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `bash measure/doctor.sh` each exited 0.
-- [~] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
+- [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
   Red: `tests/riven-port-parity.test.ts`.
   Normal cases: The Chibi Quest `avatar-base` and the Riven `avatar-base` give no difference. A source pair with a listed omission or a listed extra bone gives no difference.
@@ -564,6 +564,19 @@ Rules for every phase:
   - Existing tests killed 28 of 43 mutants. Only the new tests killed the other 15. No mutant survived. Commit `813d6ea3` adds `tests/riven-phase3-adversarial.test.ts` with 71 rows. Of these, 65 passed and six `it.fails` rows pin known defects. ADV3-13 through ADV3-15 pin TD-83 P3-B-F2. Change each `it.fails` to a plain `it` when its fix lands.
   - All three findings are nonblocking. ADV3-F1 (Major, ADV3-29): `tests/helpers/port-parity.ts` skips `equip.hold`. Dropping `hold: "shield"` moves the shield to `grip.L` without a reported difference. FR-7 names only the equip slot. Red and the spec owner own this finding.
   - ADV3-F2 (Nit, ADV3-33): mapping two source slots to one hides a dropped slot. ADV3-F3 (Nit, ADV3-34): a slot named `constructor` produces six false differences with a slot map.
+  Phase 3 round 3 audit results on implementation head `0160235`. The test commit `b9a32148` follows it:
+  - Review A, run 13619, route `claude-agent/opus#high`: pass, 0 blocking.
+  - Review B, run 13620, route `claude-agent/sonnet#xhigh`: pass, 0 blocking.
+  - Review C, run 13621, route `claude-agent/opus#medium`: pass, 0 blocking.
+  - Adversarial testing, run 13622, route `claude-agent/opus#high`: pass. It ran 47 mutants: 29 killed by the committed suite, 18 killed only by the new rows ADV3-22d, 22e, and 22f, and 0 survived. The role gate exited 0 with the `PROJECT_TESTS` override.
+  - Failed rounds before round 3: acceptance run 13597 failed on F1, the head row contradiction. Review C run 13614 and Review A run 13612 failed the first fix, which held false clearance numbers. The second fix used Green run 13600, commits `7998c562` and `15f9296a`, with Red runs 13605 (`63d3be3b`) and 13617 (`58e237e9`).
+  - Late findings, all nonblocking and registered in TD-83:
+    - ADV3-F6, A-N1, and C-F3: the comments of `packs/riven-lands/assets/iron-helmet.ts` (about lines 12 to 14 and 34) keep the false clearance range 0.006 to 0.022 m and the wall range 0.014 to 0.022 m. The wall at the top is 0.0095 m.
+    - A-N2: ADV3-22c pins 0.008 m, 223 points, and 1.5 cm as text. Rows ADV3-22d and 22e check them against the source and the live result.
+    - A-N3: the head cell has 12 sentences, names FP-6b without a path, and says "near the crown" with no height (about y 1.55 m).
+    - B-F1: three test regexes backtrack in quadratic time on contrived text: the ADV3-22b CAV read and the ADV3-19 height regex. The input is trusted and small.
+    - ADV3-F5: a cavity top above the dome top leaves a hole that FP-6b misses. Rows ADV3-22d and 22f check it.
+  - Closed: TD-83 P3-A-F1. The head row now agrees with FP-6b and the build.
 
 ## Phase 4: Style proofs and review
 
