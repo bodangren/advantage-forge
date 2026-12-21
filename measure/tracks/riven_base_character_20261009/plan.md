@@ -468,7 +468,7 @@ Rules for every phase:
   - The task stays `[~]`: Task 3, Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow.
   Changes from the strategy (the Green role may make them and records them here):
   - The Riven fit-scale list is the `Worn scales` column of the anchors table. The role wrote it as that column and named it in prose. No second table repeats the scales, so one socket keeps one source of truth.
-- [~] Task: Port one chest piece and one helmet from the Chibi Quest equipment as the fit proof: `leather-armor` and `iron-helmet`. Build each worn piece around the Riven body that it covers (`docs/equipment-fit.md`, Rules that the reworks found). `./forge check <piece> --pack riven-lands` exits 0 and prints `fit     ok:` as its last line. Green 13342 `c053936d`, 34/34.
+- [x] Task: Port one chest piece and one helmet from the Chibi Quest equipment as the fit proof: `leather-armor` and `iron-helmet`. Build each worn piece around the Riven body that it covers (`docs/equipment-fit.md`, Rules that the reworks found). `./forge check <piece> --pack riven-lands` exits 0 and prints `fit     ok:` as its last line. Green 13342 `c053936d`, 34/34. F1b `15f9296`.
   Files: create `packs/riven-lands/assets/leather-armor.ts`, `packs/riven-lands/assets/iron-helmet.ts`, and `tests/riven-fit-proof.test.ts`.
   Red: `tests/riven-fit-proof.test.ts`.
   Normal cases: `checkEquip` of each piece on the Riven base with the Riven table returns `ok`. The `fitScale` of each piece is in the Riven list. The show-through share, the gap, and the floor lie inside the limits of `src/equip-check.ts` (2 percent of the points, 0.02 m, and 0.01 m). The slot and the `hides` of each piece equal those of the Chibi Quest piece.
@@ -507,6 +507,12 @@ Rules for every phase:
   - `node node_modules/vitest/vitest.mjs run tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1` exited 0: 531 passed, 6 expected failures.
   - `./forge check leather-armor --pack riven-lands` and `./forge check iron-helmet --pack riven-lands` each exited 0 with `fit     ok:`.
   - `node node_modules/typescript/bin/tsc --noEmit` exited 2 with 53 baseline errors and no owned error. See `measure/runs/riven_base_character_20261009/f1-13600-retry-*.log`.
+  - `bash measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `bash measure/doctor.sh` each exited 0.
+  F1b correction (Green 13600, `15f9296a`; Red 13617, `58e237e9`):
+  - This correction supersedes the fit shape in `7998c562`. That row confused wall thickness with clearance and omitted skin contact away from the crown.
+  - Along X, the dome and cavity radii give a wall thickness of 0.16 − 0.138 = 0.022 m. The largest side gap against the head ellipsoid measures 0.138 − 0.13 = 0.008 m.
+  - The live check measured a nearest distance of -1.5 cm to the built skin and hidden contact at 223 points (up to 1.5 cm). The dome reached y 1.601 m. FP-6b replaces the Chibi Quest clearance rule for the Riven iron helmet only.
+  - ADV3-22b and ADV3-22c failed before the fix. The seven-file command above exited 0 after the fix: 533 passed and 6 expected failures. Both Forge checks exited 0 with `fit     ok:`. TypeScript exited 2 with 53 identical baseline errors and no owned error. See `measure/runs/riven_base_character_20261009/f1b-13600-final-*.log`.
   - `bash measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `bash measure/doctor.sh` each exited 0.
 - [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
