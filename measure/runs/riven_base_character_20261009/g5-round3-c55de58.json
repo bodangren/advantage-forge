@@ -39,6 +39,6 @@
     }
   },
   "ratings": {"avatar-base": 6.5, "knight": 7.5, "goblin-warrior": 5.0},
-  "verdict": {"avatar-base": "below", "knight": "pass", "goblin-warrior": "below"},
+  "verdict": {"avatar-base": "followup", "knight": "pass", "goblin-warrior": "followup"},
   "deviation": "The judge shares the claude family with the builder of avatar-base (haiku, round 3) and of goblin-warrior (haiku, rounds 2 and 3). The other vision routes failed or were not offered. The knight judge (claude) differs from the knight builders (subq, openai)."
 }

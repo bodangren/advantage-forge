@@ -712,6 +712,17 @@ Rules for every phase:
   Avatar-base and goblin-warrior go on the follow-up list of Phase 5 Task 1.
   Goblin-warrior has no round 2 rating: the reviewer routes failed. The G5 check (section 7.5) exits 1 with `g5_bad_json=1` for goblin-warrior, because round 2 has no file.
   The family check reads the per-row round fields as dicts, so it reports `g5_family_violations=0`. Round 2 (goblin) and round 3 (avatar-base, goblin) have claude judges and claude builders.
+  - G5 check result. The section 7.5 script runs as written, from the repository root, on commit `c55de58`. It reads the round records and `reviews.json`.
+  - Output:
+    ```text
+    g5_named=3 g5_missing=0 g5_bad_json=1 g5_record_mismatch=0 g5_below_bar_open=0 g5_followup=1 g5_round_records=3 g5_family_violations=0
+    g5_bad_json: goblin-warrior
+    g5_followup: avatar-base
+    ```
+  - Exit code: 1.
+  - The check reads the per-row judge_family dicts as zero overlaps. The real overlaps are: goblin round 2 (no rating, reviewer routes failed), avatar-base round 3 and goblin round 3 (judge claude-agent/opus#high, builder family claude).
+  - Gate G5 did not pass: 1 row at the bar, 2 rows below the bar after three rounds (G5-R7 wording).
+  - An independent judge for avatar-base and goblin-warrior from another family is owed in Phase 5. The follow-up list holds it.
 - [x] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
@@ -785,6 +796,8 @@ Rules for every phase:
     - Judge `claude-agent/opus#high` (family claude) shares the claude family with the builder of avatar-base (haiku, round 3) and of goblin-warrior (haiku, rounds 2 and 3). The knight judge differs from the knight builders (subq, openai).
     - Round 2 goblin-warrior has no rating: the reviewer routes failed (nemotron twice: "Endpoint is unavailable" and "OpenCode Go is active").
     - The G5 check of `test-strategy.md` section 7.5 exits 1: `g5_bad_json=1` for goblin-warrior (no round 2 file). Its family check reads the per-row fields as dicts and reports `g5_family_violations=0`. The overlaps in this item are real.
-    - The round 3 record gives verdict `below` for avatar-base and goblin-warrior. Rule G5-R7 names `followup` for these rows. Correct the verdict in the closeout record.
-- [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+    - The round 3 record gave verdict `below` for avatar-base and goblin-warrior. Rule G5-R7 names `followup` for these rows. The round 3 record now reads `followup` for both.
+  - (g) Independent judge owed. An independent judge for avatar-base and goblin-warrior, from a family other than claude and other than the builders, is owed in Phase 5.
+- [~] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+  Result: `bash measure/generate.sh` exit 0. `node measure/tools/generate.mjs --check` exit 0. `bash measure/doctor.sh` exit 0 after commit `722350fe`, which holds the regenerated `measure/generated/status.md` (16/17 for this track). The first doctor run exited 1 on that uncommitted fact, before the commit.
   Normal case: Both exit 0, and `git status` shows no uncommitted generated file.
