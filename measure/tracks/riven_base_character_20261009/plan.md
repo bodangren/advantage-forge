@@ -501,6 +501,13 @@ Rules for every phase:
   - Look check (the forge loop): `./forge render leather-armor --pack riven-lands --fast` and `./forge render iron-helmet --pack riven-lands --fast` exit 0 with no `warning:` line; the renders were inspected (silhouette, proportions, and the ported identity read; the views live under `out/riven-lands/<piece>/`, git-ignored).
   - Scope: this role's paths are the two asset files, `measure/generated/asset-inventory.json`, `plan.md`, and the files under `measure/runs/riven_base_character_20261009/`. Other commits between the Red head and this role's work (the `game_card2d_overtall_card` track and `measure/tech-debt.md`) belong to other sessions; the role touched none of them.
   - The task stays `[~]`: Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow.
+  F1 remediation (Green 13600, `7998c562`; Red 13605, `63d3be3b`):
+  - Uniform clearance put the inner crown at y 1.61 m. We kept FP-6b and the helmet. Red aligned ADV3-22 with FP-6b.
+  - New `head` fit shape: The head ellipsoid has radii 0.13, 0.16, 0.15 m and a center at y 1.44 m. The iron helmet cavity clears the sides by 0.006 to 0.022 m. At the crown cap, the cavity ends at y 1.5915 m and the helmet wall meets the skin. Keep the worn helmet top within 0.005 m of the crown at y 1.60 m. The iron helmet dome reaches y 1.601 m.
+  - `node node_modules/vitest/vitest.mjs run tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1` exited 0: 531 passed, 6 expected failures.
+  - `./forge check leather-armor --pack riven-lands` and `./forge check iron-helmet --pack riven-lands` each exited 0 with `fit     ok:`.
+  - `node node_modules/typescript/bin/tsc --noEmit` exited 2 with 53 baseline errors and no owned error. See `measure/runs/riven_base_character_20261009/f1-13600-retry-*.log`.
+  - `bash measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `bash measure/doctor.sh` each exited 0.
 - [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
   Red: `tests/riven-port-parity.test.ts`.
