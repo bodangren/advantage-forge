@@ -6,7 +6,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 
 - [x] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`. (5a2d6a4b)
   Evidence: path_rule_failed=0; docs/pack-layout.md, docs/apk3d-cartridge.md
-- [x] Task: Add `pack` to the launch context contract and to the model-pack manifest (`src/apk3d/contracts/`); write the contract tests (default `chibi-quest`; no hash field).
+- [x] Task: Add `pack` to the launch context contract and to the model-pack manifest (`src/apk3d/contracts/`); write the contract tests (default `chibi-quest`; no hash field). (9d9a2b19)
   - Contract file: NEW `src/apk3d/contracts/source-pack.ts`, exported through `src/apk3d/contracts/index.ts`; it imports only `zod`.
   - Symbols: `LAUNCH_PACK_IDS`, `launchPackSchema`, `DEFAULT_LAUNCH_PACK`, `launchPackOf`, `readLaunchPack`.
   - Values: exactly `'chibi-quest' | 'riven-lands'`. The default is `'chibi-quest'` when `pack` is absent. Any other value is refused.
