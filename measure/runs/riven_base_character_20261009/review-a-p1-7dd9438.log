@@ -1,0 +1,29 @@
+Review A (correctness) DELTA re-review — Phase 1: Contract
+Track: riven_base_character_20261009. Run id: 14472. Route: kimi-code-plan-cn/kimi-for-coding.
+Audited head: 7dd9438193bacc471b322103a9d607a1a89ec89c (equals HEAD). Delta base: 27ca46dfc4b08ffac0fac788189ef5611f8d3d2c. Phase base: b69ded3741d83f7e2654f9b4cdf6360266eea6a2.
+
+Verdict: pass. No blocking or nonblocking finding.
+Delta since 27ca46df on Phase 1 deliverables: a99df563 adds tests/riven-fit-table.adversarial.test.ts (covered by adversarial-27ca46d run 11750, pass, which closes the accepted A1 missing-row gap); fit.md gains only additions (the Phase 3 anchors section and the 223 to 217 edit inside it). The base and torso tables are unchanged: 24 insertions, 0 deletions. Fresh gate group passes 327 of 327, including 106 of 106 fit-table rows and all 40 adversarial rows. Frozen hashes match plan.md:35. generate --check and doctor exit 0.
+
+Key commands and results:
+- git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c
+- git diff --name-only 27ca46df..7dd94381 -- packs/riven-lands/fit.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts tests/riven-fit-table.adversarial.test.ts -> fit.md, tests/riven-fit-table.adversarial.test.ts
+- git diff 27ca46df..7dd94381 -- packs/riven-lands/fit.md -> 24 insertions, 0 deletions
+- heavy-run.sh vitest (fit-table, fit-table.adversarial, skeleton, proportions, clips, variants) --maxWorkers=1 -> exit 0, 6 files, 327 passed
+- sha256sum frozen files -> match plan records
+- node measure/tools/generate.mjs --check -> exit 0; bash measure/doctor.sh -> exit 0
+
+MEASURE_AGENT_RESULT
+run_id: 14472
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+baseline_sha: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+commits: 7dd9438193bacc471b322103a9d607a1a89ec89c
+tests_run: heavy-run vitest 6 riven files --maxWorkers=1 -> exit 0, 327 passed; generate --check exit 0; doctor exit 0
+files: measure/runs/riven_base_character_20261009/review-a-p1-7dd9438.json, measure/runs/riven_base_character_20261009/review-a-p1-7dd9438.log
+plan_updates: none
+known_failures: none new; known open items (TD-83, gate G1) stay with the orchestrator
+handoff: No blocker. Phase 1 passes the DELTA re-review at 7dd94381. Next step: the orchestrator takes the Phase 5 Task 3 final acceptance and closeout.
+END_MEASURE_AGENT_RESULT

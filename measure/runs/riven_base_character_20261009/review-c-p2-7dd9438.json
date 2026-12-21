@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "14474",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "current_head_sha": "bc8f105d858b93698667f8c3fa96389f3f17fa98",
+  "audited_head_is_current": false,
+  "head_evidence": "git rev-parse HEAD returned 7dd9438193bacc471b322103a9d607a1a89ec89c at audit start (equal to audited_head_sha) and bc8f105d858b93698667f8c3fa96389f3f17fa98 at write time. HEAD moved once during the audit: commit bc8f105d (docs(measure): put the result sha on the contract task line, track riven_game_skin_20261009) touches only measure/tracks/riven_game_skin_20261009/plan.md. git rev-parse 7dd94381:<path> and bc8f105d:<path> give equal blobs for every in-scope path (packs/riven-lands, src, docs/pack-layout.md, docs/equipment-parts.md, scripts/preset-colour-check.mjs, and the Phase 2 test files), so all command results below apply to both trees. git status shows only scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs modified (other work, untouched). All heavy-run verification ran while HEAD was 7dd94381.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md section 5 sets UX/API review yes (API only) for Phase 2: RIVEN, rivenHumanoid, and the CLI surface of the base (review-c-1bd2763.json).",
+    "The delta 1bd2763d..7dd94381 changes src/cli/forge.ts, src/equip.ts, src/equip-check.ts, src/asset.ts, src/pipeline.ts, src/workers.ts, and src/mesh-worker.ts (the Phase 3 SocketTable API), the packs/riven-lands base sources (G5 reworks), and docs/pack-layout.md, so the stale audit must be re-run."
+  ],
+  "status": "pass",
+  "summary": "DELTA re-review of Phase 2 (API only) on the delta 1bd2763d..7dd94381. No blocking finding and no new nit. The Phase 2 CLI contract is byte-stable: scripts/preset-colour-check.mjs and the six base test files (riven-skeleton, riven-proportions, riven-clips, riven-variants, riven-fit-table, tests/preset-colour.test.ts) plus tests/riven-adversarial.test.ts have the same blob at 1bd2763d and HEAD, and docs/pack-layout.md keeps its pack-paths error table (lines 266-282) and the Tools table (line 387) unchanged; its one hunk (line 430, Names at run time) is the game-skin track's model path rule, outside this phase's CLI contract. The src/ delta (Phase 3 SocketTable) was re-verified live: forge list --pack riven-lands exits 0 and lists the six assets, forge pack-paths --pack riven-lands exits 0 with the documented JSON, forge check avatar-base --pack riven-lands exits 0 with ground ok, forge check iron-helmet (chibi default) exits 0 with the same fit ok text as the old record, and the Riven helmet and armor checks exit 0 with fit ok. The ground line now reads rest lowest 0.1 cm (was 0.0 cm): no test pins that text (rg over tests/ finds nothing) and the value is inside the 1.5 cm tolerance, so it is an observation, not a finding. The GLB slot-table parity holds: slot names, channels, option names and order, and preset names and picks are equal between out/riven-lands/avatar-base/avatar-base.glb and out/avatar-base/avatar-base.glb. The targeted vitest command of the brief passes 588 of 588, and the four base test files plus riven-phase3-adversarial pass 251 with the 6 registered expected failures. The earlier points (F11, F12, F13, F2 to F5, F31, F32, ADV-17, ADV-19, ADV-20) stay registered in TD-83 and are not re-reported; the brief held no CONTEST item. No browser flow ran: this phase's contract is CLI and GLB only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 7dd9438193bacc471b322103a9d607a1a89ec89c at audit start and bc8f105d858b93698667f8c3fa96389f3f17fa98 at write time. The single new commit bc8f105d is a measure record of riven_game_skin_20261009 and changes no in-scope path: git rev-parse 7dd94381:<path> equals bc8f105d:<path> for packs/riven-lands, src, docs/pack-layout.md, docs/equipment-parts.md, scripts/preset-colour-check.mjs, and the Phase 2 tests. Both old heads are ancestors of HEAD (git merge-base --is-ancestor 1bd2763d HEAD and 01602352 HEAD exit 0).",
+    "Blob identity since the old Phase 2 head: scripts/preset-colour-check.mjs, tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, tests/riven-clips.test.ts, tests/riven-variants.test.ts, tests/riven-fit-table.test.ts, tests/preset-colour.test.ts, and tests/riven-adversarial.test.ts each give the same git rev-parse blob at 1bd2763d and HEAD (SAME for all eight).",
+    "docs/pack-layout.md delta is one hunk at line 430 (Names at run time, the model path rule of the riven_game_skin track); the pack-paths contract section and the error-text table at lines 266-282 and the Tools table at line 387 are unchanged (git diff 1bd2763d..HEAD shows exactly one @@ hunk). docs/equipment-parts.md has zero diff lines since 1bd2763d.",
+    "CLI re-run (heavy-run, read-only): './forge list --pack riven-lands' exit 0, lists avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke (the four new assets came from Phases 3 and 4). './forge pack-paths --pack riven-lands' exit 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts, outDir out/riven-lands, matching the documented JSON contract.",
+    "Check texts (heavy-run): './forge check avatar-base --pack riven-lands' exit 0, 'ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.1 cm)' (the rest-lowest value moved from 0.0 cm with the G5 base rework; no test pins the text and 0.1 cm is inside the tolerance). './forge check iron-helmet' (chibi default) exit 0 with 'fit     ok: iron-helmet fits the avatar base in the head socket', the same text family as the pre-change record. Riven 'fit     ok: ...' lines hold for iron-helmet and leather-armor.",
+    "GLB slot-table parity (heavy-run, read-only node probe of extras.forgeVariants): slot names, channels, option names and order equal in both GLBs (skin R fair,light,tan,brown,deep; hair G brown,black,blond,auburn,silver,teal; eyes B brown,blue,green,hazel,violet; cloth A sky,linen,moss,rose,slate); preset names (sunny, forest, night, frost) and picks equal; mask present in both.",
+    "Tests of the brief (heavy-run, --maxWorkers=1): the six files tests/riven-fit-table.test.ts, tests/riven-fit-table.adversarial.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-fit-proof.test.ts, tests/equip-pack.test.ts, tests/riven-port-parity.test.ts exit 0: Test Files 6 passed (6), Tests 588 passed (588), 49.98 s.",
+    "Base test files on the changed sources (heavy-run, --maxWorkers=1): tests/riven-skeleton, riven-proportions, riven-clips, riven-variants, and riven-phase3-adversarial exit 0: Test Files 5 passed (5), Tests 251 passed with 6 expected fail (257), the expected fails being the registered ADV3 it.fails rows. The base sources changed under these frozen tests in the G5 reworks, and all rows still pass.",
+    "Scope: the delta 1bd2763d..7dd94381 over this phase's paths touches no Phase 2 CLI or test file (blob SAME list above); the src/ changes are the Phase 3 SocketTable API (re-verified here), the packs changes are the Phase 3 fit proof, Phase 4 style proofs, and the G5 reworks, and the docs hunk belongs to the riven_game_skin track. The changed check output values (rest lowest 0.1 cm, hidden contact 217 points, armor skin note at 47 points 0.9 percent) all stay inside the documented limits and the frozen tests."
+  ],
+  "commands": [
+    "git rev-parse HEAD (audit start and end), git merge-base --is-ancestor 1bd2763d HEAD, 01602352 HEAD => both ancestors",
+    "git rev-parse 1bd2763d:<path> HEAD:<path> for scripts/preset-colour-check.mjs and the eight Phase 2 test files => 8 x SAME",
+    "git rev-parse 7dd94381:<path> bc8f105d:<path> over packs/riven-lands, src, docs/pack-layout.md, docs/equipment-parts.md, scripts/preset-colour-check.mjs, targeted tests => no TREE-DIFF line",
+    "git diff 1bd2763d..HEAD -- docs/pack-layout.md docs/equipment-parts.md => one @@ hunk at line 430, docs/equipment-parts.md empty",
+    "heavy-run.sh -c './forge list --pack riven-lands' => exit 0, six assets",
+    "heavy-run.sh -c './forge pack-paths --pack riven-lands' => exit 0, documented JSON",
+    "heavy-run.sh -c './forge check avatar-base --pack riven-lands' => exit 0, ground ok (rest lowest 0.1 cm)",
+    "heavy-run.sh -c './forge check iron-helmet' (chibi) => exit 0, fit ok; './forge check iron-helmet --pack riven-lands' => exit 0, fit ok, 217 hidden-contact points; './forge check leather-armor --pack riven-lands' => exit 0, fit ok",
+    "rg 'rest lowest' tests/ => no output (no test pins the ground text)",
+    "heavy-run.sh node --input-type=module -e <JS: extras.forgeVariants of both avatar-base GLBs> => slot names/channels/option order equal, preset names and picks equal, mask present",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 1500 node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/equip-pack.test.ts tests/riven-port-parity.test.ts --maxWorkers=1' => 6 files, 588 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 2400 node node_modules/vitest/vitest.mjs run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-phase3-adversarial.test.ts --maxWorkers=1' => 5 files, 251 passed, 6 expected fail"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-p2-7dd9438.json",
+    "measure/runs/riven_base_character_20261009/review-c-p2-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The checker script and docs contract are byte-stable and every re-run CLI call (list, pack-paths, three checks, chibi check) exits with the documented text; the GLB slot table equals the chibi GLB."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 588-test targeted command and the five base files pass on the reworked sources, but the changed ground value (rest lowest 0.0 to 0.1 cm) has no pinning test (rg 'rest lowest' over tests/ is empty)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git rev-parse blobs are equal at 1bd2763d and HEAD for the checker, the docs contract sections, and all eight Phase 2 test files; the delta touches only Phase 3/4 files and the game-skin doc hunk."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim carries a heavy-run command result, a blob comparison, or a file:line, including the read-only GLB probe output."
+    }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

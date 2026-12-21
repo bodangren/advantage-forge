@@ -1,0 +1,31 @@
+Review A (correctness) DELTA re-review — Phase 2: Build the base
+Track: riven_base_character_20261009. Run id: 14472. Route: kimi-code-plan-cn/kimi-for-coding.
+Audited head: 7dd9438193bacc471b322103a9d607a1a89ec89c (equals HEAD). Delta base: 1bd2763d14f9fc3786296c00c78ed2e29cc1972e. Phase base: 117567ea7def924df8337daac97625050991f355.
+
+Verdict: pass. One nonblocking observation (a one-off GLB-read flake in the combined group, passes on rerun).
+Delta since 1bd2763d on Phase 2 paths: only d3def4a6 and b0bbb633 (the recorded G5 base reworks) plus a docs/pack-layout.md hunk that belongs to the riven_game_skin_20261009 track (out of scope). Frozen Red files are byte-identical; sha256 match. RIVEN diff holds only non-pinned fields (chin, limb, palm, hand rolls, stride 2.2 to 3.2). Fresh runs: gate group 327 of 327; checker group 493 of 493 on rerun (first run flaked 2 rows in riven-fit-proof wornRun GLB read; the file alone passes 34 of 34).
+
+Key commands and results:
+- git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c
+- git diff --name-only 1bd2763d..7dd94381 -- <Phase 2 paths> -> docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts
+- diff of the RIVEN const block 1bd2763d vs HEAD -> chin, limb, palm, hand, stride only
+- heavy-run.sh vitest (fit-table, fit-table.adversarial, skeleton, proportions, clips, variants) --maxWorkers=1 -> exit 0, 327 passed
+- heavy-run.sh vitest (riven-adversarial, equip-pack, equip, fit-anchors, fit-proof, port-parity) --maxWorkers=1 -> first run 2 failed (flake), rerun exit 0, 493 passed
+- heavy-run.sh vitest tests/riven-fit-proof.test.ts -> 34 passed
+- sha256sum frozen files -> match plan records
+- node measure/tools/generate.mjs --check -> exit 0; bash measure/doctor.sh -> exit 0
+
+MEASURE_AGENT_RESULT
+run_id: 14472
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+commits: 7dd9438193bacc471b322103a9d607a1a89ec89c
+tests_run: heavy-run vitest gate group -> exit 0, 327 passed; checker group rerun -> exit 0, 493 passed; fit-proof alone -> 34 passed; generate --check exit 0; doctor exit 0
+files: measure/runs/riven_base_character_20261009/review-a-p2-7dd9438.json, measure/runs/riven_base_character_20261009/review-a-p2-7dd9438.log
+plan_updates: none
+known_failures: one-off riven-fit-proof GLB-read flake (N1, nonblocking); preset-colour pin row of another track; TD-83 entries F11-F14, ADV-17, ADV-19, ADV-20
+handoff: No blocker. Phase 2 passes the DELTA re-review at 7dd94381. Register N1 in measure/tech-debt.md if it repeats. Next step: the orchestrator takes the Phase 5 Task 3 final acceptance and closeout.
+END_MEASURE_AGENT_RESULT

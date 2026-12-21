@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 5: Close",
+  "run_id": 14472,
+  "phase_base_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "role_base_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "baseline_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "status": "pass",
+  "summary": "Pass. First Review A of Phase 5 (documentation and records only). Task 1 (4cf08366) records the measures, the ratings, the evidence paths, and the follow-up list (a) to (k). Each recorded number matches its source: the heights, triangle counts, and milliseconds equal out/riven-lands/<name>/stats.json and the g5-prep-r3-8bd3ad91.json build rows (96 s, 132 s, 81 s, all exit 0, no warnings); the head count 5 equals 1.6 m divided by 0.32 m inside the spec range 4.75 to 5.25; the ratings 6.5, 7.5, and 5.0 equal g5-round3-c55de58.json and packs/riven-lands/reviews.json, whose reviewer route claude-agent/opus#high matches the round record. Every evidence path in the plan exists on disk. Task 2 re-verified now: node measure/tools/generate.mjs --check exits 0 and bash measure/doctor.sh exits 0. The roadmap holds the 2026-12-22 update. Below-bar rows sit on the follow-up list with their last ratings, and the known deviations (OBS-2 freshness, item (k) attribution, G5 family overlap) are disclosed in the plan, not hidden. Task 3 (final acceptance and closeout) remains open for the orchestrator. No finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gives 7dd9438193bacc471b322103a9d607a1a89ec89c, equal to audited_head_sha. The commits after the Phase 4 acceptance head 8f425906 are measure-only record commits (4cf08366 the Phase 5 Task 1 record, 08ea9c1e the G5 rating record, plus the Phase 4 remediation pair 63a6a21f and 08835059 reviewed in the Phase 3 delta).",
+    "Measures vs stats.json: avatar-base height 1.612 m (bounds size y), triangles 39308, milliseconds 19489; knight height 1.931 m, triangles 74251, milliseconds 17536; goblin-warrior height 1.545 m, triangles 40440, milliseconds 17557. Each equals the plan record and the g5-prep-r3 build row (durations 96, 132, and 81 seconds, exit 0, warnings empty).",
+    "Head count: 1.6 m divided by 0.32 m (twice the 0.16 m head radius) is 5, inside the spec range 4.75 to 5.25 (spec.md:37). The avatar-base height 1.612 m lies in 1.55 to 1.65 (spec.md:35) and inside the 3 percent tolerance of the 1.6 m brief.",
+    "Ratings: packs/riven-lands/reviews.json holds overall 6.5, 7.5, and 5.0 with reviewer claude-agent/opus#high; g5-round3-c55de58.json holds the same three ratings with verdicts followup, pass, followup and judge route claude-agent/opus#high for all three rows. The round records g5-round1-eae1f1f.json and g5-round2-0a7e347.json exist and carry the lower round ratings (5.0/6.5/5.0 and 5.5/6.5/null).",
+    "Evidence paths: all named files exist - the three round records, the five reviewer files (g5-avatar-base-r2.json, g5-knight-r2.json, g5-avatar-base-r3.json, g5-knight-r3.json, g5-goblin-warrior-r3.json), the two prep files, the three r3 cards under out/riven-lands/g5-cards-r3/, and the three stats.json files.",
+    "Follow-up list: items (a) to (k) are recorded in plan.md. Rows below the bar keep their last rating (avatar-base 6.5, goblin-warrior 5.0) verbatim from the round 3 records, and the knight row at the bar keeps its polish list. The plan states the scripts/record-reviews.py has no follow-up field, so the list lives in the plan only - a true statement of the script.",
+    "Task 2 re-verified this run: node measure/tools/generate.mjs --check exits 0 (Measure facts are current (4 files)); bash measure/doctor.sh exits 0 (Measure doctor found no structural errors). git status shows no uncommitted generated file from this audit.",
+    "Roadmap: measure/riven-lands-roadmap.md line 88-90 records the 2026-12-21 G5 results and the 2026-12-22 Phase 4 acceptance at 8f425906 with Phase 5 close in progress; the track table row for order 2 names the base, fit.md, PORTING.md, and the two style proofs.",
+    "Disclosed deviations verified as disclosed: OBS-2 (knight round 3 rating predates the iris fix 63a6a21f) is item (h); the wrong full-suite attribution is item (k); the G5 judge-family overlap is item (f) with the real overlaps named; the goblin round 2 gap is named in the plan and in g5-round2-0a7e347.json (judge route none, reviewer routes failed).",
+    "A5 check: every quantitative claim in the Phase 5 block of plan.md has a file or command behind it; no all-checks-pass claim appears beyond the verified generate and doctor exits.",
+    "Role gate: measure_interphase_checks.py role-gate for Phase 5 reports FAIL: current phase still has 1 non-deferred incomplete tasks. The one task is plan.md Phase 5 Task 3 (the final acceptance and the closeout), which is the orchestrator's next step and stays open by design at this point. The gate passed for Phases 1, 2, and 3. The correctness verdict of this record stands; the Phase 5 gate passes once Task 3 carries its result."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c",
+    "python3 reads of out/riven-lands/{avatar-base,knight,goblin-warrior}/stats.json (heights 1.612/1.931/1.545, triangles 39308/74251/40440, milliseconds 19489/17536/17557)",
+    "python3 read of g5-prep-r3-8bd3ad91.json (durations 96/132/81 s, exit 0, empty warnings; sha256 of the three cards)",
+    "python3 reads of g5-round1-eae1f1f.json, g5-round2-0a7e347.json, g5-round3-c55de58.json (ratings, verdicts, judge routes, builder families, built_by_commit)",
+    "python3 read of packs/riven-lands/reviews.json (overall 6.5/7.5/5.0, reviewer claude-agent/opus#high)",
+    "existence check of the 14 named evidence files under measure/runs/riven_base_character_20261009/ and out/riven-lands/",
+    "node measure/tools/generate.mjs --check -> exit 0 (Measure facts are current (4 files))",
+    "bash measure/doctor.sh -> exit 0 (Measure doctor found no structural errors)",
+    "grep of measure/riven-lands-roadmap.md for the track rows and the 2026-12-21/2026-12-22 updates",
+    "python3 measure_interphase_checks.py role-gate for Phase 5 -> FAIL: current phase still has 1 non-deferred incomplete tasks (the open Task 3 final acceptance; expected at this point)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-p5-7dd9438.json",
+    "measure/runs/riven_base_character_20261009/review-a-p5-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Every recorded measure, rating, and evidence path matches stats.json, the g5 prep and round records, and reviews.json."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The block is records, not new tests; each claim carries a file or a command result, and the below-bar rows keep verbatim round 3 issues with a follow-up list."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Phase 5 changes are plan.md, reviews.json, the roadmap, and measure/runs records only; no product file changed after the Phase 4 acceptance remediation pair."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Fourteen evidence files were opened or hash-checked, the three stats.json files were read field by field, and generate --check and doctor were rerun this session."}
+  ],
+  "handoff": "No blocker. Phase 5 Tasks 1 and 2 pass Review A at 7dd94381 (phase base 8f425906). Task 3 (the final acceptance and the closeout) is the remaining task and stays with the orchestrator. Facts changed since the last report: none beyond the four new review-a-p*-7dd9438 records; the G5 rows stay below the bar as recorded, and no company-facing number moved."
+}

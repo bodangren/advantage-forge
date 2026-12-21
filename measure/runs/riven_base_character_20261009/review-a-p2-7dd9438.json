@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "run_id": 14472,
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "status": "pass",
+  "summary": "Pass. DELTA re-review since the passing Review A at 1bd2763d. The product delta on Phase 2 files is exactly the two recorded G5 base reworks: d3def4a6 (travel clothes, stride, face; avatar-base.ts +28 lines, humanoid-kind.ts reworked) and b0bbb633 (tunic binding, chin, eyes, brows, sleeves, hands; humanoid-kind.ts only). The frozen Red files are untouched: the test-file diff since 1bd2763d is empty, and every frozen sha256 matches the plan records. The rework changed only non-pinned RIVEN fields (chinSize, chinAt, limb.upper/fore, palmSize, hand rolls, clips.stride 2.2 to 3.2); every pinned field (head radii, joints, torso profile, cheekAt/cheekR/blushY, heelZ/toeZ, splits, clip names and loops, slots, options, presets) is still verified by the frozen tests at 1e-6, and the fresh 327-test Phase 2 gate group passes. docs/pack-layout.md changed in the same window, but the hunk belongs to the riven_game_skin_20261009 track (Names at run time section), not the Phase 2 Tools table. One test-infrastructure flake observed and dismissed with rerun evidence (see nonblocking). No new finding against the Phase 2 contracts.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-a: a one-off flake, not a product defect. The combined group (riven-adversarial, equip-pack, equip, riven-fit-anchors, riven-fit-proof, riven-port-parity) first failed 2 rows in tests/riven-fit-proof.test.ts at wornRun (:353 and :376) inside new NodeIO().readBinary(readFileSync(...)); the file alone then passed 34 of 34, and the identical group command passed 493 of 493 on rerun. The GLB read raced a still-running build on a busy machine. Late finding (test tooling): register in measure/tech-debt.md if it repeats; no wrong output of a delivered product was shown."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gives 7dd9438193bacc471b322103a9d607a1a89ec89c, equal to audited_head_sha.",
+    "Delta scope: git diff --name-only 1bd2763d..7dd94381 on the Phase 2 paths (packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts, the six riven test files, tests/preset-colour.test.ts, scripts/preset-colour-check.mjs, docs/pack-layout.md, tests/helpers/riven-fit-table.ts) lists only docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, and packs/riven-lands/assets/parts/humanoid-kind.ts. The docs/pack-layout.md hunk is the model-path rule of commit 5a2d6a4b (riven_game_skin_20261009), a different section than the Phase 2 Tools table of cc16e930, so it is out of scope and touches no Phase 2 deliverable.",
+    "Rework commits recorded: d3def4a6 (G5 round 2 side a, integrated per plan.md:653-656) turns off the kind pants and shoes and builds custom pants, boots, and wraps in the base extra(); b0bbb633 (G5 round 3, plan.md:684-691) refines tunic binding, chin, eyes, brows, sleeves, and hands. Both are plan-recorded rework evidence of Phase 4 Task 3.",
+    "Pinned fields hold: the RIVEN block diff since 1bd2763d contains only chinSize, chinAt, limb.upper, limb.fore, palmSize, hand roll/thumb points, and clips.stride (2.2 to 3.2). No pinned row (head radii, hip/knee/ankle joints, torso profile, face cheekAt/cheekR/blushY, heelZ/toeZ, splits) changed. The frozen tests verify each pin at 1e-6 and pass.",
+    "Frozen files: git diff on tests since 1bd2763d for the Phase 2 test files is empty. sha256 values match the plan records: riven-skeleton 74b68a60..., riven-proportions 2514a957..., riven-clips ad1c22b2..., riven-variants d5d58b4f..., preset-colour 1fdcb3d1..., helper 768951f2....",
+    "Tests: the plan.md:289 gate group (skeleton, proportions, clips, variants, fit-table, fit-table.adversarial) passes 327 of 327 through heavy-run.sh, equal to the recorded gate result at ce11d09 and 43ee375. The checker group adds riven-adversarial (365 rows total with equip-pack and equip) and passes 493 of 493 on rerun after the flake.",
+    "Variants and colors: the Phase 2 slot pins (skin, hair, eyes, cloth; defaults fair/brown/brown/sky) and the preset pins (sunny, forest, night, frost) pass inside the 327 group; the G4 sprite face changes of 9e8b8463 predate 1bd2763d and were reviewed there.",
+    "No test weakened: no .only, .skip, or .todo in any riven test (grep count 0 on all 18 files); the A9 grep for measure/(tracks|archive)/ prints nothing.",
+    "Plan claims of later rounds verified: review-a-9dfd782.json, review-b-9dfd782.json, review-c-9dfd782.json, adversarial-9dfd782.json all status pass at head 9dfd7827; review-a-1bd2763.json status pass; phase-acceptance-1bd2763.json status pass (run 13193) at head 1bd2763d. Commit 81957b26 between them adds only the ADV-P31 to ADV-P35 rows, reviewed at 1bd2763d.",
+    "Typecheck and Measure: tsc baseline is 53 errors in 15 files with none in riven files (recorded in tsc-after-f4b-ad37961.log and unchanged since); node measure/tools/generate.mjs --check exits 0; bash measure/doctor.sh exits 0."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c",
+    "git diff --name-only 1bd2763d..7dd94381 -- <Phase 2 paths> -> docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts",
+    "git diff 1bd2763d..7dd94381 -- packs/riven-lands/assets/avatar-base.ts packs/riven-lands/assets/parts/humanoid-kind.ts (kind pants/shoes off; custom pants/boots/wraps in extra(); face and chin geometry; stride 2.2 to 3.2)",
+    "diff of the RIVEN const block between 1bd2763d and HEAD (only chin, limb, palm, hand, stride fields)",
+    "sha256sum of the six frozen Phase 2 test files plus tests/helpers/riven-fit-table.ts (all match plan records)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts --maxWorkers=1\" -> exit 0, 6 files, 327 passed",
+    "heavy-run vitest over tests/riven-adversarial.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts --maxWorkers=1 -> first run 2 failed (fit-proof GLB read flake), rerun 493 passed (493)",
+    "heavy-run vitest tests/riven-fit-proof.test.ts alone -> 34 passed (34)",
+    "python3 json read of review-a/b/c-9dfd782, adversarial-9dfd782, review-a-1bd2763, phase-acceptance-1bd2763 (all status pass at their recorded heads)",
+    "node measure/tools/generate.mjs --check (exit 0); bash measure/doctor.sh (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-p2-7dd9438.json",
+    "measure/runs/riven_base_character_20261009/review-a-p2-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The two G5 reworks changed only non-pinned RIVEN fields and every frozen pin still passes at 1e-6, but the stride change 2.2 to 3.2 is bounded only by the 0.5x to 2x clip-duration rule, not by a numeric pin."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The frozen Red files are byte-identical since the Red commits (sha256 match), the 327-row gate group passes fresh, and the ADV-P31 to ADV-P35 rows each kill a recorded mutant (adversarial-9dfd782-mutations.json)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The product delta since 1bd2763d is exactly d3def4a6 and b0bbb633, both plan-recorded Phase 4 G5 reworks; the pack-layout.md hunk belongs to the game skin track."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Fresh heavy-run results (327, 493), field-level RIVEN diff, frozen hash table, and the round 5 and 6 review records back every claim."}
+  ],
+  "handoff": "No blocker. Phase 2 passes Review A DELTA re-review at 7dd94381 (delta base 1bd2763d, phase base 117567ea). The G5 reworks broke no Phase 2 contract. Register the one-off fit-proof GLB-read flake (N1) in measure/tech-debt.md if it repeats. Known open items (F11-F14, ADV-17, ADV-19, ADV-20, the pin row of tests/preset-colour.test.ts) stay as registered."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "run_id": 14472,
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "baseline_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "status": "pass",
+  "summary": "Pass. DELTA re-review since the passing Review A at 01602352. The delta on Phase 3 deliverables is three files. packs/riven-lands/PORTING.md gains the recorded Route A knight paragraph and Route B goblin paragraph (Phase 4), a clarified sockets transfer reason, and a rewritten Checks-after-a-port section that now states the real portParity contract (returns a differences list and comparison counts; allowance keys named), closing the Review A round-1 F2 and Review C F2 nits. packs/riven-lands/fit.md head cell changes 223 to 217 points (08835059, the Phase 4 acceptance remediation). tests/riven-phase3-adversarial.test.ts gains ADV3-22d, 22e, and 22f (b9a32148), which derive every remaining head-cell number from iron-helmet.ts and from the live checkEquip result; this closes old finding N2 (literal-pinned 223). The stale items stay known and disclosed: PORTING.md Route B states RIVEN_GOBLIN.scale 1.55 while the code exports 1.45 (ADV4-F2, pinned by it.fails rows ADV4-18 and ADV4-19), and test-strategy.md:1238 keeps the old 223 token (plan follow-up item (i)). The fresh runs pass: the equip and porting group gives 493 of 493, and the phase 3 and 4 adversarial group gives 193 passed with 8 expected fail (the six registered TD-83 or ADV3 rows plus ADV4-18 and ADV4-19). No Phase 1, 2, or 3 contract broke.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gives 7dd9438193bacc471b322103a9d607a1a89ec89c, equal to audited_head_sha.",
+    "Delta files: git diff --name-only 01602352..7dd94381 on the Phase 3 paths (sockets.ts, fit.md, PORTING.md, the two proof pieces, the seven src wiring files, tests/equip.test.ts, and the Phase 3 test files) lists only packs/riven-lands/PORTING.md, packs/riven-lands/fit.md, and tests/riven-phase3-adversarial.test.ts. No src wiring file, sockets.ts, proof piece, pin fixture, or frozen test changed.",
+    "PORTING.md grammar holds: the transfer table keeps the header Item | Result | Reason with 14 data rows (7 unchanged, 7 new build), and the level-2 heading order Route A, Route B, Route C, Transfer table is intact. The new paragraphs add no heading, so the PP-D1 rows of tests/riven-port-parity.test.ts still pass (82 of 82 in the group run).",
+    "Checks section now matches the helper: tests/helpers/port-parity.ts returns { differences, compared } and takes allowance keys omitBodies, extraBodies, rigid, omitBones, extraBones, omitClips, extraClips, and slotMap; the rewritten PORTING.md text states exactly this. This closes Review A round-1 F2 and Review C F2 (the old text said portParity prints).",
+    "217 pin is live-derived, not literal-stuck: ADV3-22e (tests/riven-phase3-adversarial.test.ts) runs checkEquip with the Riven table on the real base and helmet, then asserts the cell integers equal the live skin.hidden, hiddenDepth, and nearest values. A skin change that moves the count now fails ADV3-22e instead of drifting silently. ADV3-22d binds the dome radii, the two centers, the dome top, the wall axis, and the side gap to iron-helmet.ts and the fit table; ADV3-22f proves the crown has no hole beside the crest with a holed-dome control.",
+    "Known stale items confirmed unchanged and disclosed: PORTING.md Route B says RIVEN_GOBLIN.scale is 1.55 and that the copy keeps the chibi ratios; tests/riven-phase4-adversarial.test.ts:634 and :641 pin both defects as it.fails rows ADV4-18 and ADV4-19 (they are part of the 8 expected fails). test-strategy.md:1238 still names 223 points and is listed as plan follow-up item (i).",
+    "Anti-pattern scan of the new rows: ADV3-22e parses the cell with labeled regexes (/hidden contact at (\\d+) points/, /nearest distance of (-?[\\d.]+) cm/) and compares numbers to the live result, so no bare-digit count assertion (A3) and no vacuous marker check (A4) exists; the row fails closed if the cell text is missing.",
+    "Tests: heavy-run vitest over riven-phase3-adversarial, riven-knight, riven-goblin, riven-phase4-adversarial, riven-phase4-adversarial-r2, and riven-phase4-adversarial-r3 gives exit 0, Test Files 6 passed (6), Tests 193 passed | 8 expected fail (201). The equip and porting group (equip-pack, equip, fit-anchors, fit-proof, port-parity, riven-adversarial) passes 493 of 493 on rerun after a one-off GLB-read flake (see the Phase 2 record N1).",
+    "Plan claims verified: review-a-0160235 (run 13619), review-b-0160235 (run 13620), review-c-0160235 (run 13621) all status pass at 01602352; the adversarial run 13622 at 01602352 passed with 47 mutants and 0 survivors; phase-acceptance-fbbf811.json (run 13689) status pass at fbbf8115 with the 6.12 aggregate of 5789 passed, 16 expected fail, 29 skipped.",
+    "Frozen hashes: riven-fit-anchors 26c35df5..., helper b93e0581..., riven-fit-proof cf797850..., riven-port-parity 9439826e..., helper 801f3117..., equip-pack b301a7ed..., equip.test.ts bac9eafd... all match the plan records.",
+    "Closeout: node measure/tools/generate.mjs --check exits 0; bash measure/doctor.sh exits 0. The A11 path scan on fit.md and PORTING.md finds every backticked path except the literal command ./forge check <name> --pack riven-lands, which is not a path."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c",
+    "git diff --name-only 01602352..7dd94381 -- <Phase 3 paths> -> PORTING.md, fit.md, tests/riven-phase3-adversarial.test.ts",
+    "git diff 01602352..7dd94381 -- packs/riven-lands/PORTING.md packs/riven-lands/fit.md tests/riven-phase3-adversarial.test.ts (Route A/B paragraphs, sockets reason, Checks rewrite, 223 to 217, ADV3-22d/22e/22f added)",
+    "sed -n '/## Transfer table/,/## Checks/p' packs/riven-lands/PORTING.md | grep -c '^|' -> 16 lines (header, separator, 14 rows)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/riven-phase4-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1\" -> exit 0, 6 files, 193 passed, 8 expected fail",
+    "heavy-run vitest over tests/riven-adversarial.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts --maxWorkers=1 -> rerun exit 0, 493 passed",
+    "grep -n 'it.fails' tests/riven-phase3-adversarial.test.ts tests/riven-phase4-adversarial.test.ts -> ADV3-13/14/15, ADV3-29/33/34, ADV4-18/19 (8 rows, matching the expected-fail count)",
+    "sha256sum of the seven frozen Phase 3 files plus tests/equip.test.ts (all match plan records)",
+    "python3 json read of review-a/b/c-0160235, phase-acceptance-fbbf811 (all status pass)",
+    "node --input-type=module A11 path-token scan on fit.md and PORTING.md (no missing path; the command token is not a path)",
+    "node measure/tools/generate.mjs --check (exit 0); bash measure/doctor.sh (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-p3-7dd9438.json",
+    "measure/runs/riven_base_character_20261009/review-a-p3-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The PORTING.md rewrite matches the portParity contract of tests/helpers/port-parity.ts, the fit.md 217 value is recomputed live by ADV3-22e, and every frozen Phase 3 pin passes at 1e-6."},
+    {"axis": "test_meaning", "score": 5, "evidence": "ADV3-22d, 22e, and 22f derive the head-cell numbers from iron-helmet.ts and the live checkEquip result (old N2 closed), and the 8 expected-fail rows pin each registered defect by name."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta since 01602352 touches three files, all plan-recorded: the Phase 4 PORTING.md paragraphs and the 08835059 remediation pair."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Fresh 493-pass and 193-pass heavy-run groups, the frozen hash table, the 47-mutant adversarial record, and the phase-acceptance aggregate back each claim."}
+  ],
+  "handoff": "No blocker. Phase 3 passes Review A DELTA re-review at 7dd94381 (delta base 01602352, phase base 465a94d0). The Phase 4 rework broke no Phase 1, 2, or 3 contract. Known open items stay as listed in the plan follow-ups: ADV4-F2 (PORTING.md:15, it.fails rows ADV4-18/19), test-strategy.md:1238 token 223 (item (i)), TD-83 entries, and the wrong phase-acceptance attribution (item (k), correction owed by a build session)."
+}

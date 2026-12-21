@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 1: Contract",
+  "run_id": 14472,
+  "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "role_base_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "baseline_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "status": "pass",
+  "summary": "Pass. DELTA re-review since the passing Review A at 27ca46df. Two deltas touch Phase 1 deliverables. First, commit a99df563 adds tests/riven-fit-table.adversarial.test.ts (367 lines, 40 rows); the adversarial run 11750 (adversarial-27ca46d.json) audited it at head a99df563 with status pass, and it closes the accepted A1 missing-row gap (ADV-1 deletes each of the 17 required rows). Second, packs/riven-lands/fit.md gains only additions: the Phase 3 anchors section (05342c2f) and the 223 to 217 edit (08835059) inside that new section. The Phase 1 base and torso tables are untouched: git diff 27ca46df..7dd94381 on fit.md shows 24 insertions and 0 deletions. The risk row test-strategy.md:105 (a later table breaks the parser) stays falsified: G4-style isolation holds and the fresh run passes 106 of 106 fit-table rows plus all 40 adversarial rows inside the 327-pass group. No new finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gives 7dd9438193bacc471b322103a9d607a1a89ec89c, equal to audited_head_sha.",
+    "Delta files: git diff --name-only 27ca46df..7dd94381 -- packs/riven-lands/fit.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts tests/riven-fit-table.adversarial.test.ts lists only packs/riven-lands/fit.md and tests/riven-fit-table.adversarial.test.ts.",
+    "No deletions: the 27ca46df..7dd94381 diff of fit.md has 24 insertions and 0 deletions, so the `## The base (1x)` and `## Torso revolve` tables of the 27ca46df review stand verbatim.",
+    "A1 gap closed: tests/riven-fit-table.adversarial.test.ts:152-159 deletes each of the 17 REQUIRED_ROWS and asserts the exact `missing required row` message; :161-170 covers the four midline bone rows. The adversarial record adversarial-27ca46d.json (run 11750) has status pass and head a99df563 with test_commit_sha a99df563; it states the new file passes 146 of 146 on HEAD and kills M15 to M19, M20b, M21, and F-MUT-1.",
+    "New test soundness (Review A anti-pattern scan): ADV-3 and ADV-7 compare labeled integers and named measures, not bare digits (test-strategy.md:131, C10). ADV-6 [real] at :248-259 reads the real file and asserts numeric predicates (rangeErrors empty, torso at least 5 rows, torso top below the chin, hem below the hip and above 0), so it cannot pass on a missing table: readFitTable throws. ADV-10 :360-365 proves an unclosed fence fails closed with `no proportion table`.",
+    "Anchors section isolation: the new `## Display scale and anchors` section sits after the torso table and holds pipe tables with `Socket`-style headers; the parser reads by exact heading (tests/helpers/riven-fit-table.ts), matching the G4 falsifier of test-strategy.md:195.",
+    "Tests: heavy-run vitest over fit-table, fit-table.adversarial, skeleton, proportions, clips, and variants gives exit 0, Test Files 6 passed (6), Tests 327 passed (327).",
+    "Frozen hashes: sha256sum of tests/riven-fit-table.test.ts (88f7dcbd...) and tests/helpers/riven-fit-table.ts (768951f2...) equals plan.md:35.",
+    "Scope: the fit.md additions belong to Phase 3 Task 2 (05342c2f) and Phase 4 acceptance remediation (08835059); both are recorded in the plan. No foreign change sits in the Phase 1 tables.",
+    "Closeout: node measure/tools/generate.mjs --check exits 0 (Measure facts are current (4 files)). bash measure/doctor.sh exits 0 (no structural errors). The .only/.skip/.todo grep and the A9 grep on the riven tests print nothing."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c",
+    "git diff --name-only 27ca46df..7dd94381 -- packs/riven-lands/fit.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts tests/riven-fit-table.adversarial.test.ts",
+    "git diff 27ca46df..7dd94381 -- packs/riven-lands/fit.md (24 insertions, 0 deletions; anchors section added; 217 points text)",
+    "git log --oneline 27ca46df..7dd94381 -- tests/riven-fit-table.adversarial.test.ts -> a99df563 only",
+    "python3 json read of adversarial-27ca46d.json -> status pass, run 11750, test_commit_sha a99df563, kills M15-M19, M20b, M21, F-MUT-1",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts --maxWorkers=1\" -> exit 0, 6 files, 327 passed",
+    "sha256sum tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts (match plan.md:35)",
+    "node measure/tools/generate.mjs --check (exit 0); bash measure/doctor.sh (exit 0, no structural errors)",
+    "grep -cE '\\.(only|skip|todo)\\b' on tests/riven-*.test.ts (all 0); grep -lE 'measure/(tracks|archive)/' on riven tests and helpers (empty)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-p1-7dd9438.json",
+    "measure/runs/riven_base_character_20261009/review-a-p1-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The Phase 1 base and torso tables are unchanged since 27ca46df (0 deletions in the fit.md delta), and the fresh 327-test run passes every range, order, and consistency row."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The A1 missing-row gap accepted at plan.md:42 is closed by ADV-1 (17 deletion rows) and ADV-6 [real], verified by adversarial-27ca46d run 11750 status pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta since 27ca46df is one test file (a99df563) plus additive fit.md sections recorded in later phase plans; no Phase 1 line was edited."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Fresh heavy-run groups, frozen sha256 match against plan.md:35, and the adversarial mutation record adversarial-27ca46d-mutations.json back each claim."}
+  ],
+  "handoff": "No blocker. Phase 1 passes Review A DELTA re-review at 7dd94381 (delta base 27ca46df, phase base b69ded37). The A1 gap is closed by a99df563. The later fit.md additions do not touch the Phase 1 tables. Known open items (TD-83, G1 design pick) stay with the orchestrator. No owner question is open."
+}

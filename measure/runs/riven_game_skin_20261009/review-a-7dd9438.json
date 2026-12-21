@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_game_skin_20261009",
+  "phase": "Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]",
+  "run_id": 14473,
+  "phase_base_sha": "b31ae0694bbfc4f2f03a751977ae0ec6114344a6",
+  "role_base_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "audited_head_sha": "7dd9438193bacc471b322103a9d607a1a89ec89c",
+  "status": "pass",
+  "summary": "Pass. Phase 1 'Contract' of riven_game_skin_20261009 meets spec FR-4 and the plan. The diff b31ae069..7dd9438 holds exactly the six phase commits: the model path rule docs (5a2d6a4b), the Red test file (0aaaa270, unchanged since), the Green implementation (9d9a2b19, four source files), and the evidence records. The contract file src/apk3d/contracts/source-pack.ts exports LAUNCH_PACK_IDS, launchPackSchema, DEFAULT_LAUNCH_PACK, launchPackOf, readLaunchPack with exactly 'chibi-quest' | 'riven-lands' and default 'chibi-quest'; modelPackSchema gains pack: launchPackSchema.optional() with .strict() and the byte-sum refine kept; SessionOptions gains pack?: LaunchPack and SESSION_OPTIONS_DEFAULT gains no key. An unknown pack is refused by readLaunchPack (/^pack:/ error, no fallback) and by the manifest schema at issue path ['pack']. The 12 committed pack.json files round-trip byte for byte (T1-08), no hash field exists anywhere (T1-10a/b), launchAvatarSchema is untouched (avatar.ts not in the diff), factory/types.ts imports LaunchPack from '../contracts/source-pack.js' and not the index.js barrel (T1-17). No test row is vacuous: at Red, 14 rows failed for their own reasons and 7 guard rows passed; mutations M1 to M6 were each killed with exactly the rows the strategy requires. Fresh verification reproduced the plan claims: GREEN (strategy 3.5) exit 0 with 447/447 in 12 files, and the section 2 path rule check path_rule_failed=0. The modelPackSchema block in docs/apk3d-cartridge.md section 7.1 shows the optional pack key with 'no default', and both docs carry one 'Model path rule' paragraph naming both packs, both paths, and the non-default-only pack key. The known launchPackOf run-time gap is recorded for Phase 3 (test-strategy.md:170 and the Phase 3 gate row at test-strategy.md:235). No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-a: measure/tracks/riven_game_skin_20261009/plan.md:18 says 'Red rows: T1-01 to T1-16' while the Red commit 0aaaa270 and the immutable Red file tests/apk3d/source-pack-contract.test.ts hold rows T1-01 to T1-17. T1-17 is the documented F21 addition (test-strategy.md:100-102), so the work is correct; only the plan line stops at T1-16. Fix the wording in a later records pass.",
+    "N2 [Minor] review-a: docs/apk3d-cartridge.md:497-500, the edit left the sentence split as 'It is\\nthe `AssetPackManifest` shape with a new `kind`.' The paragraph break mid-sentence is a cosmetic artifact of the path-rule insertion. Fix in a later docs pass."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD at audit start returned 7dd9438193bacc471b322103a9d607a1a89ec89c, matching audited_head_sha. During the audit HEAD moved to bc8f105d ('docs(measure): put the result sha on the contract task line', 05:13:13), which changes only one line of plan.md (adds the result sha). No audited source, test, or doc file is touched; the audit stays bound to b31ae069..7dd9438 as instructed.",
+    "Range contents: git log b31ae069..HEAD lists exactly the six phase commits 5a2d6a4b, 0aaaa270, 70d57a18, 9d9a2b19, 91cc086e, 7dd94381 (plus the later records-only bc8f105d outside the range). The scope files are the only code changes: src/apk3d/contracts/source-pack.ts (new), src/apk3d/contracts/index.ts, src/apk3d/contracts/model-asset.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts (new), docs/pack-layout.md, docs/apk3d-cartridge.md, and measure records.",
+    "Four-file limit (strategy 3.6): git diff --name-only b31ae069..7dd9438 -- src lists exactly the four files; demo/public, src/apk3d/contracts/avatar.ts, src/apk3d/avatar/launch.ts, the loader, the host, games, and scripts are unchanged. The diff of factory/types.ts adds only the type-only import from '../contracts/source-pack.js' and the pack?: LaunchPack member with its doc comment.",
+    "Unknown pack refused: T1-04 (readLaunchPack refuses '', 'Riven-Lands', 'riven_lands', 'nope', ' riven-lands', '../riven-lands', null, 5, {}, [] with only the key 'error' matching /^pack:/) and T1-07a (manifest pack of '', 'nope', null, 5 fails with issue paths [['pack']]) both passed in the fresh GREEN run. Mutations M2 and M3 (z.string().optional(); default-on-refusal) were killed at exactly T1-07a and T1-04, so these rows can fail.",
+    "Old manifests byte for byte: T1-08 passed in the fresh GREEN run. The live tree holds 12 pack.json files (find demo/public/packs demo/public/avatar-pack -name pack.json: 11 model packs plus demo/public/avatar-pack/1.1.0/pack.json). The row requires files.length >= 12, every id of MODEL_PACK_IDS (src/apk3d/contracts/model-pack.ts:75, 11 ids), and one file below avatar-pack; an empty scan fails, so the row is not vacuous (A4).",
+    "No hash field: T1-10a (schema shape keys exactly id, version, root, files, byteSize, pack) and T1-10b (modelPackJson of a Riven fixture matches no /sha256|hash/i) passed. docs/apk3d-cartridge.md section 7.1 keeps the 'No hash field (2026-09-28)' note, satisfying the monorepo AGENTS.md hashing policy.",
+    "launchAvatarSchema untouched: src/apk3d/contracts/avatar.ts is not in the diff (git diff --name-only for it prints nothing); T1-12 passed, so readLaunchAvatar({...good, pack: 'riven-lands'}) still errors with /^avatar:/ and good alone passes.",
+    "No barrel import: factory/types.ts line 32 imports 'type { LaunchPack } from '../contracts/source-pack.js''; T1-17 passed, including the negative half that no '../contracts/index.js' import line contains LaunchPack. This keeps port-kit.mjs-copied factory/types.ts clear of the monorepo barrel (F21).",
+    "Red file unchanged: git log for tests/apk3d/source-pack-contract.test.ts shows the single commit 0aaaa270, and git diff --stat 0aaaa270..HEAD for the file is empty. The Red run (red-p1-t1-0aaaa270.log) recorded exit 1 with 14 failed | 7 passed, each failed row for its own reason (missing symbol, strict-schema unrecognized_keys, or missing file), and the typecheck showed 18 new errors only in the new file, one on the T1-11a line; this matches plan.md 'Red evidence: 0aaaa270, RED exit 1, 14 failed / 7 passed'.",
+    "A5 plan claims: 'path_rule_failed=0' reproduced fresh (exit 0, all 11 rows PASS); 'GREEN exit 0 (447/447)' reproduced fresh (Test Files 12 passed, Tests 447 passed); the tsc 53/15/0 and mutations M1-M6 killed claims match the Green log lines 6-14, which record each mutation's exit and failed row ids exactly as the strategy table 3.4 requires (mutations_survived=0). I did not rerun tsc because the documented command writes its log with shell redirection, which this role's shell rules deny.",
+    "A11 section 2.1 item: docs/apk3d-cartridge.md section 7.1 shows 'pack: z.enum(['chibi-quest', 'riven-lands']).optional(), // present only for a non-default pack; no default' inside the modelPackSchema block, and section 7.2 plus docs/pack-layout.md each hold exactly one 'Model path rule' paragraph naming both launch packs, both paths, and the non-default-only pack key.",
+    "Known gap recorded: launchPackOf refuses nothing at run time; the gap and its owner (Phase 3 Task 1, host refusal D5) are recorded at test-strategy.md:170 (guardrails) and test-strategy.md:235 (Phase 3 gate row names 'the launchPackOf gap'). No Phase 1 code calls launchPackOf or readLaunchPack (Green handoff line 33).",
+    "Scope discipline: the Green src change set is exactly the four files strategy 3.6 allows; no game names a pack (no game file changed); contracts/ does not import src/pack.ts (source-pack.ts imports only zod, T1-15); the copied ids are drift-guarded against src/pack.ts by T1-14 (listKnownPackIds, DEFAULT_PACK_ID), which passed.",
+    "A3 digit-only counts: the gates read labeled counts only (path_rule_failed=, tsc_errors=, the vitest 'Tests' line); no bare-digit count assertion exists in the new test file."
+  ],
+  "commands": [
+    "git rev-parse HEAD at audit start = 7dd9438193bacc471b322103a9d607a1a89ec89c (matches audited_head_sha); at audit finish HEAD = bc8f105d (records-only plan.md sha line)",
+    "git log --format=%h %s b31ae069..HEAD: the six phase commits plus records-only bc8f105d",
+    "git diff --name-status b31ae069..7dd9438: 4 src files, 1 new test, 2 docs, measure records only",
+    "git diff --name-only b31ae069..HEAD -- src/apk3d/contracts/avatar.ts demo/public src/apk3d/avatar/launch.ts: empty",
+    "bash ../advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/apk3d/source-pack-contract.test.ts tests/apk3d/model-pack.test.ts tests/apk3d/budget.test.ts tests/apk3d/pack-loader.test.ts tests/apk3d/pack-bindings.test.ts tests/apk3d/sprite-parity.test.ts tests/apk3d/avatar-launch.test.ts tests/apk3d/monorepo-handoff.test.ts tests/apk3d/contracts.test.ts tests/apk3d/imports.test.ts tests/apk3d/factory.test.ts tests/pack.test.ts' (GREEN command of strategy 3.5): exit 0, Test Files 12 passed (12), Tests 447 passed (447)",
+    "python3 measure/runs/riven_game_skin_20261009/review-a-path-rule-check.py (the strategy section 2 check verbatim): path_rule_failed=0, exit 0; helper removed after the run",
+    "git log --format=%H %s -- tests/apk3d/source-pack-contract.test.ts: single commit 0aaaa270; git diff --stat 0aaaa270..HEAD for the file: empty",
+    "find demo/public/packs demo/public/avatar-pack -name pack.json: 12 files (11 model packs + avatar-pack/1.1.0)",
+    "rg MODEL_PACK_IDS src: defined at src/apk3d/contracts/model-pack.ts:75 as 11 ids",
+    "sed -n '478,520p' docs/apk3d-cartridge.md: section 7.1 modelPackSchema block carries the optional pack key with 'no default'; section 7.2 holds the Model path rule paragraph"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_skin_20261009/review-a-7dd9438.json",
+    "measure/runs/riven_game_skin_20261009/review-a-7dd9438.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "src/apk3d/contracts/source-pack.ts:7-25 matches spec FR-4 and the review proposal exactly, and the fresh GREEN run passes all 21 rows including the 10-value refusal row T1-04 and the byte-for-byte manifest row T1-08."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The Red log shows 14 rows failing for their own reasons before Green and 7 guard rows passing, and the Green log records mutations M1 to M6 killed with exactly the rows strategy 3.4 requires (mutations_survived=0)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only b31ae069..7dd9438 -- src lists exactly the four files strategy 3.6 allows; no game, host, loader, or demo/public file changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The path_rule_failed=0 and 447/447 claims were reproduced fresh in this run; the tsc 53/15/0 claim is backed by the Green log but not rerun because the documented tsc command uses shell redirection this role denies."
+    }
+  ]
+}

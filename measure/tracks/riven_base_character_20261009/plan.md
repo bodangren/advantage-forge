@@ -741,7 +741,7 @@ Rules for every phase:
   Proof run: `vitest_exit=0` (`proof-13866.json`). Red log `red-p4-t4-67f34a31.log`.
 
   Phase 4 acceptance evidence:
-  - Phase 4 acceptance, run 14361, head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629, status pass. The role gate exited 0 on the full suite minus `tests/preset-colour.test.ts`, a baseline failure of another track (its pin row lacks science-p3-ben and science-p3-lily).
+  - Phase 4 acceptance, run 14361, head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629, status pass. The full suite minus tests/preset-colour.test.ts passed at 8f425906 through the adversarial role gate. The phase-acceptance role gate runs no tests. The excluded file is a baseline failure of another track (its pin row lacks science-p3-ben and science-p3-lily).
   - Result: `measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.json`.
   - Two remediation rounds ran: round 1 commits 63a6a21f (knight iris through the eyes tint slot, ADV4-F1) and a02f77ba (log); round 2 commits 08835059 (fit.md head row count 217 and the ADV3-22c pin) and e09b7230 (log). Audit evidence commit 8f425906.
   - G5: base 6.5, knight 7.5, goblin 5.0. G5 is not passed: 1 row at the bar, 2 below, follow-ups recorded.
@@ -807,8 +807,9 @@ Rules for every phase:
   - (h) OBS-2: the knight round 3 rating (7.5) was recorded before the iris fix 63a6a21f, so the G5-R6 freshness check names `packs/riven-lands/assets/knight.ts`. Decision: record it here as a follow-up. No fourth G5 round runs (the PM limit is three). The next knight round rates the new iris.
   - (i) F3: `test-strategy.md`:1238 side task S1 still names the old token `223 points`. The live value is 217 points. Fix it at the next edit of `test-strategy.md`.
   - (j) ADV4-F2: `packs/riven-lands/PORTING.md`:15 states `RIVEN_GOBLIN.scale` 1.55 and the chibi head and body ratios. The code exports 1.45 and the adult reshape of commit ad3afcb3. Rows ADV4-18 and ADV4-19 in `tests/riven-phase4-adversarial.test.ts` are `it.fails` until the text is fixed; then flip them to `it`.
-  - (k) The adversarial gate command: the role gate cannot exclude a file from a bare vitest run, so the gates ran with `PROJECT_TESTS` set to the full run plus `--exclude tests/preset-colour.test.ts`. The baseline failure belongs to the track of the science-p3 assets. Remove the exclusion when the pin is regenerated (`scripts/make-preset-pin.mjs`).
+  - (k) The adversarial gate command: the role gate cannot exclude a file from a bare vitest run, so the adversarial gate ran with `PROJECT_TESTS` set to the full run plus `--exclude tests/preset-colour.test.ts`. The full suite minus tests/preset-colour.test.ts passed at 8f425906 through the adversarial role gate. The phase-acceptance role gate runs no tests. The baseline failure belongs to the track of the science-p3 assets. Remove the exclusion when the pin is regenerated (`scripts/make-preset-pin.mjs`).
 - [x] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`. (8f425906)
   Result: Evidence: `bash measure/generate.sh` exit 0. `node measure/tools/generate.mjs --check` exit 0. `bash measure/doctor.sh` exit 0. Head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 after Phase 4 acceptance 8f425906.
   Normal case: Both exit 0, and `git status` shows no uncommitted generated file.
-- [ ] Task: Run the final acceptance and the closeout.
+- [ ] Task: Run the final acceptance and the closeout. (deferred: this is the closeout step itself; the closeout marks it done with its commit sha)
+Delta re-reviews on 2026-12-22 at 7dd94381: Review A (run 14472) passed Phases 1, 2, 3 and 5; Review C (run 14474) passed Phases 2 and 3.

@@ -1,0 +1,29 @@
+Review A (correctness) — Phase 5: Close (first review of the phase)
+Track: riven_base_character_20261009. Run id: 14472. Route: kimi-code-plan-cn/kimi-for-coding.
+Audited head: 7dd9438193bacc471b322103a9d607a1a89ec89c (equals HEAD). Phase base: 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 (Phase 4 acceptance).
+
+Verdict: pass. No blocking or nonblocking finding.
+Task 1 records measures, ratings, evidence paths, and follow-ups (a) to (k). Every number matches its source: heights 1.612/1.931/1.545 m, triangles 39308/74251/40440, milliseconds 19489/17536/17557 equal out/riven-lands/<name>/stats.json; the build durations 96/132/81 s equal g5-prep-r3-8bd3ad91.json (exit 0, no warnings); head count 5 = 1.6 / 0.32, inside 4.75 to 5.25; ratings 6.5/7.5/5.0 equal g5-round3-c55de58.json and packs/riven-lands/reviews.json (reviewer claude-agent/opus#high). All 14 named evidence files exist. Task 2 re-verified: generate --check exit 0, doctor exit 0. Roadmap holds the 2026-12-22 update. Deviations (OBS-2, item (k), G5 family overlap) are disclosed in the plan. Task 3 (final acceptance and closeout) stays open for the orchestrator.
+
+Key commands and results:
+- git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c
+- python3 reads of the three stats.json files and g5-prep-r3-8bd3ad91.json -> numbers match the plan record
+- python3 reads of g5-round1/2/3 records and packs/riven-lands/reviews.json -> ratings and routes match
+- existence check of the 14 named evidence files -> all present
+- node measure/tools/generate.mjs --check -> exit 0; bash measure/doctor.sh -> exit 0
+- python3 measure_interphase_checks.py role-gate (Phase 5) -> FAIL: current phase still has 1 non-deferred incomplete tasks; the one task is the open Phase 5 Task 3 final acceptance, which is the orchestrator's next step. The gates for Phases 1, 2, and 3 pass.
+
+MEASURE_AGENT_RESULT
+run_id: 14472
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 5: Close
+baseline_sha: 8f425906ba8f9e4fdebdd4ea5d0ae35354449629
+commits: 7dd9438193bacc471b322103a9d607a1a89ec89c
+tests_run: no new product tests (documentation and records phase); generate --check exit 0; doctor exit 0; riven test groups of this run exit 0 (327, 493, 193 passed, 8 expected fail)
+files: measure/runs/riven_base_character_20261009/review-a-p5-7dd9438.json, measure/runs/riven_base_character_20261009/review-a-p5-7dd9438.log
+plan_updates: none
+known_failures: G5 below the bar for avatar-base (6.5) and goblin-warrior (5.0), on the follow-up list; goblin round 2 has no rating (reviewer routes failed); OBS-2 knight freshness note (item (h)); the Phase 5 role gate fails structurally while Task 3 stays open (expected)
+handoff: No blocker. Phase 5 Tasks 1 and 2 pass Review A at 7dd94381. Facts changed: none beyond the four new review-a-p*-7dd9438 records. Next step: the orchestrator runs the Phase 5 Task 3 final acceptance and closeout.
+END_MEASURE_AGENT_RESULT

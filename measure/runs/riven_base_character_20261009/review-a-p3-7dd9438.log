@@ -1,0 +1,30 @@
+Review A (correctness) DELTA re-review — Phase 3: Fit contract and porting recipe
+Track: riven_base_character_20261009. Run id: 14472. Route: kimi-code-plan-cn/kimi-for-coding.
+Audited head: 7dd9438193bacc471b322103a9d607a1a89ec89c (equals HEAD). Delta base: 016023520c6494ca0535dd57714739637f14671a. Phase base: 465a94d09c75ae8fadf1474c490f3bddcea58703.
+
+Verdict: pass. No blocking or nonblocking finding.
+Delta since 01602352 on Phase 3 paths: PORTING.md (Route A/B paragraphs, sockets reason, Checks-after-a-port rewrite that closes old nits F2), fit.md head cell 223 to 217 (08835059), and tests/riven-phase3-adversarial.test.ts (+ADV3-22d/22e/22f, which derive the head-cell numbers from iron-helmet.ts and the live checkEquip result; closes old N2). PORTING.md grammar holds (14 transfer rows, heading order intact). Known stale items stay disclosed: ADV4-F2 (it.fails ADV4-18/19) and test-strategy.md:1238 (plan item (i)). Fresh runs: equip and porting group 493 of 493; phase 3 and 4 adversarial group 193 passed with 8 expected fail.
+
+Key commands and results:
+- git rev-parse HEAD -> 7dd9438193bacc471b322103a9d607a1a89ec89c
+- git diff --name-only 01602352..7dd94381 -- <Phase 3 paths> -> PORTING.md, fit.md, tests/riven-phase3-adversarial.test.ts
+- sed transfer-table pipe count -> 16 lines (header, separator, 14 rows)
+- heavy-run.sh vitest (riven-phase3-adversarial, riven-knight, riven-goblin, riven-phase4-adversarial, riven-phase4-adversarial-r2, riven-phase4-adversarial-r3) --maxWorkers=1 -> exit 0, 193 passed, 8 expected fail
+- heavy-run.sh vitest (riven-adversarial, equip-pack, equip, riven-fit-anchors, riven-fit-proof, riven-port-parity) --maxWorkers=1 -> rerun exit 0, 493 passed
+- sha256sum frozen files -> match plan records
+- node measure/tools/generate.mjs --check -> exit 0; bash measure/doctor.sh -> exit 0
+
+MEASURE_AGENT_RESULT
+run_id: 14472
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+commits: 7dd9438193bacc471b322103a9d607a1a89ec89c
+tests_run: heavy-run vitest phase 3+4 adversarial group -> exit 0, 193 passed, 8 expected fail; equip and porting group rerun -> exit 0, 493 passed; generate --check exit 0; doctor exit 0
+files: measure/runs/riven_base_character_20261009/review-a-p3-7dd9438.json, measure/runs/riven_base_character_20261009/review-a-p3-7dd9438.log
+plan_updates: none
+known_failures: ADV4-F2 (PORTING.md:15, it.fails ADV4-18/19); test-strategy.md:1238 token 223 (item (i)); TD-83 entries; item (k) attribution correction owed by a build session
+handoff: No blocker. Phase 3 passes the DELTA re-review at 7dd94381. The Phase 4 rework broke no Phase 1, 2, or 3 contract. Next step: the orchestrator takes the Phase 5 Task 3 final acceptance and closeout.
+END_MEASURE_AGENT_RESULT

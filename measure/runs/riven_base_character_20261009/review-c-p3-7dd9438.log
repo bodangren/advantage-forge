@@ -1,0 +1,30 @@
+Review C (measure-review-c-ux-api) DELTA re-review, run 14474, route kimi-code-plan-cn/kimi-for-coding
+Track: riven_base_character_20261009. Phase: Phase 3: Fit contract and porting recipe. Scope: the SocketTable API, the CLI texts, PORTING.md.
+Old Review C head: 016023520c6494ca0535dd57714739637f14671a (run 13621). Audited head: 7dd9438193bacc471b322103a9d607a1a89ec89c. Current head at write time: bc8f105d858b93698667f8c3fa96389f3f17fa98 (one new measure-only commit of riven_game_skin_20261009; all in-scope trees byte-identical, so the results apply to both).
+
+Byte identity since the old head (01602352): src/equip.ts, src/asset.ts, src/cli/forge.ts, src/equip-check.ts, src/mesh-worker.ts, src/pipeline.ts, src/workers.ts, scripts/preset-colour-check.mjs, packs/riven-lands/sockets.ts, packs/riven-lands/assets/iron-helmet.ts, and the five frozen Phase 3 test files all SAME. The SocketTable API, the CLI exit codes and texts, and the chibi byte-parity proofs of the round-3 verdict stand.
+
+Delta in scope: PORTING.md (+8 lines), fit.md (223 to 217 points, one number), tests/riven-phase3-adversarial.test.ts (+106: ADV3-22d to 22f and Phase 4 rerun rows). Out of scope: src/apk3d/contracts/source-pack.ts and the docs/pack-layout.md line-430 hunk (riven_game_skin track); Phase 4 assets (knight, goblin).
+
+Verification (all through heavy-run.sh, no redirection):
+- ./forge check iron-helmet --pack riven-lands: exit 0, fit ok, hidden contact at 217 points (up to 1.5 cm), nearest -1.5 cm, worn top 1.601 m. Matches the updated fit.md head row and ADV3-22c (line 497 pins '217 points'). The count moved because the Phase 4 G5 base rework changed the built skin; iron-helmet.ts is unchanged.
+- ./forge check leather-armor --pack riven-lands: exit 0, fit ok, fit scale 1.25.
+- ./forge check iron-helmet (chibi default): exit 0, same fit ok text shape.
+- PORTING.md:44 now documents the real call shape 'Call portParity(chibi, riven, allowed?)' with the allowance keys; this fixes the round-1 C-F2/A-F2 nit. The Route A knight paragraph matches the built knight. PORTING.md:15 states goblin scale 1.55 against goblin-kind.ts 1.45: this is ADV4-F2, registered in adversarial-437930d.json (ADV4-18, ADV4-19 it.fails rows); known open, not re-reported.
+- vitest (brief set, --maxWorkers=1): 6 files, 588 passed (588). riven-phase3-adversarial inside the five-file run: 251 passed, 6 expected fail (registered rows).
+
+Findings: none. No blocking, no new nit. TD-83 items (including this review's round-3 F3, the iron-helmet CAV comment, blob SAME) and the below-bar G5 rows are known open and not re-reported. No browser flow: the scope is a library API, CLI texts, and a markdown recipe.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+run_id: 14474
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (the role does not commit; the orchestrator commits the two result files)
+tests_run: heavy-run forge check iron-helmet --pack riven-lands exit 0 fit ok (217 points, -1.5 cm, top 1.601); forge check leather-armor --pack riven-lands exit 0 fit ok (scale 1.25); forge check iron-helmet chibi exit 0 fit ok; vitest six-file brief set 588 passed; vitest five-file set with riven-phase3-adversarial 251 passed 6 expected fail; blob compare 15 x SAME for API/CLI/frozen tests
+files_changed: measure/runs/riven_base_character_20261009/review-c-p3-7dd9438.json, measure/runs/riven_base_character_20261009/review-c-p3-7dd9438.log
+plan_updates: none
+known_failures: ADV4-F2 (PORTING.md:15 goblin scale 1.55 vs 1.45) registered in adversarial-437930d.json with ADV4-18 and ADV4-19 it.fails rows; TD-83 open items; not new
+handoff: pass, 0 blockers, 0 new nits. The SocketTable API and CLI texts are byte-stable since the round-3 head; the fit.md 223 to 217 change matches the live check and the updated ADV3-22c; PORTING.md:44 now matches the portParity helper (C-F2 fixed); PORTING.md:15 stays the known ADV4-F2. HEAD moved to bc8f105d (measure-only, other track) after verification; in-scope trees byte-identical. audited_head_sha 7dd9438193bacc471b322103a9d607a1a89ec89c, phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703, role_base_sha 016023520c6494ca0535dd57714739637f14671a
+END_MEASURE_AGENT_RESULT

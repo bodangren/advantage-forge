@@ -1,0 +1,57 @@
+# Review A (correctness): riven_game_skin_20261009, Phase 1: Contract
+# phase_base_sha b31ae0694bbfc4f2f03a751977ae0ec6114344a6
+# role_base_sha 7dd9438193bacc471b322103a9d607a1a89ec89c
+# audited_head_sha 7dd9438193bacc471b322103a9d607a1a89ec89c (HEAD at audit start; HEAD moved to
+# records-only bc8f105d mid-audit, one plan.md sha line; audit stays bound to the audited range)
+# run_id 14473, Route: kimi-code-plan-cn/kimi-for-coding
+
+Verdict: PASS. No blocking finding. Two minor records/docs observations (N1, N2 in the JSON).
+
+Audit basis:
+- Range b31ae069..7dd9438 holds exactly the six phase commits (5a2d6a4b path rule docs,
+  0aaaa270 Red test, 70d57a18 Red evidence, 9d9a2b19 Green, 91cc086e Green evidence,
+  7dd94381 result shas). Scope files only: four src files, one new test, two docs, records.
+- Green src change set is exactly the strategy 3.6 four files: source-pack.ts (new),
+  contracts/index.ts, contracts/model-asset.ts, factory/types.ts.
+- launchAvatarSchema (src/apk3d/contracts/avatar.ts) untouched; demo/public untouched;
+  factory/types.ts imports LaunchPack from '../contracts/source-pack.js', not the barrel.
+- Contract values match spec FR-4 and the spec review proposal: LAUNCH_PACK_IDS
+  ['chibi-quest','riven-lands'], DEFAULT_LAUNCH_PACK 'chibi-quest', readLaunchPack refuses
+  unknown values with a /^pack:/ error and no fallback; modelPackSchema.pack optional with no
+  default, .strict() and the byte-sum refine kept; no hash field.
+- Red file tests/apk3d/source-pack-contract.test.ts is unchanged since 0aaaa270
+  (single commit, empty diff).
+- Known gap recorded for Phase 3: launchPackOf refuses nothing at run time
+  (test-strategy.md:170 and the Phase 3 gate row at :235).
+
+Fresh verification (this run):
+- GREEN command of strategy 3.5 via heavy-run.sh: exit 0, Test Files 12 passed (12),
+  Tests 447 passed (447). Matches the plan claim 447/447.
+- Path rule check of strategy section 2 (run verbatim from a helper file, removed after):
+  path_rule_failed=0, exit 0. Matches the plan claim.
+- Red log claim 14 failed / 7 passed matches red-p1-t1-0aaaa270.log.
+- Green log claims tsc 53/15/0 and mutations M1-M6 killed match jr-green-p1-t1-9d9a2b19.log;
+  tsc was not rerun because the documented command writes its log with shell redirection,
+  which this role's shell rules deny.
+
+Anti-pattern checks:
+- A4: T1-08 reads the live tree (12 pack.json files exist: 11 model packs + avatar-pack),
+  requires >= 12 files, all 11 MODEL_PACK_IDS, and an avatar-pack file; not vacuous.
+- A3: gates read labeled counts only (path_rule_failed=, tsc_errors=, vitest Tests line).
+- A5: every plan claim matches a recorded or fresh command result.
+- A11: docs/apk3d-cartridge.md section 7.1 modelPackSchema block shows the optional pack key
+  with 'no default'; one 'Model path rule' paragraph per doc names both packs and paths.
+
+MEASURE_AGENT_RESULT
+run_id: 14473
+role: measure-review-a-correctness
+status: pass
+track: riven_game_skin_20261009
+phase: Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]
+commits: audit only; no commits (b31ae069..7dd9438 audited)
+tests_run: heavy-run.sh GREEN (strategy 3.5) -> exit 0, 447/447 in 12 files; strategy section 2 path rule check -> path_rule_failed=0, exit 0; Red log 14 failed / 7 passed matches plan; Green log tsc 53/15/0 and M1-M6 killed match plan
+files: measure/runs/riven_game_skin_20261009/review-a-7dd9438.json, measure/runs/riven_game_skin_20261009/review-a-7dd9438.log
+plan_updates: none (audit-only role; N1/N2 wording fixes left to a later records pass)
+known_failures: tsc baseline 53 errors in 15 files (TD-35) unchanged; launchPackOf run-time refusal gap deferred to Phase 3 Task 1 as recorded
+handoff: Phase 1 gate can proceed; Review B and C are not applicable for Phase 1 per test-strategy.md section 6
+END_MEASURE_AGENT_RESULT
