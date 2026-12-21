@@ -430,17 +430,27 @@ describe('adversarial: the fit anchors of fit.md and sockets.ts agree', () => {
     expect(riven.sockets.waist!.at[1]).toBeCloseTo(smallest.y, 9);
   });
 
-  it('[adv] ADV3-22 the hair fit shape holds the head radii, and the head fit shape holds the head radii plus 0.01 m', () => {
-    const radii = readFitTable().rows.get('head radii')!;
+  it('[adv] ADV3-22 the hair and head fit shapes both hold the head radii unchanged; the head fit shape states no 0.01 m clearance and names the crown rule', () => {
+    const fit = readFitTable();
+    const radii = fit.rows.get('head radii')!;
     const want = [radii.x!, radii.y!, radii.z!];
+    const crownY = fit.rows.get('crown')!.y!;
     const rows = readAnchorTable();
+    const shapeOf = (socket: string) => rows.find((row) => row.socket === socket)!.fitShape;
     const radiiOf = (socket: string) => {
-      const match = /radii (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)/.exec(rows.find((row) => row.socket === socket)!.fitShape);
+      const match = /radii (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)/.exec(shapeOf(socket));
       expect(match, `${socket} fit shape names radii`).not.toBeNull();
       return match!.slice(1, 4).map(Number);
     };
     expect(closeTo(radiiOf('hair'), want, 1e-9)).toBe(true);
-    expect(closeTo(radiiOf('head'), want.map((r) => r + 0.01), 1e-9)).toBe(true);
+    // The head radii are the head radii of the table: a head shape with radii plus 0.01 m fails here.
+    expect(closeTo(radiiOf('head'), want, 1e-9)).toBe(true);
+    // The old clearance text is gone.
+    expect(shapeOf('head')).not.toContain('0.01 m of clearance');
+    // The crown rule: the helmet top within 0.005 m of the crown y of the `crown` row.
+    const rule = /top within 0\.005 m of the crown at y (-?[\d.]+) m/.exec(shapeOf('head'));
+    expect(rule, 'head fit shape names the crown rule').not.toBeNull();
+    expect(Number(rule![1])).toBeCloseTo(crownY, 9);
   });
 
   it('[adv] ADV3-23 the hand scales are 1 and the exact 1/0.72; 1.40 and the chibi 1/0.45 fail each hand socket; 1 and 1/0.72 pass', async () => {
