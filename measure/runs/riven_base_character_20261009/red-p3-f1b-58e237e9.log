@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 13617
+role: red
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+status: pass
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: e260d94886a4411083f5483cd9246663ebac8c04
+head: 58e237e9aca0e6a85236d04064a12cba60822593
+commits: 9ec3cd1d (plan: Phase 3 Task 3 reopened to [~]), 58e237e9 (tests)
+files: tests/riven-phase3-adversarial.test.ts (rows ADV3-22b, ADV3-22c added after ADV3-22; no existing row changed)
+red_kind: failing_first
+tests: node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 (heavy-run.sh)
+counts: 73 tests; 65 passed; 2 failed; 6 expected fail (it.fails rows pass as expected failures)
+failing_rows:
+  - ADV3-22b the head fit shape names the iron helmet cavity radii and the wall thickness of iron-helmet.ts, and no longer claims a clearance range
+    reason: head cell lacks 'radii 0.138, 0.152, 0.156' (assertion error, not a typo or import error); it still says 'clears the sides by 0.006 to 0.022 m'
+  - ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only
+    reason: head cell lacks '0.008 m', '223 points', '1.5 cm' and 'iron helmet top within 0.005 m of the crown'
+other_rows: all other rows pass (65)
+tsc: 53 errors, baseline kept, 0 in tests/riven-phase3-adversarial.test.ts
+plan_state: Phase 3 Task 3 (fit proof pieces) left [~] for Green
+design: ADV3-22b reads CAV and DOME numbers by regex from packs/riven-lands/assets/iron-helmet.ts; wall = DOME.rx - CAV.rx (0.022); accepts 'wall 0.022 m' or 'wall thickness 0.022 m'; an in-memory mutation of CAV rx (0.138 to 0.139) and DOME rx (0.16 to 0.17) changes the wanted text and the cell fails to match it
+handoff: Green rewrites the head row of packs/riven-lands/fit.md with the cavity radii 0.138, 0.152, 0.156, wall thickness 0.022 m, largest side gap 0.008 m, hidden contact 223 points up to 1.5 cm, and the crown rule "iron helmet top within 0.005 m of the crown" for the iron helmet only. ADV3-22 still needs 'top within 0.005 m of the crown at y 1.60 m' in the cell, so keep that phrase (the iron helmet sentence "iron helmet top within 0.005 m of the crown at y 1.60 m" satisfies both rows). Remove 'clears the sides by' and '0.006 to 0.022'. Task stays [~].
+facts_changed: none
+END
