@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+run_id: 13926
+role: jr-green
+track_id: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: bc8818862f7858556b7920fa77be56a1e7adeb93
+implementation_sha: 39564a8fbeb15ad79e860b7340f90acd53de67bb
+plan_sha: d81ee249d63b36d2db858c7ff82644c769ddebbe
+status: pass
+tests: Targeted rerun before the edit, tests/riven-knight.test.ts: exit 0, 57 passed (no Red failure: round 1 already implemented the task; this is a G5 rework). Green gate: 6 files (riven-knight, riven-port-parity, riven-fit-proof, riven-fit-anchors, avatar-compose-riven, equip-pack) exited 0, 531 passed.
+checks: ./forge check knight --pack riven-lands: exit 0, ground ok 1, result ok 1, warnings 0. ./forge render knight --pack riven-lands --fast: exit 0, warnings 0. tsc: exit 2, 53 errors, 0 owned, 0 new lines after path normalization. measure/generate.sh and generate.mjs --check exited 0.
+render: /home/daniebo/Desktop/forge-worktrees/riven-d-13926-a/out/riven-lands/knight/render.png
+changes: Calf-shaped greaves with a shin ridge, flat rounded knee cops and long pointed sabatons; a 19-feather bushy plume; rolled-rim cheek guards with a shell plate; a saturated red-orange shield heart with a gold chevron; a voluminous cape of revolution with folds and a scalloped hem that hangs close to the back; a shield-arm guard pose in the kind clips that keeps the shield by the body in the walk.
+handoff: Task 3 stays [~]. No [x] or [b] changes. No test, src, base or shared file changed; the Red tests are untouched. Not fixed: the nose spike is base geometry (humanoid-kind.ts), and a delayed cape swing needs a change to the kind walk clip. Build the textured card and rate round 2.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
