@@ -1,0 +1,152 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-knight.test.ts (57 tests | 42 failed) 88ms
+   ❯ KN-1 and KN-2 the source (2)
+     × [real] KN-1 the source packs/riven-lands/assets/knight.ts exists, is named knight, and has a build function 4ms
+     × [real] KN-2 collectBodies resolves, with no Duplicate animation error 0ms
+   ❯ KN-3 to KN-5 the five exceptions (7)
+     × [real] KN-3 portParity with the five exceptions gives no difference, and it compares the whole knight 0ms
+     × [real] KN-4 the exception E1 alone: without it the differences equal its line list exactly 0ms
+     × [real] KN-4 the exception E2 alone: without it the differences equal its line list exactly 0ms
+     × [real] KN-4 the exception E3 alone: without it the differences equal its line list exactly 0ms
+     × [real] KN-4 the exception E4 alone: without it the differences equal its line list exactly 0ms
+     × [real] KN-4 the exception E5 alone: without it the differences equal its line list exactly 0ms
+     × [real] KN-5 the allowance list holds exactly five items, with the values of the owner-pending default 0ms
+   ❯ KN-6 to KN-8 clips, presets, slots, and bones (15)
+     × [real] KN-6 the knight has the hero clip idle 0ms
+     × [real] KN-6 the knight has the hero clip walk 0ms
+     × [real] KN-6 the knight has the hero clip run 0ms
+     × [real] KN-6 the knight has the hero clip attack 0ms
+     × [real] KN-6 the knight has the hero clip attack2 0ms
+     × [real] KN-6 the knight has the hero clip hit 0ms
+     × [real] KN-6 the knight has the hero clip death 0ms
+     × [real] KN-6 the knight has the hero clip victory 0ms
+     × [real] KN-6 the clip set has 11 names: the 8 hero clips and the kind clips rest, cheer, and cast 0ms
+     × [real] KN-7a the preset names are royal, warden, and champion 0ms
+     × [real] KN-7b the Riven slot eyes has the options of the chibi slot eyes, in order 0ms
+     × [real] KN-7b the Riven slot hair has the options of the chibi slot hair, in order 0ms
+     × [real] KN-7b the Riven slot skin has the options of the chibi slot skin, in order 0ms
+     × [real] KN-7b the Riven slot cloth has the options of the chibi slot clothing, in order 0ms
+     × [real] KN-8 the bone names and the parent of each bone equal the Riven avatar-base skeleton 0ms
+   ❯ KN-9 to KN-11 the feathers, the joints, and the reference (7)
+     × [real] KN-9 the feathers body is rigid on head 0ms
+     × [real] KN-10 the joint hips equals the RIVEN hips within 1e-6 m 0ms
+     × [real] KN-10 the joint head equals the RIVEN head within 1e-6 m 0ms
+     × [real] KN-10 the joint foot.L equals the RIVEN ankle within 1e-6 m 0ms
+     × [real] KN-10 the joint foot.R equals the RIVEN ankle mirrored in x within 1e-6 m 0ms
+     × [real] KN-11 the reference is the knight mockup 0ms
+     × [real] KN-11 the reference file exists 0ms
+   ❯ KN-12 ./forge check knight --pack riven-lands (3)
+     × [real] KN-12a the check exits 0 0ms
+     × [real] KN-12b the text holds one ground ok line and one result ok line 0ms
+     × [real] KN-12c the text holds no warning line 0ms
+   ❯ KN-13 one in-process build without textures (2)
+     × [real] KN-13 the top of the skin mesh equals the top of the Riven base skin mesh within 0.005 m 0ms
+     × [real] KN-13 the lowest point of the figure lies in -0.01 to 0.005 m 0ms
+   ❯ KN-N one injected change gives exactly its line (6)
+     × [real] KN-N1 a new bone tail on the real knight gives exactly its line with the five exceptions 0ms
+     × [real] KN-N2 a new clip dance on the real knight gives exactly its line with the five exceptions 0ms
+     × [real] KN-N3 the scarf bound to head on the real knight gives exactly its line with the five exceptions 0ms
+     × [real] KN-N4 the slot cloth renamed to livery on the real knight gives exactly its line with the five exceptions 0ms
+     × [real] KN-N5 the clip attack2 dropped on the real knight gives exactly its line with the five exceptions 0ms
+     × [real] KN-N6 the cloth option blue renamed to navy on the real knight gives exactly its line with the five exceptions 0ms
+   ✓ KN-G guards (2)
+     ✓ [guard] KN-G1 no top-level Riven source declares equip.hold (ADV3-F1: portParity does not read it) 15ms
+     ✓ [guard] KN-G2 the chibi facts are real: plume, clothing, feathers on plume, 8 clips, no knife.L 55ms
+   ✓ KN-F fixtures (13)
+     ✓ [fixture] KN-F1 the guard of KN-G1 flags a source with equip.hold and names it, and passes a source without it 0ms
+     ✓ [fixture] KN-F2 the fixture knight pair with no change gives no difference and the counts of the knight 2ms
+     ✓ [fixture] KN-F3 the exception E1 alone passes on the fixture pair 1ms
+     ✓ [fixture] KN-F3 the exception E2 alone passes on the fixture pair 0ms
+     ✓ [fixture] KN-F3 the exception E3 alone passes on the fixture pair 0ms
+     ✓ [fixture] KN-F3 the exception E4 alone passes on the fixture pair 0ms
+     ✓ [fixture] KN-F3 the exception E5 alone passes on the fixture pair 0ms
+     ✓ [fixture] KN-F4 the line list of E1 equals the lines of portParity on the fixture pair 0ms
+     ✓ [fixture] KN-F4 the line list of E2 equals the lines of portParity on the fixture pair 0ms
+     ✓ [fixture] KN-F4 the line list of E3 equals the lines of portParity on the fixture pair 0ms
+     ✓ [fixture] KN-F4 the line list of E4 equals the lines of portParity on the fixture pair 0ms
+     ✓ [fixture] KN-F4 the line list of E5 equals the lines of portParity on the fixture pair 0ms
+     ✓ [fixture] KN-F5 the five exceptions together pass on the fixture pair, and the list is the only allowance 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 42 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-knight.test.ts > KN-1 and KN-2 the source > [real] KN-1 the source packs/riven-lands/assets/knight.ts exists, is named knight, and has a build function
+ FAIL  tests/riven-knight.test.ts > KN-1 and KN-2 the source > [real] KN-2 collectBodies resolves, with no Duplicate animation error
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-3 portParity with the five exceptions gives no difference, and it compares the whole knight
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-4 the exception E1 alone: without it the differences equal its line list exactly
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-4 the exception E2 alone: without it the differences equal its line list exactly
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-4 the exception E3 alone: without it the differences equal its line list exactly
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-4 the exception E4 alone: without it the differences equal its line list exactly
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-4 the exception E5 alone: without it the differences equal its line list exactly
+ FAIL  tests/riven-knight.test.ts > KN-3 to KN-5 the five exceptions > [real] KN-5 the allowance list holds exactly five items, with the values of the owner-pending default
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip idle
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip walk
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip run
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip attack
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip attack2
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip hit
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip death
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the knight has the hero clip victory
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-6 the clip set has 11 names: the 8 hero clips and the kind clips rest, cheer, and cast
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-7a the preset names are royal, warden, and champion
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-7b the Riven slot eyes has the options of the chibi slot eyes, in order
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-7b the Riven slot hair has the options of the chibi slot hair, in order
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-7b the Riven slot skin has the options of the chibi slot skin, in order
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-7b the Riven slot cloth has the options of the chibi slot clothing, in order
+ FAIL  tests/riven-knight.test.ts > KN-6 to KN-8 clips, presets, slots, and bones > [real] KN-8 the bone names and the parent of each bone equal the Riven avatar-base skeleton
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-9 the feathers body is rigid on head
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-10 the joint hips equals the RIVEN hips within 1e-6 m
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-10 the joint head equals the RIVEN head within 1e-6 m
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-10 the joint foot.L equals the RIVEN ankle within 1e-6 m
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-10 the joint foot.R equals the RIVEN ankle mirrored in x within 1e-6 m
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-11 the reference is the knight mockup
+ FAIL  tests/riven-knight.test.ts > KN-9 to KN-11 the feathers, the joints, and the reference > [real] KN-11 the reference file exists
+ FAIL  tests/riven-knight.test.ts > KN-13 one in-process build without textures > [real] KN-13 the top of the skin mesh equals the top of the Riven base skin mesh within 0.005 m
+ FAIL  tests/riven-knight.test.ts > KN-13 one in-process build without textures > [real] KN-13 the lowest point of the figure lies in -0.01 to 0.005 m
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N1 a new bone tail on the real knight gives exactly its line with the five exceptions
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N2 a new clip dance on the real knight gives exactly its line with the five exceptions
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N3 the scarf bound to head on the real knight gives exactly its line with the five exceptions
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N4 the slot cloth renamed to livery on the real knight gives exactly its line with the five exceptions
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N5 the clip attack2 dropped on the real knight gives exactly its line with the five exceptions
+ FAIL  tests/riven-knight.test.ts > KN-N one injected change gives exactly its line > [real] KN-N6 the cloth option blue renamed to navy on the real knight gives exactly its line with the five exceptions
+Error: missing source: packs/riven-lands/assets/knight.ts
+ ❯ requireSource tests/riven-knight.test.ts:64:47
+     62|
+     63| function requireSource(path: string): void {
+     64|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     65| }
+     66|
+ ❯ loadDefinition tests/riven-knight.test.ts:68:3
+ ❯ tests/riven-knight.test.ts:74:32
+ ❯ tests/riven-knight.test.ts:58:26
+ ❯ tests/riven-knight.test.ts:235:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/riven-knight.test.ts > KN-12 ./forge check knight --pack riven-lands > [real] KN-12a the check exits 0
+ FAIL  tests/riven-knight.test.ts > KN-12 ./forge check knight --pack riven-lands > [real] KN-12b the text holds one ground ok line and one result ok line
+ FAIL  tests/riven-knight.test.ts > KN-12 ./forge check knight --pack riven-lands > [real] KN-12c the text holds no warning line
+Error: missing source: packs/riven-lands/assets/knight.ts
+ ❯ requireSource tests/riven-knight.test.ts:64:47
+     62|
+     63| function requireSource(path: string): void {
+     64|   if (!existsSync(resolve(ROOT, path))) throw new Error(`missing sourc…
+       |                                               ^
+     65| }
+     66|
+ ❯ tests/riven-knight.test.ts:144:7
+ ❯ tests/riven-knight.test.ts:143:5
+ ❯ tests/riven-knight.test.ts:58:26
+ ❯ tests/riven-knight.test.ts:367:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  42 failed | 15 passed (57)
+   Start at  14:24:37
+   Duration  470ms (import 38%, tests 31%, transform 30%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-p4t1-103c3f8.json
