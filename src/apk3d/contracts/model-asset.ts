@@ -8,6 +8,7 @@
  */
 import { z } from 'zod';
 import { semanticAssetKeySchema } from './apk.js';
+import { launchPackSchema } from './source-pack.js';
 
 /** The license of every model built from this repo (owner decision; LICENSE at the repo root). */
 export const MODEL_LICENSE = 'AGPL-3.0-or-later';
@@ -57,6 +58,8 @@ export const modelPackSchema = z
     files: z.record(z.string().min(1), modelAssetFileSchema),
     /** Sum of the files' `byteSize`. */
     byteSize: z.number().int().nonnegative(),
+    /** The launch pack of the files; absent for the default pack. */
+    pack: launchPackSchema.optional(),
   })
   .strict()
   .refine((pack) => Object.values(pack.files).reduce((sum, f) => sum + f.byteSize, 0) === pack.byteSize, {

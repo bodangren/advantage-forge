@@ -29,6 +29,7 @@ import type {
   StoryInput,
   SupportedResponsiveComposition,
 } from '../contracts/index.js';
+import type { LaunchPack } from '../contracts/source-pack.js';
 import type { AnswerChoiceAudioController } from '../audio/answer-choice.js';
 import type { AudioBus } from '../audio/bus.js';
 import type { HudRoot } from '../hud/root.js';
@@ -73,6 +74,8 @@ export interface SessionOptions {
    * `modeSwitch`. Absent: the game picks its first mode from the pointer of the device.
    */
   mode?: 'keyboard' | 'touch';
+  /** The skin the host launched; absent: the default launch pack. */
+  pack?: LaunchPack;
 }
 
 /** What a 3D game receives from the factory. */
