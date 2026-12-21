@@ -1,0 +1,46 @@
+Phase acceptance log: riven_base_character_20261009, Phase 3 (Fit contract and porting recipe), HEAD fbbf8115e82d193c316184bb5f12648f28ab0bff. run_id 13689. Route claude-agent/sonnet#xhigh.
+
+Verify results (run by this acceptance, all tests, tsc, and forge jobs through heavy-run.sh, no shell redirection):
+- HEAD: git rev-parse HEAD is fbbf8115e82d193c316184bb5f12648f28ab0bff before and after every command and before and after the aggregate run. The tracked tree holds two dirty files of other work (scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs). No test reads them.
+- PREREQ PASS, rerun in this run: head fbbf8115e82d193c316184bb5f12648f28ab0bff; problems []; warnings []. ancestor-ok bindings: review-a, review-b, review-c, and adversarial-testing at 016023520c6494ca0535dd57714739637f14671a ("01602352 to fbbf8115 touches only test files or measure/runs"). The only non-measure file of the six commits in between is tests/riven-phase3-adversarial.test.ts (b9a32148, rows ADV3-22d to ADV3-22f). UX browser review: not applicable.
+- Targeted run, exit 0: tests/equip-pack.test.ts (216 rows), tests/equip.test.ts (13), tests/riven-fit-anchors.test.ts (110), tests/riven-fit-proof.test.ts (34), tests/riven-port-parity.test.ts (82), tests/riven-phase3-adversarial.test.ts (76), tests/apk3d/no-unpolyfilled-builtins.test.ts (11). Test Files 7 passed (7), Tests 536 passed | 6 expected fail (542). The six expected failures are ADV3-13, ADV3-14, ADV3-15 (P3-B-F2), ADV3-29 (ADV3-F1), ADV3-33 (ADV3-F2), and ADV3-34 (ADV3-F3). TD-83 registers all six.
+- ./forge check leather-armor --pack riven-lands: exit 0. Last line: "fit     ok: leather-armor fits the avatar base in the chest socket". Fit scale 1.25, hides undershirt, skin shows through at 47 points (below 2 percent).
+- ./forge check iron-helmet --pack riven-lands: exit 0. Last line: "fit     ok: iron-helmet fits the avatar base in the head socket". Worn bounds y 1.324 to 1.601, skin nearest -1.5 cm, hidden contact at 223 points (up to 1.5 cm), gap ok, floor ok.
+- F1 of run 13597 is closed. The head row of fit.md:73 equals iron-helmet.ts:33,35 (cavity radii 0.138, 0.152, 0.156; dome radii 0.16, 0.1615, 0.17; both centers y 1.4395; wall 0.022 m along X; side gap 0.008 m; dome top 1.601 m) and equals the live check above. FP-6b (tests/riven-fit-proof.test.ts) has no change since its Red commit f20bc588, so the remediation did not loosen it: the worn top must lie within 0.005 m of the crown 1.60 m (live 1.601) and the bottom at or below 1.44 m (live 1.324). The row states the departure from the 0.01 m clearance of docs/equipment-fit.md:29 for the Riven iron helmet only. ADV3-22 and ADV3-22b to ADV3-22f pass and tie each number to the source and the live check. The failed round 2 reviews (review-a-e260d94, review-c-e260d94) named a false clearance range 0.006 to 0.022 m; the corrected row no longer holds it, and ADV3-22b refuses it. Round 3 audits at 0160235 pass (review A, B, C, adversarial 47 mutants, 0 survivors).
+- Typecheck: tsc_errors=53 tsc_files=15 tsc_owned_errors=0 tsc_new_lines=0 tsc_gone_lines=0 against tsc-before-ee4f266.log.
+- src/pack.ts, src/index.ts, tests/equip.test.ts: no diff since 465a94d0 (git diff --quiet exit 0). assets/ has 0 changed files. The seven FR-4 src files are the only src changes. The frozen Red files of Tasks 1 to 4 have no diff since their Red commits. 33f52ac7 is an ancestor of 1e66a070. git grep counts 165 equip declarations at the phase base.
+- Aggregate (strategy 6.12 override: --exclude tests/preset-colour.test.ts --exclude tests/storytime-u2-delivery.test.ts, env -u DISPLAY, --reporter=dot), exit 0: Test Files 366 passed | 4 skipped (370), Tests 5789 passed | 16 expected fail | 29 skipped (5834), 2444.97 s, 13:13:45 to 13:54:30. HEAD fbbf8115 before and after, so the result is bound to the audited HEAD. Wording per 6.12: no new failure; two baseline failures of other tracks stay and sit outside the override. The predecessor aggregate at 296f1b15 had 5786 passed and 16 expected fail; the three rows ADV3-22d to ADV3-22f explain the difference.
+- Side check: tests/preset-colour.test.ts exit 1, "Tests  1 failed | 14 passed (15)". The one failure is the pin row (science-p3-ben and science-p3-lily are not in the pin; card tests_preset_colour_pin_20261216). tests/storytime-u2-delivery.test.ts was excluded and not run.
+- node measure/tools/generate.mjs --check exit 0. ./measure/doctor.sh --structural-only exit 0. grep for .only, .skip, .todo and for measure/(tracks|archive)/ on the Phase 3 tests and helpers prints nothing.
+
+Tasks: Task 1 (1e66a070, b41e3ff0), Task 2 (05342c2f), Task 3 (c053936d, F1b 15f9296a), and Task 4 (426c2073) are [x] with a commit and recorded results. FR-4 (socket table, sockets.ts, fit.md anchors table), FR-5 and FR-6 (unchanged since the Phase 2 acceptance), and FR-7 (PORTING.md, portParity) hold on HEAD.
+
+Open Majors: ADV3-F1 (portParity skips equip.hold) does not block. FR-7 lists the equip slot and not hold, no Riven asset declares hold, and the chibi knight, goblin warrior, and knight-helm declare no equip block. Owner: Red and the spec owner. Exit: portParity compares the effective socket, FR-7 names it, ADV3-29 becomes a plain it, before the first shield or weapon port. P3-B-F2 (plain data) does not block: strategy I7 binds the shipped sockets.ts, and EQ-N1 proves it. Both stay in TD-83.
+
+Anti-patterns: A5 holds (plan counts equal my reruns). A3, A4, A6, and A7 are not required: the phase diff changes no Measure contract test, filter, or Riven registry line (measure/tracks.md changed only to archive the Card2D track).
+
+New Nit: fit.md:68 calls 1/0.72 the exact reciprocal of the Chibi Quest hand fit 1/0.45. TD-83 does not list it. The values are right; only the sentence is wrong.
+
+Role gate: see the final message for the exit code.
+
+MEASURE_AGENT_RESULT
+run_id: 13689
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+audited_head_sha: fbbf8115e82d193c316184bb5f12648f28ab0bff
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: fbbf8115e82d193c316184bb5f12648f28ab0bff
+retry_recommendation: none
+commits: none
+tests_run: PREREQ PASS; targeted Vitest exit 0 (7 files, 536 passed | 6 expected fail); ./forge check leather-armor and iron-helmet --pack riven-lands exit 0 with fit ok; tsc 53 errors in 15 files, 0 owned, 0 new; aggregate with the 6.12 override exit 0 (366 files passed | 4 skipped, 5789 passed | 16 expected fail | 29 skipped) bound to fbbf8115; tests/preset-colour.test.ts 1 failed | 14 passed (pin row only); generate --check and doctor --structural-only exit 0
+files: measure/runs/riven_base_character_20261009/phase-acceptance-fbbf811.json, measure/runs/riven_base_character_20261009/phase-acceptance-fbbf811.log
+plan_updates: none (gate-only role)
+known_failures: none for Phase 3; open nonblocking TD-83 items (ADV3-F1 Major, P3-B-F2, stale iron-helmet.ts comments, PORTING.md:40 wording, new fit.md:68 wording); baseline failures of other tracks stay: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts (excluded, not run), tsc 53 errors (none owned)
+blocking_findings: 0
+nonblocking_findings: 6 (F1 Major ADV3-F1, F2 to F6 Nits)
+test_only_commits_allowed: head fbbf8115e82d193c316184bb5f12648f28ab0bff; ancestor-ok bindings review-a, review-b, review-c, and adversarial-testing at 016023520c6494ca0535dd57714739637f14671a with the test-only commit b9a32148 (rows ADV3-22d to ADV3-22f)
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-fbbf811.json
+handoff: No blocker. Phase 3 is accepted at fbbf8115 (run_id 13689). Orchestrator: flip the Phase 3 acceptance task after the role gate. Register the fit.md:68 reciprocal wording in TD-83 as a late finding; a record commit that touches only measure/ keeps this binding. ADV3-F1 needs Red and the spec owner before the first shield or weapon port. Next step: Phase 4 Task 1 (the knight, Route A).
+END_MEASURE_AGENT_RESULT
