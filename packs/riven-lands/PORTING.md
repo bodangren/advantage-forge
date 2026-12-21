@@ -1,0 +1,46 @@
+# Porting a Chibi Quest source to Riven Lands
+
+This file states how a Chibi Quest source becomes a Riven Lands source. It names three routes and one transfer table. Each port picks one route, and each port ends with the check `portParity`.
+
+## Route A: a kind user
+
+Route A fits a source that builds its figure with the shared humanoid kind. The source calls `rivenHumanoid` and dresses the figure in `extra`. The pack kind keeps the color slots, the option names, and the preset names of the Chibi Quest kind. The kind builds the skeleton, so an extra bone of the source needs a new build. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
+
+## Route B: a hand-rigged kind
+
+Route B fits a source that carries its own rig and its own joints. The pack owns a copy of a family kind with its own table of proportions, for example the goblin kind. The copy reads its joints from that table, so one file holds one source of truth. The copy keeps the bone names, the clip names, and the slot names of the Chibi Quest kind. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
+
+## Route C: a space warp
+
+Route C fits a source that shares its build code with other packs. The shared kind keeps its build code and takes `headSwell`, `stretch`, or `legStretch` from `assets/parts/head-swell.ts`. The clip probes then use `headSwellPoint` or `stretchPoint`. The warp changes sizes and joints, so the port gives them a new build. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
+
+## Transfer table
+
+The table states what a port transfers unchanged and what a port gives a new build.
+
+| Item | Result | Reason |
+| --- | --- | --- |
+| bone names | unchanged | The games and the clip code read these names. |
+| clip names | unchanged | The games play these clips by name. |
+| loop flags | unchanged | Each clip loops the same way in both packs. |
+| sockets | unchanged | The socket names carry the equipment rules. |
+| option names | unchanged | The avatar composer reads the option names. |
+| preset names | unchanged | The starter sets name the presets. |
+| equip slot | unchanged | The equip block keeps its slot name. |
+| sizes | new build | The Riven figure is 1.6 m tall, not chibi. |
+| joints | new build | The joints come from the Riven proportion table. |
+| fit scale | new build | The Riven fit-scale list replaces the chibi list. |
+| palette | new build | The Riven palette uses muted earth colors. |
+| surface | new build | The Riven art direction sets a new surface. |
+| extra bone for a kind user | new build | The kind builds the skeleton, so this bone needs a new build. |
+| slot name that the kind demands | new build | The kind demands a slot name, so the port makes a new build. |
+
+## Checks after a port
+
+Run `portParity` through the helper `tests/helpers/port-parity.ts` on the Chibi Quest source and its Riven port. The check prints one line for each difference. Add each accepted difference to the allowance list of the test that calls it. Then run `./forge check <name> --pack riven-lands` on the ported asset. The command must exit 0.
+
+## Refactor checks inside the pack
+
+`scripts/part-check.mjs` is a refactor check inside the pack. It is not a port check. Save the outputs, refactor the character to import the part modules, then compare the outputs.
+
+`scripts/mesh-same.mjs` is a refactor check that compares mesh statistics and the GLB binary chunk. It is not a port check. A proportion warp changes the mesh, the binary data, and the images.
