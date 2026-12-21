@@ -12,6 +12,8 @@ The knight in `packs/riven-lands/assets/knight.ts` replaces the original rig wit
 
 Route B fits a source that carries its own rig and its own joints. The pack owns a copy of a family kind with its own table of proportions, for example the goblin kind. The copy reads its joints from that table, so one file holds one source of truth. The copy keeps the bone names, the clip names, and the slot names of the Chibi Quest kind. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
 
+The goblin copy in `packs/riven-lands/assets/parts/goblin-kind.ts` uses one scale factor, `RIVEN_GOBLIN.scale`, which is 1.55. The skeleton reads each joint from `RIVEN_GOBLIN.joints`. The copy scales each body, bone tail, split, detail, and pose move by the same factor. Rotations do not change, so the clips keep their angles. The result keeps the Chibi Quest head and body ratios, so it does not yet match the adult turnaround. A later task must change the shapes to match it.
+
 ## Route C: a space warp
 
 Route C fits a source that shares its build code with other packs. The shared kind keeps its build code and takes `headSwell`, `stretch`, or `legStretch` from `assets/parts/head-swell.ts`. The clip probes then use `headSwellPoint` or `stretchPoint`. The warp changes sizes and joints, so the port gives them a new build. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
