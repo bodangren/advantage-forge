@@ -11,7 +11,10 @@ import type { VariantPresets, VariantSlots } from '../../../../src/variants.js';
  *
  * The shapes, the joints, and the movement follow one scale, `RIVEN_GOBLIN.scale`. The copy builds
  * the Chibi Quest shapes and each body, bone tail, split, detail, and move scales by that factor.
- * Rotations do not scale, so the clips keep their angles. The goblin stands about 1.43 m tall.
+ * Rotations do not scale, so the clips keep their angles. The goblin stands about 1.55 m tall.
+ *
+ * The adult proportions (round 3): the upper body rises by `LIFT`, so the legs are longer. The head
+ * scales to about one sixth of the height, about the chin. The arms are long: the wrist reaches the knee.
  *
  * The goblin kind of Chibi Quest holds the goblin warrior of `assets/goblin-warrior.ts` (catalog
  * `enemies/humanoid/goblin-warrior`) and its kinds (the gremlin). One head, ears, face, arms, rig,
@@ -57,8 +60,11 @@ const GOBLIN_COLORS = {
 type V3 = readonly [number, number, number];
 
 const HEAD_Y = 0.7;
-const HEAD = [0.18, 0.15, 0.185] as const; // a smaller adult skull (the chibi head is 0.205, 0.168, 0.205)
+const HEAD = [0.18, 0.15, 0.185] as const; // the skull before the head scale (the chibi head is 0.205, 0.168, 0.205)
 const EYE = [0.108, 0.655] as const; // x (each side), y
+// The adult head: a skull about one sixth of the goblin's height. Every head part scales about the chin.
+const CHIN_Y = 0.55;
+const HEAD_S = 0.575;
 const pair = (s: sdf.Shape) => s.mirror('x');
 const hard = (s: sdf.Shape) => s.mirror('x', 0);
 const mx = (p: V3): V3 => [-p[0], p[1], p[2]];
@@ -69,21 +75,50 @@ const norm = (a: V3): V3 => {
   return [a[0] / l, a[1] / l, a[2] / l];
 };
 
-// Joints. The left arm hangs relaxed; the right arm holds the dagger up in front of the body.
+// Joints in the shape frame, before the lift. `toRiven` lifts each body by `LIFT`, so the shapes and the
+// joint table stay together. The clips use the lifted points in `LIFTED`. The arms are long: the left
+// wrist reaches the knee. The left arm hangs relaxed; the right arm holds the dagger up in front.
+const LIFT = 0.3; // the upper body rises by this much (chibi meters): longer legs
+const lift = (p: V3): V3 => [p[0], p[1] + LIFT, p[2]];
 const SHOULDER: V3 = [0.14, 0.405, 0];
-const ELBOW: V3 = [0.2, 0.335, 0.01];
-const WRIST: V3 = [0.222, 0.262, 0.03];
-const ELBOW_R: V3 = [-0.2, 0.335, 0.03];
-const WRIST_R: V3 = [-0.232, 0.292, 0.1];
+const ELBOW: V3 = [0.2, 0.205, 0.01];
+const WRIST: V3 = [0.23, 0.015, 0.03];
+const ELBOW_R: V3 = [-0.2, 0.205, 0.03];
+const WRIST_R: V3 = [-0.23, 0.045, 0.1];
 const HIP: V3 = [0.075, 0.2, 0];
 const ANKLE: V3 = [0.108, 0.075, 0];
 const KNEE: V3 = [0.0915, 0.1375, 0]; // the knee: splits the leg (shin.L takes the weight below it)
+/** The lifted points of the clips (the upper body and the hips in the world frame). The feet stay on the ground. */
+const LIFTED = {
+  SHOULDER: lift(SHOULDER),
+  ELBOW: lift(ELBOW),
+  WRIST: lift(WRIST),
+  ELBOW_R: lift(ELBOW_R),
+  WRIST_R: lift(WRIST_R),
+  HIP: lift(HIP),
+  KNEE: [KNEE[0], (lift(HIP)[1] + ANKLE[1]) / 2, KNEE[2]] as V3, // the midpoint of the longer leg
+  HIPS_AT: lift([0, 0.2, 0]),
+  TRUNK: [lift([0, 0.2, 0]), lift([0, 0.27, 0]), lift([0, 0.35, 0])] as readonly V3[], // hips, spine, chest pivots
+  COCK: lift([-0.24, 0.29, -0.06]), // the guard at the right hip, point forward
+  HIT: lift([-0.08, 0.35, 0.335]), // the guard at full extension
+  POLE_COCK: lift([-0.4, 0.3, -0.35]), // the elbow back and out
+  POLE_HIT: lift([-0.42, 0.2, 0.1]), // the elbow out and a little down
+  FIST_POINT: lift([-0.105, 0.38, 0.155]), // the blade straight ahead at chest height
+  FIST_SPIN: lift([-0.175, 0.33, 0.215]), // the forearm level, forward and a little out, the blade up (low: the tip clears the chin)
+  POLE_POINT: lift([-0.42, 0.34, 0.08]), // the elbow out to the side
+  POLE_SPIN: lift([-0.42, 0.24, 0.06]), // the elbow out and down
+  WRIST_HIP: lift([0.2, 0.3, -0.005]), // the left fist on the hip
+  POLE_HIP: lift([0.42, 0.42, -0.14]), // the left elbow out and back
+};
+
 // The dagger: its grip axis points up, out, and forward; the guard sits just above the fist.
 const DAGGER_TILT = { z: 24, x: 19 };
 const GRIP_DIR = norm([-0.406, 0.862, 0.304]);
 const FIST_R = add(WRIST_R, norm([WRIST_R[0] - ELBOW_R[0], WRIST_R[1] - ELBOW_R[1], WRIST_R[2] - ELBOW_R[2]]), 0.04);
 const GUARD = add(FIST_R, GRIP_DIR, 0.048);
 const daggerPose = (s: sdf.Shape) => s.rotateZ(DAGGER_TILT.z).rotateX(DAGGER_TILT.x).at(...GUARD);
+/** The right fist and the dagger guard in the lifted frame (the clips). */
+const LIFTED_HAND = { GUARD: lift(GUARD), FIST_R: lift(FIST_R) };
 
 /** A relaxed fist hanging from the wrist `w`. */
 const fistAt = (w: V3) =>
@@ -151,34 +186,38 @@ export interface GoblinShape {
 
 // ------------------------------------------------------------------ Riven Lands scale and joint table
 
-/** The scale of the Riven goblin on the Chibi Quest shapes: 0.9245 m times 1.55 is about 1.43 m tall. */
-const RIVEN_SCALE = 1.55;
+/** The scale of the Riven goblin on the Chibi Quest shapes: the goblin stands about 1.55 m tall. */
+const RIVEN_SCALE = 1.45;
 const EAR: V3 = [0.165, 0.7, -0.01];
 const KNOT: V3 = [-0.075, 0.468, -0.112];
 const scaled = (v: V3): V3 => [v[0] * RIVEN_SCALE, v[1] * RIVEN_SCALE, v[2] * RIVEN_SCALE];
+/** A head point after the head scale (the chin stays put, x and z scale about the midline). */
+const headPt = (p: V3): V3 => [p[0] * HEAD_S, CHIN_Y + (p[1] - CHIN_Y) * HEAD_S, p[2] * HEAD_S];
+const EAR_TAIL: V3 = [0.37, 0.82, -0.15]; // the ear's far end (before the head scale)
+const KNOT_TAIL: V3 = [-0.15, 0.42, -0.16];
 
-/** The Chibi Quest joints (unscaled), one per bone of the rig. */
-const CHIBI_JOINTS: Readonly<Record<string, V3>> = {
-  hips: [0, 0.2, 0],
-  spine: [0, 0.27, 0],
-  chest: [0, 0.35, 0],
-  neck: [0, 0.46, -0.01],
-  head: [0, 0.51, -0.01],
-  'ear.L': EAR,
-  'ear.R': mx(EAR),
-  knot: KNOT,
-  'upperarm.L': SHOULDER,
-  'forearm.L': ELBOW,
-  'hand.L': WRIST,
-  'upperarm.R': mx(SHOULDER),
-  'forearm.R': ELBOW_R,
-  'hand.R': WRIST_R,
-  dagger: GUARD,
-  'leg.L': HIP,
-  'shin.L': KNEE,
+/** The lifted joints (before the Riven scale), one per bone of the rig. */
+const LIFTED_JOINTS: Readonly<Record<string, V3>> = {
+  hips: LIFTED.HIPS_AT,
+  spine: LIFTED.TRUNK[1]!,
+  chest: LIFTED.TRUNK[2]!,
+  neck: lift([0, 0.46, -0.01]),
+  head: lift([0, 0.51, -0.01]),
+  'ear.L': lift(headPt(EAR)),
+  'ear.R': lift(headPt(mx(EAR))),
+  knot: lift(KNOT),
+  'upperarm.L': LIFTED.SHOULDER,
+  'forearm.L': LIFTED.ELBOW,
+  'hand.L': LIFTED.WRIST,
+  'upperarm.R': mx(LIFTED.SHOULDER),
+  'forearm.R': LIFTED.ELBOW_R,
+  'hand.R': LIFTED.WRIST_R,
+  dagger: LIFTED_HAND.GUARD,
+  'leg.L': LIFTED.HIP,
+  'shin.L': LIFTED.KNEE,
   'foot.L': ANKLE,
-  'leg.R': mx(HIP),
-  'shin.R': mx(KNEE),
+  'leg.R': mx(LIFTED.HIP),
+  'shin.R': mx(LIFTED.KNEE),
   'foot.R': mx(ANKLE),
 };
 
@@ -188,14 +227,14 @@ const CHIBI_JOINTS: Readonly<Record<string, V3>> = {
  */
 export const RIVEN_GOBLIN = {
   scale: RIVEN_SCALE,
-  joints: Object.fromEntries(Object.entries(CHIBI_JOINTS).map(([name, at]) => [name, scaled(at)])) as Readonly<Record<string, V3>>,
+  joints: Object.fromEntries(Object.entries(LIFTED_JOINTS).map(([name, at]) => [name, scaled(at)])) as Readonly<Record<string, V3>>,
 } as const;
 
 const scaleMove = (move: readonly number[] | undefined): V3 | undefined =>
   move ? [move[0]! * RIVEN_SCALE, move[1]! * RIVEN_SCALE, move[2]! * RIVEN_SCALE] : undefined;
 
 /** The hunch: the upper body leans forward. A point moves forward by up to `HUNCH_FWD` (chibi meters) at the head top. The ramp starts at the hips. */
-const HUNCH_FWD = 0.07;
+const HUNCH_FWD = 0.11;
 const hunchShift = (y: number) => HUNCH_FWD * Math.min(1, Math.max(0, (y - 0.2) / 0.5)) ** 2;
 /** A shape bent forward by the hunch. The bone tags follow the same bend, so the skin weights match the mesh. */
 const hunched = (s: Sdf): Sdf =>
@@ -205,6 +244,9 @@ const hunched = (s: Sdf): Sdf =>
     (x, y, z, f) => s.color(x, y, z - hunchShift(y), f),
     s.tags.map((tag) => ({ ...tag, dist: (x: number, y: number, z: number) => tag.dist(x, y, z - hunchShift(y)) })),
   );
+
+/** Bodies that the shape code places in the world frame (see `toRiven`). */
+const PLACED_IN_WORLD = new Set(['boots', 'pants']);
 
 /** The Chibi Quest context with the Riven scale on every body, detail, and pose move. */
 function toRiven(k: AssetContext): AssetContext {
@@ -216,7 +258,9 @@ function toRiven(k: AssetContext): AssetContext {
     ...(k.worn ? { worn: k.worn } : {}),
     body(name, shape: Sdf, options) {
       const detail = options?.detail;
-      k.body(name, hunched(shape).scale(RIVEN_SCALE), detail === undefined ? options : { ...options, detail: detail * RIVEN_SCALE });
+      // The boots stand on the ground and the pants already sit in the lifted frame, so neither lifts.
+      const placed = PLACED_IN_WORLD.has(name) ? shape : hunched(shape).at(0, LIFT, 0);
+      k.body(name, placed.scale(RIVEN_SCALE), detail === undefined ? options : { ...options, detail: detail * RIVEN_SCALE });
     },
     animation(name, def) {
       const pose = (t: number, phase: number): Pose =>
@@ -268,9 +312,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         chest: { parent: 'spine', at: J.chest! },
         neck: { parent: 'chest', at: J.neck! },
         head: { parent: 'neck', at: J.head! },
-        'ear.L': { parent: 'head', at: J['ear.L']!, tail: scaled([0.37, 0.82, -0.15]) },
-        'ear.R': { parent: 'head', at: J['ear.R']!, tail: scaled([-0.37, 0.82, -0.15]) },
-        knot: { parent: 'chest', at: J.knot!, tail: scaled([-0.15, 0.42, -0.16]) },
+        'ear.L': { parent: 'head', at: J['ear.L']!, tail: scaled(lift(headPt(EAR_TAIL))) },
+        'ear.R': { parent: 'head', at: J['ear.R']!, tail: scaled(lift(headPt(mx(EAR_TAIL)))) },
+        knot: { parent: 'chest', at: J.knot!, tail: scaled(lift(KNOT_TAIL)) },
         'upperarm.L': { parent: 'chest', at: J['upperarm.L']! },
         'forearm.L': { parent: 'upperarm.L', at: J['forearm.L']! },
         'hand.L': { parent: 'forearm.L', at: J['hand.L']! },
@@ -287,21 +331,24 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       });
 
       // ------------------------------------------------------------------ head, ears, tuft
-      const head = sdf
-        .smoothUnion(
-          0.06,
-          sdf.ellipsoid(HEAD).at(0, HEAD_Y, -0.005),
-          pair(sdf.sphere(0.1).at(0.108, 0.605, 0.062)), // full cheeks
-          sdf.ellipsoid([0.15, 0.06, 0.1]).at(0, 0.56, 0.05), // broad jaw
-          sdf.ellipsoid([0.07, 0.042, 0.05]).at(0, 0.58, 0.12), // a small muzzle under the nose
-        )
-        .bone('head');
-      const faceZ = (x: number, y: number) => sdf.raycast(head, [x, y, 1], [0, 0, -1])![2];
+      // The head is built at the chibi size, then every head part scales about the chin (`headXf`).
+      // The stencils below use the raw coordinates (`faceZ`); their scaled copies come from `S`.
+      const headRaw = sdf.smoothUnion(
+        0.06,
+        sdf.ellipsoid(HEAD).at(0, HEAD_Y, -0.005),
+        pair(sdf.sphere(0.1).at(0.108, 0.605, 0.062)), // full cheeks
+        sdf.ellipsoid([0.15, 0.06, 0.1]).at(0, 0.56, 0.05), // broad jaw
+        sdf.ellipsoid([0.07, 0.042, 0.05]).at(0, 0.58, 0.12), // a small muzzle under the nose
+      );
+      const headXf = (s: sdf.Shape): sdf.Shape => s.at(0, -CHIN_Y, 0).scale(HEAD_S).at(0, CHIN_Y, 0);
+      const S = headXf;
+      const head = headXf(headRaw).bone('head');
+      const faceZ = (x: number, y: number) => sdf.raycast(headRaw, [x, y, 1], [0, 0, -1])![2];
+      const faceZScaled = (x: number, y: number) => sdf.raycast(head, [x, y, 1], [0, 0, -1])![2];
       // A long hooked nose: a bridge from the brow down to a tip that hangs past the lip.
       const noseTip = sdf.sphere(0.03).at(0, 0.566, faceZ(0, 0.566) + 0.028);
-      const nose = sdf
-        .smoothUnion(0.012, sdf.capsule([0, 0.66, faceZ(0, 0.66) - 0.012], [0, 0.572, faceZ(0, 0.572) + 0.03], 0.027), noseTip)
-        .bone('head');
+      const noseRaw = sdf.smoothUnion(0.012, sdf.capsule([0, 0.66, faceZ(0, 0.66) - 0.012], [0, 0.572, faceZ(0, 0.572) + 0.03], 0.027), noseTip);
+      const nose = S(noseRaw).bone('head');
 
       // A flat leaf, drawn outward along +X with the base at the origin; the cup faces +Z.
       const earOutline = profile.polygon(
@@ -351,30 +398,32 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           )
           .rotateZ(a)
           .at(x, y, 0);
-      const nicks = earPose(sdf.union(nick(0.2, 0.052, 140), nick(0.16, 0.012, 135)));
-      const earsWhole = pair(earPose(cupped(earLocal.paintWhere(earCup.round(0.004), TS.earInner, 0.008))).bone('ear.L'));
+      const nicks = S(earPose(sdf.union(nick(0.2, 0.052, 140), nick(0.16, 0.012, 135))));
+      const earsWhole = pair(S(earPose(cupped(earLocal.paintWhere(earCup.round(0.004), TS.earInner, 0.008)))).bone('ear.L'));
       const ears = kind.nicks === false ? earsWhole : earsWhole.subtract(nicks);
 
       // One soft crest of hair on the crown: a single flame shape that leans back.
-      const tuft = sdf
-        .chain(
-          [
-            [0, 0, 0.04, 0.058],
-            [0, 0.047, 0.004, 0.045],
-            [0, 0.069, -0.034, 0.031],
-            [0, 0.074, -0.068, 0.018],
-          ],
-          0.025,
-        )
-        .scale([1.05, 1, 1])
-        .at(0.008, 0.818, 0);
-      const neck = sdf.capsule([0, 0.44, -0.01], [0, 0.55, -0.01], 0.056).bone('neck');
+      const tuft = S(
+        sdf
+          .chain(
+            [
+              [0, 0, 0.04, 0.058],
+              [0, 0.047, 0.004, 0.045],
+              [0, 0.069, -0.034, 0.031],
+              [0, 0.074, -0.068, 0.018],
+            ],
+            0.025,
+          )
+          .scale([1.05, 1, 1])
+          .at(0.008, 0.818, 0),
+      );
+      const neck = sdf.capsule([0, 0.44, -0.01], [0, 0.55, -0.01], 0.042).bone('neck');
 
-      // Arms: bare green upper arms, forearms under wraps, big fists.
+      // Arms: bare green upper arms (long and thin), forearms under wraps, big fists.
       const armL = sdf.smoothUnion(
         0.02,
-        sdf.cone(SHOULDER, ELBOW, 0.046, 0.04).bone('upperarm.L'),
-        sdf.cone(ELBOW, WRIST, 0.04, 0.036).bone('forearm.L'),
+        sdf.cone(SHOULDER, ELBOW, 0.036, 0.03).bone('upperarm.L'),
+        sdf.cone(ELBOW, WRIST, 0.031, 0.027).bone('forearm.L'),
         fistAt(WRIST).bone('hand.L'),
       );
       const fistR = daggerPose(
@@ -387,8 +436,8 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       );
       const armR = sdf.smoothUnion(
         0.02,
-        sdf.cone(mx(SHOULDER), ELBOW_R, 0.046, 0.04).bone('upperarm.R'),
-        sdf.cone(ELBOW_R, WRIST_R, 0.04, 0.036).bone('forearm.R'),
+        sdf.cone(mx(SHOULDER), ELBOW_R, 0.036, 0.03).bone('upperarm.R'),
+        sdf.cone(ELBOW_R, WRIST_R, 0.031, 0.027).bone('forearm.R'),
         fistR.bone('hand.R'),
       );
 
@@ -435,24 +484,24 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const MOUTH_R = 0.12;
       const mouth = sdf.extrude(profile.arc(MOUTH_R, 0.008, 58, 122), 0.3).at(0, 0.455, 0.1);
       const blush = pair(at(sdf.ellipsoid([0.03, 0.018, 0.07]), 0.152, 0.582));
-      const noseFront = sdf.raycast(nose, [0, 0.59, 1], [0, 0, -1])![2];
-      const nostrils = pair(sdf.sphere(0.0075).at(0.016, 0.581, noseFront - 0.012));
+      const noseFront = sdf.raycast(noseRaw, [0, 0.59, 1], [0, 0, -1])![2];
+      const nostrils = S(pair(sdf.sphere(0.0075).at(0.016, 0.581, noseFront - 0.012)));
 
       const headNeck = sdf.smoothUnion(0.03, head, neck);
       const bumps = [...(kind.face === false ? [] : [nose]), ...(kind.tuft === false ? [] : [tuft.bone('head')])];
       const withBumps = bumps.length > 0 ? headNeck.smoothUnion(0.012, ...bumps) : headNeck;
       const bare = (kind.ears === false ? withBumps : withBumps.smoothUnion(0.02, ears)).union(armL, armR);
       const skin = kind.face === false ? bare : bare
-        .paintWhere(blush, TS.blush, 0.018)
-        .paintWhere(eyeWhite, C.eyeWhite)
-        .paintWhere(iris, TS.iris)
-        .paintWhere(irisLow, TS.irisLow, 0.014)
-        .paintWhere(pupil, C.pupil)
-        .paintWhere(lid, C.lid)
-        .paintWhere(lowLid, C.lid)
-        .paintWhere(shine, '#ffffff')
-        .paintWhere(brows, C.brow)
-        .paintWhere(mouth, TS.mouth)
+        .paintWhere(S(blush), TS.blush, 0.018)
+        .paintWhere(S(eyeWhite), C.eyeWhite)
+        .paintWhere(S(iris), TS.iris)
+        .paintWhere(S(irisLow), TS.irisLow, 0.014)
+        .paintWhere(S(pupil), C.pupil)
+        .paintWhere(S(lid), C.lid)
+        .paintWhere(S(lowLid), C.lid)
+        .paintWhere(S(shine), '#ffffff')
+        .paintWhere(S(brows), C.brow)
+        .paintWhere(S(mouth), TS.mouth)
         .paintWhere(nostrils, TS.skinDark, 0.004);
       k.body('skin', skin, { color: TS.skin, roughness: 0.55, textureDensity: 2 });
 
@@ -461,9 +510,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const fangTop = faceZ(FANG_X, 0.566);
       const fang = sdf
         .cone([0, 0, 0], [0.001, -0.024, 0.004], 0.014, 0.006)
-        .scale([1, 1, 0.7])
+        .scale([1.5, 1.5, 1.05]) // 1.5 times the chibi fang, scaled in its own frame before the placement
         .at(FANG_X, 0.567, fangTop - 0.002);
-      if (kind.face !== false) k.body('teeth', fang.bone('head'), { color: C.tooth, roughness: 0.35, detail: 0.003 });
+      if (kind.face !== false) k.body('teeth', S(fang).bone('head'), { color: C.tooth, roughness: 0.35, detail: 0.003 });
 
       // ------------------------------------------------------------------ tunic (sleeveless, jagged hem)
       const torso = sdf
@@ -490,7 +539,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const shape: GoblinShape = {
         head,
         torso,
-        faceZ,
+        faceZ: faceZScaled,
         joints: { SHOULDER, ELBOW, WRIST, ELBOW_R, WRIST_R, HIP, KNEE, ANKLE },
         held: daggerPose,
         tint: { skin: TS.skin, skinDark: TS.skinDark, earInner: TS.earInner, clothing: TS.tunic },
@@ -625,7 +674,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         const wrapsFor = (e: V3, w: V3) =>
           sdf.union(
             ...[0.25, 0.5, 0.75].map((t, i) =>
-              sdf.cone(lerp(e, w, t - 0.14), lerp(e, w, t + 0.14), 0.047 - i * 0.001, 0.046 - i * 0.001).round(0.002),
+              sdf.cone(lerp(e, w, t - 0.14), lerp(e, w, t + 0.14), 0.036 - i * 0.001, 0.035 - i * 0.001).round(0.002),
             ),
           );
         // Darker lines where the bands overlap, slanted a little like a real wrap.
@@ -646,10 +695,11 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         k.body('wraps', wraps, { color: C.wrap, roughness: 0.9 });
 
         // ------------------------------------------------------------------ pants and boots
+        // The pants sit in the lifted frame (`PLACED_IN_WORLD`): the hips at the lifted hip joint, the legs down to the boots.
         const pants = sdf.smoothUnion(
           0.03,
-          sdf.ellipsoid([0.12, 0.055, 0.09]).at(0, 0.21, 0).bone('hips'),
-          pair(sdf.capsule([HIP[0], 0.2, 0], [ANKLE[0], 0.11, 0.004], 0.052).bone('leg.L')),
+          sdf.ellipsoid([0.12, 0.055, 0.09]).at(0, LIFTED.HIPS_AT[1] + 0.01, 0).bone('hips'),
+          pair(sdf.capsule(LIFTED.HIP, [ANKLE[0], 0.11, 0.004], 0.04).bone('leg.L')),
         );
         k.body('pants', pants, { color: C.pants, roughness: 0.85 });
 
@@ -707,8 +757,13 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       kind.extra?.(k, shape);
 
       // ------------------------------------------------------------------ animation
+      // The clips work in the lifted frame: the upper body and the hips sit `LIFT` higher than the shapes
+      // were built. The block shadows the shape-frame names with the lifted points.
+      {
+      const { SHOULDER, ELBOW, WRIST, ELBOW_R, WRIST_R, HIP, KNEE, HIPS_AT, TRUNK, COCK, HIT, POLE_COCK, POLE_HIT, FIST_POINT, FIST_SPIN, POLE_POINT, POLE_SPIN, WRIST_HIP, POLE_HIP } = LIFTED;
+      const { GUARD, FIST_R } = LIFTED_HAND;
       const { wave, bump, legDrop } = motion;
-      const LEG = 0.19;
+      const LEG = Math.hypot(HIP[0] - ANKLE[0], HIP[1] - ANKLE[1]); // the hip to the ankle
 
       k.animation('idle', {
         duration: 2.4,
@@ -745,7 +800,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
             roll: 10,
             heel: [0.097, 0, -0.068],
             toe: [0.128, 0, 0.107],
-            hips: { at: [0, 0.2, 0], rotate: hipsTurn },
+            hips: { at: HIPS_AT, rotate: hipsTurn },
           });
           return {
             ...legs.pose,
@@ -777,18 +832,13 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const { keys, reach, orient, follow, quat } = motion;
       const DEG = Math.PI / 180;
       const ARM_R = { root: mx(SHOULDER), mid: ELBOW_R, end: WRIST_R };
-      const TRUNK: readonly V3[] = [[0, 0.2, 0], [0, 0.27, 0], [0, 0.35, 0]]; // hips, spine, chest pivots
       const FLAT: V3 = [0, -Math.sin(DAGGER_TILT.x * DEG), Math.cos(DAGGER_TILT.x * DEG)]; // blade flat normal at rest
-      const COCK: V3 = [-0.24, 0.29, -0.06]; // the guard at the right hip, point forward
-      const HIT: V3 = [-0.08, 0.35, 0.335]; // the guard at full extension
       const AIM = norm([HIT[0] - COCK[0], HIT[1] - COCK[1], HIT[2] - COCK[2]]); // the strike line and the blade
       // The blade's roll: flat down in the chamber (the fist sits on the hip, the elbow up behind
       // it), then the fist turns a quarter in the thrust so the flat faces inward.
       const ROLL_COCK: V3 = [0, -1, 0];
       const ROLL_HIT: V3 = [1, 0, 0];
       const GRIP_OFFSET: V3 = [GUARD[0] - WRIST_R[0], GUARD[1] - WRIST_R[1], GUARD[2] - WRIST_R[2]];
-      const POLE_COCK: V3 = [-0.4, 0.3, -0.35]; // the elbow back and out
-      const POLE_HIT: V3 = [-0.42, 0.2, 0.1]; // the elbow out and a little down
       // The chest's posed frame: world points and directions into the chest's rest frame.
       const chestFrame = (rots: readonly V3[], move: V3) => {
         const inv = quat(rots[0]!).multiply(quat(rots[1]!)).multiply(quat(rots[2]!)).invert();
@@ -859,7 +909,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       // ------------------------------------------------------------------ hit: a blow from the front
       // The head and the chest snap back and the hips give way: the left foot stays planted and the
       // right foot steps back, then all returns quickly. The ears and the scarf tails flop late.
-      const SHIN = 0.125; // hip joint to ankle joint, in the Y-Z plane
+      const SHIN = HIP[1] - ANKLE[1]; // hip joint to ankle joint, the height of the leg
       const HEEL = 0.077; // the back of the boot, behind the ankle's ground point
       /** The leg angle (degrees) that keeps a foot on its rest spot when the hips move `back` meters. */
       const plant = (back: number) => Math.asin(Math.max(-1, Math.min(1, back / SHIN))) / DEG;
@@ -926,8 +976,8 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           const lean = plant(back);
           // The fall: a rigid tip over the back of the heels, until the hips reach their lying height.
           const a = tilt * DEG;
-          const hipsY = Math.max(LIE_Y, 0.2 * Math.cos(a) + HEEL * Math.sin(a));
-          const hipsMove: V3 = [0, hipsY - 0.2 - legDrop(SHIN, lean), -HEEL - 0.2 * Math.sin(a) + HEEL * Math.cos(a) - back];
+          const hipsY = Math.max(LIE_Y, HIPS_AT[1] * Math.cos(a) + HEEL * Math.sin(a));
+          const hipsMove: V3 = [0, hipsY - HIPS_AT[1] - legDrop(SHIN, lean), -HEEL - HIPS_AT[1] * Math.sin(a) + HEEL * Math.cos(a) - back];
           const legs = 16 * Math.min(1, Math.max(0, (tilt - 66) / 18)); // the legs come down once the hips hold
           const hipsR: V3 = [-tilt, 0, 0];
           const spineR: V3 = [-8 * hitB + 6 * sag, 0, 4 * wob];
@@ -975,16 +1025,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       // through the fist center, so the grip stays in the fingers.
       const FIST_OFF: V3 = [FIST_R[0] - WRIST_R[0], FIST_R[1] - WRIST_R[1], FIST_R[2] - WRIST_R[2]];
       const HAND_AXIS = norm(FIST_OFF);
-      const FIST_POINT: V3 = [-0.105, 0.38, 0.155]; // the blade straight ahead at chest height
-      const FIST_SPIN: V3 = [-0.175, 0.37, 0.215]; // the forearm level, forward and a little out, the blade up
       const Q_REST = new THREE.Quaternion();
       const Q_POINT = quat(orient([], { dir: GRIP_DIR, up: FLAT }, { dir: [0, 0, 1], up: [1, 0, 0] }));
       const Q_SPIN = quat(orient([], { dir: HAND_AXIS, up: GRIP_DIR }, { dir: norm([-0.1, 0, 1]), up: norm([-0.25, 1, 0]) }));
-      const POLE_POINT: V3 = [-0.42, 0.34, 0.08]; // the elbow out to the side
-      const POLE_SPIN: V3 = [-0.42, 0.24, 0.06]; // the elbow out and down
-      const WRIST_HIP: V3 = [0.2, 0.3, -0.005]; // the left fist on the hip
-      const POLE_HIP: V3 = [0.42, 0.42, -0.14]; // the left elbow out and back
-      const HIPS_AT: V3 = [0, 0.2, 0];
       // The hops. The hips' height is a cubic Hermite curve through knots [phase, meters, slope per
       // phase]: each flight is an exact parabola (peak HOP, FLY phases long), and the ground parts
       // carry the landing speed into the crouch and build the take-off speed out of it.
@@ -1112,6 +1155,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           };
         },
       });
+      }
     },
   });
 }

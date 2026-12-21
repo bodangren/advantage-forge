@@ -8,9 +8,9 @@ import { goblinAsset } from './parts/goblin-kind.js';
  *
  * The rig and the clips match the Chibi Quest goblin warrior: the same 21 bones, the same 7 clips,
  * and the same slots and presets. The joints come from `RIVEN_GOBLIN.joints`, at the Riven scale.
- * The goblin stands about 1.43 m tall. The Chibi Quest source `assets/goblin-warrior.ts` stays
- * unchanged. The shapes keep the Chibi Quest head and body ratios. They do not yet read as the
- * wiry, hunched adult of the turnaround. A later task must reshape them.
+ * The goblin stands about 1.55 m tall. The Chibi Quest source `assets/goblin-warrior.ts` stays
+ * unchanged. The adult proportions follow the turnaround: long legs, long arms that reach the
+ * knee, a head about one sixth of the height, and a forward lean.
  */
 export default goblinAsset({
   name: 'goblin-warrior',
