@@ -501,7 +501,7 @@ Rules for every phase:
   - Look check (the forge loop): `./forge render leather-armor --pack riven-lands --fast` and `./forge render iron-helmet --pack riven-lands --fast` exit 0 with no `warning:` line; the renders were inspected (silhouette, proportions, and the ported identity read; the views live under `out/riven-lands/<piece>/`, git-ignored).
   - Scope: this role's paths are the two asset files, `measure/generated/asset-inventory.json`, `plan.md`, and the files under `measure/runs/riven_base_character_20261009/`. Other commits between the Red head and this role's work (the `game_card2d_overtall_card` track and `measure/tech-debt.md`) belong to other sessions; the role touched none of them.
   - The task stays `[~]`: Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow.
-- [~] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
+- [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
   Red: `tests/riven-port-parity.test.ts`.
   Normal cases: The Chibi Quest `avatar-base` and the Riven `avatar-base` give no difference. A source pair with a listed omission or a listed extra bone gives no difference.
@@ -546,6 +546,11 @@ Rules for every phase:
   - Review C, run 13539, route `claude-agent/opus#medium`: pass, 0 blocking, 3 nits. F1: `src/equip-check.ts:266` reads the bone name of the `fit ok` line from the chibi table, not the pack table. F2: `PORTING.md:37` says `portParity` prints; it returns a list, and the text omits the call shape and the allowance keys. F3: `docs/pack-layout.md` and `docs/equipment-parts.md` lack `sockets.ts` and `PORTING.md`. Duel d-13539 (run 13540, route `opencode/iceman-free`, side b): pass, 1 nit (the `PORTING.md` sockets row is ambiguous). Outcome: tie.
   - Role gates: Review A exit 0, Review B exit 0 (with `--result-file`), Review C exit 0.
   - Files: `measure/runs/riven_base_character_20261009/review-{a,b,c}-c018edc.{json,log}` and `review-c-duel-c018edc.{json,log}`, committed in `5aa3174b`.
+
+  - Phase 3 adversarial run 13561 (`claude-agent/opus#high`) passed at `72b476d` (implementation `c018edc3`). The role gate exited 0 with the `PROJECT_TESTS` override from strategy 6.12. Commit `c564b3cc` records `adversarial-72b476d.{json,log}`.
+  - Existing tests killed 28 of 43 mutants. Only the new tests killed the other 15. No mutant survived. Commit `813d6ea3` adds `tests/riven-phase3-adversarial.test.ts` with 71 rows. Of these, 65 passed and six `it.fails` rows pin known defects. ADV3-13 through ADV3-15 pin TD-83 P3-B-F2. Change each `it.fails` to a plain `it` when its fix lands.
+  - All three findings are nonblocking. ADV3-F1 (Major, ADV3-29): `tests/helpers/port-parity.ts` skips `equip.hold`. Dropping `hold: "shield"` moves the shield to `grip.L` without a reported difference. FR-7 names only the equip slot. Red and the spec owner own this finding.
+  - ADV3-F2 (Nit, ADV3-33): mapping two source slots to one hides a dropped slot. ADV3-F3 (Nit, ADV3-34): a slot named `constructor` produces six false differences with a slot map.
 
 ## Phase 4: Style proofs and review
 
