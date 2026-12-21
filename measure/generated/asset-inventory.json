@@ -19184,6 +19184,15 @@
       ]
     },
     {
+      "id": "knight",
+      "source_path": "packs/riven-lands/assets/knight.ts",
+      "pack": "riven-lands",
+      "family": "heroes",
+      "catalog_source_ids": [
+        "heroes/martial/knight"
+      ]
+    },
+    {
       "id": "leather-armor",
       "source_path": "packs/riven-lands/assets/leather-armor.ts",
       "pack": "riven-lands",
@@ -19202,6 +19211,27 @@
     {
       "id": "humanoid-kind",
       "source_path": "packs/riven-lands/assets/parts/humanoid-kind.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "knight-armor",
+      "source_path": "packs/riven-lands/assets/parts/knight-armor.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "knight-arms",
+      "source_path": "packs/riven-lands/assets/parts/knight-arms.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "knight-helm",
+      "source_path": "packs/riven-lands/assets/parts/knight-helm.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
@@ -20009,10 +20039,11 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 4,
+      "asset_sources": 5,
       "scene_sources": 0,
       "by_family": {
-        "equipment": 2
+        "equipment": 2,
+        "heroes": 1
       }
     }
   },

@@ -6,6 +6,8 @@ This file states how a Chibi Quest source becomes a Riven Lands source. It names
 
 Route A fits a source that builds its figure with the shared humanoid kind. The source calls `rivenHumanoid` and dresses the figure in `extra`. The pack kind keeps the color slots, the option names, and the preset names of the Chibi Quest kind. The kind builds the skeleton, so an extra bone of the source needs a new build. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
 
+The knight in `packs/riven-lands/assets/knight.ts` replaces the original rig with the Riven kind. It turns off the undershirt, pants and shoes. Its `extra` function adds the armor and the clips `attack2`, `death` and `victory`. The five proposed exceptions in `tests/helpers/riven-port-allowances.ts` await owner approval.
+
 ## Route B: a hand-rigged kind
 
 Route B fits a source that carries its own rig and its own joints. The pack owns a copy of a family kind with its own table of proportions, for example the goblin kind. The copy reads its joints from that table, so one file holds one source of truth. The copy keeps the bone names, the clip names, and the slot names of the Chibi Quest kind. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
@@ -23,7 +25,7 @@ The table states what a port transfers unchanged and what a port gives a new bui
 | bone names | unchanged | The games and the clip code read these names. |
 | clip names | unchanged | The games play these clips by name. |
 | loop flags | unchanged | Each clip loops the same way in both packs. |
-| sockets | unchanged | The socket names carry the equipment rules. |
+| sockets | unchanged | The socket names keep the equipment rules. The Riven table sets the positions for the new proportions. |
 | option names | unchanged | The avatar composer reads the option names. |
 | preset names | unchanged | The starter sets name the presets. |
 | equip slot | unchanged | The equip block keeps its slot name. |
@@ -37,7 +39,7 @@ The table states what a port transfers unchanged and what a port gives a new bui
 
 ## Checks after a port
 
-Run `portParity` through the helper `tests/helpers/port-parity.ts` on the Chibi Quest source and its Riven port. The check prints one line for each difference. Add each accepted difference to the allowance list of the test that calls it. Then run `./forge check <name> --pack riven-lands` on the ported asset. The command must exit 0.
+Call `portParity(chibi, riven, allowed?)` from `tests/helpers/port-parity.ts` with the two definitions. The result includes a sorted list of differences and the comparison counts. The optional allowance keys are `omitBodies`, `extraBodies`, `rigid`, `omitBones`, `extraBones`, `omitClips`, `extraClips` and `slotMap`. Add each accepted difference to the allowance list of the test that calls it. Then run `./forge check <name> --pack riven-lands` on the ported asset. The command must exit 0.
 
 ## Refactor checks inside the pack
 
