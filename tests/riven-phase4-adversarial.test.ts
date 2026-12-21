@@ -660,7 +660,7 @@ function withSlotDefault(def: AssetDefinition, slot: string, color: string): Ass
 }
 
 describe('adversarial: the knight eyes slot recolours the knight', () => {
-  it.fails('[adv][defect ADV4-F1] ADV4-20 the knight eyes slot reaches the tint mask and changes the painted iris colour', async () => {
+  it('[adv][defect ADV4-F1] ADV4-20 the knight eyes slot reaches the tint mask and changes the painted iris colour', async () => {
     const data = await collected.knight();
     expect(Object.keys(knightDef.variants ?? {}), 'knight slots').toContain('eyes');
     const skin = data.pending.find((body) => body.name === 'skin');

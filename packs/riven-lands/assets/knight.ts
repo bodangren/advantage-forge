@@ -52,7 +52,7 @@ export default rivenHumanoid({
       .paintWhere(chin, h.tint.skin!)
       .paintWhere(smile, '#713f36')
       .paintWhere(sclera, '#f7eedb')
-      .paintWhere(iris, '#3a2a1c')
+      .paintWhere(iris, h.tint.iris!)
       .paintWhere(pupil, '#160f0b')
       .paintWhere(lid, '#241611')
       .paintWhere(brow, '#241611');
