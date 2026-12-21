@@ -731,8 +731,60 @@ Rules for every phase:
 
 ## Phase 5: Close
 
-- [ ] Task: Record the measures, the ratings, the evidence paths, and the follow-up list in this plan and in `packs/riven-lands/reviews.json`. Update the Riven Lands roadmap.
+- [x] Task: Record the measures, the ratings, the evidence paths, and the follow-up list in this plan and in `packs/riven-lands/reviews.json`. Update the Riven Lands roadmap.
   Normal case: This plan names the measured height, head count, build time, and rating of each of the three rows. Each evidence path exists.
   Edge case: A row below the bar after three reviews is on the follow-up list with its last rating.
+  Result: Measures, ratings, evidence, and follow-up list recorded below. Roadmap updated in `measure/riven-lands-roadmap.md`.
+  Measures (`out/riven-lands/<name>/stats.json`, round 3 build, and `g5-prep-r3-8bd3ad91.json`):
+  - Avatar-base: height 1.612 m (spec range 1.6 m, 3 percent). Head count 5 (`fit.md`: 1.6 m divided by 0.32 m). Triangles 39308. Textured build 96 s, exit 0. `stats.json` milliseconds 19489.
+  - Knight: height 1.931 m. Head count: the spec sets no range. Triangles 74251. Textured build 132 s, exit 0. `stats.json` milliseconds 17536.
+  - Goblin-warrior: height 1.545 m (range 1.3 to 1.65 m). Head count: the spec sets no range. Triangles 40440. Textured build 81 s, exit 0. `stats.json` milliseconds 17557. Phase 4 Task 2 recorded 1.433 m before the round 3 rework.
+  Final G5 ratings (round 3, reviewer `claude-agent/opus#high`):
+  - Avatar-base 6.5. Below the bar. Record: `g5-avatar-base-r3.json`.
+  - Knight 7.5. At the bar. Record: `g5-knight-r3.json`.
+  - Goblin-warrior 5.0. Below the bar. Record: `g5-goblin-warrior-r3.json`.
+  - Round record: `measure/runs/riven_base_character_20261009/g5-round3-c55de58.json`. `packs/riven-lands/reviews.json` holds these three values.
+  - `scripts/record-reviews.py` has no follow-up field. The follow-up list lives in this plan only.
+  Evidence paths (all exist):
+  - Round records: `measure/runs/riven_base_character_20261009/g5-round1-eae1f1f.json`, `g5-round2-0a7e347.json`, `g5-round3-c55de58.json`. The round 1 ratings record is `db711c3f`.
+  - Reviewer files: `g5-avatar-base-r2.json`, `g5-knight-r2.json`, `g5-avatar-base-r3.json`, `g5-knight-r3.json`, `g5-goblin-warrior-r3.json`, in the same folder.
+  - Prep files: `g5-prep-r2-bd248468.json` and `g5-prep-r3-8bd3ad91.json`, in the same folder.
+  - Cards: `out/riven-lands/g5-cards-r3/avatar-base.png`, `knight.png`, `goblin-warrior.png`. Git ignores `out/`.
+  - Stats: `out/riven-lands/avatar-base/stats.json`, `out/riven-lands/knight/stats.json`, `out/riven-lands/goblin-warrior/stats.json`. Git ignores `out/`.
+  Follow-up list (each row keeps its last rating):
+  - (a) Avatar-base, last rating 6.5. Round 3 issues, verbatim:
+    - "The face does not match style cue 3. The face is round and flat, with dot eyes and faint brows. Give the face a heart shape: a narrower chin, high cheekbones, arched brows, and larger eyes with a visible iris."
+    - "The torso reads as a rigid box with square shoulder blocks, and the neck is almost hidden. Round the shoulders, slope the trapezius, and show a short neck between the collar and the jaw."
+    - "The hands are round mittens without fingers. Model a flat palm with a thumb and grouped fingers."
+    - "The reference has leg wraps over open sandals. The model has closed boots with wraps. Change the footwear to sandals with wraps, or record the boots as an owner decision."
+    - "In the side view, the braid starts at the cheek and hangs in front of the chest. It reads as a beard. Start the braid behind the ear and lay it on the front of the shoulder."
+    - "The default skin is light peach. The reference skin is a warm medium brown. Set the default skin closer to the reference."
+    - Next, verbatim: "Rebuild the face as a heart shape with high cheekbones, arched brows, and larger eyes, because the face is the largest difference from the style reference."
+    - Other open points from the round 3 record of the base (`Not fixed`): the legs read short, and the torso profile is pinned to `fit.md`. A change to the torso needs the owner.
+  - (b) Goblin-warrior, last rating 5.0. Round 3 issues, verbatim:
+    - "The pose is upright and stiff. The reference is hunched, with the head forward, the shoulders rolled, and the knees bent. Bend the spine forward, push the head forward of the chest, and give the rest pose bent knees. This difference sets the pose cap of 6.5."
+    - "The face is a cartoon face with large round eyes and no nose. The reference has a long hooked nose, small deep-set eyes, a heavy brow, and a scowl. Add the long hooked nose, make the eyes small and narrow, and lower the brow. This difference sets the face cap of 7.0."
+    - "The legs are straight dark tubes with no knee, calf, or ankle shape. Give the legs a thin thigh, a visible knee, and a tapered shin, and add the leg wraps of the reference."
+    - "The head is too large for an adult goblin and the ears are short. Make the head smaller and the skull bald and long, and make the ears longer and swept back."
+    - "The hands are round mittens. The reference has long, bony fingers. Model long fingers and make the forearms thin and sinewy."
+    - "The black neck ring reads as a smooth tube. Change it to a draped, ragged scarf or hood like the reference."
+    - "The feet are large rounded clogs. Change them to fitted boots with a turned cuff."
+    - "The walk is stiff. The knees bend little and the body does not bob. Add knee bend, a forward lean, and a small body bob."
+    - Next, verbatim: "Rebuild the body as a wiry, hunched adult: forward spine, forward head, bent knees, thin jointed limbs, and a long hooked nose with a scowl."
+    - Bright green skin is not in the round 3 issues. It is on the follow-up list from the track owner's request. Check the skin against the reference before the rework.
+  - (c) Knight, rated 7.5 (at the bar, follow-up for polish). Round 3 issues, verbatim:
+    - "The cheek guards are thin silver strips. The reference has wide, rounded cheek guards with gold rims and gold ear discs. Make the cheek guards wider and add the gold rims."
+    - "The face is small inside the helm and the expression is plain. Make the eyes slightly larger and add a clearer smile, so the warm face of the reference reads at 128 px."
+    - "In the side view, the helm hides the face and the visor rim reads as goggles. Open the side of the helm a little so the nose and cheek show in profile."
+    - "The arm mail and the leg underlayer are dark navy. The reference mail is grey. Lighten the mail toward grey steel."
+    - "The walk is correct but stiff. The cape and the plume move little. Add a small delay to the cape and the plume."
+    - Next, verbatim: "Make the cheek guards wide and rounded with gold rims, because they are the largest helm difference from the reference."
+  - (d) Debt. ADV3-F1 (Major, open): `portParity` skips `equip.hold`. Fix it before the first shield or weapon port (`measure/tech-debt.md`, TD-83). Open TD-83 items: F11, F12, F13, F13b, F14, F31, F32, ADV-17, ADV-19, ADV-20, and the Phase 3 nits ADV3-F2, ADV3-F3, ADV3-F5.
+  - (e) Owner questions, still open: the five FR-8 knight exceptions (the orchestrator default is recorded in Phase 4 Task 1; Daniel has not answered), and gate G1 (the design pick).
+  - (f) G5 reviewer-independence deviation, rounds 2 and 3:
+    - Judge `claude-agent/opus#high` (family claude) shares the claude family with the builder of avatar-base (haiku, round 3) and of goblin-warrior (haiku, rounds 2 and 3). The knight judge differs from the knight builders (subq, openai).
+    - Round 2 goblin-warrior has no rating: the reviewer routes failed (nemotron twice: "Endpoint is unavailable" and "OpenCode Go is active").
+    - The G5 check of `test-strategy.md` section 7.5 exits 1: `g5_bad_json=1` for goblin-warrior (no round 2 file). Its family check reads the per-row fields as dicts and reports `g5_family_violations=0`. The overlaps in this item are real.
+    - The round 3 record gives verdict `below` for avatar-base and goblin-warrior. Rule G5-R7 names `followup` for these rows. Correct the verdict in the closeout record.
 - [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
   Normal case: Both exit 0, and `git status` shows no uncommitted generated file.
