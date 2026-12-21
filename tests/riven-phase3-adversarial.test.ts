@@ -453,6 +453,51 @@ describe('adversarial: the fit anchors of fit.md and sockets.ts agree', () => {
     expect(Number(rule![1])).toBeCloseTo(crownY, 9);
   });
 
+  // ADV3-22b and ADV3-22c pin the head row to the built iron helmet (Review C of run 13614).
+  // The cavity and dome numbers come from the text of iron-helmet.ts, not from a copy in this file.
+  const helmetNumbers = (source: string) => {
+    const read = (name: 'CAV' | 'DOME') => {
+      const match = new RegExp(
+        `const ${name} = \\{ y: ([^,]+), rx: (-?[\\d.]+), ry: (-?[\\d.]+), rz: (-?[\\d.]+) \\}`,
+      ).exec(source);
+      expect(match, `iron-helmet.ts declares const ${name}`).not.toBeNull();
+      return { y: match![1]!.trim(), rx: match![2]!, ry: match![3]!, rz: match![4]! };
+    };
+    return { cav: read('CAV'), dome: read('DOME') };
+  };
+  const headCellWants = (source: string) => {
+    const { cav, dome } = helmetNumbers(source);
+    const wall = (Number(dome.rx) - Number(cav.rx)).toFixed(3);
+    return { radii: `radii ${cav.rx}, ${cav.ry}, ${cav.rz}`, wall: new RegExp(`wall(?: thickness)? ${wall.replace('.', '\\.')} m`) };
+  };
+  const headCellOf = () => readAnchorTable().find((row) => row.socket === 'head')!.fitShape;
+
+  it('[adv] ADV3-22b the head fit shape names the iron helmet cavity radii and the wall thickness of iron-helmet.ts, and no longer claims a clearance range', () => {
+    const source = readFileSync(resolve(ROOT, 'packs/riven-lands/assets/iron-helmet.ts'), 'utf8');
+    const cell = headCellOf();
+    const wants = headCellWants(source);
+    expect(wants.radii).toBe('radii 0.138, 0.152, 0.156');
+    expect(cell, 'cavity radii').toContain(wants.radii);
+    expect(cell, 'wall thickness').toMatch(wants.wall);
+    expect(cell).not.toContain('clears the sides by');
+    expect(cell).not.toContain('0.006 to 0.022');
+    // A mutation of a CAV or DOME number in a scratch copy of the source changes what the cell must say.
+    const mutatedCav = source.replace(/(const CAV = \{ y: [^,]+, rx: )0\.138/, '$10.139');
+    expect(mutatedCav).not.toBe(source);
+    expect(cell, 'a CAV rx mutation fails the radii').not.toContain(headCellWants(mutatedCav).radii);
+    const mutatedDome = source.replace(/(const DOME = \{ y: [^,]+, rx: )0\.16,/, '$10.17,');
+    expect(mutatedDome).not.toBe(source);
+    expect(cell, 'a DOME rx mutation fails the wall').not.toMatch(headCellWants(mutatedDome).wall);
+  });
+
+  it('[adv] ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only', () => {
+    const cell = headCellOf();
+    expect(cell, 'largest side gap').toContain('0.008 m');
+    expect(cell, 'hidden contact points').toContain('223 points');
+    expect(cell, 'hidden contact depth').toContain('1.5 cm');
+    expect(cell, 'crown rule of the iron helmet').toContain('iron helmet top within 0.005 m of the crown');
+  });
+
   it('[adv] ADV3-23 the hand scales are 1 and the exact 1/0.72; 1.40 and the chibi 1/0.45 fail each hand socket; 1 and 1/0.72 pass', async () => {
     const riven = await rivenTable();
     for (const name of HAND_SOCKETS) {
