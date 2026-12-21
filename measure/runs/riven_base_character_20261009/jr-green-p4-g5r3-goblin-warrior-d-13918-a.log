@@ -1,0 +1,64 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+task: Task 3, row goblin-warrior (G5 round 3 rework; the task stays [~] until the G5 review runs)
+run_id: 13918
+duel: d-13918 side a (route claude-agent/haiku, duel pick for green, PM duel rule 2026-12-21)
+worktree: /home/daniebo/Desktop/forge-worktrees/riven-d-13918-a (branch duel/d-13918-a)
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 541559dd07b888c6cfb78a3fc0799e255c67d0a7 (the round 2 side a result)
+red_commit: none in this round (Red tests are frozen; tests/riven-goblin.test.ts unchanged)
+builder_route: claude-agent/haiku (this round, no coder delegation)
+builder_family: claude
+commits:
+  implementation: 426f62beecd76b3aff4075ec47ae48fc3c68259f ("Give the Riven goblin adult proportions: longer legs, long arms, a smaller head, a forward lean (track_id: riven_base_character_20261009)")
+  plan_evidence: the HEAD commit that holds this log (a commit cannot hold its own SHA)
+files_changed:
+  - packs/riven-lands/assets/parts/goblin-kind.ts
+  - packs/riven-lands/assets/goblin-warrior.ts
+  - measure/tracks/riven_base_character_20261009/plan.md (evidence block under Task 3)
+  - measure/runs/riven_base_character_20261009/jr-green-p4-g5r3-goblin-warrior-d-13918-a.log
+frozen_files_unchanged: tests/ (all), src/, chibi goblin files, shared chibi files, packs/riven-lands/fit.md
+tasks_flipped:
+  - none. Task 3 stays [~]: the G5 review has not run.
+tasks_deferred: none
+measured:
+  total_height_m: 1.545 (./forge render bounds, out/riven-lands/goblin-warrior/render.png)
+  heads_tall: about 6.2 (1.545 / 0.25)
+  head_height_m: about 0.25 (computed from the skull size and RIVEN_SCALE 1.45)
+  head_width_m: about 0.30 (computed)
+  hips_joint_m: 0.725
+  leg_length_m: about 0.62 (ankle joint 0.109 m to hips joint)
+  head_joint_m: 1.17 (row GB-10 needs 0.765)
+  shoulder_joint_m: 1.02
+  wrist_left_joint_m: 0.46
+  knee_joint_m: 0.42
+tests_run:
+  - Gate (exit 0; Test Files 3 passed (3); Tests 171 passed (171)): node node_modules/vitest/vitest.mjs run tests/riven-goblin.test.ts tests/riven-port-parity.test.ts tests/riven-knight.test.ts --maxWorkers=1, through heavy-run.sh with TMPDIR under ~/.cache/opencode-scratch.
+  - Check (exit 0; "result  ok: no held item passes through the head (contact limit 0.3 cm; closest 3.8 cm, blade in taunt)"; "ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)"): ./forge check goblin-warrior --pack riven-lands, through heavy-run.sh.
+  - Render (exit 0, no warning line, 41,428 triangles, 0.897 x 1.545 x 0.484 m): ./forge render goblin-warrior --pack riven-lands --fast, through heavy-run.sh.
+  - Typecheck (exit 2, expected): node node_modules/typescript/bin/tsc --noEmit gave 53 errors. Zero errors in goblin-kind.ts or goblin-warrior.ts. Three intermediate type errors (the knee typed as number[]) were fixed before the count.
+  - generate: bash measure/generate.sh exit 0.
+  - generate check: node measure/tools/generate.mjs --check exit 0.
+rounds_of_iteration: 5 renders. Each render read through the Read tool.
+fixed:
+  - Legs: the upper body rises by LIFT (0.3 chibi meters). The leg length grows by the same amount. The knee sits at the midpoint.
+  - Head: every head part scales by 0.575 about the chin. Ears, tuft, face marks, nose, and fang scale with it.
+  - Arms: the upper arm and forearm lengths roughly double. The left wrist reaches the knee height. Arm radii thin.
+  - Neck and forearm wraps: thinner to match the thin arms.
+  - Lean: HUNCH_FWD 0.07 to 0.11. The side view shows the head ahead of the hips.
+  - Clips: the absolute targets of the upper body use the lifted frame (LIFTED). The hip height, the leg length, and the shin length follow the joint table.
+  - Taunt: the spin point lowered 0.04 chibi, so the blade tip clears the chin (check result ok).
+  - Fang: scaled in its own frame. It no longer floats above the head.
+not_fixed (visual, for the G5 review):
+  - The torso and the scarf collar still read as thick and boxy.
+  - The legs read as two straight tubes. They have no knee shape or calf.
+  - The tunic hem leaves a gap above the pants in the front view.
+  - About 6.2 heads tall. The brief asks for 5.5 to 6.
+  - Legs are about 40 percent of the height. The brief asks for about half.
+rows_that_could_not_pass: none. No row was weakened and no test changed.
+handoff: The goblin is ready for the G5 round 3 review. Run ./forge all goblin-warrior --pack riven-lands only at the review step (not in this round). The reviewer reads out/riven-lands/goblin-warrior/render.png.
+new_files: none
+END_MEASURE_AGENT_RESULT

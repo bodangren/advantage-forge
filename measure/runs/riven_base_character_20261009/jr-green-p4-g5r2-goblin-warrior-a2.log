@@ -1,0 +1,43 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_base_character_20261009
+phase: P4 (Phase 4: Style proofs and review)
+task: T3 gate G5 review, round 2 rework of the goblin warrior (row goblin-warrior)
+status: partial
+run_id: 13898
+route: claude-agent/haiku (replacement for the failed side a, run 13891)
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: db711c3ff19642e7549fe4b4f1127fc150cc5a3e
+worktree: /home/daniebo/Desktop/forge-worktrees/riven-d-13891-a (branch duel/d-13891-a)
+implementation_commit: 3d2ad214 (packs/riven-lands/assets/goblin-warrior.ts, packs/riven-lands/assets/parts/goblin-kind.ts)
+plan_evidence_commit: this commit (measure/tracks/riven_base_character_20261009/plan.md, this log)
+final_render: out/riven-lands/goblin-warrior/render.png (worktree, not committed; Git ignores out/)
+files:
+- packs/riven-lands/assets/goblin-warrior.ts (variant colors: skin, clothing, scarf)
+- packs/riven-lands/assets/parts/goblin-kind.ts (palette, hunch warp, head size, nose, eyes, mouth, boots, walk stride)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 3 stays [~], evidence block added)
+- measure/runs/riven_base_character_20261009/jr-green-p4-g5r2-goblin-warrior-a2.log (this file)
+not changed: assets/goblin-warrior.ts, assets/parts/goblin-kind.ts (chibi), tests/ (all), src/, packs/riven-lands/fit.md, shared chibi files
+issues_round1:
+- (1) body: fixed in part. Upper body leans forward (hunch). Head is smaller. Legs are NOT longer. The IK constants share coordinates with the shapes, so a leg change needs a rig pass.
+- (2) face: fixed. Long hooked nose, narrow stern eyes under heavy brows, downturned mouth.
+- (3) palette: fixed. Muted olive skin, dark earth cloth, bronze shoulder armor.
+- (4) boots and hands: boots narrowed. Hands not changed (articulated hands are not in this round).
+- (5) walk: stride 0.10 to 0.15, arm swing 28 to 34 degrees, lean 3 to 5 degrees, hop 0.008 to 0.014.
+checks:
+- ./forge render goblin-warrior --pack riven-lands --fast: exit 0. Measured bounds 1.156 x 1.433 x 0.654 m (height in the 1.3 to 1.65 m rule).
+- ./forge check goblin-warrior --pack riven-lands (heavy-run.sh): exit 0. "ground  ok: no clip sinks more than 1.5 cm below the rest pose". "result  ok: no held item passes through the head (contact limit 0.3 cm; closest 0.2 cm, blade in taunt)".
+- node node_modules/vitest/vitest.mjs run tests/riven-goblin.test.ts tests/riven-port-parity.test.ts tests/riven-knight.test.ts --maxWorkers=1 (heavy-run.sh): exit 0. Test Files 3 passed (3). Tests 171 passed (171).
+- GB-10 head joint: 0.79 m (table, 0.51 times 1.55). The rule needs 0.765 m or more. Passes.
+- node node_modules/typescript/bin/tsc --noEmit (heavy-run.sh): exit 2, 53 errors (baseline). None in owned files.
+- bash measure/generate.sh: exit 0. node measure/tools/generate.mjs --check: exit 0.
+- Scratch logs: ~/.cache/opencode-scratch/g5r2-*.log.
+gate_g5:
+- Not run by this role. The vision reviewer runs round 2 after the orchestrator dispatches it.
+- Expected result: the goblin remains below 7.5 until the leg length and the hand articulation change.
+handoff:
+- The goblin warrior stays below the bar. Round 1 issue (1) is open in part: legs are short.
+- A rig pass must move the IK constants (SHOULDER, ELBOW, WRIST, HIP, KNEE, ANKLE, GUARD, TRUNK, HIPS_AT, LEG, SHIN, and the attack and taunt targets) into the warped space with the shapes.
+- No question for the user.
+RESULT: FAIL (the rework is partial; issue (1) leg length is not fixed; the G5 round 2 vision review was not run)
+END_MEASURE_AGENT_RESULT
