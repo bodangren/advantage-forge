@@ -1,6 +1,6 @@
 # Implementation plan: Card2D: keep the action row of an over-tall feedback card reachable on phones
 
-Status: in progress (created 2026-12-19). The plan records execution state. The [specification](./spec.md) owns scope and acceptance criteria.
+Status: done (created 2026-12-19, archived 2026-12-21). The plan records execution state. The [specification](./spec.md) owns scope and acceptance criteria.
 
 Funded by the portfolio on 2026-12-19; implementation may start.
 
@@ -417,7 +417,7 @@ inside the canvas. No scroll, no clip, no shrink.
     screenshot paths, and the exit code.
   - Re-audit round 2: ux-browser-review-4b845ca.json (run 13373, pass on 4b845cad).
 
-- [x] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD. Result: phase-acceptance-4b845ca.json (run 13418, pass, audited 4b845cad; role gate exit 1 only for its own open task; re-run after this flip)
+- [x] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD. Result: phase-acceptance-4b845ca.json (run 13418, pass, audited 4b845cad; role gate exit 1 only for its own open task; re-run after this flip); delta re-run: phase-acceptance-458ef4b.json (run 13449, pass, audited 458ef4b1)
   - Run the acceptance checks at a fixed HEAD with `pnpm test`, `pnpm typecheck` (no new error
     over the baseline of 53 errors in 15 files), and the browser command of the Red task for
     `tests/host/card2d-overtall.browser.test.ts`,

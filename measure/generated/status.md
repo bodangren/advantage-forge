@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 72.
-Tracks by status: new: 19; in_progress: 51; completed: 2.
-Tracks by workstream: assets: 32; games: 37; foundation: 3.
+Tracks: 71.
+Tracks by status: new: 19; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 32; games: 36; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -27,7 +27,6 @@ Tracks by workstream: assets: 32; games: 37; foundation: 3.
 | [game_archers_revenge_20260928](../tracks/game_archers_revenge_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_archers_revenge_rebuild_20261029](../tracks/game_archers_revenge_rebuild_20261029/) | in_progress | games | 4/11 | 11 | — |
 | [game_astral_mage_20260928](../tracks/game_astral_mage_20260928/) | in_progress | games | 7/8 | 8 | — |
-| [game_card2d_overtall_card_20261219](../tracks/game_card2d_overtall_card_20261219/) | in_progress | games | 8/9 | 9 | — |
 | [game_castle_defense_20260928](../tracks/game_castle_defense_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_castle_defense_rebuild_20261029](../tracks/game_castle_defense_rebuild_20261029/) | in_progress | games | 4/11 | 11 | — |
 | [game_devourer_slime_port_20260928](../tracks/game_devourer_slime_port_20260928/) | in_progress | games | 5/6 | 6 | — |

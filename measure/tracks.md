@@ -33,10 +33,6 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Games
 
-- [~] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
-  *Link: [./tracks/game_card2d_overtall_card_20261219/](./tracks/game_card2d_overtall_card_20261219/)*
-  *Status: Green running (run 13013): task Green, fix Card2D so the action row stays on screen; code commit fb543b21, debt commit 10adac9d. Red done (run 13001, commits 0b23c62a, b142f43e, a0b370ce).*
-
 ## Riven Lands pack
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
@@ -326,6 +322,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] Card2D: keep the action row of an over-tall feedback card reachable on phones, completed 2026-12-21. Fix commit fb543b21 changes `src/apk3d/view2d/card2d.ts`: an `arrange()` redraw while the feedback is open lays out the whole card again, and `fit()` keeps the card bottom inside the canvas. Debt commit 10adac9d resolves TD-87 in the debt archive. Phase acceptance passed at 458ef4b1 (run 13449) and Final acceptance passed at 458ef4b1 (run 13461). The Final acceptance role gate ran the Card2D browser smoke (10 of 10 passed), not the full suite. The full suite at 4b845cad holds two failures of other tracks: `tests/preset-colour.test.ts` and `tests/apk3d/no-unpolyfilled-builtins.test.ts` (Riven `src/equip.ts`). The Nits of the audits stay in the TD-81 row of `measure/tech-debt.md`. TD-93 (the desktop HUD strip over a tall card) stays Open in the TD-12 row and is not part of this track. The track moves to the archive.
+  *Link: [./archive/game_card2d_overtall_card_20261219/](./archive/game_card2d_overtall_card_20261219/)*
+  *Card2D: keep the action row of an over-tall feedback card reachable on phones*
 
 - [x] Review Thai story content: the Thai gloss review of the four Forge demo packs, the phase gates, and the sentence review, completed 2026-12-19. Final acceptance passed at 403cda4b (run 12423). Phase 3 acceptance passed at e3f34c4b (run 11901) and Phase 4 acceptance at 033d8d91 (run 12411). The plan holds 15 done tasks, each with a commit SHA. The adversarial tests passed: Phase 3 duel tie (both sides pass) and Phase 4 round 2 (run 12352, 23 mutations, 15 gaps closed), with the full suite passing at 033d8d91. The four demo packs read reviewed: true with 99 approved entries, and no Thai text changed. The remaining Thai review of future packs and the late findings TD-88 to TD-97 stay open in TD-12; TD-87 stays in card game_card2d_overtall_card_20261219. The track moves to the archive.
   *Link: [./archive/game_thai_localization_20260928/](./archive/game_thai_localization_20260928/)*
