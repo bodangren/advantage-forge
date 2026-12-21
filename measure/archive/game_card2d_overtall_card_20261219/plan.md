@@ -432,7 +432,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Record: the HEAD, the commands, the exit codes, and each result in
     `measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-<sha>.json`.
 
-- [ ] Task (deferred:closeout): archive the track and re-check TD-93 after Final acceptance
+- [x] Task (deferred:closeout): archive the track and re-check TD-93 after Final acceptance. Result: archived at `measure/archive/game_card2d_overtall_card_20261219/` in commit 424b6e9a; TD-93 re-checked after the fix: it reads Open in the TD-12 row (`measure/tech-debt.md` line 12, UX-F1 joins it) and stays out of scope; Final acceptance passed at 458ef4b1 (run 13461); the closeout manifest and the run artifacts are in the commit that follows 424b6e9a
   - This task runs only after Final acceptance. The phase and final gates do not count this line,
     because the word `deferred` marks it. The closeout role resolves it. The TD-87 debt edit is not
     here: the Green task made it before Phase acceptance.

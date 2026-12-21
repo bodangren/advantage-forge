@@ -1,0 +1,24 @@
+MEASURE_AGENT_RESULT
+run_id: 13461
+role: measure-final-acceptance
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: track final
+commits: none
+tests_run: Prereq: measure_prereq.py --for final-acceptance printed PREREQ PASS at 458ef4b1 (exit 0). Later commits: git diff --no-renames -z --name-only 458ef4b1 HEAD lists 0 paths; the latest phase-acceptance result (phase-acceptance-458ef4b.json, run 13449) is audited at HEAD. track-scope printed 133 PATH lines. Scope P2 prints only src/apk3d/view2d/card2d.ts; P3, P4, P6, P8, A9 print nothing; the Red files keep SHA-256 0d9d42d9 and a4fdd045; P9 scoped to src tests packs assets prints nothing. Criterion 5 at HEAD: registry_lines=50, open TD-87 count 0, archive TD-87 rows 1 (names fb543b21), D11 count 1, TD-93 count 2 (TD-12 row line 12 and TD-81 row line 48, by intent). Criterion 4: pin_refs=0, seed_option_refs=0, DevOpts.seed and seedInitScript stay. generate.mjs --check exit 0; bash measure/doctor.sh exit 0; doctor.sh --structural-only exit 0. Card2D smoke through heavy-run.sh: card2d-overtall.browser.test.ts FILE_EXIT=0, Test Files 1 passed (1), Tests 10 passed (10), 148.11 s. Foreign failure reproduced alone: tests/apk3d/no-unpolyfilled-builtins.test.ts exit 1, Tests 1 failed | 10 passed (11), src/equip.ts:170, 171, 184 (Riven 1e66a070). The full suite, NODE5, and tsc were not re-run (brief); run 13418 at 4b845cad on identical product blobs recorded FULL 5672 passed of 5703 with 2 foreign failures, NODE5 subset 53 files and 762 passed equal to B0, and tsc 53 errors in 15 files with 0 new lines.
+files_changed: measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.json; measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.log
+plan_updates: none (audit role)
+known_failures: No blocker. Foreign and named, owned_failures=0: tests/apk3d/no-unpolyfilled-builtins.test.ts (Riven commit 1e66a070, src/equip.ts Object.hasOwn, routed by the orchestrator) and tests/preset-colour.test.ts (B0 baseline of another track, not re-run). Nonblocking Nits: FA-1 measure/tracks.md:39 status text is stale ('Green running (run 13013)'); FA-2 the Phase acceptance line of plan.md cites only phase-acceptance-4b845ca.json and not the delta re-run phase-acceptance-458ef4b.json.
+handoff: Pass with no blocking finding at HEAD 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85. Orchestrator next steps: commit phase-acceptance-458ef4b.json and .log, then this result and log, in record commits that touch only measure/runs/; route the Riven finding to riven_base_character_20261009; fix FA-1 and FA-2 in a record commit or leave them to the closeout role; then start the closeout role (archive, metadata status done, re-check TD-93, generate.mjs, doctor.sh). Facts changed: none.
+baseline_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+role_base_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+audited_head_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+current_head_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+audited_head_is_current: true
+blocking_findings: []
+nonblocking_findings: FA-1 [Nit], FA-2 [Nit]
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+role_gate: exit 0 with the message 'PASS: final-acceptance gate passed' (role final-acceptance, baseline 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85, phase 'track final'). PROJECT_LINT and PROJECT_CHECKS came from measure/gates.json. PROJECT_TESTS was overridden in the environment to the Card2D smoke command, because the brief forbids a full-suite re-run, so this is not a full-suite gate pass. The audit-result check printed 'PASS: audit result is valid' (exit 0).
+END_MEASURE_AGENT_RESULT

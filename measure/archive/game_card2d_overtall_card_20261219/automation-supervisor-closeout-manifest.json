@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "track": "game_card2d_overtall_card_20261219",
+  "run_id": "13499",
+  "archived_at": "2026-12-21",
+  "track_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "pre_closeout_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "role_base_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "closeout_commit_sha": "424b6e9a526339209a28e5b8b0329944ad0125e6",
+  "audited_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "audited_head_is_pre_closeout_head": true,
+  "lane": "full: one phase, the three reviews, the adversarial round, the UX browser review, Phase acceptance, and Final acceptance",
+  "final_acceptance": {
+    "file": "measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.json",
+    "log": "measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.log",
+    "run_id": "13461",
+    "status": "pass",
+    "audited_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+    "note": "The role gate exited 0 with PROJECT_TESTS overridden to the Card2D browser smoke (10 of 10 passed). The full suite was not re-run. Run 13418 at 4b845cad on identical product blobs recorded 2 failures, both outside this track: tests/preset-colour.test.ts and tests/apk3d/no-unpolyfilled-builtins.test.ts (Riven src/equip.ts)."
+  },
+  "phase_acceptance_results": [
+    {
+      "phase": "Phase 1: Fix the over-tall card",
+      "status": "pass",
+      "audited_head_sha": "458ef4b1",
+      "file": "measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.json",
+      "run_id": "13449",
+      "note": "delta re-run of run 13418 (phase-acceptance-4b845ca.json, audited 4b845cad); the delta holds only files under measure/"
+    }
+  ],
+  "completed_phases": [
+    { "id": "Phase 1", "title": "Fix the over-tall card", "checkpoint": "458ef4b1" }
+  ],
+  "task_markers": "pass: the archived plan holds 9 [x] tasks, 0 [~], 0 [ ], and 0 [b] lines. Each [x] task carries a commit SHA or a result path on its line.",
+  "fix": {
+    "code_commit": "fb543b215663e0b4e5c27e9c51bc4c219c7f416e",
+    "debt_commit": "10adac9d",
+    "red_commits": ["0b23c62a", "b142f43e", "a0b370ce"],
+    "source_file": "src/apk3d/view2d/card2d.ts"
+  },
+  "gates": {
+    "generated_facts": "./measure/generate.sh => exit 0 after the move; node measure/tools/generate.mjs --check, doctor.sh, and the closeout checker are recorded in the closeout result block of run 13499",
+    "project_test_gate": "not re-run at closeout: the archive move changes no source or test file; the Final acceptance smoke and run 13418 stand"
+  },
+  "antipatterns_clean": [
+    "A5 false claim: the plan holds no PASS=N, FAIL=0, or all-checks-pass claim.",
+    "A6 registry note: the archived registry entry states the fix commit, the recorded Phase acceptance and Final acceptance passes, the smoke scope of the role gate, and the two failures of other tracks. It claims no full-suite pass.",
+    "A9 archived-track path: no test, script, or source file names measure/tracks/game_card2d_overtall_card_20261219. The three Card2D browser test files carry the track id only in text."
+  ],
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md (registry link, moved with the track)",
+    "measure/tech-debt.md:48 (TD-81 row link, repointed to ./archive/game_card2d_overtall_card_20261219/)",
+    "measure/generated/status.md (regenerated)"
+  ],
+  "a9_fix": "Not needed: no test or script references the active track path.",
+  "link_repairs_after_move": [
+    "measure/tech-debt.md TD-81 row: ./tracks/game_card2d_overtall_card_20261219/ -> ./archive/game_card2d_overtall_card_20261219/; the file keeps 50 lines"
+  ],
+  "td93_recheck": "TD-93 re-checked after the fix: it reads Open in the TD-12 row (measure/tech-debt.md line 12; UX-F1 joins it) and in the TD-81 row text. It stays Open and out of scope for this track.",
+  "tech_debt": [
+    "TD-87 stays Resolved in measure/tech-debt-archive.md (commit 10adac9d)",
+    "TD-81 keeps the Nits of the audits: F1 to F3, RB-1 to RB-4, UX-F2, UX-F4, and R2-A-F4 to R2-ADV-F3",
+    "TD-12 keeps TD-93 and UX-F1, UX-F3 (TD-96)"
+  ],
+  "retained_evidence": "all files under measure/runs/game_card2d_overtall_card_20261219/ except the untracked screenshot folders ux-browser-review-0924901/shots-pass2/ and shots-pass3/, which stay untracked",
+  "artifact_cleanup": "none: the orchestrator named no bulky artifacts to delete",
+  "deferred": [],
+  "lessons_learned": "no change"
+}

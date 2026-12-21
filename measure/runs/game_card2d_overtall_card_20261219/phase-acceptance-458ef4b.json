@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]",
+  "run_id": "13449",
+  "baseline_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "phase_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "role_base_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "audited_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "current_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "audited_head_is_current": true,
+  "prereq_head": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-4b845ca.json: 4b845cad522e7701038aad4460f090202016b64c to 458ef4b1",
+    "review-b-4b845ca.json: 4b845cad522e7701038aad4460f090202016b64c to 458ef4b1",
+    "review-c-4b845ca.json: 4b845cad522e7701038aad4460f090202016b64c to 458ef4b1",
+    "adversarial-4b845ca.json: 4b845cad522e7701038aad4460f090202016b64c to 458ef4b1",
+    "ux-browser-review-4b845ca.json: 4b845cad522e7701038aad4460f090202016b64c to 458ef4b1"
+  ],
+  "status": "pass",
+  "summary": "Phase 1 passes acceptance at 458ef4b1, the delta re-run of run 13418 (audited 4b845cad). The delta 4b845cad to 458ef4b1 holds 54 files, all under measure/, and git diff 4b845cad HEAD -- src packs tests scripts assets prints nothing, so every Card2D product blob is identical (card2d.ts 8dba97ce). Criteria 1 to 5 of run 13418 stand unchanged. This run re-ran criterion 5 and a browser smoke proof at the new HEAD: wc -l measure/tech-debt.md prints 50, the open TD-87 count is 0, the archive holds 1 Resolved TD-87 row naming fb543b21, the TD-12 row lists TD-93, and every non-deferred plan task is [x]. The three Card2D browser files pass (10, 5, and 16 passed | 1 expected fail) and thai-lookback-2d passes (8 passed). generate.mjs --check and doctor.sh exit 0. measure_prereq.py prints PREREQ PASS at 458ef4b1 with five ancestor-ok bindings. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD: git rev-parse HEAD printed 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 at the start, inside the browser chain before each file (BEGIN lines) and at its end (END line), and before the final gate. It equals audited_head_sha and role_base_sha.",
+    "PREREQ: the brief held no prereq output, so I ran python3 measure_prereq.py --repo . --track game_card2d_overtall_card_20261219 --phase '<phase>' --for phase-acceptance myself at 458ef4b1: verdict PASS, head 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85, problems [], warnings [], 5 of 5 prerequisite results ok. Each of review-a-4b845ca, review-b-4b845ca, review-c-4b845ca, adversarial-4b845ca, and ux-browser-review-4b845ca is bound as ancestor-ok from audited 4b845cad to 458ef4b1. The checker prints PREREQ PASS and exits 0.",
+    "Delta proof 1: git diff 4b845cad 458ef4b1 --stat lists 54 files. The per-prefix count of git diff 4b845cad HEAD --name-only is 51 under measure/runs, 1 measure/generated (status.md), 1 measure/tech-debt.md, and 1 measure/tracks (plan.md of this track). git diff 4b845cad HEAD --name-only | grep -v '^measure/' prints nothing (grep exit 1). The commits between are f08aefd7 (artifacts under measure/runs/) and 458ef4b1 (plan.md, tech-debt.md, generated/status.md).",
+    "Delta proof 2: git diff --quiet 4b845cad HEAD -- src packs tests scripts assets exits 0 and git diff 4b845cad HEAD -- src/apk3d src/games tests/host tests/games prints 0 lines. git rev-parse 4b845cad:<path> equals HEAD:<path> for src/apk3d/view2d/card2d.ts (8dba97ce), tests/host/card2d-overtall.browser.test.ts (a28028be), card2d-overtall-sweep (b99b45e8), card2d-overtall-adversarial (8c9e2091), thai-shots.ts (181401ad), thai-lookback-2d (1a6dfe92), thai-lookback-2d-scroll (990e9a6a), and thai-adversarial (259ddcca).",
+    "Delta content: the 458ef4b1 diff of plan.md flips the Phase acceptance task to [x] with a pointer to run 13418 and adds the 'Re-audit round 2' lines and the Late finding lines (R2-A-F4 to R2-A-F7, R2-C-F4, R2-C-F5, R2-ADV-F2, R2-ADV-F3). It changes generated/status.md from 7/9 to 8/9 for this track. It extends one line of the TD-81 row of tech-debt.md (a word-level diff shows only added text), so wc -l stays 50.",
+    "Criterion 5 PASS at HEAD: wc -l < measure/tech-debt.md prints 50 (labeled registry_lines=50). grep -c 'TD-87 (Medium' measure/tech-debt.md prints 0. grep -c TD-87 measure/tech-debt-archive.md prints 1, row 19: Date 2026-12-18, track game_card2d_overtall_card_20261219, Severity Medium, Status Resolved, Evidence names fb543b215663e0b4e5c27e9c51bc4c219c7f416e (git cat-file -e resolves), 'stale layout', arrange(), and 'not the `fit()` top-8 clamp'.",
+    "TD-93 read by intent: grep -c TD-93 measure/tech-debt.md prints 2. Line 12 (the TD-12 row) lists 'TD-93 to TD-97 (owner: the Thai track; all Low, Open ...' and defines TD-93 (desktop 2D HUD strip covers the turn pill of a tall feedback card). Line 48 (the TD-81 row) names it in the UX-F1 Nit. The count of 2 is the registered drift R2-C-F4 and R2-ADV-F2, not a defect. D11 stays (grep -c prints 1).",
+    "Plan task lines: grep -E '^- \\[( |~|b)\\] Task' plan.md | grep -vc deferred prints 0 non-deferred open tasks. 8 task lines are [x] (Red, Green, Review A, Review B, Review C, Adversarial, UX browser review, Phase acceptance). The one [ ] line is 'Task (deferred:closeout)'.",
+    "Criteria 1 to 3 smoke at HEAD (heavy-run.sh, one vitest run per file, timeout -k 10 300, --maxWorkers=1): card2d-overtall.browser.test.ts exit 0, Test Files 1 passed (1), Tests 10 passed (10), Duration 144.45 s. card2d-overtall-sweep.browser.test.ts exit 0, Tests 5 passed (5), 149.78 s. card2d-overtall-adversarial.browser.test.ts exit 0, Tests 16 passed | 1 expected fail (17), 84.66 s. All three equal run 13418 (10, 5, 16 and 1 expected fail).",
+    "Criterion 4 smoke at HEAD (live random seed, no pin): thai-lookback-2d.browser.test.ts exit 0, Test Files 1 passed (1), Tests 8 passed (8), 127.45 s. A later random draw than run 13418, and it passes. The Thai scroll and Thai adversarial files stand from run 13418 (6 passed, and 5 passed | 1 expected fail) because their blobs are identical and the brief limits the smoke proof to one Thai file.",
+    "Criteria 1 to 5 of run 13418 cited as unchanged: criterion 1 (the Red rows A-P, A-Q, D-L, C-P, C-L, K-P, V4-P, B-1 to B-8 pass), criterion 2 (rows D-L, C-P, C-L in file 1), criterion 3 (K-P control row, NODE5 761 of 762 with one load timeout that passes alone in 179.17 s, FULL 5672 of 5703 with the five-game subset at 53 files and 762 passed equal to B0, typecheck 53 errors in 15 files with 0 new lines), criterion 4 (the three Thai files with the live seed, pin_refs=0, seed_option_refs=0), and criterion 5. The product blobs of card2d.ts and the eight test files are identical (delta proof 2), so those product results carry over. I did not re-run NODE5, FULL, or tsc, as the brief says.",
+    "Known failure carried from run 13418 and not re-reported: tests/apk3d/no-unpolyfilled-builtins.test.ts fails on src/equip.ts Object.hasOwn (Riven commit 1e66a070, another track). It is routed. The delta does not touch src/, so its state at HEAD equals the state at 4b845cad.",
+    "A5: the plan counts (10, 5, 8, 16 and 1 expected fail, 50 registry lines, 53 tsc errors in 15 files, NODE5 762 tests) match the results here and in run 13418. The plan line of the Phase acceptance task says 'role gate exit 1 only for its own open task; re-run after this flip', which is a true record of run 13418. A3, A4, A6, and A7 do not apply: the phase diff touches no contract test of the framework, no filter, no marker check, and no tracks.md claim.",
+    "generate.mjs --check printed 'Measure facts are current (4 files).' and exited 0. bash measure/doctor.sh exited 0 ('Measure doctor found no structural errors.').",
+    "Process note: my first launch of the heavy-run chain died at its start with exit 143 (SIGTERM), because a pkill -f pattern in the same command line matched the command itself. No test ran in that launch. I relaunched the same chain without pkill. All results above come from the relaunch (BEGIN and END lines at 458ef4b1). The unrelated jobs of other projects held the heavy lock before the relaunch and the chain waited for capacity.",
+    "Cleanup: no scratch directory was created. No file outside measure/runs/game_card2d_overtall_card_20261219/ changed. The dirty files of other work (scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs, bench/, measure/runs of other tracks) were not touched."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+    "git diff 4b845cad 458ef4b1 --stat: 54 files, all under measure/",
+    "git diff 4b845cad HEAD --name-only | grep -v '^measure/': prints nothing",
+    "git diff --quiet 4b845cad HEAD -- src packs tests scripts assets: exit 0; git diff 4b845cad HEAD -- src/apk3d src/games tests/host tests/games | wc -l: 0",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]' --for phase-acceptance: PREREQ PASS, exit 0, head 458ef4b1, 5 ancestor-ok bindings",
+    "wc -l < measure/tech-debt.md: 50; grep -c 'TD-87 (Medium' measure/tech-debt.md: 0; grep -c TD-87 measure/tech-debt-archive.md: 1; grep -c TD-93 measure/tech-debt.md: 2; sed -n 12p measure/tech-debt.md | grep -c 'TD-93 to TD-97': 1; grep -c 'D11 (Review C N1, Low)' measure/tech-debt.md: 1",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_LOAD_WAIT_S=7200 bash heavy-run.sh -c 'for f in card2d-overtall card2d-overtall-sweep card2d-overtall-adversarial thai-lookback-2d; do timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/$f.browser.test.ts --maxWorkers=1; done': four exits 0 (145 s, 150 s, 85 s, 128 s wall)",
+    "node measure/tools/generate.mjs --check: exit 0; bash measure/doctor.sh: exit 0",
+    "python3 measure_interphase_checks.py audit-result --role phase-acceptance --file measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.json",
+    "python3 measure_interphase_checks.py role-gate --repo . --role measure-phase-acceptance --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]' --baseline 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 --result-file <json> --log-file <log>"
+  ],
+  "changed_files": [
+    "measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.json",
+    "measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "card2d-overtall.browser.test.ts passes 10 of 10 and the sweep 5 of 5 at 458ef4b1 on the unchanged blob 8dba97ce of card2d.ts; one point is withheld for the registered orphaned-promise and empty-list edges (TD-81 F1, RB-1, RB-2) that no shipped caller reaches."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The adversarial file passes 16 and 1 expected fail at 458ef4b1 and its blob 8c9e2091 equals the one that killed mutants M1, M5, M9, and M12 in run 13372; one point is withheld for the registered V7 assertion gaps R2-A-F4 to R2-A-F7."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 4b845cad 458ef4b1 --stat lists only measure/ paths, and git diff --quiet 4b845cad HEAD -- src packs tests scripts assets exits 0."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each result carries its command and exit code (four browser files with BEGIN, FILE_RESULT, and END lines at 458ef4b1, the labeled count registry_lines=50, and the PREREQ PASS output of measure_prereq.py)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.3-astra#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-a-4b845ca.json status pass with 0 blocking findings and Nits F4 to F7 about the V7 rows; the three browser files it ran pass again at 458ef4b1, and I did not re-read its cited lines 1110-1178 (run 13418 did)."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-4b845ca.json status pass with 0 findings; its claim that card2d.ts keeps blob 8dba97ce holds at 458ef4b1 (git rev-parse 458ef4b1:src/apk3d/view2d/card2d.ts prints 8dba97ce...)."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its F4 holds at 458ef4b1 (grep -c TD-93 measure/tech-debt.md prints 2, the TD-12 row line 12 still lists TD-93) and its two Card2D browser files pass 10 and 5 again."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "adversarial-4b845ca.json status pass with F2 and F3 Nits; its file passes 16 and 1 expected fail at 458ef4b1 (84.66 s), and its TD-93 count of 2 equals mine; I did not rerun the mutants."
+    }
+  ],
+  "handoff": "No blocker. Phase 1 is accepted at 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 (run 13449, the delta re-run of run 13418). Orchestrator next steps: (1) Commit this result JSON and log in one record commit that touches only measure/runs/. (2) Do not change measure/tech-debt.md or measure/generated/status.md after this commit and before Final acceptance, because the final-acceptance prereq checker binds this acceptance to HEAD 458ef4b1. (3) The Phase acceptance line of plan.md (line 420) still cites phase-acceptance-4b845ca.json (run 13418); you may append 'delta re-run phase-acceptance-458ef4b.json (run 13449, pass, audited 458ef4b1)' there in a plan.md-only record commit, which leaves status.md unchanged because the task count stays 8 of 9. (4) The routed Riven finding (src/equip.ts Object.hasOwn) stays open on its own track. (5) Then start Final acceptance and closeout (the deferred closeout task). Facts changed: none."
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "role": "measure-final-acceptance",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "track final",
+  "run_id": "13461",
+  "baseline_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "track_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "role_base_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "audited_head_sha": "458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+  "status": "pass",
+  "summary": "Final acceptance passes at 458ef4b1. The track has one phase, and a passing phase-acceptance result (run 13449) is bound to the current HEAD, so no later commit needs a coverage check. The track meets spec criteria 1 to 5 as a whole. The fix commit fb543b21 changes one source file (src/apk3d/view2d/card2d.ts) and the seed-pin files that the plan names. The Red files keep their frozen SHA-256. Scope checks P2 to P9, the criterion 5 debt checks, generate.mjs --check, and doctor.sh all pass at HEAD. The Card2D smoke (card2d-overtall.browser.test.ts) passes 10 of 10. The full PROJECT_TESTS suite was not re-run here, as the brief says. It rests on run 13418 at 4b845cad on identical product blobs: 2 failures, both outside this track (tests/preset-colour.test.ts, and tests/apk3d/no-unpolyfilled-builtins.test.ts for Riven commit 1e66a070). I reproduced the second failure alone at HEAD. owned_failures=0. Two Nits are recorded as nonblocking record items.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "FA-1 [Nit] final-acceptance: measure/tracks.md:39 still reads 'Status: Green running (run 13013): task Green ...'. The track has finished Green, all reviews, the adversarial pass, the UX review, and Phase acceptance. The text understates the state. It is not an A6 overstatement, so it does not block. Rationale: a reader of the registry sees a false current state. The orchestrator or the closeout role should replace the status text, and the closeout role must anyway rewrite the entry with the description of metadata.json.",
+    "FA-2 [Nit] final-acceptance: the Phase acceptance line of plan.md (the task 'Phase acceptance: verify every acceptance criterion at a fixed HEAD') cites only phase-acceptance-4b845ca.json (run 13418). The delta re-run phase-acceptance-458ef4b.json (run 13449, audited 458ef4b1) is not cited. Two passing phase-acceptance results exist for the one phase, and measure_prereq.py picks the newer file by mtime. Rationale: the plan should name the result that binds to HEAD. The orchestrator can append the pointer in a plan.md-only record commit. plan.md is an evidence path, so this commit does not break the binding."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD printed 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 at the start, in the smoke job (BEGIN line and the line after FILE_EXIT), and before the role gate. It equals audited_head_sha and role_base_sha.",
+    "PREREQ: python3 measure_prereq.py --repo . --track game_card2d_overtall_card_20261219 --for final-acceptance printed PREREQ PASS (exit 0), head 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85, problems [], one check: measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.json, bound.kind covered, bound.paths []. The brief held the same PREREQ PASS. I did not repeat the binding checks by hand, except the later-commit list below.",
+    "Phase list: plan.md holds one phase heading, 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]'. Passing results for it: phase-acceptance-4b845ca.json (audited 4b845cad, run 13418) and phase-acceptance-458ef4b.json (audited 458ef4b1, run 13449, a delta re-run). Both have status pass and empty blocking and violation arrays. The newer one binds to HEAD. See FA-2.",
+    "Ancestor checks: git merge-base --is-ancestor aa3a74df182e3f667b6a43fc479694a5ae1e98ff HEAD exits 0 (track base). The audited HEAD of the latest result equals current HEAD.",
+    "Later commits (rule of the role): git -c core.quotepath=off diff --no-renames -z --name-only 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 HEAD lists 0 paths, so no later commit exists. For the older result 4b845cad, the same command lists 54 paths: 0 outside measure/, 51 under measure/runs/game_card2d_overtall_card_20261219/, and 3 more (measure/generated/status.md, measure/tech-debt.md, measure/tracks/game_card2d_overtall_card_20261219/plan.md). Those 3 are PATH lines of the track, so the older result alone would not cover them. That is why the delta re-run 13449 binds the HEAD, and it does.",
+    "track-scope: /home/daniebo/Desktop/advantage-pr/scripts/jobs/track-scope game_card2d_overtall_card_20261219 aa3a74df182e3f667b6a43fc479694a5ae1e98ff..458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 printed 133 PATH lines. Among them: src/apk3d/view2d/card2d.ts, tests/host/card2d-overtall.browser.test.ts, tests/host/card2d-overtall-sweep.browser.test.ts, tests/host/card2d-overtall-adversarial.browser.test.ts, tests/host/thai-shots.ts, tests/host/thai-lookback-2d.browser.test.ts, tests/host/thai-lookback-2d-scroll.browser.test.ts, tests/host/thai-adversarial.browser.test.ts, measure/tech-debt.md, measure/tech-debt-archive.md, measure/tracks.md, measure/generated/status.md. The log has 20 SKIPPED lines for other tracks (riven_base_character_20261009) and 1 SKIPPED line 'no tag, no path' (1bd2763d, the TD-81 Nit registration, which touches only measure/tech-debt.md).",
+    "Scope P2: git log --grep='track_id: game_card2d_overtall_card_20261219' --name-only --format= aa3a74df..HEAD | sort -u | grep '^src/' printed exactly src/apk3d/view2d/card2d.ts. The other non-measure paths of the track commits are the three Card2D browser files and the four seed-pin files that the plan names (thai-shots.ts and three Thai browser files). P3: git diff --name-only 0b23c62a..HEAD on the two Red files printed nothing, and sha256sum gives 0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84 (file 1) and a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c (file 2), equal to the Red record. Only commit 0b23c62a touches them. P4, P6, P8, and A9 (measure/tracks in tests/host/card2d-overtall*.ts) printed nothing (grep exit 1 each).",
+    "Scope P9: the unscoped added-lines Thai grep over the track commits prints 8 lines. They are record text only: two lines quote the grep itself in audit results, and six lines are the word 'ไทย' in measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/a11y-probe.json. The same grep scoped to src tests packs assets prints nothing, and the control printf '\\xe0\\xb8\\x81' | grep -qP '[\\x{0E00}-\\x{0E7F}]' exits 0. The Thai character count of card2d.ts and of the three Card2D browser files is 0. This is the registered drift R2-C-F4 and R2-ADV-F3.",
+    "Fix review (git show fb543b21 -- src/apk3d/view2d/card2d.ts): the commit adds one explicit state 'OpenFeedback' (box and row, or null) in place of parallel flags, resets it in hide(), lays the feedback box through layBox(), re-lays box, text, and action row through relayoutFeedback() from the redraw of arrange() before fit(), draws actions in layActions() with the same pending resolver, and replaces a stale row in buttons(). fit() adds one line: 'if (top + h > screenH) top = screenH - h', and keeps placeAnswers() as its last call. This matches fix policy parts 1 and 2 of spec.md and adds no scroll, clip, or shrink. grep -c innerHTML src/apk3d/view2d/card2d.ts prints 0. The five callers (grep -rn 'new Card2D' src/) are monster-encounters game.ts:88, castle-defense game.ts:81, archers-revenge game.ts:79, magic-defense game.ts:282, and rpg-battle game.ts:100, and none changed.",
+    "Seed pin (criterion 4): grep -rn PINNED_2D_LOOKBACK_SEED tests src scripts | wc -l prints 0 (base 15). grep -nE 'seed: ' on the two Thai look-back files prints 0 lines (base 8). grep -nE -e seedInitScript -e 'seed\\?: number' tests/host/thai-shots.ts prints 3 lines (678, 700, 762), so DevOpts.seed and seedInitScript stay. tests/host/thai-adversarial.browser.test.ts holds const SEED_PROBE = 2 (line 77) and uses it at lines 110 to 118, and ADV-P4-B1 keeps its assertions. The diff of fb543b21 on the three Thai files removes the import, the comment, and the seed option as the plan states.",
+    "Criterion 5 at HEAD: wc -l measure/tech-debt.md prints 50 (registry_lines=50). grep -c 'TD-87 (Medium' measure/tech-debt.md prints 0. grep -c TD-87 measure/tech-debt-archive.md prints 1. The debt commit 10adac9d touches only measure/tech-debt.md and measure/tech-debt-archive.md. The archive row has Date 2026-12-18, track game_card2d_overtall_card_20261219, Severity Medium, Status Resolved, and an Evidence text that names fb543b215663e0b4e5c27e9c51bc4c219c7f416e, the track, 'stale layout after an `arrange()` tray redraw while the feedback is open', and 'not the `fit()` top-8 clamp'. grep -c 'D11 (Review C N1, Low)' measure/tech-debt.md prints 1. TD-81 stays Open (row at line 48).",
+    "TD-93 by intent: grep -c TD-93 measure/tech-debt.md prints 2. Line 12 (the TD-12 row) lists 'TD-93 to TD-97 (owner: the Thai track ...' and defines TD-93 as the desktop 2D HUD strip over the turn pill of a tall feedback card. Line 48 (the TD-81 row) names it in the UX-F1 Nit. TD-93 stays Open and out of scope, as spec criterion 5 says. The closeout role re-checks it, so I did not change it.",
+    "Plan truthfulness: grep -E '^- \\[( |~|b)\\] Task' plan.md | grep -vc deferred prints 0. Eight task lines are [x]. The one open line is 'Task (deferred:closeout)'. python3 plan_closeout_feedback(plan.md) returns only 'deferred closeout task lacks done SHA', which is the expected open closeout task. Every [x] task carries a commit SHA or a result path with a SHA on its line.",
+    "Registered Nits (not re-reported): TD-81 row (measure/tech-debt.md line 48) holds R2-A-F4 to R2-A-F7, R2-C-F4, R2-C-F5, R2-ADV-F2, R2-ADV-F3, UX-F1 to UX-F4, RB-1 to RB-4, and F1 to F3. I re-checked Review A F4 (tests/host/card2d-overtall-adversarial.browser.test.ts:1110-1115 asserts the chip bounds only when options.chipsInside or chipInside) and F5 (:1170-1175 swallows the wait timeout with .catch(() => undefined)). Both hold.",
+    "Pre-closeout anti-patterns. A5: grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass' on plan.md prints nothing; the plan counts (10, 5, 8, 16 and 1 expected fail, 762 tests, 53 tsc errors in 15 files, 50 registry lines) match runs 13418 and 13449 and the smoke here. A6: grep for overstatement patterns on measure/tracks.md prints one hit at line 426, which belongs to the earshot sound track and not to this track. The entry of this track makes no 'fixed' or 'resolved' claim. Its status text is stale (FA-1), which understates. A9: tests/*.sh does not exist (git ls-files 'tests/*.sh' prints 0 lines), and grep -rln 'measure/tracks/game_card2d_overtall_card' tests src scripts prints nothing, so no test breaks on the archive move. measure/anti-patterns.md does not exist in this repository; I used the canonical catalog.",
+    "Gates. PROJECT_LINT: ./measure/doctor.sh --structural-only exits 0 ('Measure doctor found no structural errors.'). bash measure/doctor.sh exits 0 (boundary check reuses tests/apk3d/imports.test.ts: Test Files 1 passed (1), Tests 4 passed (4)). PROJECT_CHECKS: node measure/tools/generate.mjs --check exits 0 ('Measure facts are current (4 files).').",
+    "Browser smoke at HEAD, through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500, HEAVY_LOAD_WAIT_S=7200, XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03): timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1 gave FILE_EXIT=0, 'Test Files  1 passed (1)', 'Tests  10 passed (10)', Duration 148.11 s, and HEAD 458ef4b1 after the run. The file holds A-P, A-Q, D-L, C-P, C-L, K-P, V4-P, and B-1 to B-3, so it covers criteria 1 and 2, the control row of criterion 3, and Row b seeds 1 to 3. The other rows of criteria 1 to 4 (sweep seeds 4 to 8: 5 passed; adversarial: 16 passed and 1 expected fail; the three Thai files with the live seed) come from runs 13418 and 13449 on identical product blobs.",
+    "Product blob identity: git diff 4b845cad HEAD --name-only | grep -v '^measure/' prints nothing, so card2d.ts (blob 8dba97ce) and every test file are the same at 4b845cad (the head of the full-suite run 13418) and at HEAD. The full PROJECT_TESTS suite, NODE5, and tsc were not re-run here, as the brief says. Run 13418 recorded: FULL exit 1, 5703 tests, 5672 passed, 2 failed, 29 pending; the five-game subset 53 files and 762 passed, equal to B0; tsc 53 errors in 15 files and tsc_new_lines=0.",
+    "Foreign failures, named (owned_failures=0): (1) tests/apk3d/no-unpolyfilled-builtins.test.ts. I ran it alone at HEAD through heavy-run.sh: exit 1, 'Tests  1 failed | 10 passed (11)'. It names src/equip.ts:170, 171, and 184 (Object.hasOwn). The last commit of src/equip.ts is 1e66a070 of riven_base_character_20261009. No commit of this track touches src/equip.ts or that test, and the scan reports no hit in card2d.ts. The orchestrator routes it to the Riven track. (2) tests/preset-colour.test.ts 'the pinned table of every variant asset keeps every pinned asset, preset, and slot' is a B0 baseline failure that predates this track (named in the Red and Green records and in run 13418). I did not re-run it.",
+    "Role gate: the gate runs PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS. The brief forbids a full-suite re-run, so I ran the gate with PROJECT_TESTS overridden in the environment to the Card2D smoke command above. The environment value wins over measure/gates.json. Result: python3 measure_interphase_checks.py role-gate --repo . --role final-acceptance --track game_card2d_overtall_card_20261219 --phase 'track final' --baseline 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 with MEASURE_HEAVY_RUN, HEAVY_MIN_AVAIL_MB=1500, HEAVY_LOAD_WAIT_S=7200, XAUTHORITY, and that PROJECT_TESTS exited 0 and printed 'PASS: final-acceptance gate passed'. HEAD was 458ef4b1 before and after the gate. This gate pass is not a full-suite pass: the orchestrator or the closeout role can run the configured PROJECT_TESTS if it wants that proof.",
+    "Cleanup: I created no scratch directory and no worktree. The only files I wrote are final-acceptance-458ef4b.json and final-acceptance-458ef4b.log under measure/runs/game_card2d_overtall_card_20261219/. The dirty tracked files of other work (scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs) and the untracked files (bench/, docs/*-mockups, measure/runs of other tracks, the untracked phase-acceptance-458ef4b files) were not touched."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track game_card2d_overtall_card_20261219 --for final-acceptance: PREREQ PASS, exit 0",
+    "git merge-base --is-ancestor aa3a74df182e3f667b6a43fc479694a5ae1e98ff HEAD: exit 0",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/track-scope game_card2d_overtall_card_20261219 aa3a74df182e3f667b6a43fc479694a5ae1e98ff..458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85: 133 PATH lines",
+    "git -c core.quotepath=off diff --no-renames -z --name-only 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85 HEAD: 0 paths",
+    "git -c core.quotepath=off diff --no-renames -z --name-only 4b845cad522e7701038aad4460f090202016b64c HEAD: 54 paths, 0 outside measure/",
+    "git log --grep='track_id: game_card2d_overtall_card_20261219' --name-only --format= aa3a74df..HEAD | sort -u | grep '^src/': src/apk3d/view2d/card2d.ts",
+    "git diff --name-only 0b23c62a..HEAD -- tests/host/card2d-overtall.browser.test.ts tests/host/card2d-overtall-sweep.browser.test.ts: nothing; sha256sum of both files: equal to the Red record",
+    "grep checks P4, P6, P8, A9 on tests/host/card2d-overtall*.ts: nothing; P9 scoped to src tests packs assets: nothing; P9 control: exit 0",
+    "git show fb543b21 -- src/apk3d/view2d/card2d.ts; git show fb543b21 -- the three Thai browser files; git show 10adac9d",
+    "wc -l measure/tech-debt.md: 50; grep -c 'TD-87 (Medium' measure/tech-debt.md: 0; grep -c TD-87 measure/tech-debt-archive.md: 1; grep -c TD-93 measure/tech-debt.md: 2; grep -c 'D11 (Review C N1, Low)' measure/tech-debt.md: 1",
+    "grep -rn PINNED_2D_LOOKBACK_SEED tests src scripts | wc -l: 0; grep -nE 'seed: ' tests/host/thai-lookback-2d.browser.test.ts tests/host/thai-lookback-2d-scroll.browser.test.ts | wc -l: 0",
+    "python3 -c (import measure_interphase_checks; plan_closeout_feedback, track_incomplete): only the deferred closeout task is open; track_incomplete 0",
+    "node measure/tools/generate.mjs --check: exit 0; bash measure/doctor.sh: exit 0; ./measure/doctor.sh --structural-only: exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_LOAD_WAIT_S=7200 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 bash heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts --maxWorkers=1': FILE_EXIT=0, Tests 10 passed (10), 148.11 s",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_LOAD_WAIT_S=7200 bash heavy-run.sh -c 'env -u DISPLAY timeout -k 10 300 node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1': exit 1, Tests 1 failed | 10 passed (11), src/equip.ts:170, 171, 184 (foreign, Riven)"
+  ],
+  "changed_files": [
+    "measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.json",
+    "measure/runs/game_card2d_overtall_card_20261219/final-acceptance-458ef4b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "tests/host/card2d-overtall.browser.test.ts passes 10 of 10 at 458ef4b1 (FILE_EXIT=0, 148.11 s) on the fix of src/apk3d/view2d/card2d.ts (git show fb543b21); one point is withheld for the registered edge Nits in the TD-81 row (measure/tech-debt.md:48) that no shipped caller reaches."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Red rows A-P, C-P, and K-P check real taps, the gap, and exact target counts, and the Red files keep SHA-256 0d9d42d9 and a4fdd045; one point is withheld because the V7 rows assert less than they claim (tests/host/card2d-overtall-adversarial.browser.test.ts:1110-1115 and :1171-1175, registered as R2-A-F4 and R2-A-F5)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git log --grep='track_id: game_card2d_overtall_card_20261219' --name-only aa3a74df..HEAD | grep '^src/' printed only src/apk3d/view2d/card2d.ts, and the other non-measure paths are the planned Card2D and seed-pin test files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each claim here has a command result (smoke FILE_EXIT=0, doctor exit 0, registry_lines=50); one point is withheld because the full PROJECT_TESTS suite was not re-run in this run and rests on run 13418 at 4b845cad on identical blobs."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.3-astra#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-4b845ca.json status pass with Nits F4 to F7; I re-read F4 (tests/host/card2d-overtall-adversarial.browser.test.ts:1110-1115) and F5 (:1171-1175) and both hold as written."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-4b845ca.json status pass with no finding; grep -c innerHTML src/apk3d/view2d/card2d.ts prints 0 and git show fb543b21 adds no network, file, shell, or environment input; I did not re-run its stale-state probes."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-c-4b845ca.json status pass with F4 and F5; F4 holds at HEAD (grep -c TD-93 measure/tech-debt.md prints 2, lines 12 and 48), and I did not re-run the views-rail-scene timing of F5."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "adversarial-4b845ca.json status pass with F2 and F3; both hold at HEAD (TD-93 count 2; the unscoped P9 grep prints record text with the word for Thai, the scoped grep prints nothing), and I did not re-run its mutants."
+    }
+  ],
+  "handoff": "No blocker. The track meets spec criteria 1 to 5 at 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85. Orchestrator next steps: (1) commit phase-acceptance-458ef4b.json and .log, then this result and log, in record commits that touch only measure/runs/; (2) route the Riven finding (src/equip.ts Object.hasOwn, tests/apk3d/no-unpolyfilled-builtins.test.ts) to riven_base_character_20261009; (3) fix FA-1 (measure/tracks.md:39 status text) and FA-2 (cite phase-acceptance-458ef4b.json on the Phase acceptance line of plan.md) in a record commit or leave both to the closeout role; (4) start the closeout role: archive the track, set metadata status done with a completion date, re-check TD-93 (Open in the TD-12 row, count 2 by intent), and run generate.mjs and doctor.sh. Facts changed: none."
+}

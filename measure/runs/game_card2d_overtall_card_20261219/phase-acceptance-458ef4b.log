@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+run_id: 13449
+role: measure-phase-acceptance
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
+commits: none
+tests_run: Delta re-run of run 13418, at HEAD 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85. Delta proof: git diff 4b845cad 458ef4b1 --stat lists 54 files, all under measure/ (51 measure/runs, generated/status.md, tech-debt.md, plan.md); git diff 4b845cad HEAD -- src packs tests scripts assets prints nothing; the blobs of card2d.ts (8dba97ce) and the eight Card2D and Thai test files are identical at both SHAs. Criterion 5 at HEAD: wc -l measure/tech-debt.md = 50; grep -c 'TD-87 (Medium' = 0; archive TD-87 rows = 1 (Resolved, names fb543b21); the TD-12 row lists TD-93 (grep -c TD-93 = 2 because the TD-81 row names it too, the registered drift R2-C-F4); D11 = 1; non-deferred open plan tasks = 0 (8 tasks [x], 1 deferred closeout [ ]). Browser smoke through heavy-run.sh, one vitest run per file, --maxWorkers=1: card2d-overtall exit 0, Tests 10 passed (10), 144.45 s; card2d-overtall-sweep exit 0, Tests 5 passed (5), 149.78 s; card2d-overtall-adversarial exit 0, Tests 16 passed | 1 expected fail (17), 84.66 s; thai-lookback-2d (live seed) exit 0, Tests 8 passed (8), 127.45 s. generate.mjs --check exit 0; doctor.sh exit 0. measure_prereq.py --for phase-acceptance: PREREQ PASS, head 458ef4b1, 5 of 5 ancestor-ok (audited 4b845cad). Criteria 1 to 5 of run 13418 stand unchanged (product blobs identical). NODE5, FULL, and tsc not re-run, as the brief says.
+files: measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.json; measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-458ef4b.log
+plan_updates: none (audit role). Suggested record step: plan.md line 420 still cites run 13418; the orchestrator may append the delta re-run file in a plan.md-only commit.
+known_failures: No blocker. Carried from run 13418, not re-reported: tests/apk3d/no-unpolyfilled-builtins.test.ts fails on src/equip.ts Object.hasOwn (Riven commit 1e66a070, another track, routed); the delta does not touch src/. V7-B-contract stays an expected fail by design (RB-3).
+handoff: Pass with no blocking finding at HEAD 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85. Orchestrator next steps: commit the two result files in one record commit that touches only measure/runs/; do not change measure/tech-debt.md or measure/generated/status.md before Final acceptance (the final prereq checker binds this acceptance to HEAD 458ef4b1); then run Final acceptance and the deferred closeout. Facts changed: none.
+baseline_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+audited_head_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+current_head_sha: 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85
+audited_head_is_current: true
+role_gate: exit 0 with the message 'PASS: phase-acceptance gate passed' (role measure-phase-acceptance, baseline 458ef4b12d7ab68fde22c83ac8a4fa2ab6c01c85). The audit-result check printed 'PASS: audit result is valid' (exit 0).
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT
