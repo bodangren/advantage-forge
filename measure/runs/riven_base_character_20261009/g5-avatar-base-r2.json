@@ -1,0 +1,22 @@
+{
+  "avatar-base": {
+    "overall": 5.5,
+    "scores": [3, 3.5, 3, 3, 4, 3.5, 3.5, 2, 4, 3, 1.5],
+    "summary": "The model is a tall, adult-proportion figure in a sage tunic, rope belt, pouch, dark trousers, and brown boots, and it follows the Riven style reference in outfit and palette. In the walk and run clips, the tunic hem and the pouch stretch out with the swinging hand into a flat tray, and the head is a smooth block without the heart-shaped face of the reference.",
+    "strengths": [
+      "The height is 1.61 m, and the figure stands on the ground and faces +Z.",
+      "The outfit follows the reference: a muted green tunic with rolled sleeves, a light undershirt hem, a rope belt with a hanging cord, a leather pouch, dark trousers, and wrapped boots.",
+      "The palette is muted and coherent, and the colors are in the Riven earth family.",
+      "The long side braid and the bun give a clear hair silhouette in the front, side, and back views.",
+      "The rig has eight clips, and the legs step and plant in the walk and run strips."
+    ],
+    "issues": [
+      "In the walk and run clips, the tunic hem and the pouch follow the hand bone. When the arm swings, the hem stretches into a flat, rigid tray out to the hand. Bind the tunic hem and the pouch to the hips and the spine, and give the forearm and the hand no weight on the tunic.",
+      "The face does not match the reference. The head is a smooth, flat-sided block with small dot eyes, short straight brows, and a slit mouth. Shape a heart-shaped face with high cheekbones, a narrower chin, arched brows, and larger eyes.",
+      "The shoulders are square, box-like blocks, and the arms are straight tubes with round mitten fists. Round the shoulder line, taper the upper arm and the forearm, and give the hands a relaxed open shape as in the reference.",
+      "The legs look short under the long tunic, and the stance is stiff and upright with the head tilted back in the side view. Lengthen the visible leg, set the head level, and add a slight relaxed weight shift.",
+      "At 128 px, the face is a light oval with dots; the brows and the mouth are hard to see in the S and SE sprites. Increase the contrast of the brows and the mouth."
+    ],
+    "next": "Remove the hand and forearm weight from the tunic hem and the pouch, so that the clothing stays on the body in the walk and run clips."
+  }
+}

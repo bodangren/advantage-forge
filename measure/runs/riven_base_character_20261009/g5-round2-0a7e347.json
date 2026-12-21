@@ -1,0 +1,47 @@
+{
+  "gate": "G5",
+  "round": 2,
+  "head": "0a7e347d",
+  "prep_file": "measure/runs/riven_base_character_20261009/g5-prep-r2-bd248468.json",
+  "judge_route": {
+    "avatar-base": "claude-agent/opus#high",
+    "knight": "claude-agent/opus#high",
+    "goblin-warrior": "none (reviewer routes failed)"
+  },
+  "judge_family": {"avatar-base": "claude", "knight": "claude", "goblin-warrior": "none"},
+  "builder_families": {"avatar-base": "openai", "knight": "subq", "goblin-warrior": "claude"},
+  "built_by_commit": {
+    "avatar-base": "d3def4a61e35a1a0d15476a25ad2d17b8d7bc13b",
+    "knight": "cfc7d700b959b05b7a9d885ccd6ea470b97f4f4d",
+    "goblin-warrior": "ad3afcb3b625847ee35ffda76a0b34ada0509c86"
+  },
+  "inputs": {
+    "avatar-base": {
+      "card": "out/riven-lands/g5-cards-r2/avatar-base.png",
+      "sha256": "40650305000404e398792a12c934104eb4552ea5bd739a5c7a50bf0930581b0c",
+      "identity_reference": "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+      "identity_reference_sha256": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97"
+    },
+    "knight": {
+      "card": "out/riven-lands/g5-cards-r2/knight.png",
+      "sha256": "bdc92c45ecdf83ec633835614cf5f0ef2f30296995fcc8e4a5a92a8b01f93cd2",
+      "identity_reference": "docs/hero-mockups/knight_001.jpg",
+      "identity_reference_sha256": "95b7e534a48ec6e0ef26708ffe16852c136e4b623b7e7bae6cd4e63e7e359a3a"
+    },
+    "goblin-warrior": {
+      "card": "out/riven-lands/g5-cards-r2/goblin-warrior.png",
+      "sha256": "4b5bcad5a3ddac73b1df4c4e400e5697f5969d339a10d017bca26197238b8b09",
+      "identity_reference": "reference-designs/riven-goblin-warrior-20260925/",
+      "identity_reference_sha256": {
+        "README.md": "ccfa447465f54cba83a106c5a07585c22c8728984c3e25fd508578665f6384be",
+        "riven-goblin-warrior-turnaround.png": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f"
+      }
+    }
+  },
+  "ratings": {"avatar-base": 5.5, "knight": 6.5, "goblin-warrior": null},
+  "verdict": {"avatar-base": "below", "knight": "below", "goblin-warrior": "none"},
+  "no_rating": {
+    "goblin-warrior": "The reviewer routes failed: nemotron twice ('Endpoint is unavailable' and 'OpenCode Go is active'). No review file exists for goblin-warrior round 2. The card was built and exists."
+  },
+  "deviation": "The judge of avatar-base and knight is claude. The goblin-warrior builder is claude (haiku, rounds 2 and 3), so the claude judge shares its family for the goblin row if it had been judged. No goblin round 2 rating exists."
+}

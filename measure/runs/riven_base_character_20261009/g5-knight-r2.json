@@ -1,0 +1,22 @@
+{
+  "knight": {
+    "overall": 6.5,
+    "scores": [3.5, 4, 3.5, 3.5, 4, 4, 3.5, 2.5, 4, 3, 3],
+    "summary": "The model is the Chibi Quest knight at Riven adult proportions: silver plate, a red plume, a red scarf, red tassets, a red cape, a sword, and a heart shield. The identity reads clearly, but the cape has a vertical split with dark holes in the back view, and the helmet, the plume, and the face are weaker than the reference.",
+    "strengths": [
+      "The identity reads at once: silver armor, a red plume, a red scarf, a red front tasset, a red cape, a sword, and a shield with a heart and a gold chevron.",
+      "The proportions are a tall, long-limbed adult on the Riven base, not chibi, and the armor follows that body.",
+      "The materials are separate and clear: polished silver plate, dark mail on the upper arms, brown leather belt, gold trim, and red cloth.",
+      "The figure stands on the ground, faces +Z, and has a full clip set; the attack strip has a clear wind-up, swing, and recovery.",
+      "The silhouette is clear in every sprite direction, with the plume, the shield, and the cape."
+    ],
+    "issues": [
+      "The back of the cape has a vertical split from the shoulders to the hips with ragged dark holes, and the holes also show in the N and NE sprites. Close the cape into one continuous cloth surface, or move the split so that no hole shows the body or the background.",
+      "The helmet lacks the wide gold brow band with the center point of the reference; the front shows only a small gold plate and a thin line. Add a wide gold brow band with a pointed center plate and make the cheek guards larger and clearly forward of the face.",
+      "The plume is a small dark-red blob. Shape it as a fan of separate feather tufts in a brighter red, as in the reference.",
+      "The face sits deep in the helmet and is small; at 128 px the face is lost in the S, SW, and SE sprites. Move the face forward in the opening and raise the contrast of the eyes and the brows.",
+      "The walk is stiff: the knees bend little and the sword arm hangs at one fixed angle. Add more knee bend and a small counter swing of the sword arm."
+    ],
+    "next": "Close the split in the back of the cape so that no hole shows in the back views and the north sprites."
+  }
+}

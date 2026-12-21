@@ -1,0 +1,24 @@
+{
+  "goblin-warrior": {
+    "overall": 5.0,
+    "scores": [2, 3, 2, 2.5, 3.5, 3.5, 3, 3.5, 4.5, 3.5, 3],
+    "summary": "The model is an upright, toy-like cartoon goblin with large round eyes, straight stick legs, and mitten hands. The reference is a wiry, hunched adult goblin with a scowl, so the pose, the face, and the body plan differ clearly.",
+    "strengths": [
+      "The palette follows the reference: olive skin, dark earth cloth, brown leather, and a bronze pauldron.",
+      "The gear parts of the reference are present: a cross strap, a belt with a pouch, a ragged tunic hem, arm wraps, a dagger, and one pauldron.",
+      "The pointed ears and the dagger read in the sprites.",
+      "The figure stands on the ground, faces +Z, and has a walk clip."
+    ],
+    "issues": [
+      "The pose is upright and stiff. The reference is hunched, with the head forward, the shoulders rolled, and the knees bent. Bend the spine forward, push the head forward of the chest, and give the rest pose bent knees. This difference sets the pose cap of 6.5.",
+      "The face is a cartoon face with large round eyes and no nose. The reference has a long hooked nose, small deep-set eyes, a heavy brow, and a scowl. Add the long hooked nose, make the eyes small and narrow, and lower the brow. This difference sets the face cap of 7.0.",
+      "The legs are straight dark tubes with no knee, calf, or ankle shape. Give the legs a thin thigh, a visible knee, and a tapered shin, and add the leg wraps of the reference.",
+      "The head is too large for an adult goblin and the ears are short. Make the head smaller and the skull bald and long, and make the ears longer and swept back.",
+      "The hands are round mittens. The reference has long, bony fingers. Model long fingers and make the forearms thin and sinewy.",
+      "The black neck ring reads as a smooth tube. Change it to a draped, ragged scarf or hood like the reference.",
+      "The feet are large rounded clogs. Change them to fitted boots with a turned cuff.",
+      "The walk is stiff. The knees bend little and the body does not bob. Add knee bend, a forward lean, and a small body bob."
+    ],
+    "next": "Rebuild the body as a wiry, hunched adult: forward spine, forward head, bent knees, thin jointed limbs, and a long hooked nose with a scowl."
+  }
+}

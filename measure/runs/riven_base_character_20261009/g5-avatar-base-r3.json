@@ -1,0 +1,23 @@
+{
+  "avatar-base": {
+    "overall": 6.5,
+    "scores": [3, 3.5, 3, 3, 4, 3.5, 3.5, 4, 4.5, 3.5, 3.5],
+    "summary": "The model is a tall, slim, non-chibi figure in a sage tunic, a rope belt, dark trousers, and boots. It matches the outfit of the style reference, but the face, the torso shape, the hands, and the footwear show clear differences.",
+    "strengths": [
+      "The figure does not read as chibi. The legs are long and the head is small relative to the body.",
+      "The outfit matches the reference: a sage tunic with rolled cuffs, a light undershirt hem, a knotted rope belt with a leather pouch, and dark trousers.",
+      "The palette is muted and matches the Riven earth tones.",
+      "The figure stands on the ground, faces +Z, and the walk clip has a clear arm swing and knee bend.",
+      "The braid and the bun read in all eight sprite directions."
+    ],
+    "issues": [
+      "The face does not match style cue 3. The face is round and flat, with dot eyes and faint brows. Give the face a heart shape: a narrower chin, high cheekbones, arched brows, and larger eyes with a visible iris.",
+      "The torso reads as a rigid box with square shoulder blocks, and the neck is almost hidden. Round the shoulders, slope the trapezius, and show a short neck between the collar and the jaw.",
+      "The hands are round mittens without fingers. Model a flat palm with a thumb and grouped fingers.",
+      "The reference has leg wraps over open sandals. The model has closed boots with wraps. Change the footwear to sandals with wraps, or record the boots as an owner decision.",
+      "In the side view, the braid starts at the cheek and hangs in front of the chest. It reads as a beard. Start the braid behind the ear and lay it on the front of the shoulder.",
+      "The default skin is light peach. The reference skin is a warm medium brown. Set the default skin closer to the reference."
+    ],
+    "next": "Rebuild the face as a heart shape with high cheekbones, arched brows, and larger eyes, because the face is the largest difference from the style reference."
+  }
+}

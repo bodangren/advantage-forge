@@ -1,0 +1,44 @@
+{
+  "gate": "G5",
+  "round": 3,
+  "head": "c55de58336f9cd315881d2ad17c768873c064fd7",
+  "prep_file": "measure/runs/riven_base_character_20261009/g5-prep-r3-8bd3ad91.json",
+  "judge_route": {
+    "avatar-base": "claude-agent/opus#high",
+    "knight": "claude-agent/opus#high",
+    "goblin-warrior": "claude-agent/opus#high"
+  },
+  "judge_family": {"avatar-base": "claude", "knight": "claude", "goblin-warrior": "claude"},
+  "builder_families": {"avatar-base": "claude", "knight": "subq", "goblin-warrior": "claude"},
+  "built_by_commit": {
+    "avatar-base": "b0bbb633d580ae11c9e983e50803a8953bfbc2e0",
+    "knight": "1cf7518901550dad1cf11a0e5940a26a937c86b0",
+    "goblin-warrior": "ad3afcb3b625847ee35ffda76a0b34ada0509c86"
+  },
+  "inputs": {
+    "avatar-base": {
+      "card": "out/riven-lands/g5-cards-r3/avatar-base.png",
+      "sha256": "849ccc2c80a5b27ba9b92371250b43d85c88e4af73ae640fbb29515ea0ffb8ea",
+      "identity_reference": "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+      "identity_reference_sha256": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97"
+    },
+    "knight": {
+      "card": "out/riven-lands/g5-cards-r3/knight.png",
+      "sha256": "63b8c136d912c0446ee67f3797f3f39cfd41a64376ffffd8051b037cff299c35",
+      "identity_reference": "docs/hero-mockups/knight_001.jpg",
+      "identity_reference_sha256": "95b7e534a48ec6e0ef26708ffe16852c136e4b623b7e7bae6cd4e63e7e359a3a"
+    },
+    "goblin-warrior": {
+      "card": "out/riven-lands/g5-cards-r3/goblin-warrior.png",
+      "sha256": "4b5bcad5a3ddac73b1df4c4e400e5697f5969d339a10d017bca26197238b8b09",
+      "identity_reference": "reference-designs/riven-goblin-warrior-20260925/",
+      "identity_reference_sha256": {
+        "README.md": "ccfa447465f54cba83a106c5a07585c22c8728984c3e25fd508578665f6384be",
+        "riven-goblin-warrior-turnaround.png": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f"
+      }
+    }
+  },
+  "ratings": {"avatar-base": 6.5, "knight": 7.5, "goblin-warrior": 5.0},
+  "verdict": {"avatar-base": "below", "knight": "pass", "goblin-warrior": "below"},
+  "deviation": "The judge shares the claude family with the builder of avatar-base (haiku, round 3) and of goblin-warrior (haiku, rounds 2 and 3). The other vision routes failed or were not offered. The knight judge (claude) differs from the knight builders (subq, openai)."
+}

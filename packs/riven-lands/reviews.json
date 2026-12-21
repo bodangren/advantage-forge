@@ -1,76 +1,74 @@
 {
   "avatar-base": {
-    "overall": 5.0,
-    "group": "Riven base",
-    "scores": {
-      "mockup": 2.5,
-      "silhouette": 3,
-      "proportion": 2.5,
-      "shape": 2.5,
-      "color": 3.5,
-      "materials": 2.5,
-      "detail": 2.5,
-      "technical": 3.5,
-      "gameReady": 4,
-      "sprite": 3,
-      "motion": 3
-    },
-    "summary": "The model is a tall, slim figure in a green tunic and dark trousers. The palette and the body plan match the Riven style reference, but the face is a caricature and the limbs are thin sticks.",
-    "strengths": [
-      "The figure is tall and does not read as chibi. The head count looks near 5 heads.",
-      "The palette follows the reference: a muted green tunic, a brown belt, dark trousers, and dark brown hair.",
-      "The figure stands on the ground, faces +Z, and has a rig with many clips.",
-      "The braided hair gives a clear silhouette cue from the back."
-    ],
-    "issues": [
-      "The face expression is different from the reference. The model has wide, staring eyes, a long pointed nose, and an open mouth with a frown. The reference has a calm face with a closed mouth. Make a heart-shaped face with high cheekbones, arched brows, a small nose, and a closed, neutral mouth.",
-      "The nose is a long spike in the side view and in the W and E sprites. Shorten the nose so that it stays near the face surface.",
-      "The arms and the legs are thin cylinders with no knee, calf, hip, or elbow shape. Add width at the hips and the thighs, a calf shape, and loose trouser volume like the reference.",
-      "The clothes have no volume or folds. Add the rolled sleeve cuffs, the under-tunic hem, the rope belt with the pouch, and wider trousers.",
-      "The shoes are round blobs. Make wrapped boots or sandals with a clear sole like the reference.",
-      "Both braids hang in front of the chest. The reference has one braid over one shoulder and a tie at the back. Move one braid back.",
-      "The walk is stiff. The stride is short, and the arm swing is not equal on the two sides. Make a longer stride and equal arm swing."
-    ],
-    "next": "Rebuild the face as a calm heart-shaped face with a small nose and a closed mouth, because the face sets the identity and the expression cap.",
-    "reviewer": "claude-agent/opus#high",
-    "reviewedAt": "2026-12-21T08:43:45.000Z"
-  },
-  "knight": {
     "overall": 6.5,
     "group": "Riven base",
     "scores": {
-      "mockup": 3.5,
-      "silhouette": 4,
+      "mockup": 3,
+      "silhouette": 3.5,
       "proportion": 3,
-      "shape": 3.5,
+      "shape": 3,
       "color": 4,
-      "materials": 4,
+      "materials": 3.5,
       "detail": 3.5,
-      "technical": 3.5,
+      "technical": 4,
       "gameReady": 4.5,
-      "sprite": 4,
-      "motion": 3
+      "sprite": 3.5,
+      "motion": 3.5
     },
-    "summary": "The model is the Chibi Quest knight at taller proportions: a silver helm with a gold band and a red plume, a red scarf, a red cape, a sword, and a heart shield. The identity reads, but the legs, the plume, the shield emblem, and the cape have clear differences from the reference.",
+    "summary": "The model is a tall, slim, non-chibi figure in a sage tunic, a rope belt, dark trousers, and boots. It matches the outfit of the style reference, but the face, the torso shape, the hands, and the footwear show clear differences.",
     "strengths": [
-      "The signature gear reads: the silver helm with the gold brow plate, the red plume, the red scarf, the gold-trimmed pauldrons, the chain sleeves, the belt with the gold buckle, and the red tabard.",
-      "The value plan is clear: silver metal, gold trim, and red cloth. The red accents lead the eye to the face and the shield.",
-      "The metal, the chain mail, the cloth, and the leather each read as a different material.",
-      "The 128 px sprites show the helm, the plume, the shield, and the cape in every direction. The face shows in the S, SW, and SE sprites.",
-      "The model stands on the ground, faces +Z, and has a rig with many clips."
+      "The figure does not read as chibi. The legs are long and the head is small relative to the body.",
+      "The outfit matches the reference: a sage tunic with rolled cuffs, a light undershirt hem, a knotted rope belt with a leather pouch, and dark trousers.",
+      "The palette is muted and matches the Riven earth tones.",
+      "The figure stands on the ground, faces +Z, and the walk clip has a clear arm swing and knee bend.",
+      "The braid and the bun read in all eight sprite directions."
     ],
     "issues": [
-      "The legs are thin stilts with ball knees and ball feet. The model reads as a toy soldier, not as a Riven adult. Give the greaves a calf shape, make the knee guards flatter plates, and make the sabatons long, pointed foot plates.",
-      "The plume is a small single tuft. The reference has a large, bushy plume of many feathers. Make the plume larger and fuller.",
-      "The helm has no cheek guards. The reference has large cheek guards that frame the face. Add the cheek guards.",
-      "The heart on the shield is pale pink. The reference heart is red-orange with a gold chevron. Make the heart a saturated red-orange.",
-      "In the side view, the cape is a thin flat strip that stands out from the back like a board. Give the cape volume and let it hang closer to the back.",
-      "In the side view, the nose is a spike that goes past the line of the helm. Shorten the nose.",
-      "In the walk, the shield turns almost flat to the front at t=0.56 to t=0.79, and the cape has no follow-through. Keep the shield near the body and add a delayed cape swing."
+      "The face does not match style cue 3. The face is round and flat, with dot eyes and faint brows. Give the face a heart shape: a narrower chin, high cheekbones, arched brows, and larger eyes with a visible iris.",
+      "The torso reads as a rigid box with square shoulder blocks, and the neck is almost hidden. Round the shoulders, slope the trapezius, and show a short neck between the collar and the jaw.",
+      "The hands are round mittens without fingers. Model a flat palm with a thumb and grouped fingers.",
+      "The reference has leg wraps over open sandals. The model has closed boots with wraps. Change the footwear to sandals with wraps, or record the boots as an owner decision.",
+      "In the side view, the braid starts at the cheek and hangs in front of the chest. It reads as a beard. Start the braid behind the ear and lay it on the front of the shoulder.",
+      "The default skin is light peach. The reference skin is a warm medium brown. Set the default skin closer to the reference."
     ],
-    "next": "Rebuild the legs with calf-shaped greaves, flat knee plates, and long sabatons, because the stilt legs make the largest difference to the Riven adult look.",
+    "next": "Rebuild the face as a heart shape with high cheekbones, arched brows, and larger eyes, because the face is the largest difference from the style reference.",
     "reviewer": "claude-agent/opus#high",
-    "reviewedAt": "2026-12-21T08:43:54.000Z"
+    "reviewedAt": "2026-12-21T11:44:00.000Z"
+  },
+  "knight": {
+    "overall": 7.5,
+    "group": "Riven base",
+    "scores": {
+      "mockup": 4,
+      "silhouette": 4.5,
+      "proportion": 4,
+      "shape": 4,
+      "color": 4,
+      "materials": 4,
+      "detail": 4,
+      "technical": 4,
+      "gameReady": 4.5,
+      "sprite": 4,
+      "motion": 3.5
+    },
+    "summary": "The model is the Chibi Quest knight at Riven adult proportions: a silver open-face helm with a red plume, a red scarf, silver plate, a red tabard, a red cape, a sword, and a red shield with a gold chevron and a heart emblem. The identity reads clearly, and the differences from the reference are small.",
+    "strengths": [
+      "The signature parts of the reference are all present: the red plume, the gold brow point, the red scarf, the gold belt buckle, the red tabard, the knee cops, and the heart shield.",
+      "The silhouette reads from every view. The plume, the pauldrons, the shield, and the cape give a clear cutout.",
+      "The proportions are adult and long-legged, not chibi, and the helm and pauldrons keep the heroic shape language.",
+      "The metal, the cloth, the chainmail, and the leather each read as a separate material.",
+      "The plume, the shield, and the cape read in all eight sprite directions, and the face reads in the front sprites."
+    ],
+    "issues": [
+      "The cheek guards are thin silver strips. The reference has wide, rounded cheek guards with gold rims and gold ear discs. Make the cheek guards wider and add the gold rims.",
+      "The face is small inside the helm and the expression is plain. Make the eyes slightly larger and add a clearer smile, so the warm face of the reference reads at 128 px.",
+      "In the side view, the helm hides the face and the visor rim reads as goggles. Open the side of the helm a little so the nose and cheek show in profile.",
+      "The arm mail and the leg underlayer are dark navy. The reference mail is grey. Lighten the mail toward grey steel.",
+      "The walk is correct but stiff. The cape and the plume move little. Add a small delay to the cape and the plume."
+    ],
+    "next": "Make the cheek guards wide and rounded with gold rims, because they are the largest helm difference from the reference.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-21T11:44:01.000Z"
   },
   "goblin-warrior": {
     "overall": 5.0,
@@ -78,31 +76,35 @@
     "scores": {
       "mockup": 2,
       "silhouette": 3,
-      "proportion": 1,
-      "shape": 2,
-      "color": 2,
-      "materials": 3,
+      "proportion": 2,
+      "shape": 2.5,
+      "color": 3.5,
+      "materials": 3.5,
       "detail": 3,
-      "technical": 4,
-      "gameReady": 2.5,
-      "sprite": 4,
-      "motion": 2.5
+      "technical": 3.5,
+      "gameReady": 4.5,
+      "sprite": 3.5,
+      "motion": 3
     },
-    "summary": "The model reads as a goblin with a dagger, but its body and face differ substantially from the adult reference.",
+    "summary": "The model is an upright, toy-like cartoon goblin with large round eyes, straight stick legs, and mitten hands. The reference is a wiry, hunched adult goblin with a scowl, so the pose, the face, and the body plan differ clearly.",
     "strengths": [
-      "The pointed ears and dagger identify the character as an armed goblin.",
-      "The face and equipment remain visible in the front sprite.",
-      "The belt, pouch, shoulder armor, and layered clothing are visible."
+      "The palette follows the reference: olive skin, dark earth cloth, brown leather, and a bronze pauldron.",
+      "The gear parts of the reference are present: a cross strap, a belt with a pouch, a ragged tunic hem, arm wraps, a dagger, and one pauldron.",
+      "The pointed ears and the dagger read in the sprites.",
+      "The figure stands on the ground, faces +Z, and has a walk clip."
     ],
     "issues": [
-      "Replace the short, upright chibi body with a wiry adult body and a hunched posture. Reduce the head size and lengthen the torso, arms, and legs.",
-      "Replace the round smiling face, large eyes, and small nose with a stern adult face and a long hooked nose.",
-      "Change the bright green skin, orange scarf, and blue shoulder armor to muted olive skin, dark earth cloth, and bronze armor.",
-      "Change the rounded boots and mitt-like hands to the narrower boots and articulated hands of the reference.",
-      "Increase the walk stride and add visible weight transfer. The displayed walk has little leg movement."
+      "The pose is upright and stiff. The reference is hunched, with the head forward, the shoulders rolled, and the knees bent. Bend the spine forward, push the head forward of the chest, and give the rest pose bent knees. This difference sets the pose cap of 6.5.",
+      "The face is a cartoon face with large round eyes and no nose. The reference has a long hooked nose, small deep-set eyes, a heavy brow, and a scowl. Add the long hooked nose, make the eyes small and narrow, and lower the brow. This difference sets the face cap of 7.0.",
+      "The legs are straight dark tubes with no knee, calf, or ankle shape. Give the legs a thin thigh, a visible knee, and a tapered shin, and add the leg wraps of the reference.",
+      "The head is too large for an adult goblin and the ears are short. Make the head smaller and the skull bald and long, and make the ears longer and swept back.",
+      "The hands are round mittens. The reference has long, bony fingers. Model long fingers and make the forearms thin and sinewy.",
+      "The black neck ring reads as a smooth tube. Change it to a draped, ragged scarf or hood like the reference.",
+      "The feet are large rounded clogs. Change them to fitted boots with a turned cuff.",
+      "The walk is stiff. The knees bend little and the body does not bob. Add knee bend, a forward lean, and a small body bob."
     ],
-    "next": "Rebuild the silhouette with adult proportions and a hunched posture.",
-    "reviewer": "openai/gpt-6.1-terra#high",
-    "reviewedAt": "2026-12-21T08:44:02.000Z"
+    "next": "Rebuild the body as a wiry, hunched adult: forward spine, forward head, bent knees, thin jointed limbs, and a long hooked nose with a scowl.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-21T11:44:02.000Z"
   }
 }
