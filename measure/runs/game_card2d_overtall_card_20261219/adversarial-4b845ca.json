@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "13372",
+  "role": "measure-adversarial-testing",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "Phase 1: Fix the over-tall card",
+  "baseline_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "phase_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "role_base_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "audited_head_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "product_head_sha": "db5a70e86dde23ec2546d600a47637133d188894",
+  "current_head_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "status": "pass",
+  "summary": "Re-run on HEAD 4b845cad (run 13145 passed at 0669e084; Riven Phase 3 commits invalidated it). No blocking finding. Provenance: src/apk3d/view2d/card2d.ts, its five callers (src/games/*/view2d/game.ts), and every other src/apk3d and src/games file are unchanged since db5a70e8 (git diff db5a70e8 HEAD --stat -- src/apk3d src/games prints nothing; the src changes since then are Riven-only: asset, cli/forge, equip, equip-check, mesh-worker, pipeline, workers), and tests/host/card2d-overtall-adversarial.browser.test.ts is byte-identical to 0669e084. The adversarial file passes at this HEAD: Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), 113.27 s, exit 0. I re-ran 11 mutants (M1, M2, M4, M5, M7, M9, M10, M11, M12, M15, M16) plus the unmutated control M0 in scratch worktrees: every mutant dies on its row's own assertion, M0 kills nothing, and each kill set equals run 13145. No mutant survives, so I added no row and made no commit. Two new Nits are drift of artifact checks, not of behavior: the strategy TD-93 count and the strategy P9 grep (F2, F3). No live defect changes the result of a shipped caller.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] adversarial: measure/tracks/game_card2d_overtall_card_20261219/test-strategy.md:314 (section 9.7, check `grep -c 'TD-93' measure/tech-debt.md`, base 1, after 1): at HEAD the command prints 2, because the UX Nit registration (commit 90b37110) names TD-93 in the TD-81 row (measure/tech-debt.md:48) and the TD-12 row still lists it (measure/tech-debt.md:12). Rationale: the plan wording of criterion 5 (plan.md:422, 'the TD-12 row still lists TD-93') still holds, so no behavior or debt is lost; only the literal count of the strategy table drifted, and a literal reading would give a false fail in Phase acceptance. Repair: the acceptance reads the check as 'the TD-12 row lists TD-93, count at least 1'; no code change.",
+    "F3 [Nit] adversarial: measure/tracks/game_card2d_overtall_card_20261219/test-strategy.md:69 (rule P9 command, the added-lines Thai grep over aa3a74df..HEAD, expected to print nothing): at HEAD it prints 6 lines of the word 'ไทย' (the language toggle label), all from measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-0924901/a11y-probe.json (commit 86cde25f, a recorded accessibility probe). Rationale: the same grep limited to `-- src tests packs assets` prints 0 lines (exit 1), and the track touches no packs/, assets/, or demo/ path, so the rule 'no pack and no Thai text change' holds; only the unscoped command now sees a run artifact. Repair: Phase acceptance runs the P9 grep with `-- src tests packs assets`; no code change."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD => 4b845cad522e7701038aad4460f090202016b64c at the start and at the end of the run (no commit in between). role_base_sha 4b845cad522e7701038aad4460f090202016b64c; phase_base_sha aa3a74df182e3f667b6a43fc479694a5ae1e98ff; audited product head db5a70e86dde23ec2546d600a47637133d188894. git diff db5a70e8 HEAD --stat -- src/apk3d src/games tests/games tests/apk3d vite.demo.config.ts vitest.browser.config.ts vitest.config.ts package.json printed only the new adversarial test file (it was added after db5a70e8). git diff --name-only db5a70e8 HEAD outside measure/ lists: packs/riven-lands/{assets/iron-helmet.ts,assets/leather-armor.ts,fit.md,sockets.ts}, src/{asset,equip,equip-check,mesh-worker,pipeline,workers}.ts, src/cli/forge.ts, tests/{equip-pack,riven-adversarial,riven-fit-anchors,riven-fit-proof}.test.ts, tests/fixtures/equip-*, tests/helpers/riven-fit-anchors.ts, and the adversarial test file. card2d.ts imports only phaser types and ./hud2d.js; the adversarial file imports only ./thai-shots.js; neither reaches those Riven files.",
+    "Byte identity: git diff 0669e084 HEAD -- tests/host/card2d-overtall-adversarial.browser.test.ts prints 0 lines. sha256 tests/host/card2d-overtall-adversarial.browser.test.ts = 038989d7bd01df522e83876917fb85bd632473205f62f86036e47aec7cdfc7b0; src/apk3d/view2d/card2d.ts = 1e97f34ae5030cb327b797a79786e51d05bc19b55ea0204a35dfa455cd3148af (git log -3 -- card2d.ts: fb543b21, e69e0a82, 76b49874; the last track commit is fb543b21 inside db5a70e8).",
+    "Row run on the fixed head: HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts --maxWorkers=1 --reporter=verbose' => exit 0, Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), Duration 113.27s (under the 300 s limit; run 13145 took 85.13 s, the machine ran at load 12 to 40). Rows V1-P V1-Q V1-L V2-P V3-P V3-L V4-L V4-N V5-E V5-H V5-Z V7-A320 V7-A360 V7-B V8-G V8-R passed and V7-B-contract passed as it.fails.",
+    "Mutation matrix at HEAD 4b845cad in two scratch worktrees (/home/daniebo/.cache/opencode-scratch/card2d-adv-13372 and -13372-b, node_modules linked, each removed with git worktree remove and pruned; git worktree list shows no 13372 tree). The mutation tool is the mutate.py of run 13145 (sha256 cbf1fa5894a307a4fc7f943240920ddce8e61453e77655f9558f869affbbd154, every old text occurs once in the unchanged card2d.ts). Killed rows per mutant, file 1 (rows A-P A-Q D-L C-P C-L K-P V4-P) then Row b B-1 where run, then the adversarial file:",
+    "M0 control (no change): file 1 subset Tests 7 passed | 3 skipped (10), adversarial file Tests 16 passed | 1 expected fail (17); nothing killed.",
+    "M1 (no re-layout): A-P A-Q D-L V4-P | B-1 | V1-P V1-Q V1-L V2-P V4-L V4-N V8-G V8-R (4 failed file 1, 1 failed Row b, 8 failed file 3).",
+    "M2 (old targets stay): A-P A-Q D-L V4-P | V1-P V1-Q V1-L V2-P V4-L V8-G.",
+    "M4 (resolver dropped): A-P A-Q D-L V4-P | B-1 | V1-P V1-Q V1-L V2-P V4-L V8-G. The file 3 run reached all 17 rows (11 passed or expected-fail, 6 failed) and was cut by the 300 s limit (exit 124) before it printed the summary line; run 13145 took 287.18 s for the same mutant, so the cut is the 5000 ms tap waits of a lost resolver under load, not a different result.",
+    "M5 (old max(8) clamp): D-L C-P C-L | V1-L V3-L V3-P V4-L V5-Z V7-A320 V7-A360 V7-B V7-B-contract (9 failed | 8 passed).",
+    "M7 (every card moves): K-P | V3-L V3-P.",
+    "M9 (ids swapped per re-layout): V4-P | V2-P V8-G (the two rows I added in run 13145; A-P and A-Q still survive it because an even number of swaps cancels, as recorded there).",
+    "M10 (no placeAnswers after a move): none in file 1 | V7-A320 V7-A360.",
+    "M11 (ghost chip): V4-P | V4-L (4 Text objects with the Look label, expected 1).",
+    "M12 (stale top in the buttons handler): file 1 7 passed | 3 skipped and Row b B-1 1 passed | 9 skipped (both survive, as in run 13145) | V1-P V1-Q V1-L V2-P V4-L V4-N die on the gap check (look centre minus the feedback box bottom is -26, -34, or 14 game px, expected 8).",
+    "M15 (two-row offset): none in file 1 | V1-P V1-Q V2-P V8-G (gap 14, expected 8).",
+    "M16 (no guard on a missing box): none in file 1 | V5-H.",
+    "Wrong-reason check: every failure message names its own assertion (a chip at game y 1099 on a 960 canvas for M1 and M5, 'value: look' for the swapped ids of M9, the 8 px gap for M12 and M15, 'a ghost chip stays' for M11, 'native button o0 covers only 0.0%' for M10, 'threw or rejected' for M16). grep for 'Test timed out', '__apk3dReady', 'Cannot find module', 'SyntaxError', 'ECONNREFUSED' in all mutant logs prints nothing. The restore step left both worktrees clean after every mutant (status 0 lines).",
+    "Not re-run (the rows and card2d.ts are unchanged since run 13145, which killed them): M3 gap 9, M3b gap 7, M6, M8, M17 to M20.",
+    "V6 artifact probe at HEAD (grep and wc, no vitest): pin_refs=0 (grep -rn PINNED_2D_LOOKBACK_SEED tests src scripts | wc -l; base 15), td87_open=0 (base 1), registry_lines=50 (limit 50), archive_td87=1, td93=2 (was 1 at 0669e084: see F2), d11=1. Strategy P2 command prints exactly src/apk3d/view2d/card2d.ts; P4 (.only/.skip/.todo), P6 (dispatchEvent, .emit(), P8 (PINNED_2D), A9 (measure/tracks) on tests/host/card2d-overtall*.browser.test.ts all print nothing (exit 1); the adversarial file has 0 CR and 1298 lines. P9 unscoped prints 6 lines (F3); P9 scoped to src tests packs assets prints nothing; the control printf of a Thai letter | grep -P exits 0.",
+    "A5 probe of plan claims: plan.md:386 marks the adversarial task [x] with Result adversarial-0669e08.json (run 13145, pass, audited 0669e084); this run reproduces its counts (16 passed | 1 expected fail) and its kill matrix, so the claim is true. After the record commit the plan line should cite adversarial-4b845ca.json for the audited head 4b845cad.",
+    "Harness note: the machine was saturated (load average 30 to 40, about 25 heavy-run waiters on three slots). My first lane launches queued per job and then hit the 600 s load-wait limit of heavy-run (exit 75, no test ran, no mutant applied); I relaunched each lane as one heavy-run job with HEAVY_LOAD_WAIT_S=7200 and HEAVY_PREFLIGHT_WAIT_S=7200, so the guard stayed on. A lane run holds one slot and nests the inner heavy-run calls. All kill data above come from the relaunched lanes (scratch logs under /home/daniebo/.cache/opencode-scratch/card2d-adv-13372-logs, removed at the end of the run).",
+    "Role gate (final): python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-adversarial-testing --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]' --baseline 4b845cad522e7701038aad4460f090202016b64c --result-file adversarial-4b845ca.json --log-file adversarial-4b845ca.log, run from the repo root at HEAD 4b845cad, printed 'PASS: adversarial-testing gate passed', gate_exit=0, 06:07:26 to 06:53:57 (about 46.5 min under PROJECT_GATE_TIMEOUT_SECONDS=5400). PROJECT_TESTS was the chain adv-chain.sh (a copy of the run 13145 chain, diff-identical) through heavy-run: BROWSER card2d-overtall, card2d-overtall-sweep, thai-lookback-2d, thai-lookback-2d-scroll, thai-adversarial, card2d-overtall-adversarial, then NODE5; the gate prints a step log only on failure, so the per-file counts come from my own runs above. HEAD was still 4b845cad522e7701038aad4460f090202016b64c when the gate ended."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff db5a70e8 HEAD --stat -- src/apk3d; git diff 0669e084 HEAD --stat -- tests/host/card2d-overtall-adversarial.browser.test.ts; git diff --name-only db5a70e8 HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts --maxWorkers=1 --reporter=verbose\"  (exit 0, 16 passed | 1 expected fail)",
+    "git worktree add --detach /home/daniebo/.cache/opencode-scratch/card2d-adv-13372{,-b} HEAD; python3 -I mutate.py <id> src/apk3d/view2d/card2d.ts; heavy-run.sh -c 'bash lane.sh ...' running vitest.browser.config.ts on card2d-overtall.browser.test.ts (-t 'A-P|A-Q|D-L|C-P|C-L|K-P|V4-P', and -t B-1 for M1, M4, M12) and on card2d-overtall-adversarial.browser.test.ts for M0, M1, M2, M4, M5, M7, M9, M10, M11, M12, M15, M16; git checkout -- src/apk3d/view2d/card2d.ts after each",
+    "grep -rn PINNED_2D_LOOKBACK_SEED tests src scripts | wc -l; grep -c 'TD-87 (Medium' measure/tech-debt.md; wc -l < measure/tech-debt.md; grep -c TD-87 measure/tech-debt-archive.md; grep -c TD-93 measure/tech-debt.md; grep -c 'D11 (Review C N1, Low)' measure/tech-debt.md",
+    "strategy section 2 checks P2, P4, P6, P8, P9 (unscoped and scoped), A9; git worktree remove and git worktree prune for both scratch trees",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-adversarial-testing --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]' --baseline 4b845cad522e7701038aad4460f090202016b64c --result-file measure/runs/game_card2d_overtall_card_20261219/adversarial-4b845ca.json --log-file measure/runs/game_card2d_overtall_card_20261219/adversarial-4b845ca.log, with PROJECT_TESTS = the Green chain plus the adversarial file (copy of the run 13145 chain) and PROJECT_GATE_TIMEOUT_SECONDS=5400"
+  ],
+  "changed_files": [
+    "measure/runs/game_card2d_overtall_card_20261219/adversarial-4b845ca.json",
+    "measure/runs/game_card2d_overtall_card_20261219/adversarial-4b845ca.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "src/apk3d/view2d/card2d.ts is unchanged since db5a70e8 and 16 adversarial rows plus the expected-fail row V7-B-contract pass at 4b845cad (113.27 s, exit 0); the open edges stay the registered RB-3 and Review C F3 Nits."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "11 mutants (M1 M2 M4 M5 M7 M9 M10 M11 M12 M15 M16) die on their rows' own assertions at this HEAD and the M0 control kills nothing, equal to the run 13145 matrix."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "No product, test, plan, or registry file edited; git status shows only the two pre-existing dirty scripts plus this run's two measure/runs files, and both scratch worktrees are removed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each claim cites a command with exit code and labeled counts (heavy-run vitest exit 0, Tests 16 passed | 1 expected fail (17)); the scratch logs are removed, so the matrix rests on the quoted row lists."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+run_id: 13418
+role: measure-phase-acceptance
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
+commits: none
+tests_run: At HEAD 4b845cad522e7701038aad4460f090202016b64c, all through heavy-run.sh. Criterion 1 and 2 and 3 (K-P): card2d-overtall exit 0, Tests 10 passed (10), 144.32 s; card2d-overtall-sweep exit 0, Tests 5 passed (5), 154.48 s; card2d-overtall-adversarial exit 0, Tests 16 passed | 1 expected fail (17), 84.60 s. Criterion 4 (live seed, one run per file): thai-lookback-2d exit 0, 8 passed (8), 128.37 s; thai-lookback-2d-scroll exit 0, 6 passed (6), 126.13 s; thai-adversarial exit 0, 5 passed | 1 expected fail (6), 33.60 s; pin_refs=0, seed_option_refs=0. TSC: tsc_exit=2, tsc_errors=53, tsc_files=15, tsc_new_lines=0, tsc_owned_errors=0 (sorted md5 2f35fa51... equals the Green before and after logs). NODE5: exit 1, Test Files 1 failed | 52 passed (53), Tests 1 failed | 761 passed (762), 2653 s; the one failure is views-layout-spec 'the layout spec holds in 3D at every screen class', a 290 s timeout at machine load up to 33; the same test alone exit 0, Tests 1 passed | 1 skipped (2), 179.17 s. FULL (json reporter): exit 1, 3220 s, numTotalTests 5703, numPassedTests 5672, numFailedTests 2; the five-game subset is 53 files, 762 passed, 0 failed (B0 equal). Criterion 5: wc -l measure/tech-debt.md = 50; grep -c 'TD-87 (Medium' = 0; archive TD-87 rows = 1 (Resolved, names fb543b21, track, stale layout, arrange(), not the fit() top-8 clamp); the TD-12 row lists TD-93 (grep -c TD-93 = 2 because the TD-81 row names it too); D11 = 1. Strategy checks P2 (one src path), P3, P4, P6, P8, A9 print nothing or zero; P9 scoped to src tests packs assets = 0 (unscoped 6, all in the UX a11y probe artifact). generate.mjs --check exit 0; doctor.sh --structural-only and doctor.sh exit 0. measure_prereq.py --for phase-acceptance: PREREQ PASS, head 4b845cad, 5 of 5 exact, ancestor-ok bindings none.
+files: measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-4b845ca.json; measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-4b845ca.log
+plan_updates: none (audit role; Phase acceptance stays [ ] in plan.md for the orchestrator to flip)
+known_failures: No blocker. (1) NODE5 first run: one 3D row timed out under load (views-layout-spec, 290 s); it passes alone and in FULL; no Card2D path. (2) FULL failures, by name: tests/preset-colour.test.ts pin row (the known baseline; names science-p3-ben and science-p3-lily); tests/apk3d/no-unpolyfilled-builtins.test.ts 'uses no unpolyfilled ES2022+ built-ins under SCAN_ROOT' (src/equip.ts:170, 171, 184 Object.hasOwn, Riven commit 1e66a070, another track, new since the Green FULL run). Neither is in a Card2D path. (3) V7-B-contract stays an expected fail by design (RB-3).
+handoff: Pass with no blocking finding at HEAD 4b845cad522e7701038aad4460f090202016b64c. Criteria 1 to 5 each pass with the command in tests_run. Orchestrator next steps: flip the Phase acceptance task in plan.md and re-run the role gate; commit the untracked result files of runs 13369, 13371, 13372, 13373, 13374, and 13418 in one record commit that touches only measure/; route F1 (the Riven src/equip.ts Object.hasOwn failure of no-unpolyfilled-builtins) to the Riven track through the PM; register the eight Nits of F2 (Review A F4 to F7, Review C F4 and F5, adversarial F2 and F3) in TD-81 and add the plan 'Late finding' lines. The tracks.md status line 'Green running (run 13013)' is the registered record drift of Review A F3. Remove the scratch directory /home/daniebo/.cache/opencode-scratch/acc-13418 (2.0 MB, one json file); the role may not run rm. Facts changed: none.
+baseline_sha: 4b845cad522e7701038aad4460f090202016b64c
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+current_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_is_current: true
+role_gate: exit 1 with one message only: FAIL: current phase still has 1 non-deferred incomplete tasks (the Phase acceptance task of plan.md, which only the orchestrator can flip after this pass). The audit-result check printed PASS: audit result is valid (exit 0). The result JSON, the result block, and the dispositions raised no message of their own.
+blocking_findings: []
+nonblocking_findings: F1 [Major] phase-acceptance: no-unpolyfilled-builtins fails on src/equip.ts (Riven commit 1e66a070), not a Card2D path; F2 [Nit] phase-acceptance: eight Nits of the 4b845cad round are not in tech-debt.md and the plan has no Late finding lines
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

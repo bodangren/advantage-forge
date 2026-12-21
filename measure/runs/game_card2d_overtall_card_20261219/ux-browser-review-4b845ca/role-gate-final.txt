@@ -1,0 +1,4 @@
+gate 1 (log role_gate pending): exit 0
+PASS: ux-browser-review gate passed
+gate 2 (log role_gate filled): exit 0
+PASS: ux-browser-review gate passed

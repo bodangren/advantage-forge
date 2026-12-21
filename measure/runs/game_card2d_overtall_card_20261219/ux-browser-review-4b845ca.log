@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 13373
+role: measure-ux-browser-review
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: none
+tests_run: heavy-run.sh run.mjs: one pass of review.mts at HEAD 4b845cad on DEVICES.P, PHONE_780, DEVICES.L: 21 injected states, 0 failed; 3 live look-back flows, 3 complete; real taps only (touchscreen on the phones, mouse on DEVICES.L); 0 page errors, 0 console errors
+files_changed: measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-4b845ca.json, measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-4b845ca.log, measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-4b845ca/ (screenshots, results, scripts, SHA256SUMS.txt)
+plan_updates: none (audit only; no implementation, test, plan, metadata, or registry file edited, nothing committed)
+known_failures: none. No new finding. The registered Nits UX F1 to F4, Review A F1 F2 F3, Review B RB-1 to RB-4, Review C F2 F3, and adversarial F1 are not repeated.
+handoff: Pass with no blocking finding at HEAD 4b845cad522e7701038aad4460f090202016b64c. git diff db5a70e8 HEAD --stat -- src/apk3d prints no line, so card2d.ts and its callers are unchanged since the audited head of run 13196. Both actions stay inside the canvas and take a real tap in 21 of 21 injected states and 3 of 3 live flows on all three devices. A card that fits does not move. This pass replaces the stale pass of run 13196 (ux-browser-review-0924901). The dev server ran inside heavy-run.sh and is stopped. Evidence is in ux-browser-review-4b845ca/ (5.5 MB).
+baseline_sha: 4b845cad522e7701038aad4460f090202016b64c
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+current_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_is_current: true (git rev-parse HEAD equals audited_head_sha; src/apk3d is unchanged since db5a70e8)
+role_gate: exit 0, PASS: ux-browser-review gate passed (role-gate --role measure-ux-browser-review, phase "Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]", --baseline 4b845cad522e7701038aad4460f090202016b64c, PROJECT_DEV_URL=http://127.0.0.1:5491/)
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

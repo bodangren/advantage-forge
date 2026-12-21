@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+run_id: 13372
+role: measure-adversarial-testing
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: none
+tests_run: heavy-run vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts exit 0, Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), 113.27s on head 4b845cad. Mutation re-run in two scratch worktrees at 4b845cad: control M0 (no change) kills nothing (file 1 subset 7 passed | 3 skipped, adversarial file 16 passed | 1 expected fail); M1 M2 M4 M5 M7 M9 M10 M11 M12 M15 M16 all die on their rows' own assertions, and each kill set equals run 13145 (M9: V4-P, V2-P, V8-G; M12: V1-P V1-Q V1-L V2-P V4-L V4-N; M15: V1-P V1-Q V2-P V8-G; M1: A-P A-Q D-L V4-P, B-1, V1-P V1-Q V1-L V2-P V4-L V4-N V8-G V8-R; M5: D-L C-P C-L, V1-L V3-L V3-P V4-L V5-Z V7-A320 V7-A360 V7-B V7-B-contract). V6 artifact probe at HEAD: pin_refs=0, td87_open=0, registry_lines=50, archive_td87=1, td93=2, d11=1. Role gate: python3 measure_interphase_checks.py role-gate --role measure-adversarial-testing ... exit 0 'PASS: adversarial-testing gate passed' (about 46.5 min).
+files_changed: measure/runs/game_card2d_overtall_card_20261219/adversarial-4b845ca.json and .log (uncommitted, for the orchestrator record commit); no product, test, plan, or registry file edited
+plan_updates: none (audit role; the adversarial task in plan.md stays for the orchestrator, which should cite adversarial-4b845ca.json for head 4b845cad)
+known_failures: none blocking. card2d.ts and its five callers are unchanged since db5a70e8, and the adversarial test file is byte-identical to 0669e084. Two new Nits of artifact drift: F2 the strategy TD-93 count (section 9.7, base 1) prints 2 at HEAD because the TD-81 row now names TD-93 (the TD-12 row still lists it, so plan criterion 5 holds); F3 the strategy P9 Thai grep unscoped prints 6 lines of the word ไทย from the recorded UX a11y probe artifact (86cde25f), and prints nothing when scoped to src tests packs assets. Known registered Nits not re-reported: Review A F1 F2 F3, Review B RB-1 to RB-4, Review C F2 F3, adversarial F1, UX F1 to F4.
+handoff: Pass with no blocking finding at head 4b845cad522e7701038aad4460f090202016b64c. No product file changed after audited head db5a70e8; the Riven Phase 3 commits touch only forge 3D files that card2d.ts and the adversarial file do not import. Commit the two result files in one record commit. Phase acceptance should read the TD-93 check as 'the TD-12 row lists TD-93' (F2) and run the P9 grep scoped to src tests packs assets (F3). The adversarial file stays in the PROJECT_TESTS chain of the Phase acceptance. Scratch worktrees card2d-adv-13372 and card2d-adv-13372-b are removed; git worktree list shows no 13372 tree. Facts changed: none.
+baseline_sha: 4b845cad522e7701038aad4460f090202016b64c
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+role_gate: exit 0, PASS: adversarial-testing gate passed (06:07:26 to 06:53:57, PROJECT_TESTS = five Red and Green browser files, the adversarial file, and NODE5, PROJECT_GATE_TIMEOUT_SECONDS=5400)
+blocking_findings: []
+nonblocking_findings: F2 [Nit] adversarial: strategy TD-93 count drifted from 1 to 2 (TD-81 row names TD-93; TD-12 row still lists it); F3 [Nit] adversarial: strategy P9 Thai grep unscoped sees the recorded a11y probe artifact (scoped to src tests packs assets it prints nothing)
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT

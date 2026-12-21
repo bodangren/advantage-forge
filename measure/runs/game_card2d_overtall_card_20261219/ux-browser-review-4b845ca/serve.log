@@ -1,0 +1,3 @@
+DEV_URL=http://127.0.0.1:5491/ /home/daniebo/Desktop/advantage-forge/measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-4b845ca/serve.mjs
+5:35:01 AM [vite] (client) [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5491/@fs/home/daniebo/Desktop/advantage-forge/node_modules/.vite/deps/phaser.js?v=50a44498
+

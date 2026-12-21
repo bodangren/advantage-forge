@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 13369
+role: measure-review-a-correctness
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]
+commits: none
+tests_run: heavy-run.sh with vitest run --config vitest.browser.config.ts --maxWorkers=1 at 4b845cad: main 10 passed, sweep 5 passed, adversarial 16 passed and 1 expected failure. Each file exited 0. In-memory fixtures confirmed F4 to F7. The audit-result check passed.
+files: measure/runs/game_card2d_overtall_card_20261219/review-a-4b845ca.json; measure/runs/game_card2d_overtall_card_20261219/review-a-4b845ca.log
+plan_updates: none
+known_failures: V7-B-contract remains an expected failure for RB-3. The role gate exited 1 with only this line: FAIL: current phase still has 1 non-deferred incomplete tasks
+handoff: The orchestrator should record F4 to F7 in tech debt. These test gaps do not change a shipped caller's result. Phase acceptance remains open.
+END_MEASURE_AGENT_RESULT

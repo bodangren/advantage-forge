@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "Phase 1: Fix the over-tall card",
+  "run_id": 13374,
+  "route": "claude-agent/sonnet#xhigh",
+  "baseline_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "phase_base_sha": "aa3a74df182e3f667b6a43fc479694a5ae1e98ff",
+  "role_base_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "audited_head_sha": "4b845cad522e7701038aad4460f090202016b64c",
+  "security_applicability": "applicable",
+  "applicability_evidence": [
+    "git diff --name-only aa3a74df..4b845cad outside measure/ lists src/apk3d/view2d/card2d.ts, the Card2D browser tests under tests/host/ (the two Red files, the sweep file, and the adversarial file), and the Thai seed-pin edits under tests/host/. Every other src/, tests/, and packs/ path in that list belongs to track riven_base_character_20261009.",
+    "The card change moves arithmetic into setPosition and fillRoundedRect and re-creates event handlers on a redraw (card2d.ts relayoutFeedback and fit); test-strategy.md section 1 marks Review B Applicable (narrow). The product blobs equal those of the first Review B, so the review covers the earlier data flows again plus the new test file."
+  ],
+  "status": "pass",
+  "summary": "Review B (narrow) re-run of aa3a74df..4b845cad, HEAD confirmed current at 4b845cad522e7701038aad4460f090202016b64c. No blocking finding and no new finding. (1) The Riven Phase 3 commits did not touch the Card2D code: git diff db5a70e8 HEAD --stat -- src/apk3d prints nothing, the blob of src/apk3d/view2d/card2d.ts is 8dba97ce at db5a70e8 and at HEAD, and board2d.ts and index.ts, the only src files that name card2d, keep their blobs. Every caller of card2d.ts lives under src/apk3d or src/games, and git diff db5a70e8 HEAD --name-only -- src lists only src/asset.ts, src/cli/forge.ts, src/equip-check.ts, src/equip.ts, src/mesh-worker.ts, src/pipeline.ts, and src/workers.ts (Riven). So every claim of review-b-db5a70e.json about the data flows of card2d.ts holds at HEAD. (2) No new sink: a grep of card2d.ts for innerHTML, insertAdjacentHTML, outerHTML, eval, new Function, fetch, XMLHttpRequest, localStorage, sessionStorage, process.env, child_process, and document.write prints nothing (exit 1). (3) The two Red files keep their SHA-256 and have no diff since 0b23c62a. (4) The new file tests/host/card2d-overtall-adversarial.browser.test.ts (commits bbc34636, c0839163, 0669e084; each commit touches only that file; 1298 lines) starts no child process, writes no file, reads no environment variable, and opens no server of its own. Its node imports are readFileSync and resolve; readFileSync reads two fixed repo paths (the fixture story.json and magic-defense-2d.css), and process.cwd() builds the /@fs URL of card2d.ts. It uses the existing startRig server and Chromium, closed in afterAll. The page-side code patches Card2D.prototype.begin and three Phaser Graphics methods inside the test page only, in a scratch browser context, and the page routes every non-local host to abort. The own-context recipe (openOwn) copies rig.open of thai-shots.ts: the same localStorage init script from savedState, the same host allowlist. (5) The targeted run passed: Test Files 1 passed (1), Tests 16 passed and 1 expected fail (17), Duration 135.89s, through heavy-run.sh. (6) A6: measure/tracks.md holds no resolved claim for this track (its status line still reads Green running, run 13013, which is stale text, not a security claim); the TD-87 archive row reads Resolved and the adversarial file now exists and passes, so RB-4 no longer has a gap in order. No finding changes the result of a shipped caller.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD is 4b845cad522e7701038aad4460f090202016b64c, equal to role_base_sha and audited_head_sha, at the start of the run and again after the run.",
+    "Product blobs: git diff db5a70e8 HEAD --stat -- src/apk3d prints nothing (exit 0). git rev-parse db5a70e8:src/apk3d/view2d/card2d.ts and HEAD:src/apk3d/view2d/card2d.ts both print 8dba97ceef901941db2dfb23980fb993c10e6e6d. The blobs of src/apk3d/view2d/board2d.ts and src/apk3d/view2d/index.ts are equal at both commits. git diff db5a70e8 HEAD --name-only -- src tests lists src/asset.ts, src/cli/forge.ts, src/equip-check.ts, src/equip.ts, src/mesh-worker.ts, src/pipeline.ts, src/workers.ts, tests/equip-pack.test.ts, tests/fixtures/equip-chibi-pin.json, tests/fixtures/equip-pack/*.ts, tests/helpers/riven-fit-anchors.ts, tests/riven-*.test.ts, and tests/host/card2d-overtall-adversarial.browser.test.ts; none of them is a Card2D caller.",
+    "Red files frozen: sha256sum tests/host/card2d-overtall.browser.test.ts is 0d9d42d9984408a3dcfc03ff7a20de5de451c0b052dbc6e476555803cbcfad84 and tests/host/card2d-overtall-sweep.browser.test.ts is a4fdd045071e92731c0079640a53379065de8edf1e97771f76436fc841ddd90c, equal to the first Review B record; git diff --name-only 0b23c62a HEAD for the two files prints nothing. git diff db5a70e8 HEAD --name-only -- tests/host lists only the adversarial file, so thai-shots.ts and the Thai test files keep their audited content.",
+    "Sink re-check on the product file: grep -nE for innerHTML, insertAdjacentHTML, outerHTML, eval(, new Function, fetch(, XMLHttpRequest, localStorage, sessionStorage, process.env, child_process, and document.write on src/apk3d/view2d/card2d.ts exits 1 with no hit, as in the first round.",
+    "New test file, forbidden classes: grep -nE for child_process, spawn, execSync, execFile, writeFile, appendFile, mkdtemp, tmpdir, createServer, .listen(, process.env, import.meta.env, and node:child_process, node:net, node:http, node:https, node:os, node:fs/promises exits 1 with no hit. The imports are readFileSync from node:fs and resolve from node:path (lines 27-28); process.cwd() appears at lines 45, 1072, and 1131 and builds a path inside the repo. readFileSync reads LABEL_FIXTURE tests/fixtures/stories/pip-and-the-red-car/story.json (line 1072) and ANSWER_CSS src/games/magic-defense/view2d/magic-defense-2d.css (line 1131), both fixed repo paths with no input from the page or the environment; the CSS goes into the test page as a style element through textContent (line 1136), not innerHTML.",
+    "New test file, hygiene: grep for .only, .skip, .todo, dispatchEvent, and .emit( exits 1; grep for Thai characters, PINNED_2D, and measure/tracks exits 1. it.fails appears once (V7-B-contract, line 1287) and states the open RB-3 Nit as an expected failure; vitest reports it as an expected fail and it turns into a failing row when RB-3 is fixed, so the open Nit stays visible and is not hidden.",
+    "New test file, process and network: setTimeout appears once, inside the page (line 237, 150 ms, destroys the objects of the postHide row). page.route aborts every host other than localhost and 127.0.0.1 (lines 533-537), the same allowlist as rig.open (thai-shots.ts:785-791). The localStorage init script (line 528) embeds JSON.stringify(savedState(STORY, LEVEL)) in a single-quoted string, as rig.open does at thai-shots.ts:763; the input is a repo constant (STORY, LEVEL from the checked index), not external data, so no injection path exists. startRig() in beforeAll and rig.close() in afterAll (lines 567-574) own the vite server (random port from 5290, thai-shots.ts:741-755) and Chromium; afterAll closes every session context first. A session promise that rejects leaves its context to rig.close(), which closes the browser.",
+    "New test file, prototype patches: ADV_API wraps fillRoundedRect, strokeRoundedRect, and clear on the Phaser Graphics prototype and CAPTURE wraps Card2D.prototype.begin (lines 78-107 and 351-366). Both run in the test page, which is a fresh context per row group, with the page code held as a string; the patches add fields and call the original method with the same arguments. They change no source file and no persistent state. dropOwn removes the resize listeners of an own card before hide().",
+    "Commits: git show --stat of bbc34636, c0839163, and 0669e084 lists only tests/host/card2d-overtall-adversarial.browser.test.ts (1223, 66, and 11 added lines).",
+    "Adversarial record: adversarial-0669e08.json reads status pass, audited head 0669e084, 16 passed and 1 expected fail, mutants M1 to M20 killed, one Nit F1 (line() on a zero-width area throws inside Phaser), no blocking finding. F1 is registered and is not re-reported here.",
+    "Points of the earlier round re-checked at HEAD: (a) no new sink in card2d.ts (grep above); (b) the relayout destroys every old chip and keeps one resolve (card2d.ts blob unchanged, so the reading of review-b-db5a70e.json holds, and rows V4-L, V4-N, V8-G, V8-R of the new run tap the re-laid Look and Go chips and settle one promise each); (c) finite arithmetic on a content height of 0 and on a zero-size area (rows V5-E and V5-Z of the new run pass); (d) calls after hide() throw nothing and leave no target (row V5-H passes); (e) the native-card clamp of RB-3 (row V7-B passes, row V7-B-contract stays an expected fail). RB-1 to RB-4 stay registered Nits and are not re-reported.",
+    "A2: not applicable; the diff holds no draft-to-published flip and no named subject. A6: measure/tracks.md line 37 makes no resolved claim (the status line reads Green running, run 13013, stale text of the Green phase). The TD-87 row of measure/tech-debt-archive.md reads Resolved, and the adversarial file that its policy requires now exists and passes at 4b845cad, so the registry does not outrun the proof.",
+    "Targeted run at the audited head through heavy-run.sh: env -u DISPLAY timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts --maxWorkers=1 prints Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), Start at 05:05:15, Duration 135.89s. I piped the output through tail, so the shell exit code is not captured; the summary line shows no failed test and no failed file. The machine load average was 12.47 when the run began.",
+    "Side effects of the run: git status --short -- tests src lists no change outside measure/; the untracked paths under measure/runs belong to other roles and other tracks and I did not touch them. The vite server and Chromium of my run ended with vitest; the processes still listed by ps at the end (heavy-run.sh wrappers for the Red files, the Thai look-back files, and a views file) belong to sibling roles of this phase.",
+    "HEAD advanced check: the git log db5a70e8..HEAD range lists Riven Phase 3 commits, Card2D measure records, and the three adversarial test commits; the Card2D product code and the four Card2D test files other than the adversarial file did not change."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 4b845cad522e7701038aad4460f090202016b64c",
+    "git diff db5a70e8 HEAD --stat -- src/apk3d: no output",
+    "git rev-parse db5a70e8:src/apk3d/view2d/card2d.ts HEAD:src/apk3d/view2d/card2d.ts: 8dba97ceef901941db2dfb23980fb993c10e6e6d twice",
+    "git diff db5a70e8 HEAD --name-only -- src tests: Riven paths and tests/host/card2d-overtall-adversarial.browser.test.ts only",
+    "sha256sum of the two Red files and git diff --name-only 0b23c62a HEAD for them: equal to the Red record, no diff",
+    "grep of card2d.ts for HTML, eval, network, storage, environment, and process sinks: exit 1",
+    "grep of the adversarial file for process, file-write, server, environment, .only, .skip, .todo, dispatchEvent, .emit(, Thai characters, PINNED_2D, measure/tracks: exit 1 for each class",
+    "git show --stat bbc34636 c0839163 0669e084: one file each, the adversarial test file",
+    "read of tests/host/card2d-overtall-adversarial.browser.test.ts lines 1 to 1298 and of tests/host/thai-shots.ts lines 735 to 820",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/card2d-overtall-adversarial.browser.test.ts --maxWorkers=1': Test Files 1 passed (1), Tests 16 passed | 1 expected fail (17), Duration 135.89s",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role review-b --file measure/runs/game_card2d_overtall_card_20261219/review-b-4b845ca.json: PASS: audit result is valid (exit 0)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-review-b-security --track game_card2d_overtall_card_20261219 --phase 'Phase 1: Fix the over-tall card [phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff]' --baseline 4b845cad522e7701038aad4460f090202016b64c --result-file measure/runs/game_card2d_overtall_card_20261219/review-b-4b845ca.json --log-file measure/runs/game_card2d_overtall_card_20261219/review-b-4b845ca.log: exit 1 with one message only: FAIL: current phase still has 1 non-deferred incomplete tasks. The one open task is Phase acceptance (plan.md line 412); the closeout task is deferred. The audit JSON, the result block, and the dispositions checks raised no message."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "git diff db5a70e8 HEAD --stat -- src/apk3d prints nothing and the card2d.ts blob is 8dba97ce at both commits, so the audited relayout and fit() code is the code at HEAD; RB-1 to RB-3 stay open Nits."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "tests/host/card2d-overtall-adversarial.browser.test.ts passes 16 rows plus the expected fail V7-B-contract with real taps, and adversarial-0669e08.json records M1 to M20 killed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat of bbc34636, c0839163, and 0669e084 lists only tests/host/card2d-overtall-adversarial.browser.test.ts, and the Red files keep their sha256."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Blob ids, sha256 sums, grep exit codes, and the vitest summary back each claim; the vitest exit code itself was not captured because the output went through tail."
+    }
+  ]
+}

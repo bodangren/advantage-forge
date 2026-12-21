@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 13371
+role: measure-review-c-ux-api
+status: pass
+track: game_card2d_overtall_card_20261219
+phase: Phase 1: Fix the over-tall card
+commits: none
+tests_run: heavy-run vitest.browser.config.ts tests/host/card2d-overtall.browser.test.ts exit 0, Test Files 1 passed (1), Tests 10 passed (10), 182.41s; tests/host/card2d-overtall-sweep.browser.test.ts exit 0, Tests 5 passed (5), 162.83s; thai-lookback-2d exit 0, 8 passed (8), 141.78s; thai-lookback-2d-scroll exit 0, 6 passed (6), 138.37s; thai-adversarial exit 0, 5 passed and 1 expected fail (6), 53.54s; env -u DISPLAY vitest over eight magic-defense Card2D files: first run exit 1 (Tests 1 failed | 52 passed (53), 1445.57s; the failed test is views-rail-scene three seed-7, a 240 s timeout at machine load up to 39), rerun of that test alone exit 0 (1 passed, 148.76s); tsc --noEmit 53 error lines in 15 files, md5 2f35fa51a1156358a27131bc780f637b equal to the Green baseline, 0 errors in src, packs, tests/host, or Card2D paths; doctor.sh --structural-only exit 0; generate.mjs --check exit 0; strategy checks P2 (one src path), P3, P4, P6, P8 pass
+files: measure/runs/game_card2d_overtall_card_20261219/review-c-4b845ca.json, measure/runs/game_card2d_overtall_card_20261219/review-c-4b845ca.log
+plan_updates: none (audit only; no implementation, test, plan, metadata, or registry file edited, nothing committed)
+known_failures: none blocking. The first run of the eight magic-defense files did not exit 0: one 3D-renderer test (views-rail-scene.test.ts:945) hit its 240 s limit under load; it passes alone (rerun exit 0, 148.76 s); no Card2D path is in that test (F5 Nit). F1 of the earlier round is fixed (metadata status in_progress, doctor exit 0). The role-gate exit code is expected to be 1 only for the open Phase acceptance task (plan state, not a defect of this result).
+handoff: Pass with no blocking finding on audited head 4b845cad522e7701038aad4460f090202016b64c (master HEAD, current). The Card2D contract is unchanged since db5a70e8: card2d.ts has the same md5, the public declaration lines have one md5 at aa3a74df, db5a70e8, and HEAD, the five call sites are unchanged, and no Riven file is imported by a Card2D caller. Two new nonblocking findings: F4 [Minor] two literal checks of test-strategy.md differ from the stated values at HEAD (grep -c TD-93 prints 2, because the TD-81 row names TD-93; the P9 Thai-character check prints 6 lines from the UX a11y-probe.json capture of the existing toggle label): the orchestrator tells the Phase acceptance role to read these by intent (the TD-12 row still names TD-93; P9 with the pathspec ':!measure/runs') or amends test-strategy.md in a record commit. F5 [Nit] the 240_000 ms limit of views-rail-scene three seed-7 is load-sensitive; the Phase acceptance role reruns a timed-out test alone and records both results; F5 goes to measure/tech-debt.md under the late-finding stop rule. The registered Nits (Review A F1 F2 F3, Review B RB-1 to RB-4, Review C F2 F3, adversarial F1, UX F1 to F4) are not repeated. Not run here: card2d-overtall-adversarial.browser.test.ts (file 3 of the Phase acceptance), the full node suite, NODE5. No CONTEST item was in the brief.
+baseline_sha: 4b845cad522e7701038aad4460f090202016b64c
+phase_base_sha: aa3a74df182e3f667b6a43fc479694a5ae1e98ff
+role_base_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+current_head_sha: 4b845cad522e7701038aad4460f090202016b64c
+audited_head_is_current: true
+role_gate: exit 1, FAIL: current phase still has 1 non-deferred incomplete tasks (the open Phase acceptance task of plan.md); no other check failed, and the result JSON and the result block raised no check of their own
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: F4 [Minor] review-c: the TD-93 count (2, expected 1) and the P9 Thai-character check (6 lines from ux-browser-review-0924901/a11y-probe.json) differ from test-strategy.md; the intent holds; F5 [Nit] review-c: views-rail-scene.test.ts:945 three seed-7 has a 240 s limit and fails under load 39 (148.76 s at low load)
+retry_recommendation: none
+confidence: high
+route: claude-agent/sonnet#xhigh
+END_MEASURE_AGENT_RESULT
