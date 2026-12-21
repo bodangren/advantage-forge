@@ -20186,6 +20186,10 @@
       "source_present": true
     },
     {
+      "source_path": "src/apk3d/contracts/source-pack.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/apk3d/contracts/sprite-asset.ts",
       "source_present": true
     },

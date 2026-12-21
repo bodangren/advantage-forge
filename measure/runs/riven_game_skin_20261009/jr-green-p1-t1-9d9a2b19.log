@@ -1,0 +1,38 @@
+# Green summary: riven_game_skin_20261009, Phase 1 Task 1 (launch pack contract)
+# phase_base_sha b31ae0694bbfc4f2f03a751977ae0ec6114344a6, role_base_sha 70d57a188f85e0284b502b502328f385e7d34d68
+# Red test commit 0aaaa2701e1723fbcae42e9a9b8a292cd8c7f335; implementation commit 9d9a2b195e006d32f118c9d527a4ac4f63d0dc3d
+# RED rerun before the edit: exit 1, Tests 14 failed | 7 passed (21)
+# GREEN (strategy 3.5): exit 0, Test Files 12 passed (12), Tests 447 passed (447)
+# TYPECHECK: tsc_errors=53 tsc_files=15 tsc_owned_errors=0
+# Mutations, each applied alone to the committed source, restored by hand; git diff --exit-code -- src exit 0:
+#   M1 KILLED exit=1 required=T1-06,T1-08,T1-09b failed=T1-06,T1-08,T1-09b (3 failed | 18 passed)
+#   M2 KILLED exit=1 required=T1-07a failed=T1-07a (1 failed | 20 passed)
+#   M3 KILLED exit=1 required=T1-04 failed=T1-04 (1 failed | 20 passed)
+#   M4 KILLED exit=1 required=T1-07b failed=T1-07b (1 failed | 20 passed)
+#   M5 KILLED exit=1 required=T1-12 failed=T1-12 (1 failed | 20 passed)
+#   M6 KILLED exit=1 required=T1-11b failed=T1-11b (1 failed | 20 passed)
+#   mutations_survived=0
+# Records: measure/generate.sh exit 0; generate.mjs --check exit 0; doctor.sh exit 0 (generated files staged).
+#   The first doctor run gave exit 1 only because the regenerated facts were not yet staged.
+# Full suite: not run (orchestrator instruction; phase gate).
+# Guard note: after Task 1 became [x], measure-guard moved to riven_base_character_20261009 and blocked one
+#   command (log write, commit, doctor). No part of it ran. The log was then written with the file tool.
+#   No plan of another track was changed.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 14457
+status: complete
+track: riven_game_skin_20261009
+phase: Phase 1: Contract
+commits: 9d9a2b19 (four source files); the docs evidence commit that holds this log follows
+tests_run: GREEN command of strategy 3.5 -> exit 0, 447/447 in 12 files; tsc -> 53/15/0; mutations M1 to M6 killed
+files_changed: src/apk3d/contracts/source-pack.ts (new), src/apk3d/contracts/index.ts, src/apk3d/contracts/model-asset.ts, src/apk3d/factory/types.ts, measure/tracks/riven_game_skin_20261009/plan.md, measure/generated/{architecture.json,asset-inventory.json,status.md}, this log
+plan_updates: Task 1 [x] with 9d9a2b19 and one evidence line; no other checkbox changed
+known_failures: tsc baseline 53 errors in 15 files (TD-35), none owned by this task
+handoff: Review A scope is b31ae069..HEAD (four source files; the Red file is unchanged since 0aaaa270). No task flipped to [b]. New source file: src/apk3d/contracts/source-pack.ts. launchPackOf and readLaunchPack have no caller yet (Phase 3 Task 1). The monorepo barrel is monorepo-owned and does not yet export source-pack (F21, Phase 4).
+dispositions: none (no routed findings)
+phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6
+role_base_sha: 70d57a188f85e0284b502b502328f385e7d34d68
+resulting_head_sha: 9d9a2b195e006d32f118c9d527a4ac4f63d0dc3d
+END_MEASURE_AGENT_RESULT

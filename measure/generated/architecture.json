@@ -204,7 +204,7 @@
   "source_roots": [
     {
       "path": "src/apk3d",
-      "typescript_files": 80
+      "typescript_files": 81
     },
     {
       "path": "src/avatar-review",
