@@ -1,0 +1,39 @@
+Adversarial testing Phase 3: Fit contract and porting recipe (run_id 13561). Verdict: pass, with three nonblocking defects in the port check helper and 15 test gaps closed.
+Phase base: 465a94d09c75ae8fadf1474c490f3bddcea58703
+Role base and audited HEAD: 72b476d67e7cf8f3c90b27cfa09c303a21f1a93a (the implementation head is c018edc3; later commits add only Measure records). HEAD stayed at 72b476d during the run.
+
+Result:
+- No blocking defect. Each hostile pack id, hostile socket table, fit anchor change, and port check mutation that this role tried is refused or detected.
+- 43 mutants ran in a scratch copy of 72b476d. 28 die on the existing Phase 3 suite. 15 survive it and die on the new file. No mutant survives both.
+- The new file tests/riven-phase3-adversarial.test.ts has 71 rows: 65 pass and 6 are it.fails rows that pin defects.
+
+New defects (nonblocking, tests/helpers/port-parity.ts):
+- ADV3-F1 [Major]: portParity does not compare equip.hold. A port that drops hold: 'shield' moves a shield from the shield socket to grip.L and gives no difference, but the transfer table says 'sockets | unchanged'. 11 Chibi Quest sources declare hold: 'shield'. ./forge check does not catch it, because the Riven grip.L and shield scales are the same. Row ADV3-29 pins it. Owner: Red (the helper) with the spec owner (FR-7 names only the equip slot).
+- ADV3-F2 [Nit]: a slot map that folds two source slots into one port slot hides a dropped slot. Row ADV3-33 pins it.
+- ADV3-F3 [Nit]: a source slot named constructor gives six false differences when a slot map is present, because the slot map is read through the Object prototype. Row ADV3-34 pins it.
+
+Registered finding, evidence only: TD-83 P3-B-F2 (the table check does not enforce plain data) holds. ADV3-13 (a function field loads), ADV3-14 (a getter passes the check and then gives the chibi scale 2), and ADV3-15 (FORGE_WORKERS=1 builds, FORGE_WORKERS=2 fails with '() => "not data" could not be cloned.') pin it as it.fails.
+
+Test gaps closed (mutants that survived the existing suite): Ma, Mb, Mc, Md (review B F1 gap), Mg, Mh, Mk, Mp (shield factor 1.58, inside the 5 mm tolerance), Mu, Mza, Mzp (a fit.md point text changes alone), Mv, Mw, Mx, My (fit shape and shield texts change alone).
+
+Process: the measure-guard hook refused the write of tests/riven-phase3-adversarial.test.ts, because no plan task is [~]. The offered task is the Phase 4 knight task, so the role did not mark it. The file is at /tmp/opencode/p3adv-13561/handoff/riven-phase3-adversarial.test.ts (632 lines, sha256 4639db61a4959e0f51c01915d7ebc6bc85d5467a4785c96dd6812324ad7ae4dd), with mutate.mjs and the two mutation result files. The orchestrator must copy it to tests/ and commit it.
+
+Checks:
+- New file in the scratch tree: exit 0, Tests 65 passed | 6 expected fail (71). Each it.fails body was also run as a plain row and fails for its stated reason.
+- Control in the scratch tree (the four Phase 3 files plus the new file): exit 0, passed=513 failed=0 total=513. This matches the Green counts of plan.md (216 + 110 + 34 + 82 = 442) plus 71 new rows.
+- tsc --noEmit in the scratch tree: 53 errors (the base value), 0 in the new file.
+- The scratch tree /home/daniebo/.cache/opencode-scratch/p3adv-13561 was removed. The dirty files scripts/cover-*.mjs, bench/**, and docs mockups were not touched.
+
+MEASURE_AGENT_RESULT
+run_id: 13561
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: the commit that carries this record (measure/runs/riven_base_character_20261009/adversarial-72b476d.json, adversarial-72b476d.log); the test file is not committed because measure-guard refused the write to tests/
+tests_run: heavy-run.sh vitest run tests/riven-phase3-adversarial.test.ts in the scratch copy of 72b476d (exit 0, 65 passed, 6 expected fail); heavy-run.sh node mutate.mjs control (exit 0, passed=513 failed=0 total=513 over the four Phase 3 files and the new file); 43 mutants (28 killed by the existing suite, 15 killed only by the new file, 0 survivors); tsc --noEmit (53 errors, the base value, 0 in the new file); role gate with the PROJECT_TESTS override of test-strategy.md 6.12 (role_gate_exit=0, PASS: adversarial-testing gate passed); vitest run tests/preset-colour.test.ts (1 failed | 14 passed, the known pin row)
+files_changed: measure/runs/riven_base_character_20261009/adversarial-72b476d.json, measure/runs/riven_base_character_20261009/adversarial-72b476d.log; handoff file /tmp/opencode/p3adv-13561/handoff/riven-phase3-adversarial.test.ts for tests/riven-phase3-adversarial.test.ts
+plan_updates: none (audit role)
+known_failures: ADV3-F1, ADV3-F2, ADV3-F3 in tests/helpers/port-parity.ts (nonblocking, pinned as it.fails rows ADV3-29, ADV3-33, ADV3-34); TD-83 P3-B-F2 pinned as ADV3-13 to ADV3-15; foreign failures tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts write error
+handoff: Pass at 72b476d. Copy /tmp/opencode/p3adv-13561/handoff/riven-phase3-adversarial.test.ts to tests/riven-phase3-adversarial.test.ts (sha256 4639db61...ae4dd) and commit it with an explicit path; the measure-guard hook refused this role's write because no task is [~]. Route ADV3-F1 (Major) to Red for tests/helpers/port-parity.ts (compare the socket or hold of the equip block) and to the spec owner for the FR-7 wording; route ADV3-F2 and ADV3-F3 (Nit) to Red. When a fix lands, the matching it.fails row reports "Expect test to fail" and must become a plain it. Any implementation commit invalidates this result.
+END_MEASURE_AGENT_RESULT
