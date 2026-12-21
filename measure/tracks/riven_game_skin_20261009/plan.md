@@ -25,7 +25,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
   - `tests/apk3d/budget.test.ts`: the folder list, the `root` check, and the version folder check accept the Riven tree; `PACK_VERSIONS` and `packVersion(id)` get a per-pack table.
 - [ ] Task: Teach `scripts/apk2d-pack.ts` the pack: build `secondary-riven-2d` and a test that proves one-to-one coverage against `primary-chibi-2d`.
   - 2D pack id: the source pack manifest `spritePackId` (`src/pack.ts`; `secondary-riven-2d` for Riven).
-  - The one 2D constant today is `SPRITE_PACK_ID` (`src/apk3d/contracts/model-pack.ts`), and `PACK_VERSIONS` holds `primary-chibi-2d`.
+  - Two constants hold `primary-chibi-2d` today: `SPRITE_PACK_ID` (`src/apk3d/contracts/model-pack.ts`) and `PACK_2D` (`src/host/main.ts`, declared at line 44 and used at lines 96, 157, and 159). `PACK_VERSIONS` holds `primary-chibi-2d`.
 - [ ] Task: Build the Riven Lands avatar pack with `scripts/rpg-skin.ts --pack riven-lands`; `pack-version.ts` versions it per pack; check the tint mask in the packed GLB.
   - Avatar paths and version: `AVATAR_ROOT` (`src/host/main.ts`), `avatarPackPath` (`src/apk3d/avatar/pack.ts`), `AVATAR_PACK_VERSION` (`src/apk3d/avatar/pack-version.ts`).
   - `scripts/avatar-pack.ts`, `scripts/rpg-skin.ts`, and `scripts/avatar-price.ts` take `--pack`; update the Tools table of `docs/pack-layout.md` (they refuse it today).
@@ -48,3 +48,11 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 
 - [ ] Task: Update this plan, the Riven Lands roadmap, the game roadmap, and `docs/apk-port.md`.
 - [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+
+## Open findings before later phases
+
+- F9 (`measure/runs/riven_game_skin_20261009/spec-review-5785b20.json`): the avatar folder rule and the pairing of a saved `catalogVersion` with a launch pack are undecided. Decide both before Phase 2 Task 3. The plan also omits the refusal pinned by `tests/pack-adversarial.test.ts:282-289`.
+- F10 (`measure/runs/riven_game_skin_20261009/spec-review-5785b20.json`): most Phase 2 to 4 tasks name no test file, no edge case, and no CLI form, and the Riven folder for `scripts/demo-models.ts` runtime GLBs is open. Refine each phase before its Red.
+- F15 (`measure/runs/riven_game_skin_20261009/spec-review-5785b20.json`): fixed in this commit. The plan now names both 2D constants, `SPRITE_PACK_ID` and `PACK_2D`.
+- F16 (`measure/runs/riven_game_skin_20261009/spec-review-5785b20.json`): the browser host has no allowed way to read `spritePackId`; `src/pack.ts` imports `node:fs` and the host may import neither it nor a pack JSON. Decide where the mapping lives before Phase 2 Task 2; one option is a map in `source-pack.ts` with a drift test.
+

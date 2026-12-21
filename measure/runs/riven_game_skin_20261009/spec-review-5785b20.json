@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "riven_game_skin_20261009",
+  "phase": "track setup",
+  "route": "claude-agent/sonnet#xhigh",
+  "baseline_sha": "5785b20a12116f61964d9543d6af54f047f0c799",
+  "audited_head_sha": "5785b20a12116f61964d9543d6af54f047f0c799",
+  "status": "pass",
+  "summary": "Round 2 spec review (run 14443). Verdict pass: no Blocker and no Major remains for Phase 1 Task 1, so Red can start. F1 to F4, F6, F8, and F11 are resolved. F5 and F12 are now Nits. F7 and F13 are accepted leftovers. Four Majors remain for later phases: F9, F10, F15, and F16. F15 reports a false statement at plan.md:28.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F9 [Major] spec.md FR-3 and plan.md Phase 2 Task 3 (later phase; does not block Task 1): The plan now names the avatar symbols and the three scripts, but two choices stay open. It gives no rule for how `AVATAR_ROOT` and `avatarPackPath` follow the launch pack. plan.md:32 leaves the pairing of a saved `catalogVersion` with a pack to the implementer. The plan also omits tests/pack-adversarial.test.ts:282-289, which pins the present refusal of a Riven pack. Rationale: schema and file-location decisions are open. Fix: decide both rules and name the test change before Phase 2 Task 3.",
+    "F10 [Major] plan.md Phase 2 Tasks 2 and 3 and Phases 3 and 4 (later phases; does not block Task 1): Phase 2 Task 1 now names its folder, scripts, and test change. The other tasks still name no test file, no edge case, and no CLI form. Phase 3 Task 1 names no test for the D5 refusal of an unknown pack. scripts/demo-models.ts writes runtime GLBs to demo/public/models/<name>.glb, and no text names a Riven folder for them. Rationale: a phase without named normal and edge test cases, and an open file location. Fix: refine each task before its phase starts.",
+    "F15 [Major] plan.md:28 Phase 2 Task 2 (false statement; later phase; does not block Task 1): The line `The one 2D constant today is SPRITE_PACK_ID` is false. src/host/main.ts:44 declares `PACK_2D = 'primary-chibi-2d'`, and lines 96, 157, and 159 use it. scripts/monorepo-sync.ts:93 and :176, scripts/monorepo-paths.ts:20-21, scripts/apk3d-models.ts:160, and scripts/apk-release.ts:39 also hold the literal id. Rationale: a wrong current-system claim that Phases 2 to 4 inherit; a change of one constant leaves the host on the Chibi Quest 2D pack. Fix: name `PACK_2D` and the literal ids in the plan.",
+    "F16 [Major] spec.md FR-4 and plan.md:27 (later phase; does not block Task 1): The browser host has no allowed route to the source pack manifest `spritePackId`. src/pack.ts imports node:fs (lines 1-13). The rules of tests/apk3d/imports.test.ts let `host` import neither src/pack.ts nor a JSON file under packs/. The default source pack has no manifest file. Rationale: the implementer must choose where the map from launch pack to 2D pack id lives. Fix: decide it before Phase 3; one option is a map in source-pack.ts with a drift test against src/pack.ts.",
+    "F5 [Nit] plan.md Phase 1 Task 1: The plan now states the cases and adopts rows T1-01 to T1-16, but it names no test file. The rows are in measure/runs/riven_game_skin_20261009/spec-review-a2914e14.json, which git does not track. Rationale: a fresh worktree does not hold the rows. Fix: commit the run files before Red, and name a test file such as tests/apk3d/source-pack.test.ts.",
+    "F7 [Nit] plan.md:36 Phase 3 Task 1: The line still names `loader.get(model(...))`, which does not exist in src/. spec.md FR-4 now names `stage.loader.modelPath(name)` and `ModelLoader.fetchPacks` correctly. Rationale: a known and accepted leftover; correct it before Phase 3.",
+    "F12 [Nit] plan.md:25 Phase 2 Task 1: The line names three budget test checks and a per-pack table, but not the table shape. Two more checks in tests/apk3d/budget.test.ts also fail with a Riven tree: the version-table key list (lines 39-41) and `keeps every model in one pack` (lines 43-50). Rationale: the failing test shows the change, so the design does not change.",
+    "F13 [Nit] plan.md:18 Phase 1 Task 3: The task still says `proposal` and waits for the owner. spec.md FR-8 records the default Labyrinth (D2). Rationale: a known and accepted leftover; the default lets work continue.",
+    "F14 [Nit] plan.md:3: The header still says that Phase 1 can start with the first accepted game set rows. metadata.json says that Phase 1 needs no game set rows. Rationale: the wording hides the real dependency.",
+    "F17 [Nit] spec.md:26 Definitions: The clause `source pack: a folder under packs/` is false for the default source pack `chibi-quest`. It lives at the repository root and has no manifest file (src/pack.ts:19-20; docs/pack-layout.md:82-83). Rationale: a false statement that does not change Task 1, because the drift test uses `listKnownPackIds`.",
+    "F18 [Nit] plan.md:7-8 Phase 1: The path rule task is first and open, but the `[~]` mark is on the contract task. spec.md already records D1, so the contract work needs no other input. Rationale: the mark does not follow the stated order. Fix: record the path rule in the two docs first, then take the contract task.",
+    "F19 [Nit] spec.md:37 FR-6 and plan.md:38: `qc/run.mjs` is not in this repository. It is in ../reading-advantage-monorepo/packages/game-cartridges-3d/qc/run.mjs. Rationale: a known and accepted leftover; the reader cannot find the file from the text.",
+    "F20 [Nit] rows T1-06 and T1-11 (plan.md:17 adopts them): T1-06 says that the output has no `pack` text, but every committed manifest holds `packs/` in `root`. Red must match the key `\"pack\":`. T1-11 uses tsc, but `tsc --noEmit` is not a clean gate (TD-35), so Red must read only the errors of the task files. Rationale: a literal T1-06 test cannot pass with correct code. Round 1 wrote these rows.",
+    "F21 [Nit] plan.md Phase 1 Task 1 and Phase 4: The monorepo owns contracts/index.ts (packages/advantage-play-kit-3d/scripts/port-kit.mjs:25), so port-kit does not copy the new export. src/apk3d/factory/types.ts imports from `../contracts/index.js` (line 31), and port-kit copies that file. Rationale: a `LaunchPack` import from that barrel fails the monorepo type check at release. Fix: import the type from `../contracts/source-pack.js`, or name the monorepo barrel export in Phase 4 Task 2."
+  ],
+  "evidence": [
+    "HEAD equals the baseline 5785b20a12116f61964d9543d6af54f047f0c799 at the start and at the end of the review. git diff e7f31603 5785b20a changes spec.md, plan.md, and metadata.json of this track only.",
+    "F1 withdrawn: plan.md:9-13 names the new file src/apk3d/contracts/source-pack.ts, five symbols, the index export, and `SessionOptions.pack?`. spec.md FR-4 names `SessionOptions` (src/apk3d/factory/types.ts:59) and the contract file. rg finds no existing LAUNCH_PACK_IDS, launchPackSchema, DEFAULT_LAUNCH_PACK, launchPackOf, or readLaunchPack, so no name clashes.",
+    "F2 withdrawn: plan.md:12 and :14 give `pack: launchPackSchema.optional()` with no default, keep `.strict()` and the refine, and require byte equality with no hash field. modelPackSchema is at model-asset.ts:51-65. zod is 4.6.7, so `modelPackSchema.shape` exists for row T1-10.",
+    "F3 withdrawn: plan.md:7 now puts the path rule task before the contract task, and spec.md Decisions records D1 (packs/<pack>/<id>/<version> for Riven; the `pack` key only for a non-default pack). The mark position is F18.",
+    "F4 withdrawn: plan.md:11 refuses any other value and defaults an absent value to chibi-quest. Rows T1-04 and T1-07 give the edge values. spec.md FR-4 (D5) makes the host refuse a present unknown pack with no fallback.",
+    "F6 withdrawn: spec.md FR-1 and plan.md:22 now say eleven packs. The list equals the ten keys of MODEL_PACKS (model-pack.ts:32-53) plus VAULT_PACK (line 56).",
+    "F8 withdrawn: spec.md FR-5 states 6.0 MB, 200 KB, 600 KB, 16,000 triangles, and 512 px. The values equal MODEL_BUDGET (model-asset.ts:124-134). The 4.0 MB limit stays TD-21 (measure/tech-debt.md, row TD-21, Open) and FR-5 says that this track does not enforce it.",
+    "F11 withdrawn: spec.md now has a Definitions section for `pack` and `source pack` and tells the reader to name each other pack kind. One false clause is F17.",
+    "F13 note: the count `Labyrinth (11 models)` in measure/riven-lands-roadmap.md is correct. MODELS_3D of src/games/labyrinth/manifest.ts lists 11 models. GAME_LOADS.labyrinth lists 8 models plus `hero: true`. spec.md FR-8 is not false.",
+    "Verified true in the amended text: src/apk3d/contracts/index.ts; model-asset.ts:51 modelPackSchema (.strict at :61, .refine at :62); factory/types.ts:59 SessionOptions and :157 SESSION_OPTIONS_DEFAULT; model-pack.ts:183 modelPackJson, :18 packVersion, :62 SPRITE_PACK_ID; pack-versions.ts:9 PACK_VERSIONS with primary-chibi-2d; avatar.ts:57 launchAvatarSchema (monorepo-owned, avatar.ts:7-10); src/pack.ts:24 DEFAULT_PACK_ID, :49 DEFAULT_SOURCE_PACK, :193 listKnownPackIds; packs/riven-lands/pack.json spritePackId secondary-riven-2d; src/host/main.ts and src/apk3d/stage/loader.ts:60 ModelLoader.fetchPacks and :87 modelPath; avatar/pack.ts:10 avatarPackPath; avatar/pack-version.ts AVATAR_PACK_VERSION; src/host/main.ts:37 AVATAR_ROOT; scripts/demo-models.ts, apk3d-models.ts, apk-pack-models.ts, apk2d-pack.ts, rpg-skin.ts, avatar-pack.ts, avatar-price.ts, apk-release.ts, monorepo-sync.ts; tests/apk3d/budget.test.ts; docs/pack-layout.md Tools table (the three avatar tools refuse --pack). False: plan.md:28 (F15) and spec.md:26 (F17).",
+    "Byte equality check (row T1-08): a python3 -I emulation rebuilt each committed manifest in schema key order with indent 1. All 11 demo/public/packs manifests and demo/public/avatar-pack/1.1.0/pack.json equal the file bytes. No manifest has a `pack` key. This is an emulation and not a zod run.",
+    "listKnownPackIds() returns ['chibi-quest', 'riven-lands'] at HEAD by the code at src/pack.ts:193-203, because packs/ holds only riven-lands with a pack.json. Row T1-14 can pass.",
+    "PARAPHRASE: the reviewer wrote both sections without a gap.",
+    "ZOOM-OUT: (1) Root problem: yes; a skin value in the launch context and per-skin packs is the root fix. (2) Speculative feature: none. (3) Premature optimization: none. (4) Reuse: yes; readLaunchPack follows readLaunchAvatar (avatar/launch.ts:89) and the host reuses ModelLoader.fetchPacks. LAUNCH_PACK_IDS repeats src/pack.ts, which imports node:fs; the drift test guards it. (5) Placement: correct for Task 1; the 2D pack id source is F16. (6) Level: spec.md FR-4 names symbols, because round 1 asked for them; no finding.",
+    "ZERO-DECISION, Phase 1 Task 1: schema decided; API shape decided (plan.md:10 and rows T1-01 to T1-04); dependency none (zod only); edge-case behavior decided; file location decided for the contract. The test file name is left to Red (F5). Later-phase open choices: F9, F10, F16.",
+    "Phase 1 Task 1 leaves the repository working and testable: it adds one optional schema key and one optional field and changes no loader, host, game, or script.",
+    "Re-review limit: this is round 2. The standard sends the open Majors F9, F10, F15, and F16 to the user as Accepted Risks, or the author fixes each before its phase. None of them changes the Task 1 Red rows.",
+    "Not run: vitest, tsc, node, the role-gate script, and any browser. No secret value was read or quoted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline; git show --stat 5785b20a; git diff e7f31603 5785b20a; git ls-files measure/runs/riven_game_skin_20261009 and the committed manifests",
+    "read ~/.agents/skills/measure/references/spec-review.md, ~/.agents/skills/measure-orchestrator/references/contracts.md, the round 1 json and log, spec.md, plan.md, metadata.json, index.md",
+    "rg, sed, nl, cat, ls on src/apk3d (contracts, factory, stage, avatar), src/pack.ts, src/host/main.ts, src/games/labyrinth/manifest.ts, tests/apk3d, tests/pack-adversarial.test.ts, scripts, docs/pack-layout.md, docs/apk3d-cartridge.md, docs/apk-port.md, measure/tech-debt.md, measure/riven-lands-roadmap.md",
+    "read-only git log, ls, rg, sed, cat in ../reading-advantage-monorepo (advantage-play-kit-3d port-kit.mjs, contracts, factory; game-cartridges-3d/qc)",
+    "python3 -I: zod version read; byte-equality emulation of 12 committed manifests"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_skin_20261009/spec-review-5785b20.json",
+    "measure/runs/riven_game_skin_20261009/spec-review-5785b20.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "The track runs the 28 student games in the Riven Lands skin for Reading Advantage. A new contract file adds a launch pack value, `chibi-quest` by default or `riven-lands`, to `SessionOptions` and to non-default model pack manifests. The model, 2D, avatar, and release scripts build and version per skin, and Riven model packs live under packs/<pack>/<id>/<version>. The host binds the skin at one place and refuses an unknown value. One game (default Labyrinth) ships first, then all 28, and the monorepo session takes the release.",
+    "current_system": "Per the spec, games resolve each model with `stage.loader.modelPath(name)`, and the host binds model packs through `ModelLoader.fetchPacks`. Eleven model packs, the 2D sprite pack `primary-chibi-2d`, and one avatar pack serve the Chibi Quest look under `MODEL_BUDGET`. The launch context is the TypeScript interface `SessionOptions`, and it has no skin value yet. Source packs carry a `spritePackId`, and the model pack format has no hash field."
+  }
+}
