@@ -677,6 +677,15 @@ Rules for every phase:
     - `node measure/tools/generate.mjs --check`: exit 0.
     - `bash measure/doctor.sh`: exit 0.
   The task stays `[~]`. Tasks 1 and 2 stay `[~]`. The G5 round 2 knight ratings are not recorded here.
+  Evidence (base G5 round 3 rework, duel d-13957):
+    - Side a (run 13957, `claude-agent/haiku`) gave the work.
+    - Side b (run 13958, `openkodo/beam-1.0-contributor#high`) gave no work. Its daily free allowance was used up.
+    - Fixed: the tunic hem, the pouch, and the belt binding. They follow the hips and spine, not the hand.
+    - Fixed: the chin is narrower. The eyes are larger. The brows and the mouth are darker. The sleeves taper.
+    - Not fixed: square shoulders. The torso profile is pinned to `fit.md`. A rounder shoulder broke `riven-fit-anchors` AN-G2 and `riven-skeleton` R15, so it was reverted. The short legs and the head tilt are not fixed.
+    - Integration: cherry-picked commit `b0bbb633` from source commit `64b648ff` on branch `duel/d-13957-a`. It changes `packs/riven-lands/assets/parts/humanoid-kind.ts` only.
+    - Green log kept: `measure/runs/riven_base_character_20261009/jr-green-p4-g5r3-avatar-base-d-13957-a.log` (commit `3fa3c189`).
+  The task stays `[~]`. Tasks 1 and 2 stay `[~]`. The G5 round 3 base ratings are not recorded here.
 - [~] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
