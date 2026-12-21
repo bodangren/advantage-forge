@@ -362,6 +362,8 @@ inside the canvas. No scroll, no clip, no shrink.
     it in the same round.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-a-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
+  - Re-audit round 2: review-a-4b845ca.json (run 13369, pass on 4b845cad).
+  - Late finding (tech-debt R2-A-F4, R2-A-F5, R2-A-F6, R2-A-F7): the V7-A and V7-B native-answers rows of the adversarial test file do not assert the chip bounds. The canvas-width wait ignores its timeout. The rows use one column and one fixed prompt. V7-B checks only the remaining buttons.
 
 - [x] Task: Review B: security review of the Card2D fix. Result: review-b-db5a70e.json (run 13138, pass, audited db5a70e8; Nits RB-1 to RB-4 to tech debt)
   - Audit input validation, bounds, and data risks in the changed code.
@@ -371,6 +373,7 @@ inside the canvas. No scroll, no clip, no shrink.
     it in the same round.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-b-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
+  - Re-audit round 2: review-b-4b845ca.json (run 13374, pass on 4b845cad).
 
 - [x] Task: Review C: UX and API review of the Card2D fix. Result: review-c-db5a70e.json (run 13139, pass, audited db5a70e8; F1 fixed by the metadata status in_progress; Nits F2 F3 to tech debt)
   - Audit the action reachability and the shared `Card2D` contract.
@@ -382,6 +385,8 @@ inside the canvas. No scroll, no clip, no shrink.
     it in the same round.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/review-c-<sha>.json`, the exit code
     of the role gate, and the commits that resolve the findings.
+  - Re-audit round 2: review-c-4b845ca.json (run 13371, pass on 4b845cad).
+  - Late finding (tech-debt R2-C-F4, R2-C-F5): the strategy literals, the TD-93 count and the P9 Thai grep, have drifted. The 240 s limit of the views-rail-scene three seed-7 test is load-sensitive.
 
 - [x] Task: Adversarial testing: check over-tall cards at risk-based edge cases. Result: adversarial-0669e08.json (run 13145, pass, audited 0669e084; tests commits bbc34636, c0839163, 0669e084; role gate exit 0; Nit F1 to tech debt)
   - Add the risk-based rows to `tests/host/card2d-overtall-adversarial.browser.test.ts`, a new
@@ -396,6 +401,8 @@ inside the canvas. No scroll, no clip, no shrink.
   - Done-when: every row has a verdict, and each exposed defect has a change that resolves it.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/adversarial-p1-<sha>.json`, the
     commands, the exit codes, and the commits that resolve the findings.
+  - Re-audit round 2: adversarial-4b845ca.json (run 13372, pass on 4b845cad).
+  - Late finding (tech-debt R2-ADV-F2, R2-ADV-F3): the same two strategy literal drifts as R2-C-F4, the TD-93 count and the P9 Thai grep.
 
 - [x] Task: UX browser review: check the card on phone and desktop viewports. Result: ux-browser-review-0924901.json (run 13196, pass, audited db5a70e8; commit 86cde25f; role gate exit 0 with PROJECT_DEV_URL; 21 of 21 injected states and 3 of 3 live flows pass; Nits UX-F1 to UX-F4 to tech debt)
   - Capture the three devices of the specification (`DEVICES.P`, `PHONE_780`, `DEVICES.L`) in
@@ -408,8 +415,9 @@ inside the canvas. No scroll, no clip, no shrink.
     verdict with a change or an owner.
   - Record: `measure/runs/game_card2d_overtall_card_20261219/ux-browser-review-<sha>.json`, the
     screenshot paths, and the exit code.
+  - Re-audit round 2: ux-browser-review-4b845ca.json (run 13373, pass on 4b845cad).
 
-- [ ] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD
+- [x] Task: Phase acceptance: verify every acceptance criterion at a fixed HEAD. Result: phase-acceptance-4b845ca.json (run 13418, pass, audited 4b845cad; role gate exit 1 only for its own open task; re-run after this flip)
   - Run the acceptance checks at a fixed HEAD with `pnpm test`, `pnpm typecheck` (no new error
     over the baseline of 53 errors in 15 files), and the browser command of the Red task for
     `tests/host/card2d-overtall.browser.test.ts`,
