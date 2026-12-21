@@ -1,0 +1,42 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T4 Write packs/riven-lands/PORTING.md and the port check portParity (Red: tests/riven-port-parity.test.ts and tests/helpers/port-parity.ts)
+status: pass
+run_id: 13510
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 10c15a2f1604c2f72cdc559c5947d7eb07970f54
+resulting_head: c944e3d79fa143532c270556cb26ad8a3b123364
+commits:
+- 4116ed27 (test(riven): add the Phase 3 Task 4 port check portParity and the failing PORTING.md rows; the test file and the helper)
+- c944e3d7 (docs(measure): record the Red evidence of the Phase 3 porting recipe task; plan.md and evidence logs)
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- tests/riven-port-parity.test.ts (owned test, new)
+- tests/helpers/port-parity.ts (owned helper, new; portParity is written by Red, strategy gap 14)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 4 marked [~], Red evidence added; Tasks 1 to 3 untouched, nothing marked [x])
+- measure/runs/riven_base_character_20261009/red-p3t4-10c15a2.{json,log}, red-p3t4-parse-10c15a2.txt, red-p3t4-regress-10c15a2.log, tsc-after-p3t4-red-10c15a2.log (evidence)
+tests:
+- RED_TEST_COMMAND: timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-p3t4-10c15a2.json > measure/runs/riven_base_character_20261009/red-p3t4-10c15a2.log 2>&1 (run through heavy-run.sh -c, without HEAVY_MIN_AVAIL_MB 1500 override unless set)
+- vitest_exit=1, "Tests  28 failed | 54 passed (82)", "Test Files  1 failed (1)"
+- Red proof: rows_total=82 rows_real=28 rows_real_failed=28 rows_real_unlabeled=0 rows_real_crash=0 rows_guard=1 rows_fixture=53 rows_pin=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- every failed row fails first with "no porting doc: packs/riven-lands/PORTING.md does not exist"; none fails with an import error or a TypeError
+- tests/equip.test.ts, tests/equip-pack.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-fit-proof.test.ts: regress_exit=0, "Tests  373 passed (373)"; sha256 of tests/equip.test.ts bac9eadfd8a3af84c822c8d4f64a2c8ebdcb8ef2e666a2e16baf265b00c524ae unchanged
+- tsc: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the new files; A9 grep for measure/(tracks|archive)/ prints nothing; sha256 tests/riven-port-parity.test.ts 9439826e2707e07b0c286a5736215b7d175270748de12a2cca55a53362e1e60a; sha256 tests/helpers/port-parity.ts 801f311756c522f471a1328cabc7fd27f9fbc7d681277bcadb54bf2185370ae7
+- feasibility (not a Green): scratch copy of git archive HEAD with a draft PORTING.md passes 82 of 82 rows; mutations M30, M31, M32, M33, M34, M35, and M36 each fail the rows named in plan.md (scratch removed)
+- full suite not run (known baseline failures of other tracks: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write errors)
+exact_remaining_failures:
+- 28 [real] rows in tests/riven-port-parity.test.ts, each with the label "no porting doc": PP-D1 (6 rows), PP-D2 (12 rows), PP-D3 (6 rows), PP-D4 (2 rows), PP-D5 (1 row), PP-D6 (2 rows). This is the expected Red state: packs/riven-lands/PORTING.md does not exist yet.
+- 1 [guard] row (PP-R1) and 53 [fixture] rows: 0 failed.
+handoff:
+- Next role: Green (non-Claude family). Create only packs/riven-lands/PORTING.md, in ASD-STE100. Write nothing under tests/ and no src/ or sockets.ts change.
+- The grammar is in the header comment of tests/riven-port-parity.test.ts: level-2 headings "## Route A", "## Route B", "## Route C" (in this order; text may follow after a space, a colon, or a dash) and the exact line "## Transfer table" followed by a pipe table with the header "Item | Result | Reason". 14 rows: Result "unchanged" for bone names, clip names, loop flags, sockets, option names, preset names, equip slot; Result "new build" for sizes, joints, fit scale, palette, surface, extra bone for a kind user, slot name that the kind demands. Each row needs a reason longer than 5 characters. The Item cell is plain text.
+- Each route section names `portParity` in backticks. Route A names `rivenHumanoid` and `extra`. Route B names the goblin kind and a table. Route C names `headSwell`, `stretch`, `legStretch`, `headSwellPoint`, `stretchPoint`, and `assets/parts/head-swell.ts`, each in backticks.
+- One paragraph with `scripts/part-check.mjs` and one with `scripts/mesh-same.mjs` must say "refactor" and deny a port check in the form "not a port check" or "no port check" (a negation word before "port check" in the same sentence).
+- The file names `tests/helpers/port-parity.ts` in backticks and the exact command ./forge check <name> --pack riven-lands. Each path-like token in backticks must exist today (at least 3), and a planned file stays in words without backticks. Run the A11 scan of strategy section 4.4 on the file.
+- A scratch draft that passes all 82 rows existed only in a removed folder; Green writes its own text.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
