@@ -1,0 +1,274 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-port-parity.test.ts (82 tests | 28 failed) 52ms
+   ❯ PP-D the porting recipe packs/riven-lands/PORTING.md (28)
+     × [real] PP-D1 the file exists 3ms
+     × [real] PP-D1 the heading "## Route A" exists once 0ms
+     × [real] PP-D1 the heading "## Route B" exists once 0ms
+     × [real] PP-D1 the heading "## Route C" exists once 0ms
+     × [real] PP-D1 the three routes stand in the order A, B, C 0ms
+     × [real] PP-D1 the heading "## Transfer table" exists and holds a table 0ms
+     × [real] PP-D2 Route A names portParity 0ms
+     × [real] PP-D2 Route B names portParity 0ms
+     × [real] PP-D2 Route C names portParity 0ms
+     × [real] PP-D2 Route A names `rivenHumanoid` 0ms
+     × [real] PP-D2 Route A names `extra` 0ms
+     × [real] PP-D2 Route C names `headSwell` 0ms
+     × [real] PP-D2 Route C names `stretch` 0ms
+     × [real] PP-D2 Route C names `legStretch` 0ms
+     × [real] PP-D2 Route C names `headSwellPoint` 0ms
+     × [real] PP-D2 Route C names `stretchPoint` 0ms
+     × [real] PP-D2 Route C names `assets/parts/head-swell.ts` 0ms
+     × [real] PP-D2 Route B names the pack copy of a family kind 0ms
+     × [real] PP-D3 the header cells are Item, Result, and Reason 0ms
+     × [real] PP-D3 the table has 7 unchanged rows and 7 new build rows (transfer_unchanged=7, transfer_new=7) 0ms
+     × [real] PP-D3 the unchanged rows carry the exact names 0ms
+     × [real] PP-D3 the new build rows carry the exact names 0ms
+     × [real] PP-D3 each row holds a reason, and no item stands twice 0ms
+     × [real] PP-D4 the file names scripts/part-check.mjs as a refactor check and not as a port check 0ms
+     × [real] PP-D4 the file names scripts/mesh-same.mjs as a refactor check and not as a port check 0ms
+     × [real] PP-D5 each path-like token in backticks exists, and there are at least 3 0ms
+     × [real] PP-D6 the file names tests/helpers/port-parity.ts in backticks 0ms
+     × [real] PP-D6 the file names the command ./forge check <name> --pack riven-lands 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the file exists
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:538:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the heading "## Route A" exists once
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the heading "## Route B" exists once
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the heading "## Route C" exists once
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:542:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the three routes stand in the order A, B, C
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:547:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D1 the heading "## Transfer table" exists and holds a table
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:554:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route A names portParity
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route B names portParity
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names portParity
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:561:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route A names `rivenHumanoid`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route A names `extra`
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:565:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `headSwell`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `stretch`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `legStretch`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `headSwellPoint`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `stretchPoint`
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route C names `assets/parts/head-swell.ts`
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:569:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D2 Route B names the pack copy of a family kind
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:573:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D3 the header cells are Item, Result, and Reason
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:580:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D3 the table has 7 unchanged rows and 7 new build rows (transfer_unchanged=7, transfer_new=7)
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:584:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D3 the unchanged rows carry the exact names
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:591:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D3 the new build rows carry the exact names
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:596:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D3 each row holds a reason, and no item stands twice
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:601:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D4 the file names scripts/part-check.mjs as a refactor check and not as a port check
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D4 the file names scripts/mesh-same.mjs as a refactor check and not as a port check
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:609:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D5 each path-like token in backticks exists, and there are at least 3
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:618:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D6 the file names tests/helpers/port-parity.ts in backticks
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:632:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  tests/riven-port-parity.test.ts > PP-D the porting recipe packs/riven-lands/PORTING.md > [real] PP-D6 the file names the command ./forge check <name> --pack riven-lands
+Error: no porting doc: packs/riven-lands/PORTING.md does not exist
+ ❯ readDoc tests/riven-port-parity.test.ts:41:51
+     39| /** Read PORTING.md. A missing file is the first failure of each [real…
+     40| function readDoc(): string {
+     41|   if (!existsSync(resolve(ROOT, DOC_PATH))) throw new Error(`${NO_DOC}…
+       |                                                   ^
+     42|   return readFileSync(resolve(ROOT, DOC_PATH), 'utf8');
+     43| }
+ ❯ tests/riven-port-parity.test.ts:636:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  28 failed | 54 passed (82)
+   Start at  09:05:44
+   Duration  520ms (transform 50%, import 33%, tests 16%, worker 1%)
+
