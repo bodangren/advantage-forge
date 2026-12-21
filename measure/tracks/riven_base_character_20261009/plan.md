@@ -468,7 +468,7 @@ Rules for every phase:
   - The task stays `[~]`: Task 3, Task 4, the phase reviews, the Phase 3 acceptance, and the closeout follow.
   Changes from the strategy (the Green role may make them and records them here):
   - The Riven fit-scale list is the `Worn scales` column of the anchors table. The role wrote it as that column and named it in prose. No second table repeats the scales, so one socket keeps one source of truth.
-- [x] Task: Port one chest piece and one helmet from the Chibi Quest equipment as the fit proof: `leather-armor` and `iron-helmet`. Build each worn piece around the Riven body that it covers (`docs/equipment-fit.md`, Rules that the reworks found). `./forge check <piece> --pack riven-lands` exits 0 and prints `fit     ok:` as its last line. Green 13342 `c053936d`, 34/34.
+- [~] Task: Port one chest piece and one helmet from the Chibi Quest equipment as the fit proof: `leather-armor` and `iron-helmet`. Build each worn piece around the Riven body that it covers (`docs/equipment-fit.md`, Rules that the reworks found). `./forge check <piece> --pack riven-lands` exits 0 and prints `fit     ok:` as its last line. Green 13342 `c053936d`, 34/34.
   Files: create `packs/riven-lands/assets/leather-armor.ts`, `packs/riven-lands/assets/iron-helmet.ts`, and `tests/riven-fit-proof.test.ts`.
   Red: `tests/riven-fit-proof.test.ts`.
   Normal cases: `checkEquip` of each piece on the Riven base with the Riven table returns `ok`. The `fitScale` of each piece is in the Riven list. The show-through share, the gap, and the floor lie inside the limits of `src/equip-check.ts` (2 percent of the points, 0.02 m, and 0.01 m). The slot and the `hides` of each piece equal those of the Chibi Quest piece.
