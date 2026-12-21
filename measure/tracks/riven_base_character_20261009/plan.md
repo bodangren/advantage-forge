@@ -578,6 +578,12 @@ Rules for every phase:
     - ADV3-F5: a cavity top above the dome top leaves a hole that FP-6b misses. Rows ADV3-22d and 22f check it.
   - Closed: TD-83 P3-A-F1. The head row now agrees with FP-6b and the build.
 
+  Phase 3 acceptance evidence (audited head `fbbf8115`; implementation head `01602352`):
+  - Phase 3 acceptance, run 13689, route `claude-agent/sonnet#xhigh`, status pass. The role gate exited 0.
+  - Records: `phase-acceptance-fbbf811` (`.json` and `.log`) under `measure/runs/riven_base_character_20261009/`. Commit `001019ed`.
+  - The 6.12 aggregate covers `fbbf8115`: 5789 passed, 16 expected fail, 29 skipped. Other tracks retain two baseline failures: the `tests/preset-colour.test.ts` pin row and the excluded `tests/storytime-u2-delivery.test.ts`.
+  - TD-83 lists the open nonblocking items.
+
 ## Phase 4: Style proofs and review
 
 - [ ] Task: Build the knight on the base (Route A): `packs/riven-lands/assets/knight.ts` and its Riven parts under `packs/riven-lands/assets/parts/`.
