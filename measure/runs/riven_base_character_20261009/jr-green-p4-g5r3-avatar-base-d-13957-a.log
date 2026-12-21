@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+run_id: 13957
+role: jr-green
+track_id: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 0a7e347dfbb8d6586509953f0843f436e09a860b
+implementation_sha: 64b648ff
+plan_sha: see the plan-evidence commit of duel/d-13957-a (Task 3 evidence block)
+status: partial
+tests: Vitest, 11 files (riven-skeleton, riven-proportions, riven-clips, riven-variants, riven-fit-table, riven-fit-anchors, riven-fit-proof, riven-knight, riven-port-parity, equip-pack, apk3d/avatar-compose-riven): exit 0, 818 passed. The first run failed 4 rows (AN-G2, AN-G3 x2, R15) because the torso profile moved off fit.md. The torso was reverted, and the second run passed.
+checks: ./forge check avatar-base --pack riven-lands: exit 0. ground ok 1, result "no held items to check" 1, warnings 0. tsc --noEmit: exit 2, 53 errors, 0 in owned files. measure/generate.sh: exit 0. generate.mjs --check: exit 0. measure/doctor.sh: exit 1 (broken link in archived chibi_sprouts_redesign_20261123/spec.md to the ignored file out/storytime-review/muse-cast/teacher-kim-sheet.png; the file exists only in the main checkout out/, not in this worktree; this commit does not touch it).
+render: /home/daniebo/Desktop/forge-worktrees/riven-d-13957-a/out/riven-lands/avatar-base/render.png
+walk strip: /home/daniebo/Desktop/forge-worktrees/riven-d-13957-a/out/riven-lands/avatar-base/anim/walk.png
+changes: The lower tunic (skirt, hem, pouch, belt) binds to the hips and spine; arm and leg tags get a 0.3 m penalty below y 0.97 (ramp to y 0.93). The chin is narrower and the jaw cut steeper. The eyes are larger. The brows are arched and dark. The mouth is dark and wider. The tunic sleeves taper from 0.050 m to 0.042 m. The finger rolls are smaller and the thumbs sit closer. The skin and hair geometry, joints, bone names, height, head count, and variants are unchanged.
+handoff: Task 3 stays [~]. No [x] or [b] change. Files changed: packs/riven-lands/assets/parts/humanoid-kind.ts only. No test, src, knight, or shared chibi file changed. The knight is untouched.
+  Fixed: issue 1 (hem and pouch no longer stretch with the hand in walk and run). Partly fixed: issue 2 (face: not yet heart-shaped), issue 3 (sleeves taper; the square shoulder line stays because fit.md pins the torso profile).
+  Not fixed: issue 4 (short-looking legs and head tilt in side view). The legs are pinned by the skeleton. The head tilt was not located in the render. Needs a decision: a change to fit.md to round the shoulders, and a decision on the leg look.
+  Gate blocker: doctor.sh exits 1 in this worktree (environment, not this change). The orchestrator runs doctor in the main checkout or copies the ignored out/storytime-review file.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
