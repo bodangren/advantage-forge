@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+run_id: 13966
+role: jr-green
+track_id: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 0a7e347dfbb8d6586509953f0843f436e09a860b
+implementation_sha: fe1731e11b13c51b21b37258814494e53c0949de
+plan_sha: 4854861647751ec4dce1d790e9bf6a673cf69bb5
+status: pass
+tests: Targeted rerun before the edit, tests/riven-knight.test.ts: exit 0, 57 passed (no Red failure: this is a G5 rework and the task is already implemented). Green gate: 6 files (riven-knight, riven-port-parity, riven-fit-proof, riven-fit-anchors, avatar-compose-riven, equip-pack) exited 0, 531 passed.
+checks: ./forge check knight --pack riven-lands: exit 0, ground ok 1, result ok 1, warnings 0. ./forge render knight --pack riven-lands --fast: exit 0, warnings 0. tsc: exit 2, 53 errors, 0 owned, 0 new lines. measure/generate.sh and generate.mjs --check exited 0.
+render: /home/daniebo/Desktop/forge-worktrees/riven-d-13959-a/out/riven-lands/knight/render.png
+changes: A thicker cape shell with clearance from the cuirass, the belt and the tassets, and a 0.006 m fold. A wide gold brow band and a pointed crest plate. Larger cheek guards, 2.4 cm forward. A wider and higher face opening. A brighter sclera, a dark iris and heavier brows. A plume of 20 separate tufts in a brighter red. A walk wrapper with knee lift and bend, and a sword arm counter swing.
+handoff: Task 3 and Task 1 stay [~]. No [x] or [b] change. No test, src, base or shared file changed. The Red files are untouched. Fixed within the knight files: the cape holes, the brow band, the cheek guards, the plume colour and size, the eye contrast and the walk. Limited by the base or the kind: the face depth (base head) and the stride (kind walk). Build the textured card and rate round 3.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
