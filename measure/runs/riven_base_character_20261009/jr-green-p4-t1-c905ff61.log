@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 13838
+route: openai/gpt-6.3-astra#low
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+task: T1
+status: pass
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 01a5d1b386565867336257f5633e7399cd79259e
+resulting_head: c905ff6114dcef6ebbd8cc96404527e94037036c (before the result log)
+commits: 35673b9a implementation; c905ff61 plan and evidence
+files: New packs/riven-lands/assets/knight.ts and parts/knight-{armor,arms,helm}.ts under that directory. Updated PORTING.md, asset inventory and plan. Added green-13838 logs and JSON plus this log.
+tests: Red rerun exited 1 (42 failed, 15 passed). Green exited 0 (57 passed, 42 real rows flipped). REGRESS_P4 exited 0 (1064 passed, 6 expected failures). Parity passed 82 tests. Forge check and fast render exited 0 without warnings. Ground and head clearance passed. TypeScript exited 2 before and after (53 errors, none owned, zero new lines). Doctor exited 0 after the inventory commit.
+role_gate: exit 1 only because Phase 4 has four incomplete tasks, as expected.
+facts_changed: none
+handoff: T1 stays [~] for review. No [x] or [b] changes. The five exceptions await owner approval. Review the body contacts in green-13838-check.log. G5 follows later. Leave all unrelated branches and worktrees with their owners.
+END_MEASURE_AGENT_RESULT
