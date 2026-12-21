@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "role": "adversarial-testing",
+ "track": "riven_base_character_20261009",
+ "phase": "Phase 3: Fit contract and porting recipe",
+ "run_id": 13622,
+ "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+ "role_base_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "baseline_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "audited_head_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "current_head_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "audited_head_is_current": true,
+ "status": "pass",
+ "summary": "Pass at 0160235 (round 3, after the head-row remediations 7998c562 and 15f9296a). The head row of packs/riven-lands/fit.md is true: a live checkEquip of iron-helmet on the Riven base gives skin hidden contact 223 points, depth 1.461 cm (text 1.5 cm), nearest -1.461 cm (text -1.5 cm), top 1.601 m, ok true; the source gives cavity radii 0.138, 0.152, 0.156, dome radii 0.16, 0.1615, 0.17, both centers at worn y 1.4395, a wall of 0.022 m along X, and a largest side gap of 0.008 m. No blocking defect. 47 mutants ran in a scratch copy: 29 die on the committed suite, 18 survive it and die only on three new rows (ADV3-22d, ADV3-22e, ADV3-22f), 0 survive both. The survivors were real drift gaps: DOME ry, DOME rz, DOME.y, CAV.y, and BAND_Y can change in iron-helmet.ts, and the dome radii, 1.4395, 1.601, 1.44 center, -1.5 cm, 'up to 1.5 cm', the departure sentence, and the 'other head items' rule can change in fit.md, with no failing row. A crown hole (cavity top above the dome top) passes FP-6b and the live fit check, because the crest holds the top at 1.597 m; the committed suite catches it only by the hard-coded cavity text of ADV3-22b. The measure-guard hook refuses writes to tests/ (no task is [~]), so the new file is at /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts for the orchestrator to commit.",
+ "blocking_findings": [],
+ "nonblocking_findings": [
+  "ADV3-F4 [Major] adversarial-testing: test gap in the head-row pins, closed by this role. 18 of 47 mutants survived the committed suite (tests/equip-pack.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-fit-proof.test.ts, tests/riven-port-parity.test.ts, tests/riven-phase3-adversarial.test.ts at 0160235). Build drift with no failing row: iron-helmet.ts DOME.ry 0.1615 -> 0.156 (live top 1.598 m, text still says 'dome reaches y 1.601 m' and 'dome has radii 0.16, 0.1615, 0.17'), DOME.rz 0.17 -> 0.16, DOME.y HC - 0.0005 -> HC (live top 1.602, text '1.4395'), CAV.y HC - 0.0005 -> HC + 0.005 (live hidden 192, text '223 points'), BAND_Y HC + 0.06 -> HC + 0.09 (live hidden 216, text '223 points'). Contract text drift with no failing row: head center 1.44 -> 1.45, dome radii (each of 0.16, 0.1615, 0.17), 1.4395 -> 1.44, 1.601 -> 1.61, '-1.5 cm' -> '-2.5 cm', 'up to 1.5 cm' -> '2.5 cm' (ADV3-22c matches '1.5 cm' anywhere, so one copy keeps it green), 'along X' -> 'along Z', the departure sentence removed, 'need not reach' -> 'must reach', a new '0.01 m clearance' clause, and the skin sentence negated. ADV3-22c pins '223 points' and '1.5 cm' as text only, so the live check could drift from them. Evidence: mutations-*.json in /home/daniebo/.cache/opencode-scratch/handoff/p3adv3-13622-records/. Fix: rows ADV3-22d (text against iron-helmet.ts and the fit table) and ADV3-22e (text against the live checkEquip numbers) in the handoff file; all 18 die there. Owner: orchestrator (commit the handoff file). Rationale: the remediation goal was that the contract and the build cannot drift again; before these rows they could.",
+  "ADV3-F5 [Nit] adversarial-testing: FP-6b reads only bounds.max[1] of the worn helmet, and the crest (capped at piece y HC + 0.157, worn 1.597 m) holds that top within 0.005 m of the crown. A cavity whose top lies above the dome top gives a hole in the crown that passes FP-6b and the live fit check: probe P1 (CAV.ry 0.17, cavity top 1.6095 m) gives top 1.597 m, ok true, skin shows 0, and the vertical lines at x = +/-0.03 m meet no shell; P2 (CAV.ry 0.1625) gives top 1.599 m, ok true. The committed suite kills these mutants (I2, I3, J1) only by the hard-coded literal 'radii 0.138, 0.152, 0.156' of ADV3-22b, not by a geometric check. A lower dome (DOME.ry 0.150 or 0.151 or 0.1515) does fail FP-4 and FP-5a by show-through. Fix: ADV3-22d asserts the cavity top lies below the dome top, and ADV3-22f scans 16 vertical lines beside the crest for shell, with a control that finds the hole. Rationale: the current helmet is closed; this is a test gap, not a build defect.",
+  "ADV3-F6 [Nit] adversarial-testing: packs/riven-lands/assets/iron-helmet.ts comments still state the claims that the head-row remediation removed from fit.md: the design note says 'a wall of 0.014 to 0.022 m' (the wall along Y at the crown is 0.0095 m: 0.1615 - 0.152), and the CAV comment says '0.006 to 0.022 m clear of the skin everywhere but the crown cap' (the live check finds the skin inside the wall at 223 points, nearest -1.5 cm, and fit.md says the skin enters the wall at the ears). Owner: Green (comment text only; no behavior changes). Rationale: the source comment contradicts the fit contract that now governs the piece."
+ ],
+ "adversarial_mutations": {
+  "total": 47,
+  "killed_by_committed_suite": 29,
+  "survived_committed_killed_by_new_rows": 18,
+  "survived_both": 0,
+  "survivors_of_committed_suite": ["H2", "H4a", "H4b", "H4c", "H5b", "H6", "H9a", "H9b", "H10", "H15b", "H16", "H17", "H18", "I5", "I7", "I9", "I10", "I11"],
+  "new_rows": ["ADV3-22d", "ADV3-22e", "ADV3-22f"],
+  "records": "/home/daniebo/.cache/opencode-scratch/handoff/p3adv3-13622-records/"
+ },
+ "evidence": [
+  "Live probe (scratch copy of 0160235, checkEquip of iron-helmet on packs/riven-lands/assets/avatar-base.ts with the Riven table): P0 base ok true, bounds max y 1.601, skin shows 0, hidden 223, hiddenDepth 0.014610 m, nearest -0.014610 m; the head row numbers 223 points, 1.5 cm, -1.5 cm, and 1.601 m match.",
+  "Probe P1 CAV.ry 0.17: ok true, max y 1.597, crown lines (0.03,0) and (-0.03,0) open: a crown hole passes FP-6b (|1.597 - 1.6| = 0.003 <= 0.005) and FP-4/FP-5.",
+  "Probe P4 DOME.ry 0.156: ok true, max y 1.598, skin shows 52 (a note under the 2 percent limit), hidden 230: the text 'dome reaches y 1.601 m' becomes false with no failing committed row (mutant I5).",
+  "Probe P5 DOME.ry 0.168: max y 1.607, FP-6b fails (mutant I4 killed). Probe P10 crest cap HC + 0.175: max y 1.615, FP-6b fails (mutant I13 killed).",
+  "Mutants H1, H1b, H3a to H3c, H5, H7, H8, H11 to H15, H19, T1 to T3, I1 to I4, I6, I8, I12, I13, J1 to J4 die on the committed suite (ADV3-22, ADV3-22b, ADV3-22c, FP-3, FP-4, FP-5a, FP-6b, FP-11, AN-G2, AN-G3, AN-8).",
+  "Coordinated mutants J1 and J2 (CAV and the fit.md cavity text changed together) still die on ADV3-22b because it holds the literal 'radii 0.138, 0.152, 0.156'.",
+  "docs/equipment-fit.md line 29 states 'the head ellipsoid + 0.01 m clearance', so the departure sentence of the head row is true; ADV3-22d now pins both sides.",
+  "Free text words: after the new rows, no tried word of the head row survives; the remaining unpinned words are the classes list and 'at its widest point'.",
+  "Known open items not repeated as findings: TD-83 ADV3-F1 (portParity does not compare equip.hold; row ADV3-29 it.fails), P3-B-F2 (plain-data check; rows ADV3-13 to ADV3-15 it.fails), ADV3-F2 and ADV3-F3 nits."
+ ],
+ "commands": [
+  "git rev-parse HEAD => 016023520c6494ca0535dd57714739637f14671a (start and end; no later commit)",
+  "git -C <repo> archive 016023520c6494ca0535dd57714739637f14671a | tar -x -C /home/daniebo/.cache/opencode-scratch/p3adv3-13622/tree; node_modules link copied from the earlier scratch tree",
+  "heavy-run.sh node node_modules/vitest/vitest.mjs run tests/zz-probe.test.ts --maxWorkers=1 (scratch probe of 13 iron-helmet variants) => exit 0; results in probe.json",
+  "heavy-run.sh node mutate.mjs control => control exit=0 passed=591 failed=0 total=591 (equip-pack 216, riven-fit-anchors 110, riven-fit-proof 34, riven-port-parity 82, the committed adversarial file 73, the new adversarial file 76)",
+  "heavy-run.sh node mutate.mjs H1 ... J2 (40 mutants) => exit 0; heavy-run.sh node mutate.mjs H3a H3c H4a H4c H9a H5b H18 J3 J4 => exit 0; 47 distinct mutants: 29 killed by the committed suite, 18 killed only by the new rows, 0 survivors",
+  "heavy-run.sh vitest run tests/riven-phase3-adversarial.test.ts in the scratch tree (final file) => exit 0, Tests 70 passed | 6 expected fail (76)",
+  "heavy-run.sh tsc --noEmit -p tsconfig.json in the scratch tree => tsc_exit=2 tsc_errors=53 (the base value), 0 lines in tests/riven-phase3-adversarial.test.ts",
+  "cmp handoff file vs tested scratch file => IDENTICAL; sha256sum => da2f06952d4c840b9bad93d89952642b3ae272b5749fb23721ed472ac00ebd15 (789 lines, +103 -1 against 0160235)",
+  "heavy-run.sh -c 'timeout -k 30 900 node node_modules/vitest/vitest.mjs run tests/preset-colour.test.ts --maxWorkers=1' => Tests 1 failed | 14 passed (15); the one failure is the pin row 'keeps every pinned asset, preset, and slot, and reports each change by name'",
+  "PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude tests/storytime-u2-delivery.test.ts' HEAVY_LOAD_WAIT_S=7200 python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role adversarial --track riven_base_character_20261009 --phase \"Phase 3: Fit contract and porting recipe\" --baseline 016023520c6494ca0535dd57714739637f14671a --log-file measure/runs/riven_base_character_20261009/adversarial-0160235.log --result-file measure/runs/riven_base_character_20261009/adversarial-0160235.json --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh => role_gate_exit=0, 'PASS: adversarial-testing gate passed' (the override of test-strategy.md section 6.12; about 45 minutes; no new failure, 2 baseline failure files remain excluded: tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts)",
+  "rm -rf /home/daniebo/.cache/opencode-scratch/p3adv3-13622 => the scratch tree is removed; /home/daniebo/.cache/opencode-scratch/handoff/ stays"
+ ],
+ "changed_files": [
+  "measure/runs/riven_base_character_20261009/adversarial-0160235.json",
+  "measure/runs/riven_base_character_20261009/adversarial-0160235.log",
+  "handoff (not in the repo): /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts for tests/riven-phase3-adversarial.test.ts"
+ ],
+ "test_strategy_violations": [],
+ "live_contract_violations": [],
+ "prod_wiring_violations": [],
+ "route_parity_violations": [],
+ "retry_recommendation": "none",
+ "confidence": "high",
+ "route": "claude-agent/opus#high",
+ "ratings": [
+  {"axis": "correctness", "score": 5, "evidence": "The live checkEquip probe P0 gives hidden 223, depth 1.461 cm, nearest -1.461 cm, top 1.601 m, which equal each number of the fit.md head row."},
+  {"axis": "test_meaning", "score": 3, "evidence": "18 of 47 mutants (for example I5 DOME.ry 0.156 and H10 1.601 -> 1.61) survived the committed suite; ADV3-22d to ADV3-22f in the handoff file kill all 18."},
+  {"axis": "scope_discipline", "score": 5, "evidence": "git diff 72b476d..0160235 outside measure/ changes only the head row of packs/riven-lands/fit.md and tests/riven-phase3-adversarial.test.ts."},
+  {"axis": "evidence_quality", "score": 4, "evidence": "The plan and logs quote the live numbers, but the 223 points and 1.5 cm claims had only text pins until ADV3-22e (mutants I10, I11)."}
+ ]
+}

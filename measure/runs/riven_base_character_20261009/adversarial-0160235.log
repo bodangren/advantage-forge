@@ -1,0 +1,42 @@
+Adversarial testing round 3, Phase 3: Fit contract and porting recipe (run_id 13622, route claude-agent/opus#high). Verdict: pass, with one Major test gap and two Nits. This role closes the test gaps with three new rows in a handoff file.
+Phase base: 465a94d09c75ae8fadf1474c490f3bddcea58703
+Role base and audited HEAD: 016023520c6494ca0535dd57714739637f14671a. HEAD stayed at 0160235 during the run.
+
+Result:
+- No blocking defect. The head row of packs/riven-lands/fit.md is true. A live checkEquip of iron-helmet on the Riven base gives: skin hidden contact 223 points, depth 1.461 cm (text 1.5 cm), nearest -1.461 cm (text -1.5 cm), top y 1.601 m, ok true.
+- The source iron-helmet.ts gives the cavity radii 0.138, 0.152, 0.156 and the dome radii 0.16, 0.1615, 0.17. Both centers sit at worn y 1.4395. The wall along X is 0.022 m. The largest side gap is 0.008 m.
+- 47 mutants ran in a scratch copy of 0160235. 29 die on the committed suite. 18 survive it and die only on the new rows ADV3-22d, ADV3-22e, and ADV3-22f. No mutant survives both.
+
+Findings (nonblocking):
+- ADV3-F4 [Major] test gap, closed by this role. Before the new rows, the contract and the build could drift with no failing row:
+  - iron-helmet.ts: DOME.ry 0.156 (live top 1.598 m), DOME.rz 0.16, DOME.y HC, CAV.y HC + 0.005 (live hidden 192), BAND_Y HC + 0.09 (live hidden 216).
+  - fit.md: the head center 1.45, each dome radius, 1.4395, 1.601, -1.5 cm, 'up to 1.5 cm', 'along X', the departure sentence, the 'other head items' rule, a new '0.01 m clearance' clause, and the skin sentence.
+  - ADV3-22c pins '223 points' and '1.5 cm' as text only. The new row ADV3-22e compares them with the live check.
+- ADV3-F5 [Nit] FP-6b reads only the top of the worn helmet, and the crest holds the top at 1.597 m. A cavity top above the dome top makes a hole in the crown. That hole passes FP-6b and the live fit check (probe P1: top 1.597 m, ok true, open lines at x = +/-0.03 m). The committed suite catches it only by the literal cavity text of ADV3-22b. The new rows ADV3-22d and ADV3-22f check the crown geometry.
+- ADV3-F6 [Nit] The comments of iron-helmet.ts still say 'a wall of 0.014 to 0.022 m' (the crown wall is 0.0095 m) and '0.006 to 0.022 m clear of the skin' (the skin enters the wall at 223 points). Owner: Green, comment text only.
+
+Known open items, not repeated: TD-83 ADV3-F1 (portParity does not compare equip.hold), P3-B-F2 (plain-data check), and the nits ADV3-F2 and ADV3-F3.
+
+Process: the measure-guard hook refuses shell writes of test files, because no plan task is [~]. The role did not mark the Phase 4 knight task. The new file is /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts (789 lines, +103 -1 against 0160235, sha256 da2f06952d4c840b9bad93d89952642b3ae272b5749fb23721ed472ac00ebd15). The orchestrator must copy it to tests/riven-phase3-adversarial.test.ts and commit it with an explicit path. The mutation driver, the probe output, and the mutation result files are in /home/daniebo/.cache/opencode-scratch/handoff/p3adv3-13622-records/.
+
+Checks:
+- Control in the scratch tree, the five Phase 3 files with the committed and the new adversarial file: exit 0, passed=591 failed=0 total=591.
+- The new file alone in the scratch tree: exit 0, Tests 70 passed | 6 expected fail (76).
+- tsc --noEmit in the scratch tree: tsc_exit=2, tsc_errors=53 (the base value), 0 in the new file.
+- tests/preset-colour.test.ts in the repo: Tests 1 failed | 14 passed (15). The one failure is the known pin row 'keeps every pinned asset, preset, and slot, and reports each change by name'.
+- Role gate with the PROJECT_TESTS override of test-strategy.md section 6.12: role_gate_exit=0, 'PASS: adversarial-testing gate passed'. No new failure; the 2 baseline failure files remain excluded by the override (tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts).
+- The scratch tree /home/daniebo/.cache/opencode-scratch/p3adv3-13622 was removed. The handoff folder stays. The dirty files scripts/cover-*.mjs, bench/**, and docs mockups were not touched.
+
+MEASURE_AGENT_RESULT
+run_id: 13622
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none by this role; the orchestrator commits measure/runs/riven_base_character_20261009/adversarial-0160235.json and adversarial-0160235.log, and the handoff test file
+tests_run: scratch probe of 13 iron-helmet variants (exit 0); mutate.mjs control (exit 0, passed=591 failed=0 total=591); 47 mutants (29 killed by the committed suite, 18 killed only by ADV3-22d/22e/22f, 0 survivors); vitest run tests/riven-phase3-adversarial.test.ts in scratch (exit 0, 70 passed | 6 expected fail); tsc --noEmit in scratch (tsc_errors=53, base, 0 in the new file); vitest run tests/preset-colour.test.ts (1 failed | 14 passed, the known pin row); role gate with the 6.12 PROJECT_TESTS override (role_gate_exit=0, PASS: adversarial-testing gate passed)
+files_changed: measure/runs/riven_base_character_20261009/adversarial-0160235.json, measure/runs/riven_base_character_20261009/adversarial-0160235.log; handoff /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts for tests/riven-phase3-adversarial.test.ts
+plan_updates: none (audit role)
+known_failures: TD-83 ADV3-F1 and P3-B-F2 (registered, pinned as it.fails); foreign failures tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts write errors (excluded by the 6.12 override)
+handoff: Pass at 0160235. Copy /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts to tests/riven-phase3-adversarial.test.ts (sha256 da2f0695...ebd15) and commit it with an explicit path; it adds ADV3-22d, ADV3-22e, ADV3-22f (ADV3-F4, ADV3-F5). Route ADV3-F6 (Nit, iron-helmet.ts comments) to Green. Any implementation commit invalidates this result.
+END_MEASURE_AGENT_RESULT
