@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T1 Add the per-pack socket table (Green)
+status: pass
+run_id: 13277
+baseline_sha: c71d5d13e0b7e050e02f173dd7bfde25056edade
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: c71d5d13e0b7e050e02f173dd7bfde25056edade
+resulting_head: 7c34747e42f42048a553f6218b677e95e0f05e16
+commits:
+- 1e66a070 (feat(equip): add the per-pack socket table for the Riven fit contract; the seven src files and packs/riven-lands/sockets.ts)
+- 7c34747e (docs(measure): record the Green evidence of the Phase 3 socket table task; plan.md, Task 1 stays [~])
+- this log is committed as one follow-up commit; the final HEAD is in the role final message
+files:
+- src/equip.ts, src/asset.ts, src/pipeline.ts, src/equip-check.ts, src/cli/forge.ts, src/workers.ts, src/mesh-worker.ts (changed)
+- packs/riven-lands/sockets.ts (new)
+- measure/tracks/riven_base_character_20261009/plan.md (Green evidence under Task 1; no checkbox changed)
+- measure/runs/riven_base_character_20261009/green-p3t1-c71d5d1.{log,json}, green-p3t1-parse-c71d5d1.txt, green-p3t1-combined-c71d5d1.log, green-p3t1-regress-c71d5d1.log, green-p3t1-extra-equip-c71d5d1.log, green-p3t1-pre-edit-c71d5d1.log, tsc-after-p3t1-c71d5d1.log, pin-replay-p3t1.json, glb-proof-p3t1-{base1,base2,green1}.sha, check-p3t1-{base,green}-{iron-helmet,avatar-base}.log (evidence)
+tests:
+- Start state: the targeted command on the uncommitted draft of run 13276 exited 1, `Tests  no tests` (a parse error in src/equip.ts). The draft was rewritten.
+- GREEN_T1 (strategy 6.8): vitest_exit=0, `Test Files  1 passed (1)`, `Tests  216 passed (216)`; rows_total=216 rows_real=180 rows_real_flipped=180 rows_real_failed=0 rows_guard=6 rows_pin=30 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- Targeted command of the brief (equip-pack + equip.test.ts): exit 0, `Test Files  2 passed (2)`, `Tests  229 passed (229)`
+- REGRESS: regress_exit=0, `Test Files  14 passed | 1 skipped (15)`, `Tests  486 passed | 2 skipped (488)`
+- The other equip-related tests (asset, clip-check, rig, the five sprout kim files, sprout-gesture-offset, variants): exit 0, `Test Files  9 passed (9)`, `Tests  30 passed | 9 skipped (39)`
+- Typecheck: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (the sorted error lines equal tsc-before-ee4f266.log)
+- Pin proofs: pin_ancestor_exit=0, pin_commits_differ=1, pin_source_diff_files=0, pin_archive_cmp_exit=0, equip_test_sha_equal=1, pin_real_count_agree=1
+- GLB byte proof: glb_deterministic=1, glb_sha_equal=1 (five GLBs: iron-helmet, leather-armor, boots, kite-shield, avatar-base+iron-helmet+kite-shield)
+- Text proof: check_text_equal=1 for `./forge check iron-helmet` and `./forge check avatar-base` (no duration line in the output)
+exact_remaining_failures:
+- none in the owned files. The jr-green role gate exits 1 only because Phase 3 still has non-deferred incomplete tasks: Task 1 stays [~] (the review tasks, the Phase 3 acceptance, and the closeout follow) and Tasks 2 to 4 stay [ ].
+handoff:
+- Next roles: Review A (correctness), Review B (security: the pack id and the sockets.ts import path), Review C (UX/API: the SocketTable API and the CLI texts), then the Phase 3 acceptance of Task 1.
+- The frozen Red files are unchanged since the Red head (frozen_changed=0): tests/equip-pack.test.ts, tests/fixtures/equip-chibi-pin.json, tests/fixtures/equip-pack/, tests/equip.test.ts.
+- Scope of the Green commits: the eight Green paths only (scope_files=8) plus plan.md and the evidence logs. No foreign hunk.
+- The chibi results stay byte-identical: the GLB byte proof (five files) and the text proof pass.
+- The Riven table derives its joints and most socket points from RIVEN; a RIVEN change moves it (EQ-D1 passes).
+- The role gate: GREEN_TEST_COMMAND was set to `node node_modules/vitest/vitest.mjs run tests/equip-pack.test.ts tests/equip.test.ts --maxWorkers=1`, which exits 0; the exit code is in the final message.
+END_MEASURE_AGENT_RESULT

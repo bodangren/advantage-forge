@@ -1,0 +1,4 @@
+check  avatar-base: held items none
+       head parts: skin, hair; body parts: skin, undershirt, pants
+result  no held items to check
+ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)

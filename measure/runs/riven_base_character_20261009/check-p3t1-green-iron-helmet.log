@@ -1,0 +1,9 @@
+equip  iron-helmet: slot head, socket head, fit scale 1; hides hair; on head
+       worn size 0.506 x 0.440 x 0.465 m, from (-0.253, 0.49, -0.223) to (0.253, 0.93, 0.242); 3499 points
+  skin       note nearest -1.4 cm; shows through at 1 points (up to 0.5 cm: head 1 near (0.214, 0.58, -0.012)); hidden contact at 25 points (up to 1.4 cm)
+  undershirt ok   nearest 6.3 cm
+  pants      ok   nearest 25.3 cm
+  shoes      ok   nearest 39.2 cm
+  gap        ok   the piece comes within 0.0 cm of the base (limit 2.0 cm)
+  floor      ok   the lowest worn point is at y 49.0 cm (limit -1.0 cm)
+fit     ok: iron-helmet fits the avatar base in the head socket

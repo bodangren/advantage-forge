@@ -1,0 +1,21 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/equip-pack.test.ts (216 tests) 12594ms
+   ✓ the table reaches every build path in process (4)
+     ✓ [real] EQ-W4 the worker pool places the worn helm at the fixture point with FORGE_WORKERS=1 and with FORGE_WORKERS=2 375ms
+   ✓ the CLI loads the table once per run (8)
+     ✓ [real] EQ-X1 check of a piece with --pack riven-lands and no sockets.ts exits 1 and prints the no-file text 1706ms
+     ✓ [real] EQ-X2 security: a sockets.ts link to a file outside the pack folder exits 1, prints the link text, and loads nothing 1388ms
+     ✓ [guard] EQ-X3 a build of a non-equip asset of the pack exits 0 with a sockets.ts that throws at import, and loads nothing 1527ms
+     ✓ [guard] EQ-X4 the default pack never loads a sockets.ts: the build is the same with a throwing packs/chibi-quest/sockets.ts 2617ms
+     ✓ [real] EQ-X5 build of a piece with --pack riven-lands writes the fixture attach position and loads the table once 1258ms
+     ✓ [real] EQ-X6 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=1 1626ms
+     ✓ [real] EQ-X7 build --wear places the helm at the fixture point and loads the table once with FORGE_WORKERS=2 1754ms
+
+ Test Files  1 passed (1)
+      Tests  216 passed (216)
+   Start at  03:45:47
+   Duration  12.87s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-p3t1-c71d5d1.json

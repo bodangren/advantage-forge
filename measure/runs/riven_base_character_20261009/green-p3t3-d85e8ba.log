@@ -1,0 +1,22 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-fit-proof.test.ts (34 tests) 36599ms
+   ✓ the two Riven proof pieces: the fit check on the Riven base with the Riven table (10)
+     ✓ [real] FP-4 leather-armor: checkEquip returns ok 1090ms
+     ✓ [real] FP-4 iron-helmet: checkEquip returns ok 1221ms
+   ✓ the two Riven proof pieces: the worn piece and the build (6)
+     ✓ [real] FP-9 leather-armor: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point 847ms
+     ✓ [real] FP-9 iron-helmet: buildAsset with the Riven table writes the attach on the Riven socket bone at the Riven socket point 1052ms
+   ✓ the worn helmet in the real CLI (strategy gap 8) (5)
+     ✓ [real] FP-10 FORGE_WORKERS=one: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it 12165ms
+     ✓ [real] FP-10 FORGE_WORKERS=two: build --wear iron-helmet --pack riven-lands places the worn helmet where the in-process oracle puts it 7567ms
+     ✓ [real] FP-11 leather-armor: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:" 4532ms
+     ✓ [real] FP-11 iron-helmet: ./forge check --pack riven-lands exits 0 and its last line starts with "fit     ok:" 7867ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:01:27
+   Duration  37.09s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-p3t3-d85e8ba.json
