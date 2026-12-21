@@ -1,0 +1,56 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: 13741
+route: claude-agent/sonnet#high
+track: riven_base_character_20261009
+phase: P4 (Phase 4: Style proofs and review)
+task: T1 Build the knight on the base (Route A): packs/riven-lands/assets/knight.ts and its Riven parts under packs/riven-lands/assets/parts/
+status: pass
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+red_pre_commit_head: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+resulting_head: b70a6dc5 (the full SHA is in the final message; this log is committed in a follow-up commit)
+commits:
+- 979ef458330a03bfbd4dfd2c11058ef6a545f83f (test(riven): Red tests for the Riven knight, Route A, and the knight exception list)
+- b70a6dc5 (docs(measure): mark Phase 4 Task 1 in progress and record the Red evidence for the Riven knight)
+files:
+- tests/riven-knight.test.ts (owned test, new)
+- tests/helpers/riven-port-allowances.ts (owned helper, new: KNIGHT_EXCEPTIONS, GOBLIN_EXCEPTIONS, EXCEPTION_KEYS, EXCEPTION_LINES, withoutException, onlyException)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 1 marked [~], Red evidence added; nothing [x])
+- measure/runs/riven_base_character_20261009/red-p4t1-103c3f8.log and .json (Red gate output and JSON reporter)
+- measure/runs/riven_base_character_20261009/red-p4t1-parse-103c3f8.txt (the labeled counts of the parse)
+- measure/runs/riven_base_character_20261009/red-p4t1-regress-979ef45.log (REGRESS_P4 with the Red file excluded)
+- measure/runs/riven_base_character_20261009/tsc-after-p4t1-red-103c3f8.log (typecheck after)
+- measure/runs/riven_base_character_20261009/red-p4-t1-b70a6dc.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 2400 node node_modules/vitest/vitest.mjs run tests/riven-knight.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-p4t1-103c3f8.json > measure/runs/riven_base_character_20261009/red-p4t1-103c3f8.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Test Files  1 failed (1)", "Tests  42 failed | 15 passed (57)"
+- Red proof: rows_total=57 rows_real=42 rows_real_failed=42 rows_real_unlabeled=0 rows_real_crash=0 rows_guard=2 rows_fixture=13 rows_pin=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0
+- Every failed row fails first with "missing source: packs/riven-lands/assets/knight.ts" (42 of 42); no TypeError, no import error.
+- Minimums of strategy 7.7: rows_real 42 (at least 30), rows_guard 2 (at least 2), rows_fixture 13 (at least 1).
+- Feasibility proof (scratch copy outside the tree, crude knight on rivenHumanoid): 54 of 57 rows pass; the other 3 fail for the crude shield, sword, and shoes (KN-12a, KN-12b, KN-13 lowest point). Mutations M37, M39, M40, M41, M42, M43 each fail at least the named rows (plan.md, Task 1 Red evidence).
+- REGRESS_P4 with --exclude tests/riven-knight.test.ts: regress_exit=0, "Test Files  19 passed (19)", "Tests  1007 passed | 6 expected fail (1013)"
+- tsc: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (the sorted lines equal tsc-before-green-p3t4-5764f88.log)
+- Frozen Phase 3 files unchanged: tests/helpers/port-parity.ts sha256 801f311756c522f471a1328cabc7fd27f9fbc7d681277bcadb54bf2185370ae7; tests/riven-port-parity.test.ts sha256 9439826e2707e07b0c286a5736215b7d175270748de12a2cca55a53362e1e60a
+- Red file sha256: tests/riven-knight.test.ts 661c94f830a9c084cb4bfbd9e9422ce94f77c6e8926eeabfeed5ef91df5e3f15; tests/helpers/riven-port-allowances.ts 61024dde2eaa818f5831f9fecb85b0d33ddc9daa49f38de40e8cabbeb08aea8d
+- no .only, .skip, or .todo in the new test or helper; A9 grep for measure/(tracks|archive)/ prints nothing
+- node measure/tools/generate.mjs --check: exit 0 ("Measure facts are current (4 files).")
+exact_remaining_failures:
+- 42 [real] rows fail with "missing source: packs/riven-lands/assets/knight.ts": KN-1, KN-2, KN-3, KN-4 (E1 to E5), KN-5, KN-6 (8 clip rows and the 11 names row), KN-7a, KN-7b (4 rows), KN-8, KN-9, KN-10 (4 rows), KN-11 (2 rows), KN-12a, KN-12b, KN-12c, KN-13 (2 rows), KN-N1 to KN-N6. This is the expected Red state.
+- 2 [guard] rows (KN-G1, KN-G2) and 13 [fixture] rows (KN-F1 to KN-F5) pass at Red.
+departures_from_strategy:
+- KN-5 reads the knight source first, so it fails with "missing source" at Red like the other [real] rows.
+- KN-F2 to KN-F5 are added [fixture] rows that run portParity on an inline fixture pair; they prove the EXCEPTION_LINES literals.
+- KN-N4 and KN-N6 rename the slot table, the preset picks, and (KN-N4) the k.tint calls, so the build collects; their lines are 8 and 3.
+- KN-12b counts exactly one ground ok line and one result ok line, as CHECK_N does.
+facts_changed: none (test and plan files only; no company-facing fact)
+owner_pending: the five knight exceptions are the orchestrator default of 2026-12-21 and are not an owner decision. Daniel has not answered.
+handoff:
+- Next role: Green (a different model family than this Red). Create packs/riven-lands/assets/knight.ts on rivenHumanoid with undershirt, pants, and shoes off, the chibi body names, the Riven parts under packs/riven-lands/assets/parts/, and attack2, death, victory in extra (J4, J5). Declare no equip.hold anywhere. Do not edit tests/riven-knight.test.ts, tests/helpers/riven-port-allowances.ts, or the frozen Phase 3 helper.
+- Run the same RED command as the GREEN command and expect vitest_exit=0 with rows_real=42 rows_real_failed=0, rows_guard=2, rows_fixture=13, rows_not_run=0, rows_untagged=0, and rows_real_flipped=42.
+- Green gate items 2 to 10 of strategy 7.7 apply: REGRESS_P4 with an empty exclude, CHECK_N for knight (check_exit=0, check_ground_ok=1, check_result_ok=1, check_warnings=0), RENDER_N, the frozen check, the Phase 3 and chibi freezes, the typecheck record (53 baseline errors), ./measure/generate.sh because a new source joins packs/riven-lands/assets/, and the PORTING.md additions with the A11 scan.
+- A crude knight (kind user, bodies as tiny spheres) passes 54 of 57 rows, so the contract is reachable on Route A. The real check needs the shield and the sword clear of the head in every clip (KN-12b), and shoes or sabatons that put the lowest point inside -0.01 to 0.005 m (KN-13).
+- The task stays [~]. The orchestrator updates the board when the gate closes.
+- No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
