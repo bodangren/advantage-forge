@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: riven_game_skin_20261009
+phase: Phase 1: Contract
+run_id: 14448
+commits: none (the orchestrator commits)
+tests_run: path rule check at f9df0215: path_rule_failed=11, exit 1 (expected before the edit); python3 byte emulation of 12 committed manifests: all equal, no pack key; prerequisite parser on the strategy table: Phase 1 needs Review A only. Not run: vitest, tsc, generate, doctor (outside the allowed command classes)
+files_changed: measure/tracks/riven_game_skin_20261009/test-strategy.md; measure/runs/riven_game_skin_20261009/strategy-f9df0215.log
+plan_updates: none. Proposed: move the [~] mark to the path rule task first
+known_failures: tests/preset-colour.test.ts (science-p3 pin of another track); tsc baseline 53 errors in 15 files (TD-35), both as given in the brief
+handoff: Commit the strategy, then capture phase_base_sha. Commit the path rule documents before the Red baseline, because the Red gate refuses non-test files. The Green gate refuses an open task, so record the first game (default Labyrinth) or mark it deferred. T1-17 is new (from F21). No question is open.
+END_MEASURE_AGENT_RESULT
