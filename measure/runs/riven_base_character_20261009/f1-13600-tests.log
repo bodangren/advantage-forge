@@ -1,0 +1,34 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-phase3-adversarial.test.ts (71 tests | 1 failed) 265ms
+   ❯ adversarial: the fit anchors of fit.md and sockets.ts agree (6)
+     × [adv] ADV3-22 the hair fit shape holds the head radii, and the head fit shape holds the head radii plus 0.01 m 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-phase3-adversarial.test.ts > adversarial: the fit anchors of fit.md and sockets.ts agree > [adv] ADV3-22 the hair fit shape holds the head radii, and the head fit shape holds the head radii plus 0.01 m
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/riven-phase3-adversarial.test.ts:443:71
+    441|     };
+    442|     expect(closeTo(radiiOf('hair'), want, 1e-9)).toBe(true);
+    443|     expect(closeTo(radiiOf('head'), want.map((r) => r + 0.01), 1e-9)).…
+       |                                                                       ^
+    444|   });
+    445|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 530 passed | 6 expected fail (537)
+   Start at  11:28:19
+   Duration  60.34s (tests 98%, import 1%)
+

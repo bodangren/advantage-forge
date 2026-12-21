@@ -1,0 +1,24 @@
+Boundary check: reusing tests/apk3d/imports.test.ts.
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:30:16
+   Duration  301ms (tests 76%, import 16%, worker 4%, transform 4%)
+
+diff --git a/measure/generated/status.md b/measure/generated/status.md
+index 5dbc447a..fc256ccf 100644
+--- a/measure/generated/status.md
++++ b/measure/generated/status.md
+@@ -59,7 +59,7 @@ Tracks by workstream: assets: 32; games: 36; foundation: 3.
+ | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
+ | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
+ | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
+-| [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | in_progress | assets | 11/17 | 17 | — |
++| [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | in_progress | assets | 10/17 | 17 | — |
+ | [riven_enemies_20261009](../tracks/riven_enemies_20261009/) | new | assets | 0/9 | 9 | — |
+ | [riven_equipment_20261009](../tracks/riven_equipment_20261009/) | new | assets | 0/9 | 9 | — |
+ | [riven_fx_geometry_20261009](../tracks/riven_fx_geometry_20261009/) | new | assets | 0/9 | 9 | — |
+error: committed generated facts differ from the working tree

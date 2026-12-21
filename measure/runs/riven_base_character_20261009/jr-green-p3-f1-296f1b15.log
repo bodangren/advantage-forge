@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 13600
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+status: blocked
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 296f1b15615faf68824326a49c90f0de8bba3ebb
+head_sha: 296f1b15615faf68824326a49c90f0de8bba3ebb
+dispositions: F1=ESCALATE
+handoff: Request a Mid Red retry. ADV3-22 at tests/riven-phase3-adversarial.test.ts:443 requires radii 0.14, 0.17, 0.16, contrary to FP-6b and the approved head row. Update ADV3-22 to test the actual head radii and crown rule, or stop remediation. No commits. Task 3 remains [~]. The working tree holds the proposed row, plan marker and generated status. New logs: f1-13600-*.log and jr-green-p3-f1-296f1b15.log.
+tests: Before: 34 passed. After: 530 passed, 6 expected fail, 1 failed (ADV3-22). Both Forge checks exited 0 with fit ok. TypeScript exited 2 with 53 baseline errors. Generate and check exited 0. Doctor exited 1 because the active marker changed the generated count. Role gate did not run.
+END_MEASURE_AGENT_RESULT

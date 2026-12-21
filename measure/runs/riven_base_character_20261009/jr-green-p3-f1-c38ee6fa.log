@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 13600
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+status: pass
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 296f1b15615faf68824326a49c90f0de8bba3ebb
+head_sha: c38ee6fa95e5b531b985054664b8316557c118e1
+commits: 7998c562 c38ee6fa
+tests: Seven files exited 0: 531 passed, 6 expected failures. Both Forge checks exited 0 with fit ok. TypeScript exited 2 with 53 baseline errors and no owned error. Generate, check and doctor exited 0.
+dispositions: F1=FIX
+handoff: Task 3 returned to [x] at c38ee6fa with fix 7998c562 after Red 63d3be3b. No deferrals. Review the head row only. New evidence: f1-13600-*.log and jr-green-p3-f1-*.log. The retry logs supersede the initial ADV3-22 failure.
+END_MEASURE_AGENT_RESULT

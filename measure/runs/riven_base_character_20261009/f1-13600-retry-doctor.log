@@ -1,0 +1,11 @@
+Boundary check: reusing tests/apk3d/imports.test.ts.
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:35:15
+   Duration  341ms (tests 79%, import 13%, transform 4%, worker 3%)
+
+Measure doctor found no structural errors.
