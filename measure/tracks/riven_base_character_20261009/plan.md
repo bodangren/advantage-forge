@@ -646,11 +646,20 @@ Rules for every phase:
   Process (record): record each round with `python3 scripts/record-reviews.py <reviewer.json> --pack riven-lands --group "Riven base" --reviewer <route>`.
   Normal case: Each of the three entries in `packs/riven-lands/reviews.json` has `overall` of 7.5 or more and a reviewer route.
   Edge cases: A row below 7.5 gets a rework note and a new round. After three rounds the row goes on the follow-up list in Phase 5 Task 1. The reviewer family differs from the builder family and from MiniMax.
-- [ ] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
+- [~] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
   Normal cases: `loadoutErrors` is empty. Each attach bone exists in the Riven base. The world position of the asset point `equip.origin` of each piece lies within 0.005 m of its socket point in the Riven table. A `tints` pair of each starter set resolves through `tintScales` on the Riven `variants` table.
   Edge cases: A piece with an attach bone that the Riven base lacks fails and names the bone. The helmet (`hides: ['hair']`) hides the base `hair` body. A tint option that the Riven base lacks fails and names the option.
+  Evidence (Red 13866): The proof passed at its first commit `ac3ac8cf`. T4 has no red window. Section 7, gap 24: “The mid-red role gate cannot apply”. No composer change is necessary for these fixtures. The skin track retains the textured tint check.
+  - `$HEAVY 'timeout -k 30 1200 $VITEST tests/apk3d/avatar-compose-riven.test.ts --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/proof-13866.json > measure/runs/riven_base_character_20261009/proof-13866.log 2>&1; echo vitest_exit=$?'` (section 2 expansions): `vitest_exit=0 rows_guard=29 rows_fixture=3 rows_real=0 rows_real_failed=0 rows_real_unlabeled=0 rows_real_crash=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0`. CP-0 took 4949 ms.
+  - `$HEAVY 'node node_modules/typescript/bin/tsc --noEmit'` before and after: `tsc_exit=2 tsc_errors=53 tsc_owned_errors=0`. `LC_ALL=C` sorted `comm -13` gave `tsc_new_lines=0`.
+  - `git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..HEAD -- src/apk3d/avatar` exited 0 with no paths (`composer_frozen=1`). Section 7.7 item 10 found no matches (exit 1).
+  - Scratch probes: `$HEAVY '$VITEST tests/apk3d/avatar-compose-riven.test.ts --reporter=json --outputFile.json=result.json'` under `~/.cache/opencode-scratch`. Each exited 1. The initial copy lacked `assets/parts`; only the corrected runs below count. The runner removed both copies.
+    - M54: The default chibi table failed CP-4 for both pieces. The scratch armor used fitScale 1 because chibi validation rejects 1.25 before placement.
+    - M55: Removing `cloth.slate` from the loaded GLB table failed CP-6 wizard and witch and CP-7 night.
+    - M56: Helmet `hides: []` failed CP-5a.
+    - M57: Removing `nodeName` from the bone lookup failed CP-2 and both CP-3 rows. These rows also probe `hand.L` because `head` and `chest` need no conversion.
 
 ## Phase 5: Close
 

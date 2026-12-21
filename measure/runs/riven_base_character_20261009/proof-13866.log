@@ -1,0 +1,12 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/apk3d/avatar-compose-riven.test.ts (32 tests) 4966ms
+   ✓ [guard] CP-0 loads three vertex-color GLBs with the Riven skeleton 4949ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  15:24:09
+   Duration  5.34s (tests 95%, import 3%, transform 2%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/proof-13866.json
