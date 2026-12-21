@@ -1,0 +1,85 @@
+{
+  "gate": "G5",
+  "round": 2,
+  "head": "bd248468d8ccc2da32f75c9cabfbe21ee1deb14c",
+  "notice_each_build": "Some extensions were not registered for I/O, and will not be written.",
+  "cards": {
+    "command": "python3 scripts/review-cards.py out/riven-lands/g5-cards-r2 avatar-base knight goblin-warrior --pack riven-lands",
+    "exit_code": 0,
+    "duration_seconds": 4
+  },
+  "rows": [
+    {
+      "name": "avatar-base",
+      "built_by_commit": "d3def4a61e35a1a0d15476a25ad2d17b8d7bc13b",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all avatar-base --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 100,
+      "warnings": [],
+      "output": "out/riven-lands/avatar-base",
+      "card": "out/riven-lands/g5-cards-r2/avatar-base.png",
+      "sha256": "40650305000404e398792a12c934104eb4552ea5bd739a5c7a50bf0930581b0c",
+      "identity_reference": "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+      "last_5_lines": [
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/attack/preview.png  (1654 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/hit/preview.png  (1563 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/rest/preview.png  (1507 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/cheer/preview.png  (1847 ms)",
+        "sprites  out/riven-lands/avatar-base/sprites/presets/frost/cast/preview.png  (1673 ms)"
+      ],
+      "description_lines": [
+        "Silhouette: a tall, slim humanoid in a green tunic, dark trousers and brown boots, with a belt, a small pouch and a long braid.",
+        "Face and head: a round head with brown hair in a bun and a braid, small dot eyes and a small mouth.",
+        "Broken or missing: the walk strip shows a flat brown box at the side in the early frames, and the arms hang straight."
+      ]
+    },
+    {
+      "name": "knight",
+      "built_by_commit": "cfc7d700b959b05b7a9d885ccd6ea470b97f4f4d",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all knight --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 141,
+      "warnings": [],
+      "output": "out/riven-lands/knight",
+      "card": "out/riven-lands/g5-cards-r2/knight.png",
+      "sha256": "bdc92c45ecdf83ec633835614cf5f0ef2f30296995fcc8e4a5a92a8b01f93cd2",
+      "identity_reference": "docs/hero-mockups/knight_001.jpg",
+      "last_5_lines": [
+        "sprites  out/riven-lands/knight/sprites/presets/champion/attack/preview.png  (2335 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/hit/preview.png  (2075 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/rest/preview.png  (2110 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/cheer/preview.png  (2417 ms)",
+        "sprites  out/riven-lands/knight/sprites/presets/champion/cast/preview.png  (2133 ms)"
+      ],
+      "description_lines": [
+        "Silhouette: a tall, narrow figure in silver plate and a red cape, with a sword and a red and gold shield.",
+        "Face and head: a silver helmet with gold trim and a red plume, with the face visible through the opening.",
+        "Broken or missing: the back view shows a dark split in the red cape. The model is taller than the reference figure."
+      ]
+    },
+    {
+      "name": "goblin-warrior",
+      "built_by_commit": "ad3afcb3b625847ee35ffda76a0b34ada0509c86",
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh ./forge all goblin-warrior --pack riven-lands",
+      "exit_code": 0,
+      "duration_seconds": 83,
+      "warnings": [],
+      "output": "out/riven-lands/goblin-warrior",
+      "card": "out/riven-lands/g5-cards-r2/goblin-warrior.png",
+      "sha256": "4b5bcad5a3ddac73b1df4c4e400e5697f5969d339a10d017bca26197238b8b09",
+      "identity_reference": "reference-designs/riven-goblin-warrior-20260925/",
+      "last_5_lines": [
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/run/preview.png  (1553 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/attack/preview.png  (1543 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/hit/preview.png  (1536 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/death/preview.png  (2344 ms)",
+        "sprites  out/riven-lands/goblin-warrior/sprites/presets/raider/taunt/preview.png  (1552 ms)"
+      ],
+      "description_lines": [
+        "Silhouette: a green goblin with large pointed ears, a brown tunic and belt, dark legs, brown boots and a dagger in the right hand.",
+        "Face and head: a pointed head with large pointed ears, large eyes with brows and one small tusk.",
+        "Broken or missing: the bronze shoulder piece covers one shoulder only, the hands are plain green forms, and no limb is missing in the four views."
+      ]
+    }
+  ]
+}
