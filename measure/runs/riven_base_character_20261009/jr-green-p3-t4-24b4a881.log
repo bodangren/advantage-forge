@@ -1,0 +1,43 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_base_character_20261009
+phase: P3 (Phase 3: Fit contract and porting recipe)
+task: T4 Write packs/riven-lands/PORTING.md with the three routes and the transfer table (spec FR-7); Green writes only that file (the port check portParity was written by Red)
+status: pass
+run_id: 13516
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: 5764f888a942bfabe013d5fec59c7a16b6c7809d
+red_commit: 4116ed27 (inside phase_base_sha..HEAD, verified: git diff --name-only 4116ed27..HEAD lists only allowed paths)
+implementation_commit: 426c2073d0695483d11d56945eeac10adeb40708 (packs/riven-lands/PORTING.md only, 46 lines)
+plan_evidence_commit: 24b4a881dd406d35f1b605db796f866dd6fe38d7 (plan.md and the Green evidence logs)
+resulting_head: 24b4a881dd406d35f1b605db796f866dd6fe38d7 (this log is committed as one follow-up commit; the final HEAD is in the role final message)
+files:
+- packs/riven-lands/PORTING.md (owned Green file, new)
+- measure/tracks/riven_base_character_20261009/plan.md (Task 4 stays [~], Green evidence added)
+- measure/runs/riven_base_character_20261009/green-pre-p3t4-5764f88.log, green-p3t4-5764f88.{log,json}, green-p3t4-parse-5764f88.txt, green-p3t4-regress-5764f88.log, tsc-before-green-p3t4-5764f88.log, tsc-after-green-p3t4-5764f88.log (evidence)
+tests:
+- Targeted Red rerun before the edit (through heavy-run.sh): exit 1, "Test Files  1 failed (1)", "Tests  28 failed | 54 passed (82)"; each failed row first reports "no porting doc: packs/riven-lands/PORTING.md does not exist" (green-pre-p3t4-5764f88.log).
+- GREEN_TEST_COMMAND (strategy GREEN_T4): node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts --maxWorkers=1, through heavy-run.sh with the JSON reporter. Result: green_exit=0, "Test Files  1 passed (1)", "Tests  82 passed (82)" (green-p3t4-5764f88.log, green-p3t4-5764f88.json).
+- Green proof (parse of strategy section 6.8): rows_total=82 rows_real=28 rows_guard=1 rows_fixture=53 rows_pin=0 rows_real_failed=0 rows_real_flipped=28 rows_real_unlabeled=0 rows_real_crash=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0 (green-p3t4-parse-5764f88.txt).
+- REGRESS (strategy 6.8, with tests/equip-pack.test.ts added): regress_exit=0, "Test Files  18 passed | 1 skipped (19)", "Tests  928 passed | 2 skipped (930)" (green-p3t4-regress-5764f88.log). It runs tests/equip.test.ts, tests/equip-pack.test.ts, tests/pack.test.ts, tests/pack-adversarial.test.ts, tests/sprout-base.test.ts, tests/part.test.ts, tests/apk3d/avatar-compose.test.ts, tests/apk3d/avatar-body.test.ts, tests/maps/portrait-mask.test.ts, and every tests/riven-* file, so tests/riven-fit-anchors.test.ts and tests/riven-fit-proof.test.ts are green inside it.
+- Typecheck: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (comm -13 of the sorted before and after error lines prints nothing).
+- A11 scan (strategy section 4.4, gate item 6) on packs/riven-lands/PORTING.md prints no DRIFT line. The 4 path tokens are assets/parts/head-swell.ts, scripts/mesh-same.mjs, scripts/part-check.mjs, tests/helpers/port-parity.ts; each exists.
+- Frozen check: git diff --name-only 4116ed27..HEAD -- tests/ prints nothing (frozen_changed=0). SHA-256 tests/riven-port-parity.test.ts 9439826e2707e07b0c286a5736215b7d175270748de12a2cca55a53362e1e60a and tests/helpers/port-parity.ts 801f311756c522f471a1328cabc7fd27f9fbc7d681277bcadb54bf2185370ae7 equal the Red record. tests/equip.test.ts keeps bac9eadfd8a3af84c822c8d4f64a2c8ebdcb8ef2e666a2e16baf265b00c524ae (equip_test_sha_equal=1).
+- Measure (A10): bash measure/generate.sh exit 0 ("Generated 4 Measure facts."), node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)."), bash measure/doctor.sh exit 0 ("Measure doctor found no structural errors.").
+- Scope: git diff --name-only 4116ed27..HEAD lists only packs/riven-lands/PORTING.md, plan.md, and files under measure/runs/riven_base_character_20261009/. No file of another work item changed. The full suite was not run (known baseline failures of other tracks).
+content:
+- The file holds the headings "## Route A: a kind user", "## Route B: a hand-rigged kind", "## Route C: a space warp" in this order, the exact line "## Transfer table", then "## Checks after a port" and "## Refactor checks inside the pack".
+- The transfer table header is "Item | Result | Reason" with 7 unchanged rows (bone names, clip names, loop flags, sockets, option names, preset names, equip slot) and 7 new build rows (sizes, joints, fit scale, palette, surface, extra bone for a kind user, slot name that the kind demands). Each row has a reason.
+- Each route names portParity in backticks. Route A names rivenHumanoid and extra. Route B names the goblin kind and a table. Route C names headSwell, stretch, legStretch, headSwellPoint, stretchPoint, and assets/parts/head-swell.ts, each in backticks.
+- The paragraph with scripts/part-check.mjs and the paragraph with scripts/mesh-same.mjs each say "refactor" and deny a port check with "not a port check".
+- The file names tests/helpers/port-parity.ts in backticks and the exact command ./forge check <name> --pack riven-lands.
+- The prose follows ASD-STE100: sentences are at most 20 words (procedures) or 25 words (descriptions), in active voice.
+task_state:
+- Task 4 stays [~]. The phase reviews, the adversarial testing, the Phase 3 acceptance, and the closeout follow. No task flipped to [x] or [b].
+- role_gate: exit 1, "FAIL: current phase still has 4 non-deferred incomplete tasks" (expected: the four Phase 3 tasks stay [~] until the phase reviews, adversarial testing, and acceptance close them). Command: env GREEN_TEST_COMMAND='node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts tests/equip.test.ts tests/equip-pack.test.ts --maxWorkers=1' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role jr-green --track riven_base_character_20261009 --phase "Phase 3: Fit contract and porting recipe" --baseline 5764f888a942bfabe013d5fec59c7a16b6c7809d --log-file measure/runs/riven_base_character_20261009/jr-green-p3-t4-24b4a881.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+handoff:
+- Next: the Phase 3 review roles, then the adversarial testing (mutations M30 to M36 target the helper and the document), then the Phase 3 acceptance.
+- Reviewers scope: new file packs/riven-lands/PORTING.md only, plus the plan evidence under measure/tracks/riven_base_character_20261009/plan.md and measure/runs/riven_base_character_20261009/.
+- The immutable phase_base_sha is 465a94d09c75ae8fadf1474c490f3bddcea58703. The final Green HEAD is in the role final message.
+- No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
