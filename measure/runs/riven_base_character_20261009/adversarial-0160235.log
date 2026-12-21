@@ -33,7 +33,7 @@ role: adversarial-testing
 status: pass
 track: riven_base_character_20261009
 phase: Phase 3: Fit contract and porting recipe
-commits: none by this role; the orchestrator commits measure/runs/riven_base_character_20261009/adversarial-0160235.json and adversarial-0160235.log, and the handoff test file
+commits: ee97a7fb (the two records) and the commit that carries this line; the handoff test file is not committed (measure-guard refuses test writes with no [~] task), so the orchestrator commits it
 tests_run: scratch probe of 13 iron-helmet variants (exit 0); mutate.mjs control (exit 0, passed=591 failed=0 total=591); 47 mutants (29 killed by the committed suite, 18 killed only by ADV3-22d/22e/22f, 0 survivors); vitest run tests/riven-phase3-adversarial.test.ts in scratch (exit 0, 70 passed | 6 expected fail); tsc --noEmit in scratch (tsc_errors=53, base, 0 in the new file); vitest run tests/preset-colour.test.ts (1 failed | 14 passed, the known pin row); role gate with the 6.12 PROJECT_TESTS override (role_gate_exit=0, PASS: adversarial-testing gate passed)
 files_changed: measure/runs/riven_base_character_20261009/adversarial-0160235.json, measure/runs/riven_base_character_20261009/adversarial-0160235.log; handoff /home/daniebo/.cache/opencode-scratch/handoff/riven-phase3-adversarial.test.ts for tests/riven-phase3-adversarial.test.ts
 plan_updates: none (audit role)
