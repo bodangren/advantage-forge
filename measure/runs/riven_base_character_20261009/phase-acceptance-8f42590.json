@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": "14361",
+  "baseline_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "audited_head_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "current_head_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "audited_head_is_current": true,
+  "prereq_head": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-e09b723.json at e09b723026d3f240795b02c54f65f3381ed22158: e09b7230 to 8f425906 touches only the test-only commit be7d8e4c and the measure/runs record commit 8f425906",
+    "review-c-e09b723.json at e09b723026d3f240795b02c54f65f3381ed22158: e09b7230 to 8f425906 touches only the test-only commit be7d8e4c and the measure/runs record commit 8f425906",
+    "adversarial-e09b723.json at e09b723026d3f240795b02c54f65f3381ed22158: e09b7230 to 8f425906 touches only the test-only commit be7d8e4c and the measure/runs record commit 8f425906"
+  ],
+  "status": "pass",
+  "summary": "Phase 4 passes acceptance at 8f425906. All four tasks carry results. The knight, goblin, base rework, and composer proof match their contracts. The targeted run exits 0 with 610 passed and 2 expected fail. Typecheck has 53 baseline errors, with none owned or new. The role gate exits 0 with the full suite minus the foreign preset-colour baseline file. G5 is not passed: knight is 7.5, base is 6.5, and goblin is 5.0. The stop rule and follow-ups apply.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: TD-83 ADV3-F1 stays open. tests/helpers/port-parity.ts does not compare equip.hold, and ADV3-29 is an expected-fail row. Evidence: plan.md:793 and tests/riven-phase3-adversarial.test.ts:724. No Riven Phase 4 source declares equip.hold; KN-G1 guards that limit. Owner: Red and the spec owner before the first shield or weapon port.",
+    "F2 [Nit] phase-acceptance: ADV4-F2 stays open. packs/riven-lands/PORTING.md:15 says RIVEN_GOBLIN.scale is 1.55 and claims chibi head and body ratios. The source exports 1.45 at packs/riven-lands/assets/parts/goblin-kind.ts:190,228-230. ADV4-18 and ADV4-19 stay expected-fail at tests/riven-phase4-adversarial.test.ts:634,641. Owner: Green or the record owner.",
+    "F3 [Nit] phase-acceptance: test-strategy.md:1238 still instructs the side task to keep the stale token 223 points. The live pin is 217 points at tests/riven-phase3-adversarial.test.ts:497 and fit.md:73. Owner: the strategy record owner.",
+    "F4 [Nit] phase-acceptance: the section 7.5 G5 family check reads per-row dictionaries as scalars at test-strategy.md:1052-1054. It reports g5_family_violations=0 despite the real claude overlaps. Evidence: g5-round3-c55de58.json:11-12 and plan.md:714,723,798. The plan records the blind spot and the real overlaps.",
+    "F5 [Nit] phase-acceptance: OBS-2 remains a G5-R6 freshness deviation. g5-round3-c55de58.json:15 binds the knight rating to 1cf75189. Commit 63a6a21f later changed packs/riven-lands/assets/knight.ts:55. The freshness diff names that file. PM decision in the acceptance brief: record a Phase 5 Task 1 follow-up and run no fourth round.",
+    "F6 [Nit] phase-acceptance: an independent judge remains owed for avatar-base and goblin-warrior. The claude judge shares the builder family for those rows. Evidence: g5-round3-c55de58.json:11-12 and plan.md:795-800. The follow-up requires a family other than claude and the builders."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 8f425906ba8f9e4fdebdd4ea5d0ae35354449629, equal to audited_head_sha and role_base_sha.",
+    "PREREQ PASS from the orchestrator: head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629; phase_base_sha 103c3f8ad0d13932252b96838e8a8a3f0a66b61e; verdict PASS; no problems. Review B and UX browser review are not applicable.",
+    "ancestor-ok binding review-a-e09b723.json: audited e09b723026d3f240795b02c54f65f3381ed22158; test-only commit be7d8e4c and record commit 8f425906 follow it.",
+    "ancestor-ok binding review-c-e09b723.json: audited e09b723026d3f240795b02c54f65f3381ed22158; test-only commit be7d8e4c and record commit 8f425906 follow it.",
+    "ancestor-ok binding adversarial-e09b723.json: audited e09b723026d3f240795b02c54f65f3381ed22158; test-only commit be7d8e4c and record commit 8f425906 follow it.",
+    "Task lines: plan.md:589,620,646,726 are complete and name Red, Green, rework, proof, or record commits. Every cited commit checked with git merge-base is an ancestor of 8f425906.",
+    "Task 1: knight.ts:14-31 uses rivenHumanoid and keeps the required slots and presets. Lines 29-31 disable the three kind bodies. Lines 101-138 add attack2, death, and victory. knight-helm.ts:186 binds feathers to head. The five exceptions at tests/helpers/riven-port-allowances.ts:33-39 remain owner-pending at plan.md:595-596.",
+    "Task 2: goblin-warrior.ts:15-30 uses goblinAsset and keeps the required names. goblin-kind.ts:228-230 exports RIVEN_GOBLIN. The skeleton reads that table at lines 307-329. The current scale is 1.45. The G5 stop rule covers the visual gap.",
+    "Task 3: reviews.json holds 6.5, 7.5, and 5.0. Three round records exist. The section 7.5 check result is recorded at plan.md:715-724 with exit 1, g5_bad_json=1, g5_followup=1, and g5_family_violations=0. The plan states that G5 did not pass and records the follow-ups.",
+    "Task 4: avatar-compose-riven.test.ts:14-23 builds and loads three real GLBs. CP-4 checks Riven socket positions at lines 70-79. CP-5 checks visibility. CP-6 and CP-7 cover every starter and preset. src/apk3d/avatar has no phase diff.",
+    "Remediation 1: commit 63a6a21f changes knight.ts:55 from a fixed iris color to h.tint.iris. It flips only ADV4-20 from it.fails to it. The row passes in the targeted run. The adversarial sensitivity probe proves that reverting the source fails the row.",
+    "Remediation 2: commit 08835059 changes fit.md:73 and ADV3-22c from 223 to 217 points. Review A and Review C recomputed the live check at 217 points. ADV3-22e binds the document number to checkEquip.",
+    "Frozen tests: tests/riven-knight.test.ts and riven-port-allowances.ts have no diff since 979ef458. tests/riven-goblin.test.ts has no diff since 956ebd28. avatar-compose-riven.test.ts has no diff since ac3ac8cf. The only later edits are the ADV4-20 flip and ADV3-22c pin.",
+    "Scope: git diff from 103c3f8a to 8f425906 prints no path for src/, assets/, src/apk3d/avatar, the chibi files, tests/equip.test.ts, tests/equip-pack.test.ts, or the Phase 3 parity files. be7d8e4c adds only tests/riven-phase4-adversarial-r3.test.ts. 8f425906 touches only measure/runs records.",
+    "Targeted Vitest through heavy-run.sh exited 0: 11 files passed; 610 tests passed and 2 expected fail. The expected failures are ADV4-18 and ADV4-19. The set includes the knight, goblin, composer, all Phase 4 adversarial files, parity, fit proof, anchors, and both equip suites.",
+    "Typecheck through heavy-run.sh exited 2. The comparison with tsc-before-ee4f266.log gives tsc_errors=53, tsc_files=15, tsc_owned_errors=0, tsc_new_lines=0, and tsc_gone_lines=0.",
+    "node measure/tools/generate.mjs --check exited 0. bash measure/doctor.sh --structural-only exited 0. No owned tracked file is dirty.",
+    "A5 holds: the plan records the failing G5 check and below-bar rows. No current plan text claims a full-suite pass or a G5 pass. The targeted counts match the test output. A3, A4, A6, and A7 need no framework audit because this phase changes no contract test, filter, or tracks registry surface.",
+    "Gate deviation required by the orchestrator: PROJECT_TESTS is 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts'. This runs the full suite minus tests/preset-colour.test.ts. That file has a foreign baseline pin failure because science-p3-ben and science-p3-lily are absent from the pin.",
+    "Role gate: PASS, exit 0, at HEAD 8f425906ba8f9e4fdebdd4ea5d0ae35354449629. The command used PROJECT_GATE_TIMEOUT_SECONDS=10800 and the corrected PROJECT_TESTS override. It ran the full suite minus tests/preset-colour.test.ts. The checker printed 'PASS: phase-acceptance gate passed'."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 103c3f8ad0d13932252b96838e8a8a3f0a66b61e 8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+    "git log --name-status 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..8f425906ba8f9e4fdebdd4ea5d0ae35354449629 -- tests/riven-*.test.ts tests/helpers/riven-port-allowances.ts tests/apk3d/avatar-compose-riven.test.ts",
+    "git diff --exit-code checks for frozen Red tests, chibi files, src/, composer sources, and regression files",
+    "git merge-base --is-ancestor <task-sha> 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 for every Phase 4 result and remediation commit",
+    "git diff --name-only <built_by_commit> 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 -- packs/riven-lands/assets packs/riven-lands/sockets.ts src for each G5 round-3 row",
+    "heavy-run.sh: node node_modules/vitest/vitest.mjs run tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/apk3d/avatar-compose-riven.test.ts tests/riven-phase4-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/riven-phase4-adversarial-r3.test.ts tests/riven-port-parity.test.ts tests/riven-fit-proof.test.ts tests/riven-fit-anchors.test.ts tests/equip.test.ts tests/equip-pack.test.ts --maxWorkers=1",
+    "heavy-run.sh: node node_modules/typescript/bin/tsc --noEmit --pretty false, piped to the labeled comparison against tsc-before-ee4f266.log",
+    "node measure/tools/generate.mjs --check; bash measure/doctor.sh --structural-only",
+    "PROJECT_GATE_TIMEOUT_SECONDS=10800 PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase 'Phase 4: Style proofs and review' --baseline 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 11-file targeted run exits 0 and the source contracts hold, but G5 leaves two below-bar rows and PORTING.md:15 keeps ADV4-F2."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The Red records show 42 knight and 30 goblin real failures before Green, and adversarial-e09b723.json proves four new r3 mutants die."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff contains only planned pack, test, and measure paths; src/ and shared chibi files show no diff."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each task has commit evidence, the targeted run gives 610 passed and 2 expected fail, and typecheck comparison gives 53 baseline errors with 0 owned or new."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "review-a-e09b723 correctly verifies the live 217-point value and the substantive r2 rows; my source and diff checks agree."},
+    {"reviewer_role": "review-c", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "review-c-e09b723 correctly checks the composer imports, pack API, ratings, and fit text; my file reads and targeted run agree."},
+    {"reviewer_role": "adversarial", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "adversarial-e09b723 covers all Riven files and proves four r3 mutants die; ADV4-28 and ADV4-29 pass in my targeted run."},
+    {"reviewer_role": "review-a", "reviewer_route": "nemotron-3.5-lightning-free", "agreed": true, "score": 5, "evidence": "review-a-a02f77b correctly keeps the G5 family-check finding; test-strategy.md:1052-1054 still reads dictionaries as scalars."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/nemotron-3.5-lightning-free", "agreed": true, "score": 5, "evidence": "review-c-a02f77b correctly verifies the iris fix and limited API surface; knight.ts:55 and the ADV4-20 flip match its evidence."},
+    {"reviewer_role": "adversarial", "reviewer_route": "deepseek/deepseek-flash#high", "agreed": true, "score": 5, "evidence": "adversarial-a02f77b correctly proves the ADV4-20 revert fails and identifies OBS-2; my freshness diff names knight.ts."}
+  ],
+  "handoff": "Phase 4 is accepted at 8f425906 (run 14361). The role gate exits 0. G5 is not passed: one row is at the bar and two are below it. Keep the Phase 5 follow-ups, OBS-2, and the owed independent judge. The full-suite override excluded only the foreign tests/preset-colour.test.ts baseline failure. Phase 5 Task 2 remains in progress as expected."
+}

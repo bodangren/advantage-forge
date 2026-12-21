@@ -40,6 +40,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [~] **Track: Riven Lands base character, fit contract, and porting recipe**
   *Link: [./tracks/riven_base_character_20261009/](./tracks/riven_base_character_20261009/)*
   *QUEUE item 7: the Riven Lands base character.*
+  *Status: Phase 4 accepted at 8f425906. Phase 5 close step in progress. Final acceptance and closeout pending.*
 
 - [ ] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*

@@ -86,3 +86,5 @@ this cost; the base track proves it before the family tracks start.
 Updated 2026-12-08: the pack layout track `riven_pack_layout_20261009` (order 1) built stage 1 and passed its Phase 3 gates on this date. The folder `packs/riven-lands/` exists with the `--pack` option and one test source, `pack-smoke`, a 0.4 m box. The other 16 tracks have status `new`. The base character track (order 2) is the next track.
 
 Updated 2026-12-21: the base character track `riven_base_character_20261009` (order 2) built the base, the knight, and the goblin warrior, and ran three G5 review rounds. Final ratings: base 6.5, knight 7.5, goblin warrior 5.0. The base and the goblin warrior are below the bar and sit on the follow-up list (plan Phase 5 Task 1). The track is open: Phase 5 Task 2 is not done. Owner decisions still open: the five knight exceptions and gate G1.
+
+Updated 2026-12-22: the base character track `riven_base_character_20261009` (order 2) passed the Phase 4 acceptance at 8f425906 (run 14361). Phase 5 close step in progress. Final acceptance and closeout pending.

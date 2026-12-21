@@ -1,0 +1,40 @@
+Phase acceptance log: riven_base_character_20261009, Phase 4: Style proofs and review, HEAD 8f425906ba8f9e4fdebdd4ea5d0ae35354449629. run_id 14361. Route kimi-code-plan-cn/k3.1-pro#high.
+
+Final acceptance record. The role gate passed at the audited HEAD.
+- HEAD equals audited_head_sha, role_base_sha, and the PREREQ PASS head.
+- Review A, Review C, and adversarial testing bind to e09b7230 through test-only be7d8e4c and record commit 8f425906.
+- All four Phase 4 task lines carry results. Every cited task and remediation commit is an ancestor of HEAD.
+- The knight and goblin sources implement the planned routes. The five knight exceptions remain owner-pending.
+- The composer proof builds and loads real GLBs. It checks attachments, positions, visibility, starters, and presets.
+- Frozen Red tests are unchanged. The only recorded later edits are the ADV4-20 flip and the ADV3-22c pin.
+- src/, shared chibi files, composer sources, and frozen regression files have no phase diff.
+- Targeted Vitest through heavy-run.sh exits 0: 11 files, 610 passed, and 2 expected fail. The expected failures are ADV4-18 and ADV4-19.
+- Typecheck exits 2 with 53 errors in 15 files. It has 0 owned errors, 0 new lines, and 0 gone lines.
+- Generate check and structural doctor exit 0.
+- G5 is not passed. Base is 6.5, knight is 7.5, and goblin is 5.0. The stop rule and follow-ups apply.
+- Known nonblocking items: TD-83, ADV4-F2, stale test-strategy.md:1238, the G5 family-check blind spot, OBS-2, and the owed independent judge.
+- OBS-2 records the stale knight round-3 rating after 63a6a21f. The PM decision is a Phase 5 Task 1 follow-up with no fourth round.
+- Gate deviation: the full suite runs minus tests/preset-colour.test.ts through PROJECT_TESTS. That foreign baseline pin lacks science-p3-ben and science-p3-lily.
+- Role gate: PASS, exit 0. The checker printed "PASS: phase-acceptance gate passed". HEAD stayed 8f425906.
+
+MEASURE_AGENT_RESULT
+run_id: 14361
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+audited_head_sha: 8f425906ba8f9e4fdebdd4ea5d0ae35354449629
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 8f425906ba8f9e4fdebdd4ea5d0ae35354449629
+retry_recommendation: none
+commits: none
+tests_run: targeted Vitest exit 0 (11 files, 610 passed, 2 expected fail); tsc exit 2 with 53 baseline errors, 0 owned, 0 new; generate check and structural doctor exit 0; role gate exit 0 with the full suite minus tests/preset-colour.test.ts
+files: measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.json, measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.log
+plan_updates: none (gate-only role)
+known_failures: G5 is not passed (base 6.5, knight 7.5, goblin 5.0; follow-ups recorded); tests/preset-colour.test.ts excluded as a foreign baseline pin failure; tsc has 53 baseline errors with none owned; ADV4-18 and ADV4-19 remain expected fail
+blocking_findings: 0
+nonblocking_findings: 6 (TD-83 ADV3-F1 Major; ADV4-F2, stale strategy token, G5 family check, OBS-2, and independent-judge Nits)
+test_only_commits_allowed: head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629; ancestor-ok bindings review-a, review-c, and adversarial-testing at e09b723026d3f240795b02c54f65f3381ed22158 with test-only commit be7d8e4c and record commit 8f425906
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-8f42590.json
+handoff: Phase 4 is accepted at 8f425906 (run 14361). The role gate exits 0. G5 is not passed. Keep the Phase 5 follow-ups, OBS-2, and the owed independent judge. The full suite excluded only the foreign preset-colour baseline file. Phase 5 Task 2 stays in progress as expected.
+END_MEASURE_AGENT_RESULT
