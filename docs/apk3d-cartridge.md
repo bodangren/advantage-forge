@@ -488,10 +488,15 @@ export const modelAssetFileSchema = z.object({
 export const modelPackSchema = z.object({
   id: z.string(), version: z.string(), root: z.string(),
   files: z.record(modelAssetFileSchema), byteSize: z.number().int(),
+  pack: z.enum(['chibi-quest', 'riven-lands']).optional(), // present only for a non-default pack; no default
 });
 ```
 
-`scripts/apk3d-models.ts` writes `demo/public/packs/<pack>/pack.json` with these fields. It is
+`scripts/apk3d-models.ts` writes the manifest `pack.json` for each model pack. A Chibi Quest
+(`chibi-quest`) pack writes to `demo/public/packs/<id>/<version>/` (that path exists today); a
+non-default source pack such as `riven-lands` writes to `demo/public/packs/<pack>/<id>/<version>/`
+(that tree does not exist yet). The manifest carries the `pack` key only for a non-default pack. It
+is
 the `AssetPackManifest` shape with a new `kind`. The port keeps it as its own schema in the 3D
 kit (`modelPackSchema`, `RuntimeEdition3D`) and does not add `'model'` to `PhysicalAssetKind`:
 the APK edition validator enforces PNG formats and canonical grids per kind, and a GLB branch
@@ -505,6 +510,11 @@ says which source built it. The APK 2D physical file (`PhysicalAssetFile`) alrea
 `sha256`; sprite packs keep exactly that field and nothing more (section 15.4).
 
 ### 7.2 Packs and bindings
+
+Model path rule: a model pack of a non-default source pack goes to `demo/public/packs/<pack>/<id>/<version>/`
+(the path under `demo/public` is `packs/<pack>/<id>/<version>`; `riven-lands` packs land there from Phase 2).
+A Chibi Quest (`chibi-quest`) model pack keeps its path `packs/<id>/<version>` under `demo/public`. A model
+pack manifest carries the `pack` key only for a non-default pack. No game manifest names a launch pack.
 
 | Pack | Files | Used by |
 | --- | --- | --- |

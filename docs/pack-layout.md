@@ -430,9 +430,13 @@ I recommend stage 1 now. It gives the Riven Lands work a place at no risk to the
 ## Names at run time
 
 - Sprite packs already carry a pack id (`primary-chibi-2d`). Riven Lands uses `secondary-riven-2d`.
-- Model files in `demo/public/models/` need a pack folder (`models/<pack>/<name>.glb`) so two `cottage.glb` files do not collide.
-  The host and each game pick the pack from the launch context. This touches every `loader.get(model(...))` call. Decide it in the
-  game-platform track, not here.
+- Model path rule: model packs of a non-default source pack go to `demo/public/packs/<pack>/<id>/<version>/`
+  (the path under `demo/public` is `packs/<pack>/<id>/<version>`; `riven-lands` writes its eleven packs there,
+  and that tree does not exist yet). Chibi Quest (`chibi-quest`) model packs keep their path
+  `packs/<id>/<version>` under `demo/public` (`demo/public/packs/heroes/1.0.1/` exists today). A model pack
+  manifest carries the `pack` key only for a non-default pack. The host will resolve every model request
+  through the launch pack (host task, Phase 3); the per-file legacy folder `demo/public/models/` serves
+  only the Chibi Quest packs that still sit in it.
 - Provenance strings in the sprite pack, `advantage-forge/assets/x.ts`, become `advantage-forge/packs/<pack>/assets/x.ts` after stage 2.
 
 ## Scope tables and the inventory

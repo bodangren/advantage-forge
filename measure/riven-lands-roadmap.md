@@ -17,7 +17,7 @@ Design: [docs/pack-layout.md](../docs/pack-layout.md). Art references: the
 | Skeleton | The same bone, clip, and socket names as Chibi Quest. Only joint positions and proportions change. |
 | Track split | Foundation tracks, the game set, and one production track per catalog family. |
 | Start | Build work starts after the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20). Planning may start now. |
-| First game | Open. Proposal: Labyrinth (11 models). The game skin track asks the owner. |
+| First game | Labyrinth (11 models). First game: Labyrinth, default, owner not yet confirmed (game skin track plan, default of 2026-12-22). |
 | Stage 2 of the pack layout | Open. Not needed for this program. |
 
 ## Tracks

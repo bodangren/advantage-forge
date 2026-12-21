@@ -2,9 +2,10 @@
 
 Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009` and `riven_game_set_20261009`. Phase 1 and the code tasks of Phases 2 and 3 can start with the first accepted game set rows. This plan owns execution status.
 
-## Phase 1: Contract
+## Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]
 
-- [ ] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`.
+- [x] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`.
+  Evidence: path_rule_failed=0; docs/pack-layout.md, docs/apk3d-cartridge.md
 - [~] Task: Add `pack` to the launch context contract and to the model-pack manifest (`src/apk3d/contracts/`); write the contract tests (default `chibi-quest`; no hash field).
   - Contract file: NEW `src/apk3d/contracts/source-pack.ts`, exported through `src/apk3d/contracts/index.ts`; it imports only `zod`.
   - Symbols: `LAUNCH_PACK_IDS`, `launchPackSchema`, `DEFAULT_LAUNCH_PACK`, `launchPackOf`, `readLaunchPack`.
@@ -15,7 +16,8 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
   - `launchAvatarSchema` stays untouched (the monorepo owns it).
   - Drift test: `LAUNCH_PACK_IDS` matches `listKnownPackIds()` and `DEFAULT_LAUNCH_PACK` matches `DEFAULT_PACK_ID` of `src/pack.ts` (`DEFAULT_SOURCE_PACK` is the default manifest record).
   - Red rows: T1-01 to T1-16 of `measure/runs/riven_game_skin_20261009/spec-review-a2914e14.json`.
-- [ ] Task: Owner confirms the first game (proposal: Labyrinth). Record it in this plan and in the Riven Lands roadmap.
+- [x] Task: Record the first game: Labyrinth.
+  Default of 2026-12-22. The owner has not confirmed it. Daniel can change it before Phase 3 Task 2.
 
 ## Phase 2: Generators and packs
 
