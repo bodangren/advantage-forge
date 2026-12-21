@@ -1,0 +1,36 @@
+{
+  "gate": "G5",
+  "round": 1,
+  "judge_route": {
+    "avatar-base": "claude-agent/opus#high",
+    "knight": "claude-agent/opus#high",
+    "goblin-warrior": "openai/gpt-6.1-terra#high"
+  },
+  "judge_family": {"avatar-base": "claude", "knight": "claude", "goblin-warrior": "openai"},
+  "builder_families": {"avatar-base": "deepseek", "knight": "openai", "goblin-warrior": "claude"},
+  "built_by_commit": {
+    "avatar-base": "9e8b8463d8721c12d131c79eb93f43b467215892",
+    "knight": "35673b9abf6a643c939cde56e844739de1f9aa82",
+    "goblin-warrior": "f7e723f9f74ed75a051322244571d9b30f960a58"
+  },
+  "inputs": {
+    "avatar-base": {
+      "card": "out/riven-lands/g5-cards-r1/avatar-base.png",
+      "sha256": "2b6203354b6a0ed670c2283b761bebc06a04ca2477dbe789eeb32f05ae2c7bfd",
+      "identity_reference": "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png"
+    },
+    "knight": {
+      "card": "out/riven-lands/g5-cards-r1/knight.png",
+      "sha256": "175d55b8169f43c1be5b119d0768395e5ab4a95abef5aa9d0433ff88e84eb8a0",
+      "identity_reference": "docs/hero-mockups/knight_001.jpg"
+    },
+    "goblin-warrior": {
+      "card": "out/riven-lands/g5-cards-r1/goblin-warrior.png",
+      "sha256": "9c184af62e15dd8c5356383bf0d3728b47c1a5c61d33fa9cdc0686772c42c085",
+      "identity_reference": "reference-designs/riven-goblin-warrior-20260925/"
+    }
+  },
+  "ratings": {"avatar-base": 5.0, "knight": 6.5, "goblin-warrior": 5.0},
+  "verdict": {"avatar-base": "below", "knight": "below", "goblin-warrior": "below"},
+  "deviation": "judge route picked per row: the single pick that excludes every builder family at once found no route; no judge shares a family with the row it judges"
+}

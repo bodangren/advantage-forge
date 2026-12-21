@@ -1,0 +1,24 @@
+{
+  "knight": {
+    "overall": 6.5,
+    "scores": [3.5, 4, 3, 3.5, 4, 4, 3.5, 3.5, 4.5, 4, 3],
+    "summary": "The model is the Chibi Quest knight at taller proportions: a silver helm with a gold band and a red plume, a red scarf, a red cape, a sword, and a heart shield. The identity reads, but the legs, the plume, the shield emblem, and the cape have clear differences from the reference.",
+    "strengths": [
+      "The signature gear reads: the silver helm with the gold brow plate, the red plume, the red scarf, the gold-trimmed pauldrons, the chain sleeves, the belt with the gold buckle, and the red tabard.",
+      "The value plan is clear: silver metal, gold trim, and red cloth. The red accents lead the eye to the face and the shield.",
+      "The metal, the chain mail, the cloth, and the leather each read as a different material.",
+      "The 128 px sprites show the helm, the plume, the shield, and the cape in every direction. The face shows in the S, SW, and SE sprites.",
+      "The model stands on the ground, faces +Z, and has a rig with many clips."
+    ],
+    "issues": [
+      "The legs are thin stilts with ball knees and ball feet. The model reads as a toy soldier, not as a Riven adult. Give the greaves a calf shape, make the knee guards flatter plates, and make the sabatons long, pointed foot plates.",
+      "The plume is a small single tuft. The reference has a large, bushy plume of many feathers. Make the plume larger and fuller.",
+      "The helm has no cheek guards. The reference has large cheek guards that frame the face. Add the cheek guards.",
+      "The heart on the shield is pale pink. The reference heart is red-orange with a gold chevron. Make the heart a saturated red-orange.",
+      "In the side view, the cape is a thin flat strip that stands out from the back like a board. Give the cape volume and let it hang closer to the back.",
+      "In the side view, the nose is a spike that goes past the line of the helm. Shorten the nose.",
+      "In the walk, the shield turns almost flat to the front at t=0.56 to t=0.79, and the cape has no follow-through. Keep the shield near the body and add a delayed cape swing."
+    ],
+    "next": "Rebuild the legs with calf-shaped greaves, flat knee plates, and long sabatons, because the stilt legs make the largest difference to the Riven adult look."
+  }
+}

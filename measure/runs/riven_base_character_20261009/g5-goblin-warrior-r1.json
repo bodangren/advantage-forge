@@ -1,0 +1,20 @@
+{
+  "goblin-warrior": {
+    "overall": 5.0,
+    "scores": [2, 3, 1, 2, 2, 3, 3, 4, 2.5, 4, 2.5],
+    "summary": "The model reads as a goblin with a dagger, but its body and face differ substantially from the adult reference.",
+    "strengths": [
+      "The pointed ears and dagger identify the character as an armed goblin.",
+      "The face and equipment remain visible in the front sprite.",
+      "The belt, pouch, shoulder armor, and layered clothing are visible."
+    ],
+    "issues": [
+      "Replace the short, upright chibi body with a wiry adult body and a hunched posture. Reduce the head size and lengthen the torso, arms, and legs.",
+      "Replace the round smiling face, large eyes, and small nose with a stern adult face and a long hooked nose.",
+      "Change the bright green skin, orange scarf, and blue shoulder armor to muted olive skin, dark earth cloth, and bronze armor.",
+      "Change the rounded boots and mitt-like hands to the narrower boots and articulated hands of the reference.",
+      "Increase the walk stride and add visible weight transfer. The displayed walk has little leg movement."
+    ],
+    "next": "Rebuild the silhouette with adult proportions and a hunched posture."
+  }
+}
