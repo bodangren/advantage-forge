@@ -1,0 +1,27 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/adv-p4-14308/tree
+
+ ❯ tests/riven-phase4-adversarial.test.ts (24 tests | 1 failed | 23 skipped) 8994ms
+   ❯ adversarial: the knight eyes slot recolours the knight (1)
+     × [adv][defect ADV4-F1] ADV4-20 the knight eyes slot reaches the tint mask and changes the painted iris colour 8993ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-phase4-adversarial.test.ts > adversarial: the knight eyes slot recolours the knight > [adv][defect ADV4-F1] ADV4-20 the knight eyes slot reaches the tint mask and changes the painted iris colour
+AssertionError: eyes slot tint-mask vertex hits (bodies (none)): expected 0 to be greater than 0
+ ❯ tests/riven-phase4-adversarial.test.ts:671:113
+    669|     const coverage = await slotCoverage(knightDef, root, 'eyes');
+    670|     expect(coverage.scanned, 'knight skin vertices scanned').toBeGreat…
+    671|     expect(coverage.hits, `eyes slot tint-mask vertex hits (bodies ${c…
+       |                                                                                                                 ^
+    672|     const [ex, ey] = RIVEN.eye;
+    673|     // Offset from the pupil center: the pupil and the lid paint sit o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  23:52:07
+   Duration  10.27s (tests 88%, transform 8%, import 4%)
+

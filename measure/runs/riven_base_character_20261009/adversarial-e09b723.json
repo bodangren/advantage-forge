@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": 14355,
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "baseline_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "audited_head_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "current_head_sha": "be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20",
+  "audited_head_is_current": false,
+  "test_commit_sha": "be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20",
+  "status": "pass",
+  "summary": "Pass at audited HEAD e09b7230 (Phase 4 base 103c3f8a), test commit be7d8e4c. The stale-number class attack found no new stale number in the enumerated scope. The full sweep ran every tests/riven-*.test.ts file and tests/apk3d/avatar-compose-riven.test.ts in three groups through the heavy-run guard: group A 6 files 327 passed; group B 6 files 293 passed | 2 expected fail (the known ADV4-18/ADV4-19 PORTING.md rows); group C 5 files 410 passed | 6 expected fail (the known TD-83 and ADV3-F1/F2/F3 rows); no frozen row shows a drift the targeted runs missed. The live-number probe compared the documents against in-process fast builds: fit.md head cell numbers stay bound by ADV3-22e (group C reran it green at 217 points); the shield cell base number is live (chibi tower shield worn height 0.4657 m, the stated 0.47 m); the Phase 5 recorded heights still match (base 1.6113, knight 1.9310, goblin 1.5448, each within 5 mm of 1.612/1.931/1.545 and equal to the on-disk textured stats sizes); the goblin live scale is 1.45 (PORTING.md states 1.55, the known ADV4-F2 pinned by ADV4-18/19); no 223 or 1.433 tokens remain in packs/riven-lands, docs, or tests outside the known test-strategy.md:1238 minor. Two new rows in tests/riven-phase4-adversarial-r3.test.ts (commit be7d8e4c) close the last unbound measured numbers: ADV4-28 binds the fit.md shield cell 0.47 m/0.752 m/0.376 m to the live worn chibi tower-shield build (ADV3-19 bound only the cell arithmetic), and ADV4-29 binds the three recorded Phase 5 heights to the live fast builds so a future silent rework goes red. Both rows pass (2 of 2, 20 s), the combined 5-file phase-4 run exits 0 with 123 passed | 2 expected fail, tsc stays at 53 baseline errors with 0 in the new file, and 4 of 4 scratch mutants die on the new rows (R3-M1 fit.md shield text, R3-M2 tower-shield height, R3-M3 goblin scale, R3-M4 RIVEN head radius), with the unmutated scratch baseline passing. No new blocker or major finding. Known minors unchanged: ADV4-F2 (PORTING.md:15), test-strategy.md:1238 stale '223 points' token, TD-83 items, the preset-colour baseline of another track, and the OBS-2 G5-R6 knight freshness note for the closeout.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Known open minor (not new): ADV4-F2, packs/riven-lands/PORTING.md:15 still states RIVEN_GOBLIN.scale 1.55 against the live goblin-kind.ts:190 value 1.45 (probe: goblinScale 1.45). The PM rule keeps ADV4-18 and ADV4-19 as it.fails expected-fail rows; they remain the only 2 expected fail in the phase-4 files."
+  ],
+  "adversarial_mutations": {
+    "total": 4,
+    "behavior_mutants": 4,
+    "sensitivity_probes": 0,
+    "killed_by_new_rows": 4,
+    "survived_new_rows": 0,
+    "sensitivity_ids": [],
+    "records": "measure/runs/riven_base_character_20261009/adv-p4-14355-mutations.json",
+    "notes": "R3-M1 to R3-M4 ran in a scratch copy of HEAD e09b7230 plus the new test file under ~/.cache/opencode-scratch/adv-p4-14355 (removed after); each ran vitest -t on the named new row and exited 1 with that row failed. The unmutated scratch baseline passed ADV4-28 (adv-p4-14355-scratch-base28.log)."
+  },
+  "evidence": [
+    "Provenance: git rev-parse HEAD gave e09b723026d3f240795b02c54f65f3381ed22158 at the start (equal to role_base_sha and audited_head_sha); the only commit added is the test-only commit be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20 (tests/riven-phase4-adversarial-r3.test.ts, 81 lines). git show --stat be7d8e4c lists that file only. Production and frozen test files did not change.",
+    "Sweep group A: heavy-run vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1 exits 0, Test Files 6 passed (6), Tests 327 passed (327) (adv-p4-14355-groupA.log).",
+    "Sweep group B: heavy-run vitest run tests/riven-adversarial.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/riven-phase4-adversarial.test.ts --maxWorkers=1 exits 0, Test Files 6 passed (6), Tests 293 passed | 2 expected fail (295) (adv-p4-14355-groupB.log). The 2 expected fail are the known ADV4-18/ADV4-19 PORTING.md rows.",
+    "Sweep group C: heavy-run vitest run tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/apk3d/avatar-compose-riven.test.ts tests/equip-pack.test.ts --maxWorkers=1 exits 0, Test Files 5 passed (5), Tests 410 passed | 6 expected fail (416) (adv-p4-14355-groupC.log). The 6 expected fail are the known TD-83 P3-B-F2 rows and ADV3-F1/F2/F3; ADV3-22e reran green, so the fit.md:73 head cell stays bound to the live iron-helmet check at 217 points.",
+    "Live-number probe (adv-p4-14355-probe.mts, exit 0, adv-p4-14355-probe.log): fast in-process builds give base height 1.6118 m (38,500 triangles), knight size 1.9352-0.0042 = 1.9310 m (78,311 triangles), goblin 1.5448 m (41,428 triangles); goblin RIVEN_GOBLIN.scale 1.45 and head joint [0, 1.1745, -0.0145]; chibi tower shield worn on the chibi base is 0.4657 m tall, the stated 0.47 m to two decimals. The on-disk textured stats.json files agree with the Phase 5 measures (base size 1.611/max 1.612 and 39,308 triangles; knight size 1.931 and 74,251; goblin 1.545 and 40,440).",
+    "Stale-token scan: grep for 223 and 1.433 across packs/riven-lands, docs, and tests prints no Riven build number outside the known test-strategy.md:1238 '223 points' token (known minor F3) and unrelated chibi fixture constants; docs carry only the 1.6 m and 5-heads brief (docs/pack-layout.md:509, docs/riven-base-mockups.md:37-38); packs/riven-lands/avatar-catalog.tsv holds headers only.",
+    "New rows: heavy-run vitest run tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 exits 0, Test Files 1 passed (1), Tests 2 passed (2) (adv-p4-14355-r3.log, adv-p4-14355-r3.json). Combined phase-4 run of 5 files (adversarial, r2, r3, knight, goblin) exits 0, 123 passed | 2 expected fail (125) (adv-p4-14355-combined.log, adv-p4-14355-combined.json).",
+    "Mutation proof: 4 of 4 mutants killed by the new rows in the scratch copy (adv-p4-14355-mutations.json): R3-M1 fit.md shield cell text 0.47->0.48 (ADV4-28, cell-text assertion), R3-M2 assets/tower-shield.ts H 1.0->0.9 (ADV4-28, live height 0.4615 m), R3-M3 goblin-kind RIVEN_SCALE 1.45->1.40 (ADV4-29, goblin height 1.4913 m), R3-M4 humanoid-kind RIVEN head radii y 0.16->0.18 (ADV4-29, base height 1.6192 m). Scratch baseline ADV4-28 passed unmutated; scratch removed.",
+    "Typecheck: heavy-run node node_modules/typescript/bin/tsc --noEmit exits 2 with 53 error TS lines (the base value), 0 lines naming tests/riven-phase4-adversarial-r3.test.ts or packs/riven-lands (adv-p4-14355-tsc.log).",
+    "A9 scans: grep -nE '\\.(only|skip|todo)\\b' tests/riven-phase4-adversarial-r3.test.ts prints nothing (exit 1); grep -nE 'measure/(tracks|archive)/' tests/riven-phase4-adversarial-r3.test.ts prints nothing (exit 1)."
+  ],
+  "commands": [
+    "git rev-parse HEAD => e09b723026d3f240795b02c54f65f3381ed22158 at start; test commit be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20",
+    "heavy-run.sh -c 'vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1' => exit 0, 6 files, 327 passed (adv-p4-14355-groupA.log)",
+    "heavy-run.sh -c 'vitest run tests/riven-adversarial.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/riven-phase4-adversarial.test.ts --maxWorkers=1' => exit 0, 6 files, 293 passed | 2 expected fail (adv-p4-14355-groupB.log)",
+    "heavy-run.sh -c 'vitest run tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/apk3d/avatar-compose-riven.test.ts tests/equip-pack.test.ts --maxWorkers=1' => exit 0, 5 files, 410 passed | 6 expected fail (adv-p4-14355-groupC.log)",
+    "heavy-run.sh -c 'node --import tsx measure/runs/riven_base_character_20261009/adv-p4-14355-probe.mts' => exit 0 (adv-p4-14355-probe.log)",
+    "heavy-run.sh -c 'vitest run tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=.../adv-p4-14355-r3.json' => exit 0, 1 file, 2 passed (adv-p4-14355-r3.log)",
+    "heavy-run.sh -c 'vitest run tests/riven-phase4-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/riven-phase4-adversarial-r3.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts --maxWorkers=1' => exit 0, 5 files, 123 passed | 2 expected fail (adv-p4-14355-combined.log)",
+    "heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit' => exit 2, 53 error TS lines, 0 in the new file or packs (adv-p4-14355-tsc.log)",
+    "scratch copy of HEAD + new test file under ~/.cache/opencode-scratch/adv-p4-14355: baseline ADV4-28 exit 0; R3-M1 to R3-M4 each exit 1 on the named row (adv-p4-14355-mut-r3m1..r3m4.logs); scratch removed",
+    "git add tests/riven-phase4-adversarial-r3.test.ts && git commit => be7d8e4c (1 file changed, 81 insertions)"
+  ],
+  "changed_files": [
+    "tests/riven-phase4-adversarial-r3.test.ts (commit be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20)",
+    "measure/runs/riven_base_character_20261009/adversarial-e09b723.json",
+    "measure/runs/riven_base_character_20261009/adversarial-e09b723.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-groupA.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-groupB.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-groupC.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-probe.mts",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-probe.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-r3.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-r3.json",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-combined.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-combined.json",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-tsc.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-mutations.json",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-scratch-base28.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-mut-r3m1.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-mut-r3m2.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-mut-r3m3.log",
+    "measure/runs/riven_base_character_20261009/adv-p4-14355-mut-r3m4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every measured number in the enumerated scope matches the live build: the probe gives base 1.6118 m, knight 1.9310 m, goblin 1.5448 m, tower shield 0.4657 m vs 0.47 m stated, and group C reran ADV3-22e green at 217 points (adv-p4-14355-probe.log, adv-p4-14355-groupC.log)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "tests/riven-phase4-adversarial-r3.test.ts rows ADV4-28 and ADV4-29 kill 4 of 4 scratch mutants and the unmutated scratch baseline passes (adv-p4-14355-mutations.json, adv-p4-14355-scratch-base28.log)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit be7d8e4c changes tests/riven-phase4-adversarial-r3.test.ts only (1 file, 81 insertions); no production or frozen test file changed and the scratch copy was removed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a command result or file:line: 17-file sweep logs (327/295/416 rows), probe JSON, r3 run 2 of 2, combined 125 rows, tsc 53/0 owned, and per-mutant kill logs."
+    }
+  ],
+  "handoff": "Pass at audited HEAD e09b7230 (Phase 4 base 103c3f8a). The stale-number attack found no new stale number: the full 17-file riven sweep passes (group A 327; group B 293 | 2 expected fail; group C 410 | 6 expected fail, all known), the live probe confirms fit.md head cell (217 points, ADV3-22e green), the shield cell base number (tower shield 0.4657 m worn vs 0.47 m stated), and the Phase 5 recorded heights (1.6113/1.9310/1.5448 within 5 mm). New file tests/riven-phase4-adversarial-r3.test.ts (commit be7d8e4c, rows ADV4-28 and ADV4-29) binds the last two unbound measured numbers to live builds; 4 of 4 scratch mutants die; tsc stays at 53 baseline with 0 owned; combined phase-4 run 123 passed | 2 expected fail. No new blocker or major. Known minors unchanged: ADV4-F2 (PORTING.md:15, live goblin scale 1.45), test-strategy.md:1238 stale '223 points' token, TD-83 items, the preset-colour baseline of another track, and the OBS-2 G5-R6 knight freshness note for the closeout. No user question is needed from this role."
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": 14355,
+  "scratch": "~/.cache/opencode-scratch/adv-p4-14355 (git archive of HEAD e09b7230 plus the uncommitted new test file; node_modules linked; removed after the runs)",
+  "baseline": {
+    "id": "scratch-base",
+    "command": "vitest run tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 -t 'ADV4-28'",
+    "exit": 0,
+    "log": "adv-p4-14355-scratch-base28.log",
+    "note": "the unmutated scratch copy passes ADV4-28, so the kill results below come from the mutations"
+  },
+  "mutants": [
+    {
+      "id": "R3-M1",
+      "target": "packs/riven-lands/fit.md shield cell text: '0.47 m becomes 0.752 m' -> '0.48 m becomes 0.768 m' and 'half height is 0.376 m' -> 'half height is 0.384 m'",
+      "row": "ADV4-28",
+      "exit": 1,
+      "killed_by_row": true,
+      "log": "adv-p4-14355-mut-r3m1.log",
+      "failure": "AssertionError: the shield fit shape states the live 0.47 m: expected ... to contain '0.47 m becomes 0.752 m'"
+    },
+    {
+      "id": "R3-M2",
+      "target": "assets/tower-shield.ts: 'const H = 1.0' -> 'const H = 0.9'",
+      "row": "ADV4-28",
+      "exit": 1,
+      "killed_by_row": true,
+      "log": "adv-p4-14355-mut-r3m2.log",
+      "failure": "AssertionError: worn tower-shield height 0.4615 m vs the stated 0.47 m: expected 0.0085 to be less than or equal to 0.005"
+    },
+    {
+      "id": "R3-M3",
+      "target": "packs/riven-lands/assets/parts/goblin-kind.ts: 'const RIVEN_SCALE = 1.45' -> '1.40'",
+      "row": "ADV4-29",
+      "exit": 1,
+      "killed_by_row": true,
+      "log": "adv-p4-14355-mut-r3m3.log",
+      "failure": "AssertionError: goblin live height 1.4913 m vs the recorded 1.545 m"
+    },
+    {
+      "id": "R3-M4",
+      "target": "packs/riven-lands/assets/parts/humanoid-kind.ts RIVEN head radii: [0.13, 0.16, 0.15] -> [0.13, 0.18, 0.15]",
+      "row": "ADV4-29",
+      "exit": 1,
+      "killed_by_row": true,
+      "log": "adv-p4-14355-mut-r3m4.log",
+      "failure": "AssertionError: base live height 1.6192 m vs the recorded 1.612 m"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "killed": 4,
+    "survived": 0
+  }
+}

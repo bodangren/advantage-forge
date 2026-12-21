@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "run_id": "14346",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "baseline_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "audited_head_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "current_head_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned e09b723026d3f240795b02c54f65f3381ed22158, equal to role_base_sha and audited_head_sha; git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e e09b723026d3f240795b02c54f65f3381ed22158 printed both shas; git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD exited 0, so phase_base_sha is an ancestor of HEAD.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md sets the Phase 4 Review C row to yes (limited; the PORTING.md additions and the exports goblinAsset and RIVEN_GOBLIN), and the remediation round 2 touched the fit.md head row and its test pin, which are caller-read contract text.",
+    "The delta a02f77ba19b6b9d5410d24513ae6614e71c7a7fa..e09b723026d3f240795b02c54f65f3381ed22158 touches packs/riven-lands/fit.md, tests/riven-phase3-adversarial.test.ts, tests/riven-phase4-adversarial-r2.test.ts, and one runs log, so the limited Review C scope applies to this rerun."
+  ],
+  "status": "pass",
+  "summary": "Audit of the limited Phase 4 Review C scope on HEAD e09b7230, a re-review after remediation round 2. The delta since the passing review at a02f77ba holds only the new tests/riven-phase4-adversarial-r2.test.ts (7 ADV4-2x rows on slots, presets, and build determinism), the fit.md head row count 223 to 217, the matching pin at tests/riven-phase3-adversarial.test.ts:497, and one runs log; no asset source and no src/ file changed. The pack CLI still lists the six Riven assets and the pack-paths JSON matches docs/pack-layout.md. The composer proof still imports the real composeAvatar, loadoutErrors, nodeName, and tintScales, and src/apk3d/avatar is unchanged across the phase. reviews.json and the roadmap record avatar-base 6.5, knight 7.5, goblin-warrior 5.0. The fit.md head row text at packs/riven-lands/fit.md:73 reads 'hidden contact at 217 points (up to 1.5 cm)'; the only caller-formatted string is src/equip-check.ts:259 and the only pins are the ADV3-22c and ADV3-22e rows, which parse the cell against the live check; no stale '223 points' text remains anywhere in packs/riven-lands, tests, or src. Slot, preset, clip, socket, and bone names are unchanged. The seven-file vitest gate through heavy-run.sh exits 0 with 7 files and 439 passed plus 8 expected fail (447), the expected fails being the recorded TD-83, ADV3-F1 to F3, and ADV4-F2 rows. There is no browser flow (the strategy marks the browser review not applicable, TD-43).",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned e09b723026d3f240795b02c54f65f3381ed22158, equal to role_base_sha and audited_head_sha; git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e e09b723026d3f240795b02c54f65f3381ed22158 printed both shas; git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD exited 0, so phase_base_sha is an ancestor of HEAD.",
+    "git diff --name-only a02f77ba19b6b9d5410d24513ae6614e71c7a7fa..e09b723026d3f240795b02c54f65f3381ed22158 lists only measure/runs/riven_base_character_20261009/jr-green-p4-remediation-r2-0883505.log, packs/riven-lands/fit.md, tests/riven-phase3-adversarial.test.ts, and tests/riven-phase4-adversarial-r2.test.ts; no asset source, slot, preset, or clip name changed.",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..e09b723026d3f240795b02c54f65f3381ed22158 -- src/apk3d/avatar printed nothing (composer_frozen=1); the phase diff outside measure/runs holds only the planned pack sources, PORTING.md, fit.md, reviews.json, the roadmap, and the Riven test files.",
+    "heavy-run ./forge list --pack riven-lands exited 0 and printed avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke.",
+    "heavy-run ./forge pack-paths --pack riven-lands exited 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts, matching docs/pack-layout.md.",
+    "tests/apk3d/avatar-compose-riven.test.ts:11 imports avatarModelOf, composeAvatar, loadoutErrors, nodeName, tintScales from src/apk3d/avatar/compose.js and the Riven sockets table from packs/riven-lands/sockets.js; the test file is unchanged in this delta.",
+    "packs/riven-lands/fit.md:73 head row reads 'It finds hidden contact at 217 points (up to 1.5 cm).'; every other word of the row and every other row is unchanged (commit 08835059 diff).",
+    "The only live formatter is src/equip-check.ts:259 ('hidden contact at ${c.hidden} points (up to ${cm(c.hiddenDepth)})'); tests/riven-phase3-adversarial.test.ts:497 pins '217 points' (ADV3-22c) and lines 560-571 (ADV3-22e) parse the fit.md cell and compare it to the live check values, so the text and the live output cannot drift without a failing test.",
+    "rg for '223' across packs/riven-lands, tests, and src found no stale contact-count text; the only '223' hits are unrelated PRNG seeds in scripts/design-*.mjs.",
+    "python3 -I JSON parse of packs/riven-lands/reviews.json printed {'avatar-base': 6.5, 'knight': 7.5, 'goblin-warrior': 5.0}; measure/riven-lands-roadmap.md:88 records the same final ratings and the follow-up list.",
+    "tests/riven-phase4-adversarial-r2.test.ts adds 7 rows (ADV4-21 to ADV4-27) covering knight slot mask coverage, both-iris eyes masks, the default and preset eye colours, base and goblin eye presets, slot-option distinctness, and knight build determinism; it edits no production file and runs no textured build.",
+    "heavy-run vitest of tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/equip-pack.test.ts, tests/riven-phase3-adversarial.test.ts, tests/riven-phase4-adversarial.test.ts, tests/riven-phase4-adversarial-r2.test.ts --maxWorkers=1 exited 0 with Test Files 7 passed (7) and Tests 439 passed | 8 expected fail (447), the 8 expected fail rows being the recorded TD-83, ADV3-F1 to F3, and ADV4-F2 items."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e e09b723026d3f240795b02c54f65f3381ed22158",
+    "git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD",
+    "git diff --name-only a02f77ba19b6b9d5410d24513ae6614e71c7a7fa..e09b723026d3f240795b02c54f65f3381ed22158",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..e09b723026d3f240795b02c54f65f3381ed22158 -- src/apk3d/avatar",
+    "rg -n 'hidden contact' src/ scripts/ tests/ packs/riven-lands",
+    "rg -n '223' packs/riven-lands tests/ src/ scripts/",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge list --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge pack-paths --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/avatar-compose-riven.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/equip-pack.test.ts tests/riven-phase3-adversarial.test.ts tests/riven-phase4-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts --maxWorkers=1\"",
+    "python3 -I -c \"import json; d=json.load(open('packs/riven-lands/reviews.json')); print({k: v['overall'] for k,v in d.items()})\""
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-e09b723.json",
+    "measure/runs/riven_base_character_20261009/review-c-e09b723.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The seven-file vitest gate exits 0 with 439 passed and 8 expected fail, the fit.md head row count 217 matches the live equip-check formatter through the ADV3-22e row, and the pack CLI outputs still match docs/pack-layout.md."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each scoped claim has a frozen or adversarial row (ADV3-22c/e pin the fit text to the live check; ADV4-21 to ADV4-27 rerun the slot, preset, and determinism attacks), but the mutation kill proofs stay in the scratch records."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The delta a02f77ba..e09b7230 touches only fit.md, two Riven test files, and one runs log; the phase diff outside measure/runs holds only planned track files and no src/ change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim has a command result or a file:line, including the heavy-run vitest totals, the forge list and pack-paths outputs, and the rg sweeps for stale contact text."
+    }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

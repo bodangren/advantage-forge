@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R2-M1",
+    "desc": "the knight iris reverts to the fixed hex #3a2a1c",
+    "filter": "ADV4-21",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-21 all four knight colour slots reach the tint mask on their carrier bodies, in"
+    ]
+  },
+  {
+    "id": "R2-M2",
+    "desc": "the knight iris paints a fixed colour equal to the eyes default",
+    "filter": "ADV4-22",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-22 the knight eyes mask covers the left and the right iris on the built mesh"
+    ]
+  },
+  {
+    "id": "R2-M3",
+    "desc": "the knight eyes default colour changes to #6e4020",
+    "filter": "ADV4-23",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-23 the knight iris default colour is the eyes slot default #5a4030 at both eyes"
+    ]
+  },
+  {
+    "id": "R2-M4",
+    "desc": "two knight eyes options share one colour",
+    "filter": "ADV4-26",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-26 every slot option has a distinct colour and every preset names every slot an"
+    ]
+  },
+  {
+    "id": "R2-M5",
+    "desc": "the knight royal preset drops its eyes pick",
+    "filter": "ADV4-26",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-26 every slot option has a distinct colour and every preset names every slot an"
+    ]
+  },
+  {
+    "id": "R2-M6",
+    "desc": "the knight warden preset picks every default option",
+    "filter": "ADV4-26",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-26 every slot option has a distinct colour and every preset names every slot an"
+    ]
+  },
+  {
+    "id": "R2-M7",
+    "desc": "the goblin iris stops using the eyes slot tint",
+    "filter": "ADV4-25 the goblin",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-25 the goblin eye presets recolour the pure iris on both sides to the option co"
+    ]
+  },
+  {
+    "id": "R2-M8",
+    "desc": "two base eyes options share one colour",
+    "filter": "ADV4-26",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-26 every slot option has a distinct colour and every preset names every slot an"
+    ]
+  },
+  {
+    "id": "R2-M9",
+    "desc": "the knight hair colour is random per build",
+    "filter": "ADV4-27",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-27 two vertex-colour builds of the knight have identical positions and vertex c"
+    ]
+  },
+  {
+    "id": "R2-M10",
+    "desc": "the knight cloth bodies stop using the cloth slot tint",
+    "filter": "ADV4-21",
+    "exit": 1,
+    "killed": true,
+    "failed": 1,
+    "passed": 0,
+    "total": 10,
+    "failedTitles": [
+      "[adv] ADV4-21 all four knight colour slots reach the tint mask on their carrier bodies, in"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/adv-p4-14355
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  01:23:42
+   Duration  3.98s (tests 96%, import 3%, transform 1%)
+

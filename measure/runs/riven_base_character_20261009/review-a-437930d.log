@@ -1,0 +1,29 @@
+Measure Review A (correctness and architecture) - audit of Phase 4: Style proofs and review.
+Track riven_base_character_20261009, phase Phase 4: Style proofs and review.
+Audited head 437930d1135c187b5c03cd23429f6a8fe76aa606 (equal to git rev-parse HEAD). phase_base_sha
+103c3f8ad0d13932252b96838e8a8a3f0a66b61e. role_base_sha 437930d1135c187b5c03cd23429f6a8fe76aa606.
+Run 14089. Route openrouter/recursive/flint-v1.1:free.
+Verdict: pass with two minor findings (F1, F2).
+
+Checks and their results.
+1. Provenance: audited head equals HEAD; phase_base_sha and role_base_sha resolve.
+2. Diff scope: only measure/, packs/riven-lands/ and tests/ changed. src/, assets/ and the frozen test files are unchanged.
+3. Test delta: each new test file changed in exactly one commit (979ef458, 956ebd28, ac3ac8cf).
+4. Targeted vitest (7 files): exit 0, 563 passed (563).
+5. Knight exceptions: KNIGHT_EXCEPTIONS holds the five FR-8 items. Rows KN-3, KN-4, KN-5, KN-6, KN-8, KN-9 and KN-N pass. The feathers body binds to head. No plume bone exists. knife.L and knife.R and rest, cheer, cast come from the kind.
+6. Goblin parity: bone names (21), clip names (7), slot names (4) and preset names (3) match the chibi goblin.
+7. G5 records: ratings 6.5, 7.5 and 5.0. The quoted G5 check output matches. The family rule defect is noted (F2).
+
+MEASURE_AGENT_RESULT
+run_id: 14089
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+commits: none (audited head 437930d1135c187b5c03cd23429f6a8fe76aa606; the orchestrator commits the two result files)
+tests_run: heavy-run vitest 7 targeted files: exit 0, 563 passed (563); node node_modules/typescript/bin/tsc --noEmit: 53 errors in 15 files, none in phase files
+files_changed: measure/runs/riven_base_character_20261009/review-a-437930d.json, measure/runs/riven_base_character_20261009/review-a-437930d.log
+plan_updates: none
+known_failures: 53 TypeScript baseline errors in 15 files (foreign); G5 rows below bar (avatar-base 6.5, goblin-warrior 5.0) stay on the Phase 5 follow-up list
+handoff: Pass on 437930d1. The phase diff is scoped to measure/, packs/riven-lands/ and tests/. Two minor findings: F1 stale [~] task statements in plan.md, F2 broken family rule of the G5 check. Route both to the plan owner and the test-strategy owner.
+END_MEASURE_AGENT_RESULT

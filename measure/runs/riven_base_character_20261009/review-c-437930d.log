@@ -1,0 +1,27 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+commits: none
+tests_run: heavy-run vitest of tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/equip-pack.test.ts --maxWorkers=1: exit 0, Test Files 4 passed (4), Tests 337 passed (337); heavy-run ./forge list --pack riven-lands: exit 0, six assets (avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke); heavy-run ./forge pack-paths --pack riven-lands: exit 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts; python3 -I JSON parse of packs/riven-lands/reviews.json: overall avatar-base 6.5, knight 7.5, goblin-warrior 5.0
+files_changed: measure/runs/riven_base_character_20261009/review-c-437930d.json, measure/runs/riven_base_character_20261009/review-c-437930d.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none blocking. Known open debt TD-83 items remain (ADV3-F1, P3-B-F2, the stale iron-helmet comments, the PORTING.md:40 wording item, and fit.md:68); the G5 below-bar rows (avatar-base 6.5, goblin-warrior 5.0) sit on the plan follow-up list (Phase 5 Task 1).
+handoff: Pass with no blocking finding and no new Nit on HEAD 437930d1135c187b5c03cd23429f6a8fe76aa606 (the audited head is the current head). The four-file vitest command (avatar-compose-riven, riven-knight, riven-goblin, equip-pack) exits 0 with 4 files and 337 tests passed; pack list and pack-paths for riven-lands match docs/pack-layout.md; the composer proof uses the real composeAvatar, loadoutErrors, nodeName, and tintScales with 32 rows (29 guard, 3 fixture). Known open debt TD-83 items and the below-bar G5 rows remain open by recorded decision; the follow-up list holds them (plan Phase 5 Task 1). The brief held no CONTEST item.
+run_id: 14090
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 437930d1135c187b5c03cd23429f6a8fe76aa606
+audited_head_sha: 437930d1135c187b5c03cd23429f6a8fe76aa606
+current_head_sha: 437930d1135c187b5c03cd23429f6a8fe76aa606
+audited_head_is_current: true
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: openrouter/recursive/flint-v1.1:free
+ux_applicability: not_applicable
+webbridge_status: not_run
+END_MEASURE_AGENT_RESULT

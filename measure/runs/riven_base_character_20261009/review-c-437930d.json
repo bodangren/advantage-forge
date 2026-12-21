@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "14090",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "baseline_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "437930d1135c187b5c03cd23429f6a8fe76aa606",
+  "audited_head_sha": "437930d1135c187b5c03cd23429f6a8fe76aa606",
+  "current_head_sha": "437930d1135c187b5c03cd23429f6a8fe76aa606",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned 437930d1135c187b5c03cd23429f6a8fe76aa606 at the start and at the end; it equals role_base_sha and audited_head_sha; phase_base_sha 103c3f8ad0d13932252b96838e8a8a3f0a66b61e resolves and is an ancestor of HEAD (git merge-base --is-ancestor exit 0).",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md section 2.1 table: Phase 4 Review C is yes (limited; the PORTING.md additions and the exports goblinAsset and RIVEN_GOBLIN that riven_game_set_20261009 and riven_enemies_20261009 read).",
+    "The phase diff 103c3f8..437930d touches packs/riven-lands (PORTING.md, assets, parts, reviews.json), tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/helpers/riven-port-allowances.ts, and measure records, so the limited Review C scope applies."
+  ],
+  "status": "pass",
+  "summary": "Audit of the limited Phase 4 Review C scope on HEAD 437930d1. The phase diff touches only the planned Riven pack sources, the PORTING.md additions, packs/riven-lands/reviews.json, the roadmap, and the Phase 4 test files; it touches no src/ path (composer frozen). The pack CLI sees the six pack assets and the documented pack-paths JSON; the socket table keeps the 11 SOCKETS socket names and the BASE_JOINTS joint names; the knight and goblin satisfy the port parity rows (names, slots, clips, bones) and the goblin exports goblinAsset and RIVEN_GOBLIN; the composer proof uses the real composeAvatar, loadoutErrors, nodeName, and tintScales with 32 rows (29 guard, 3 fixture) and records no composer change for riven_game_skin_20261009; reviews.json and the roadmap match the plan ratings (avatar-base 6.5, knight 7.5, goblin-warrior 5.0) and the plan follow-up list. The four-file vitest command exits 0 with 337 tests passed. There is no browser flow (the strategy marks the browser review not applicable, TD-43). Known open debt TD-83 items and the below-bar G5 rows remain open by recorded decision (the follow-up list holds them).",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 437930d1135c187b5c03cd23429f6a8fe76aa606 at the start and at the end; it equals role_base_sha and audited_head_sha; phase_base_sha 103c3f8ad0d13932252b96838e8a8a3f0a66b61e resolves and is an ancestor of HEAD (git merge-base --is-ancestor exit 0).",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..437930d1135c187b5c03cd23429f6a8fe76aa606 lists 64 files: 18 product and record files (packs/riven-lands/PORTING.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/goblin-warrior.ts, packs/riven-lands/assets/knight.ts, packs/riven-lands/assets/parts/goblin-kind.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/parts/knight-armor.ts, packs/riven-lands/assets/parts/knight-arms.ts, packs/riven-lands/assets/parts/knight-helm.ts, packs/riven-lands/reviews.json, tests/apk3d/avatar-compose-riven.test.ts, tests/helpers/riven-port-allowances.ts, tests/riven-goblin.test.ts, tests/riven-knight.test.ts, measure/riven-lands-roadmap.md, measure/tracks/riven_base_character_20261009/plan.md, measure/generated/asset-inventory.json, measure/generated/status.md) and 46 measure/runs records.",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..437930d1135c187b5c03cd23429f6a8fe76aa606 -- src/apk3d/avatar prints nothing (composer_frozen=1); the phase diff touches no src/ path.",
+    "./forge list --pack riven-lands (heavy-run.sh) exit 0 printed avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke.",
+    "./forge pack-paths --pack riven-lands (heavy-run.sh) exit 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts.",
+    "packs/riven-lands/sockets.ts default-exports the Riven socket table; its 11 socket names equal the 11 keys of SOCKETS (src/equip.ts:122-142) and its joint names equal the 9 keys of BASE_JOINTS (src/equip.ts:78-88); the socketTableOf rows of tests/equip-pack.test.ts pass inside the four-file command.",
+    "packs/riven-lands/assets/knight.ts sets undershirt, pants, and shoes to false, imports the own-pack parts ./parts/humanoid-kind.js, ./parts/knight-helm.js, ./parts/knight-armor.js, and ./parts/knight-arms.js, names the asset knight, pins the preset names royal, warden, and champion (tests/riven-knight.test.ts:300-302), and the port parity rows compare {bones: 19, clips: 8, slots: 4, options: 12, presets: 3} (tests/riven-knight.test.ts:254-258).",
+    "packs/riven-lands/assets/goblin-warrior.ts imports goblinAsset from ./parts/goblin-kind.js; the kind exports goblinAsset and RIVEN_GOBLIN (RIVEN_GOBLIN.joints holds the 21 bone names); the preset names bog, cave, and raider are pinned (tests/riven-goblin.test.ts:148) and the port parity rows compare {bones: 21, clips: 7, slots: 4, options: 12, presets: 3} (tests/riven-goblin.test.ts:135).",
+    "packs/riven-lands/assets/avatar-base.ts keeps the chibi slot names skin, hair, eyes, cloth and the preset names sunny, forest, night, frost; the option names and their order equal the chibi base (tests/riven-variants.test.ts:30-33 pin the default option of each slot).",
+    "tests/apk3d/avatar-compose-riven.test.ts imports avatarModelOf, composeAvatar, loadoutErrors, nodeName, and tintScales from src/apk3d/avatar/compose.js and uses the real functions; it holds 32 rows (29 guard, 3 fixture) and the proof JSON records numTotalTests 32, numPassedTests 32; plan.md:731 records No composer change is necessary for these fixtures and strategy gap 30 states the textured tint path stays with riven_game_skin_20261009.",
+    "packs/riven-lands/reviews.json parses (python3 -I) with overall avatar-base 6.5, knight 7.5, goblin-warrior 5.0; the plan Phase 5 Task 1 records the same ratings and the follow-up list (items (a) to (g)); measure/riven-lands-roadmap.md records the same update (base 6.5, knight 7.5, goblin warrior 5.0, with the base and goblin warrior below the bar on the follow-up list).",
+    "The equip blocks of the standalone Riven pieces hold: packs/riven-lands/assets/iron-helmet.ts:44 has slot 'head' and hides ['hair']; packs/riven-lands/assets/leather-armor.ts:101 has slot 'chest' and hides ['undershirt']; the composer rows CP-5a and CP-5b assert those hides and CP-4 asserts each piece origin meets its Riven socket point within 0.005 m.",
+    "heavy-run vitest of tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/equip-pack.test.ts --maxWorkers=1 exited 0 with Test Files 4 passed (4) and Tests 337 passed (337).",
+    "Known open debt TD-83 items remain (ADV3-F1, P3-B-F2, the stale iron-helmet comments, the PORTING.md:40 wording item, and fit.md:68); these are recorded in measure/tech-debt.md and are not new findings."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e 437930d1135c187b5c03cd23429f6a8fe76aa606",
+    "git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e 437930d1135c187b5c03cd23429f6a8fe76aa606",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..437930d1135c187b5c03cd23429f6a8fe76aa606",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..437930d1135c187b5c03cd23429f6a8fe76aa606 -- src/apk3d/avatar",
+    "rg -n \"slot:|origin:|rotate:|hides:\" packs/riven-lands/assets packs/riven-lands/sockets.ts",
+    "sed -n \"1,60p\" packs/riven-lands/PORTING.md; sed -n \"1,40p\" packs/riven-lands/reviews.json; sed -n \"1,10p\" measure/riven-lands-roadmap.md; sed -n \"726,760p\" measure/tracks/riven_base_character_20261009/plan.md",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge list --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge pack-paths --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/avatar-compose-riven.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/equip-pack.test.ts --maxWorkers=1\"",
+    "python3 -I -c \"import json; d=json.load(open('packs/riven-lands/reviews.json')); print({k: v['overall'] for k,v in d.items()})\""
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-437930d.json",
+    "measure/runs/riven_base_character_20261009/review-c-437930d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openrouter/recursive/flint-v1.1:free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The four-file vitest command passes 337 tests, the pack list and pack-paths outputs match docs/pack-layout.md, and the socket, slot, preset, clip, and bone parity rows pin the contract."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The four-file command covers the contract rows (portParity counts, preset and clip name pins, composer CP rows, socket table rows), but the mutation proofs M37 to M60 belong to the adversarial pass and are not run in this limited scope."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff holds only the planned pack sources, PORTING.md additions, reviews.json, roadmap, and Phase 4 test files; src/ is unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim above has a command result or a file:line, including the heavy-run vitest result (4 files, 337 passed) and the pack CLI outputs."
+    }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

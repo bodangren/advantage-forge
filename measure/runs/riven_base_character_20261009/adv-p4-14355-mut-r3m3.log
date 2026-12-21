@@ -1,0 +1,27 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/adv-p4-14355
+
+ ❯ tests/riven-phase4-adversarial-r3.test.ts (2 tests | 1 failed | 1 skipped) 15078ms
+   ❯ adversarial rerun 3: the recorded Phase 5 measures still match the live builds (1)
+     × [adv] ADV4-29 the built Riven base, knight, and goblin warrior heights equal the recorded measures within 5 mm 15076ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-phase4-adversarial-r3.test.ts > adversarial rerun 3: the recorded Phase 5 measures still match the live builds > [adv] ADV4-29 the built Riven base, knight, and goblin warrior heights equal the recorded measures within 5 mm
+AssertionError: goblin live height 1.4913 m vs the recorded 1.545 m: expected 0.0537469816207885 to be less than or equal to 0.005
+ ❯ tests/riven-phase4-adversarial-r3.test.ts:78:110
+     76|       expect(box.isEmpty(), `${key} build has meshes`).toBe(false);
+     77|       const height = box.max.y - box.min.y;
+     78|       expect(Math.abs(height - want), `${key} live height ${height.toF…
+       |                                                                                                              ^
+     79|     }
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  01:24:14
+   Duration  15.50s (tests 98%, transform 1%, import 1%)
+

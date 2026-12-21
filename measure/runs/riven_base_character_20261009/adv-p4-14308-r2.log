@@ -1,0 +1,18 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-phase4-adversarial-r2.test.ts (10 tests) 24757ms
+   ✓ adversarial rerun: every knight colour slot reaches the tint mask (1)
+     ✓ [adv] ADV4-21 all four knight colour slots reach the tint mask on their carrier bodies, including eyes 9044ms
+   ✓ adversarial rerun: the base and goblin eye presets recolour both irises (2)
+     ✓ [adv] ADV4-25 the base eye presets recolour the pure iris on both sides to the option colour 3276ms
+     ✓ [adv] ADV4-25 the goblin eye presets recolour the pure iris on both sides to the option colour 3954ms
+   ✓ adversarial rerun: two knight vertex-colour builds agree mesh by mesh (1)
+     ✓ [adv] ADV4-27 two vertex-colour builds of the knight have identical positions and vertex colours 8288ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:48:01
+   Duration  25.11s (tests 99%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/adv-p4-14308-r2.json

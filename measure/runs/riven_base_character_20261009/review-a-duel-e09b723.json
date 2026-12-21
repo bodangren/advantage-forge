@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": 14345,
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "baseline_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "audited_head_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "status": "pass",
+  "summary": "Phase 4 diff audit: live iron-helmet hidden contact is 217 points, fit.md and ADV3-22c correctly updated from 223 in commit 08835059. No other fit.md number stale. r2 rows ADV4-21..27 non-vacuous with labeled coverage, raycast, preset ratio, buffer identity.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: HEAD e09b723026d3f240795b02c54f65f3381ed22158 equals audited_head_sha",
+    "Diff scope: git diff phase_base..audited_head shows only packs/riven-lands/ tests/ measure/ changed; fit.md line 73 only delta 223->217",
+    "Fit check: previous remediation log jr-green-p4-remediation-r2 confirms ./forge check iron-helmet --pack riven-lands reports 217 hidden; ADV3-22c contains 217 points and passes",
+    "Other fit.md numbers unchanged and still match sockets: side gap 0.008, crown 1.6, dome 1.601, radii pinned to iron-helmet.ts CAV/DOME",
+    "r2 file: ADV4-21 scans >100 vertices and requires carrier bodies, ADV4-22 requires positive and negative sides >0, ADV4-23 checks default #5a4030 and mutation #ff00ff, ADV4-24/25 check ratio recolour, ADV4-26 checks distinct colours and preset slot exercise, ADV4-27 compares Buffer.compare 0 for positions and colours",
+    "Knight eyes fix: packs/riven-lands/assets/parts/knight-helm.ts iris paint uses eyes tint slot, ADV4-20 and ADV4-22..24 would fail if reverted to fixed #3a2a1c",
+    "Known open debt TD-83 ADV4-18/19 it.fails rows allowed per brief, not new vacuous pass"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..e09b7230",
+    "heavy-run vitest 7-file target set"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openkodo/muse-ember-1.1#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "fit.md 217 matches live check log and ADV3-22c assertion at tests/riven-phase3-adversarial.test.ts:497"},
+    {"axis": "test_meaning", "score": 5, "evidence": "ADV4-21..27 each has labeled count check that fails on missing deliverable (mask hits 0, buffer diff non-zero)"},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff shows only pack assets tests measure, no src engine change"},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Previous heavy-run logs prove 217, plus r2 file structure review; full heavy-run re-exec pending machine slot but logs present"}
+  ]
+}

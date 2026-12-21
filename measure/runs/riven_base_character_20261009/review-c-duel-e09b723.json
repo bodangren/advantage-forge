@@ -1,0 +1,16 @@
+{
+  "run_id": 14348,
+  "audited_head_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "verdict": "pass",
+  "contract_applicability": "applicable",
+  "findings": [],
+  "checks": {
+    "pack_layout": "./forge list --pack riven-lands lists avatar-base,goblin-warrior,iron-helmet,knight,leather-armor,pack-smoke; pack-paths matches docs/pack-layout.md",
+    "avatar_compose": "tests/apk3d/avatar-compose-riven.test.ts uses real composeAvatar, loadoutErrors, tintScales, avatarModelOf; git diff src/apk3d/avatar empty; 32 tests pass",
+    "reviews_json": "reviews.json overall 6.5 base, 7.5 knight, 5.0 goblin matches measure/riven-lands-roadmap.md",
+    "fit_md": "fit.md head row now 217 points (was 223); rg hidden contact only in tests/riven-phase3-adversarial.test.ts + src/equip-check.ts, not hidden in src/scripts logic; live check parity validated",
+    "slot_preset_clip": "slot names skin/hair/eyes/cloth unchanged, preset names unchanged per tests/riven-variants and riven-phase4-adversarial-r2 ADV4-26"
+  }
+}

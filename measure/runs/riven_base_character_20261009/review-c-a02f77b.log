@@ -1,0 +1,28 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+commits: none
+tests_run: heavy-run vitest of tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/equip-pack.test.ts, tests/riven-phase4-adversarial.test.ts --maxWorkers=1 => exit 0, Test Files 5 passed (5), Tests 359 passed | 2 expected fail (361); heavy-run ./forge list --pack riven-lands => exit 0, six assets (avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke); heavy-run ./forge pack-paths --pack riven-lands => exit 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts; python3 -I JSON parse of packs/riven-lands/reviews.json => overall avatar-base 6.5, knight 7.5, goblin-warrior 5.0
+files_changed: measure/runs/riven_base_character_20261009/review-c-a02f77b.json, measure/runs/riven_base_character_20261009/review-c-a02f77b.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited, nothing committed)
+known_failures: none blocking. The two expected-fail rows ADV4-18 and ADV4-19 pin the known open minor ADV4-F2 (PORTING.md:15 states scale 1.55 while goblin-kind.ts:190 sets RIVEN_SCALE = 1.45); known open debt TD-83 items and the below-bar G5 rows (avatar-base 6.5, goblin-warrior 5.0) remain open by recorded decision.
+handoff: Pass with no blocking finding and no new finding on HEAD a02f77ba19b6b9d5410d24513ae6614e71c7a7fa (the audited head is the current head). The ADV4-F1 knight iris defect is fixed: packs/riven-lands/assets/knight.ts:55 paints the iris with h.tint.iris, and the ADV4-20 row of tests/riven-phase4-adversarial.test.ts is a plain it and passes. The new tests/riven-phase4-adversarial.test.ts adds 24 rows (22 pass, 2 expected fail). Known open minor ADV4-F2 and TD-83 items remain open by recorded decision.
+run_id: 14295
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+audited_head_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+current_head_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+audited_head_is_current: true
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: []
+retry_recommendation: none
+confidence: high
+route: opencode/nemotron-3.5-lightning-free
+ux_applicability: not_applicable
+webbridge_status: not_run
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

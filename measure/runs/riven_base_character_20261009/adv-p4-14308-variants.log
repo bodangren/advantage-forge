@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  1 passed (1)
+      Tests  67 passed (67)
+   Start at  23:52:40
+   Duration  1.17s (transform 72%, tests 17%, import 10%)
+

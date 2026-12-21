@@ -1,0 +1,31 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/adv-p4-14355
+
+ ❯ tests/riven-phase4-adversarial-r3.test.ts (2 tests | 1 failed | 1 skipped) 3968ms
+   ❯ adversarial rerun 3: the shield cell keeps a live base number (1)
+     × [adv] ADV4-28 the chibi tower shield is 0.47 m tall on the worn chibi base, and the shield cell states that live number 3966ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-phase4-adversarial-r3.test.ts > adversarial rerun 3: the shield cell keeps a live base number > [adv] ADV4-28 the chibi tower shield is 0.47 m tall on the worn chibi base, and the shield cell states that live number
+AssertionError: the shield fit shape states the live 0.47 m: expected 'the tower shield of Chibi Quest at th…' to contain '0.47 m becomes 0.752 m'
+
+Expected: "0.47 m becomes 0.752 m"
+Received: "the tower shield of Chibi Quest at the height ratio: 0.48 m becomes 0.768 m, so the half height is 0.384 m"
+
+ ❯ tests/riven-phase4-adversarial-r3.test.ts:57:79
+     55|     expect(Math.abs(height - 0.47), `worn tower-shield height ${height…
+     56|     const shieldRow = readAnchorTable().find((row) => row.socket === '…
+     57|     expect(shieldRow.fitShape, 'the shield fit shape states the live 0…
+       |                                                                               ^
+     58|     expect(shieldRow.fitShape, 'the shield fit shape states the half h…
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  01:23:52
+   Duration  4.24s (tests 96%, import 3%, transform 1%)
+

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "14295",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "baseline_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "a02f77ba19b6b9d5410d24513ae6614e71c7a7fa",
+  "audited_head_sha": "a02f77ba19b6b9d5410d24513ae6614e71c7a7fa",
+  "current_head_sha": "a02f77ba19b6b9d5410d24513ae6614e71c7a7fa",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned a02f77ba19b6b9d5410d24513ae6614e71c7a7fa, equal to role_base_sha and audited_head_sha; git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e a02f77ba19b6b9d5410d24513ae6614e71c7a7fa printed both shas; git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD exited 0, so phase_base_sha is an ancestor of HEAD.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md line 63 sets the Phase 4 Review C row to yes (limited; the PORTING.md additions and the exports goblinAsset and RIVEN_GOBLIN).",
+    "The phase diff 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..a02f77ba19b6b9d5410d24513ae6614e71c7a7fa touches packs/riven-lands, tests/apk3d/avatar-compose-riven.test.ts, tests/helpers/riven-port-allowances.ts, tests/riven-goblin.test.ts, tests/riven-knight.test.ts, tests/riven-phase4-adversarial.test.ts, and measure records, so the limited Review C scope applies."
+  ],
+  "status": "pass",
+  "summary": "Audit of the limited Phase 4 Review C scope on HEAD a02f77ba. The phase diff holds only the planned Riven pack sources, the PORTING.md additions, the reviews record, the roadmap, and the Phase 4 test files. The pack CLI lists six assets and the pack-paths JSON matches the pack folder. The socket table keeps the 11 SOCKETS socket names and the 9 BASE_JOINTS joint names. The composer proof uses the real composeAvatar, loadoutErrors, nodeName, and tintScales, and src/apk3d/avatar is unchanged. The knight iris now paints with h.tint.iris, so the eyes slot reaches the knight tint mask, and the ADV4-20 row is a plain it and passes. reviews.json and the roadmap record avatar-base 6.5, knight 7.5, goblin-warrior 5.0. The five-file vitest command exits 0 with 5 files and 359 passed plus 2 expected fail (361). Known open minor ADV4-F2 and the TD-83 items remain open by recorded decision. There is no browser flow (the strategy marks the browser review not applicable, TD-43).",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned a02f77ba19b6b9d5410d24513ae6614e71c7a7fa, equal to role_base_sha and audited_head_sha; git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e a02f77ba19b6b9d5410d24513ae6614e71c7a7fa printed both shas; git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD exited 0, so phase_base_sha is an ancestor of HEAD.",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..a02f77ba19b6b9d5410d24513ae6614e71c7a7fa lists 66 files: 19 product and record files (packs/riven-lands/PORTING.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/goblin-warrior.ts, packs/riven-lands/assets/knight.ts, packs/riven-lands/assets/parts/goblin-kind.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/parts/knight-armor.ts, packs/riven-lands/assets/parts/knight-arms.ts, packs/riven-lands/assets/parts/knight-helm.ts, packs/riven-lands/reviews.json, tests/apk3d/avatar-compose-riven.test.ts, tests/helpers/riven-port-allowances.ts, tests/riven-goblin.test.ts, tests/riven-knight.test.ts, tests/riven-phase4-adversarial.test.ts, measure/riven-lands-roadmap.md, measure/tracks/riven_base_character_20261009/plan.md, measure/generated/asset-inventory.json, measure/generated/status.md) and 47 measure/runs records.",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..a02f77ba19b6b9d5410d24513ae6614e71c7a7fa -- src/apk3d/avatar printed nothing (composer_frozen=1).",
+    "heavy-run ./forge list --pack riven-lands exited 0 and printed avatar-base, goblin-warrior, iron-helmet, knight, leather-armor, pack-smoke.",
+    "heavy-run ./forge pack-paths --pack riven-lands exited 0 with id riven-lands, isDefault false, assetsDir packs/riven-lands/assets, partsDir packs/riven-lands/assets/parts.",
+    "packs/riven-lands/sockets.ts:26-51 keeps 11 socket names equal to the SOCKETS keys (src/equip.ts:122) and 9 joint names equal to the BASE_JOINTS keys (src/equip.ts:78).",
+    "packs/riven-lands/assets/iron-helmet.ts:44 has slot 'head' and hides ['hair']; packs/riven-lands/assets/leather-armor.ts:101 has slot 'chest' and hides ['undershirt'].",
+    "packs/riven-lands/assets/knight.ts:55 paints the iris with h.tint.iris (the pre-remediation value was the fixed hex '#3a2a1c'); packs/riven-lands/assets/parts/humanoid-kind.ts:156 paints the kind iris with h.tint.iris; the knight slot and option names are unchanged (eyes, hair, skin, cloth; presets royal, warden, champion).",
+    "tests/riven-phase4-adversarial.test.ts:663 is a plain it (the ADV4-20 row was flipped from it.fails by commit 63a6a21f) and it passes; the two remaining it.fails rows are ADV4-18 and ADV4-19.",
+    "tests/apk3d/avatar-compose-riven.test.ts:11 imports avatarModelOf, composeAvatar, loadoutErrors, nodeName, tintScales from src/apk3d/avatar/compose.js, and the CP rows cover loadout errors, attach bones, socket origin distance within 0.005 m, the helmet hides and the armor hides, and tintScales per starter set.",
+    "python3 -I JSON parse of packs/riven-lands/reviews.json printed {'avatar-base': 6.5, 'knight': 7.5, 'goblin-warrior': 5.0}; packs/riven-lands/reviews.json:3,39,74 hold those overall values; measure/riven-lands-roadmap.md:88 records the same final ratings and the follow-up list (avatar-base and goblin-warrior below the bar).",
+    "heavy-run vitest of tests/apk3d/avatar-compose-riven.test.ts, tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/equip-pack.test.ts, tests/riven-phase4-adversarial.test.ts --maxWorkers=1 exited 0 with Test Files 5 passed (5) and Tests 359 passed | 2 expected fail (361), the 2 expected fail rows being ADV4-18 and ADV4-19."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e a02f77ba19b6b9d5410d24513ae6614e71c7a7fa",
+    "git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..a02f77ba19b6b9d5410d24513ae6614e71c7a7fa",
+    "git diff --name-only 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..a02f77ba19b6b9d5410d24513ae6614e71c7a7fa -- src/apk3d/avatar",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge list --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge pack-paths --pack riven-lands\"",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/avatar-compose-riven.test.ts tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/equip-pack.test.ts tests/riven-phase4-adversarial.test.ts --maxWorkers=1\"",
+    "python3 -I -c \"import json; d=json.load(open('packs/riven-lands/reviews.json')); print({k: v['overall'] for k,v in d.items()})\""
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-a02f77b.json",
+    "measure/runs/riven_base_character_20261009/review-c-a02f77b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/nemotron-3.5-lightning-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The five-file vitest command passes 5 files with 359 passed plus 2 expected fail, the pack list and pack-paths outputs match docs/pack-layout.md, and the socket, slot, preset, clip, and bone parity rows pin the contract."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each scoped claim has a row in the frozen tests or in the new tests/riven-phase4-adversarial.test.ts (24 rows, 22 pass, 2 expected fail), but the mutation kill proofs M14 to M16 for the knight iris and the PORTING.md rows live in the scratch records."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff holds only the planned Riven pack sources, the PORTING.md additions, the reviews record, the roadmap, and the Phase 4 test files; src/ is unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim above has a command result or a file:line, including the heavy-run vitest result and the pack CLI outputs."
+    }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

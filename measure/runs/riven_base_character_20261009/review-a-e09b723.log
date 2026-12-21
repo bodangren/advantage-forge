@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+run_id: 14344
+audited_head_sha: e09b723026d3f240795b02c54f65f3381ed22158
+blocking_findings: 0
+nonblocking_findings: 1
+retry_recommendation: none
+summary: Pass. Fresh audit of 103c3f8a..e09b7230. The live './forge check iron-helmet --pack riven-lands' reports exactly 'hidden contact at 217 points (up to 1.5 cm)', nearest -1.5 cm, dome top 1.601 m, so the fit.md:73 head row and the ADV3-22c pin are true, and ADV3-22e recomputes checkEquip live and binds the cell number to skin.hidden, so the 217 pin follow-up does not weaken any row. The new tests/riven-phase4-adversarial-r2.test.ts (10 plain rows ADV4-21 to ADV4-27) tests what it claims with computed assertions (per-slot mask coverage with named carriers, both-side iris hits, live #ff00ff recolour probe, per-preset ratio math with change assertions, byte-level two-build determinism); no vacuous row. The 11-file targeted vitest set exits 0 with 771 passed | 8 expected fail; the 8 expected fails are the known it.fails debt pins (ADV3-13/14/15, ADV3-29/33/34, ADV4-18/19). The Green 555-pass count used a different 11-file set (skeleton/proportions instead of port-parity/equip-pack), so it is not a count mismatch. Remaining '223 points' strings are historical records except test-strategy.md:1238 (side task S1 names the old token): one minor nit, not new debt scope. CONTEST: F2 withdrawn (unchanged known debt in the section 7.5 G5 check, already kept and routed in review-a-a02f77b; this phase diff does not touch it). One new minor nonblocking finding F3 (test-strategy.md:1238 stale token).
+END_MEASURE_AGENT_RESULT

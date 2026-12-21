@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: 13851
+route: openai/gpt-6.3-astra#low
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+task: T2 Route B goblin warrior
+status: pass
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: ce0d636abecf5b87c1aec221f041aa29b3281520
+resulting_head: db2bac8edf858f0d0d0ae082b679f5561f372c67
+commits: 956ebd28 (tests), db2bac8e (plan and evidence)
+files_changed: tests/riven-goblin.test.ts; measure/tracks/riven_base_character_20261009/plan.md; measure/runs/riven_base_character_20261009/red-p4t2-{ce0d636.json,ce0d636.log,regress-ce0d636.log}; red-p4-t2-db2bac8.log
+tests_run: RED_P4T2 exit 1; rows_real=30 rows_real_failed=30 rows_guard=1 rows_fixture=1 rows_real_unlabeled=0 rows_real_crash=0 rows_other_failed=0 rows_not_run=0 rows_untagged=0 rows_multi_tag=0. REGRESS_P4 exit 0. Scratch 32/32 passed. M47–M53 each failed the specified rows. Typecheck exit 2 before and after, 53 identical errors, none owned. Measure generation and check passed.
+known_failures: GB-1a, GB-2 and GB-9 lack packs/riven-lands/assets/parts/goblin-kind.ts. The other 27 real rows lack packs/riven-lands/assets/goblin-warrior.ts.
+plan_updates: T2 [~] with Red evidence. T1 unchanged.
+handoff: Assign Green to a non-OpenAI family. Keep the Red tests frozen. T1 and T2 remain [~].
+END_MEASURE_AGENT_RESULT

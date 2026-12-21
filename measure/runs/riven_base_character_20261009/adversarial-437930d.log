@@ -1,0 +1,33 @@
+Adversarial testing, Phase 4: Style proofs and review (run_id 14194, route deepseek/deepseek-flash#high). Verdict: fail, two live defects and one test-gap group closed by this role.
+Phase base: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+Role base and audited HEAD: 437930d1135c187b5c03cd23429f6a8fe76aa606. The only commit added is the test-only commit 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f (tests/riven-phase4-adversarial.test.ts).
+Repository: /home/daniebo/Desktop/advantage-forge, branch master.
+
+Result:
+- F1 [Major] live defect, packs/riven-lands/assets/knight.ts:53-57. The knight declares the colour slot eyes (options brown, blue, green; presets royal eyes blue, warden eyes green, champion eyes brown) but the slot does not recolour the knight. The eyes tint mask has 0 hit vertices of 43,268 across all 23 knight bodies (coarse 2,944 samples: 0); at the iris point (0.063, 1.43, 0.131) the mask is [0,0,0]; two vertex-colour builds with the eyes default #5a4030 and #ff00ff have identical per-mesh colour hashes. The cause: knight paintSkin paints the iris '#3a2a1c' over the eyes-tinted iris of humanoid-kind.ts:156. Red row: ADV4-20 (it.fails).
+- F2 [Minor] live defect, packs/riven-lands/PORTING.md:15. Route B says RIVEN_GOBLIN.scale "which is 1.55" while goblin-kind.ts:190,230 export 1.45 (the scale changed in the round-3 rework ad3afcb3). It also says the goblin "keeps the Chibi Quest head and body ratios" and needs a later reshape; the measured head-joint-over-height ratio is 0.760 (Riven, head 1.1745 m, height 1.5448 m) against 0.552 (chibi, 0.51 m, 0.9245 m). Red rows: ADV4-18 and ADV4-19 (it.fails).
+- Test gaps closed (ADV4-G1): the committed Phase 4 files (203 rows) do not guard body bone bindings, clip pose names/NaN/ranges, slot tint-mask coverage, the GLB slot table against the source, or build determinism. 14 of 16 behaviour mutants of the Phase 4 sources survive the relevant committed files and die on the new rows (M1, M2, M5, M6, M7, M8, M9, M10, M11, M12, M13, M17, M18, M19); M3 and M4 also die on the frozen goblin file. 19 of 19 mutants die on the new file.
+
+Checks:
+- Baseline (four frozen files): exit 0, Test Files 4 passed (4), Tests 203 passed (203).
+- New file alone at 9497ac4f: exit 0, Test Files 1 passed (1), Tests 21 passed | 3 expected fail (24).
+- Combined five files: exit 0, Test Files 5 passed (5), Tests 224 passed | 3 expected fail (227).
+- Typecheck: exit 2, 53 error lines (the base value), 0 in the new file (log adv-p4-14194-tsc.log).
+- A9 scans on the new file print nothing; no production or frozen file changed.
+- Scratch copy under ~/.cache/opencode-scratch/p4adv-14194 was removed after the mutation runs.
+
+Records (untracked for the orchestrator): measure/runs/riven_base_character_20261009/adversarial-437930d.json, .log, adv-p4-14194.json, adv-p4-14194.log, adv-p4-14194-baseline.log, adv-p4-14194-combined.log, adv-p4-14194-tsc.log, adv-p4-14194-mutations.json, adv-p4-14194-mutate.mjs.
+
+MEASURE_AGENT_RESULT
+run_id: 14194
+role: adversarial-testing
+status: fail
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+commits: 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f (tests/riven-phase4-adversarial.test.ts only); result files untracked under measure/runs/riven_base_character_20261009/
+tests_run: baseline four frozen files (exit 0, 203 passed); new file alone (exit 0, 21 passed | 3 expected fail, 24 rows); combined five files (exit 0, 224 passed | 3 expected fail, 227 rows); typecheck (exit 2, 53 errors, 0 in the new file); 19 mutants in a scratch copy (19 killed by the new rows, 0 survivors; 14 of 16 behaviour mutants survive the relevant frozen files)
+files_changed: tests/riven-phase4-adversarial.test.ts (commit 9497ac4f); measure/runs/riven_base_character_20261009/adversarial-437930d.json, adversarial-437930d.log, adv-p4-14194.json, adv-p4-14194.log, adv-p4-14194-baseline.log, adv-p4-14194-combined.log, adv-p4-14194-tsc.log, adv-p4-14194-mutations.json, adv-p4-14194-mutate.mjs
+plan_updates: none (audit role)
+known_failures: F1 knight eyes slot dead (ADV4-20 it.fails); F2 PORTING.md:15 scale and ratios text (ADV4-18, ADV4-19 it.fails); known debt TD-83 ADV3-F1, P3-B-F2, stale iron-helmet comments, PORTING.md:40, fit.md:68 not repeated; G5 below-bar follow-up rows are recorded in the plan
+handoff: Fail at 437930d1 (base 103c3f8a). Green takes F1: packs/riven-lands/assets/knight.ts:55 paint iris with h.tint.iris and flip ADV4-20 from it.fails to it. Green takes F2: packs/riven-lands/PORTING.md:15 state RIVEN_GOBLIN.scale 1.45 and replace the stale "keeps the Chibi Quest head and body ratios ..." sentence with the adult reshape of ad3afcb3, then flip ADV4-18 and ADV4-19 to plain it. Do not edit the frozen Phase 4 files or the new test file. Any implementation commit invalidates this result and requires an adversarial rerun.
+END_MEASURE_AGENT_RESULT

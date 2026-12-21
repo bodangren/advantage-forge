@@ -1,0 +1,15 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-phase4-adversarial-r3.test.ts (2 tests) 20223ms
+   ✓ adversarial rerun 3: the shield cell keeps a live base number (1)
+     ✓ [adv] ADV4-28 the chibi tower shield is 0.47 m tall on the worn chibi base, and the shield cell states that live number 3728ms
+   ✓ adversarial rerun 3: the recorded Phase 5 measures still match the live builds (1)
+     ✓ [adv] ADV4-29 the built Riven base, knight, and goblin warrior heights equal the recorded measures within 5 mm 16493ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:18:10
+   Duration  23.12s (tests 90%, transform 9%, import 1%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/adv-p4-14355-r3.json

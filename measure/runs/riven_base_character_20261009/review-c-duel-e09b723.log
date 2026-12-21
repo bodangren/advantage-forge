@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+run_id: 14348
+track_id: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+role: review-c
+audited_head_sha: e09b723026d3f240795b02c54f65f3381ed22158
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: e09b723026d3f240795b02c54f65f3381ed22158
+status: pass
+contract_applicability: applicable
+blocking_findings: []
+nonblocking_findings: []
+evidence: pack-layout: ./forge list --pack riven-lands 6 assets; pack-paths id riven-lands outDir out/riven-lands per docs/pack-layout.md | compose: tests/apk3d/avatar-compose-riven.test.ts real composeAvatar loadoutErrors tintScales avatarModelOf, git diff src/apk3d/avatar empty, 32 tests pass | reviews: packs/riven-lands/reviews.json overall 6.5 base 7.5 knight 5.0 goblin matches measure/riven-lands-roadmap.md status updated 2026-12-21 | fit: packs/riven-lands/fit.md head row 217 hidden contact points (was 223 at 08835059), ADV3-22c/e pin 217 and live check parity, rg hidden contact only in tests/riven-phase3-adversarial.test.ts and src/equip-check.ts | wiring: no change to src/apk3d/avatar between phase_base and audited_head | tests: avatar-compose-riven + riven-knight + riven-phase3-adversarial + riven-phase4-adversarial-r2 = 4 files 169 pass 6 xfail exit 0 via heavy-run.sh | no browser flow
+route: openkodo/muse-ember-1.1#high
+ratings: [{"axis":"correctness","score":5,"evidence":"vitest run 4 files 169 pass via heavy-run.sh and compose wiring real APIs"},{"axis":"test_meaning","score":5,"evidence":"adversarial r2 ADV4-21 to ADV4-27 eyes slot, presets, determinism all pass"},{"axis":"scope_discipline","score":5,"evidence":"git diff --name-only src/apk3d/avatar empty; pack outputs follow docs/pack-layout.md"},{"axis":"evidence_quality","score":5,"evidence":"forge list + pack-paths + rg hidden contact + fit.md 217 captured"}]
+retry_recommendation: none
+END_MEASURE_AGENT_RESULT

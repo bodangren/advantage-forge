@@ -1,0 +1,398 @@
+{
+ "run_id": 14194,
+ "audited_head_sha": "437930d1135c187b5c03cd23429f6a8fe76aa606",
+ "tree": "scratch copy of 437930d1 under ~/.cache/opencode-scratch/p4adv-14194/tree (removed after the run)",
+ "killer_file": "tests/riven-phase4-adversarial.test.ts",
+ "mutants": [
+  {
+   "id": "M1",
+   "desc": "the knight cape loses its cloak binding",
+   "filter": "ADV4-3 the knight bodies",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-3 the knight bodies bind to their bones, the cape to cloak and the feathers rig"
+   ]
+  },
+  {
+   "id": "M2",
+   "desc": "the knight cape binds to chest",
+   "filter": "ADV4-3 the knight bodies",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-3 the knight bodies bind to their bones, the cape to cloak and the feathers rig"
+   ]
+  },
+  {
+   "id": "M3",
+   "desc": "the goblin blade loses its dagger binding",
+   "filter": "ADV4-4 the goblin bodies",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-4 the goblin bodies bind to their bones, the scarf to chest and knot and the da"
+   ]
+  },
+  {
+   "id": "M4",
+   "desc": "the goblin idle clip names a missing bone ear",
+   "filter": "ADV4-9 the goblin clips",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-9 the goblin clips name only skeleton bones with finite values in range"
+   ]
+  },
+  {
+   "id": "M5",
+   "desc": "the goblin idle ear rotates 400 degrees",
+   "filter": "ADV4-9 the goblin clips",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-9 the goblin clips name only skeleton bones with finite values in range"
+   ]
+  },
+  {
+   "id": "M6",
+   "desc": "the knight walk cloak rotates 420 degrees",
+   "filter": "ADV4-8 the knight clips",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-8 the knight clips name only skeleton bones with finite values in range"
+   ]
+  },
+  {
+   "id": "M7",
+   "desc": "the goblin idle chest rotation is NaN",
+   "filter": "ADV4-9 the goblin clips",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-9 the goblin clips name only skeleton bones with finite values in range"
+   ]
+  },
+  {
+   "id": "M8",
+   "desc": "the goblin body scale is random per build",
+   "filter": "ADV4-17 two vertex-colour GLB builds of goblin",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-17 two vertex-colour GLB builds of goblin are byte-identical"
+   ]
+  },
+  {
+   "id": "M9",
+   "desc": "the knight walk pose is random per build",
+   "filter": "ADV4-17 two vertex-colour GLB builds of knight",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-17 two vertex-colour GLB builds of knight are byte-identical"
+   ]
+  },
+  {
+   "id": "M10",
+   "desc": "the base hair colour is fixed, not a slot",
+   "filter": "ADV4-10 all four base colour slots",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-10 all four base colour slots reach the tint mask on their carrier bodies"
+   ]
+  },
+  {
+   "id": "M11",
+   "desc": "the goblin scarf colour is fixed, not a slot",
+   "filter": "ADV4-11 all four goblin colour slots",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-11 all four goblin colour slots reach the tint mask on their carrier bodies"
+   ]
+  },
+  {
+   "id": "M12",
+   "desc": "the knight hair colour is fixed, not a slot",
+   "filter": "ADV4-12 the knight hair",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-12 the knight hair, skin, and cloth slots reach the tint mask on their carrier "
+   ]
+  },
+  {
+   "id": "M13",
+   "desc": "the GLB slot colours are half the source values (src)",
+   "filter": "ADV4-14 the base GLB",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-14 the base GLB matches the source slots, presets, bones, and clips"
+   ]
+  },
+  {
+   "id": "M14",
+   "desc": "sensitivity: the doc scale is corrected to 1.45",
+   "filter": "ADV4-18 PORTING.md",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv][defect ADV4-F2] ADV4-18 PORTING.md Route B states the RIVEN_GOBLIN.scale value that "
+   ]
+  },
+  {
+   "id": "M15",
+   "desc": "sensitivity: the stale ratios sentence is rewritten",
+   "filter": "ADV4-19 PORTING.md",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv][defect ADV4-F2] ADV4-19 PORTING.md Route B does not claim the goblin keeps the Chibi"
+   ]
+  },
+  {
+   "id": "M16",
+   "desc": "sensitivity: the knight iris uses the eyes slot tint",
+   "filter": "ADV4-20 the knight eyes",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv][defect ADV4-F1] ADV4-20 the knight eyes slot reaches the tint mask and changes the p"
+   ]
+  },
+  {
+   "id": "M17",
+   "desc": "an allowance matches by prefix (port-parity)",
+   "filter": "ADV4-1 an allowance",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-1 an allowance name that is a prefix of another name hides nothing (fixture)"
+   ]
+  },
+  {
+   "id": "M18",
+   "desc": "the knight guard pose moves the elbow 0.25 m and beyond the envelope",
+   "filter": "ADV4-6 the knight joints",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-6 the knight joints, parents, splits, and tails equal the Riven base, apart fro"
+   ]
+  },
+  {
+   "id": "M19",
+   "desc": "the base hair loses its head binding",
+   "filter": "ADV4-5 the base bodies",
+   "exit": 1,
+   "killed": true,
+   "failed": 1,
+   "passed": 0,
+   "total": 24,
+   "failedTitles": [
+    "[adv] ADV4-5 the base bodies bind to their bones and the hair is rigid on head"
+   ]
+  }
+ ],
+ "frozen_relevant_files": [
+  {
+   "id": "M1",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M2",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M3",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 1,
+   "survived_frozen": false,
+   "tail": " Test Files  1 failed (1) |       Tests  3 failed | 29 passed (32) | \u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 3 \u23af\u23af\u23af\u23af\u23af\u23af\u23af |  FAIL  tests/riven-goblin.test.ts > [real] GB-3 full parity without exceptions |  FAIL  tests/riven-goblin.test.ts > [real] GB-N1 missing knot |  FAIL  tests/riven-goblin.test.ts > [real] GB-N2 miss"
+  },
+  {
+   "id": "M4",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 1,
+   "survived_frozen": false,
+   "tail": "      Tests  4 failed | 28 passed (32) | \u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 4 \u23af\u23af\u23af\u23af\u23af\u23af\u23af |  FAIL  tests/riven-goblin.test.ts > [real] GB-7a height |  FAIL  tests/riven-goblin.test.ts > [real] GB-7b ground |  FAIL  tests/riven-goblin.test.ts > [real] GB-12a check exit |  FAIL  tests/riven-goblin.test.ts > [real] GB-1"
+  },
+  {
+   "id": "M5",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  32 passed (32)"
+  },
+  {
+   "id": "M6",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M7",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  32 passed (32)"
+  },
+  {
+   "id": "M8",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  32 passed (32)"
+  },
+  {
+   "id": "M9",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M10",
+   "tests": "tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  3 passed (3) |       Tests  149 passed (149)"
+  },
+  {
+   "id": "M11",
+   "tests": "tests/riven-goblin.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  32 passed (32)"
+  },
+  {
+   "id": "M12",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M13",
+   "tests": "tests/apk3d/avatar-compose-riven.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  32 passed (32)"
+  },
+  {
+   "id": "M17",
+   "tests": "tests/riven-knight.test.ts tests/riven-port-parity.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  2 passed (2) |       Tests  139 passed (139)"
+  },
+  {
+   "id": "M18",
+   "tests": "tests/riven-knight.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  1 passed (1) |       Tests  57 passed (57)"
+  },
+  {
+   "id": "M19",
+   "tests": "tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts",
+   "frozen_exit": 0,
+   "survived_frozen": true,
+   "tail": " Test Files  3 passed (3) |       Tests  149 passed (149)"
+  }
+ ],
+ "summary": {
+  "total": 19,
+  "behavior_mutants": 16,
+  "sensitivity_probes": 3,
+  "killed_by_new_rows": 19,
+  "survived_new_rows": 0,
+  "behavior_killed_by_frozen_relevant_files": 2,
+  "behavior_survived_frozen_relevant_files": 14,
+  "frozen_killed_ids": [
+   "M3",
+   "M4"
+  ],
+  "frozen_survivor_ids": [
+   "M1",
+   "M2",
+   "M5",
+   "M6",
+   "M7",
+   "M8",
+   "M9",
+   "M10",
+   "M11",
+   "M12",
+   "M13",
+   "M17",
+   "M18",
+   "M19"
+  ]
+ }
+}

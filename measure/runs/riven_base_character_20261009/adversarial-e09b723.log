@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+run_id: 14355
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+audited_head_sha: e09b723026d3f240795b02c54f65f3381ed22158
+status: pass
+summary: Pass at audited HEAD e09b7230, test commit be7d8e4c. The stale-number class attack found no new stale number in the enumerated scope. Full sweep of every tests/riven-*.test.ts file and tests/apk3d/avatar-compose-riven.test.ts in three heavy-run groups: group A 6 files 327 passed; group B 6 files 293 passed | 2 expected fail (known ADV4-18/19); group C 5 files 410 passed | 6 expected fail (known TD-83 and ADV3-F1/F2/F3); no frozen row shows a drift the targeted runs missed. Live probe: fit.md head cell stays bound at 217 points (ADV3-22e green in group C); shield cell base number live (chibi tower shield worn 0.4657 m vs stated 0.47 m); Phase 5 recorded heights match live builds (base 1.6113, knight 1.9310, goblin 1.5448, each within 5 mm); goblin live scale 1.45 (known ADV4-F2); no 223 or 1.433 tokens remain outside the known test-strategy.md:1238 minor. New rows ADV4-28 and ADV4-29 in tests/riven-phase4-adversarial-r3.test.ts (commit be7d8e4c) bind the last two unbound measured numbers; both pass; combined phase-4 run 123 passed | 2 expected fail; tsc 53 baseline errors with 0 owned; 4 of 4 scratch mutants killed (R3-M1 fit.md shield text, R3-M2 tower-shield height, R3-M3 goblin scale, R3-M4 RIVEN head radius) with the unmutated scratch baseline passing; scratch removed. No new blocker or major finding. Known minors unchanged: ADV4-F2 (PORTING.md:15), test-strategy.md:1238 stale '223 points' token, TD-83 items, the preset-colour baseline of another track, and the OBS-2 G5-R6 knight freshness note for the closeout.
+blocking_findings: []
+nonblocking_findings: Known open minor (not new): ADV4-F2, packs/riven-lands/PORTING.md:15 still states RIVEN_GOBLIN.scale 1.55 against the live goblin-kind.ts:190 value 1.45; the PM rule keeps ADV4-18 and ADV4-19 as it.fails expected-fail rows.
+mutations: 4 total, 4 killed by the new rows, 0 survived (measure/runs/riven_base_character_20261009/adv-p4-14355-mutations.json)
+test_commit_sha: be7d8e4c3a16dc67a97d1402e16f1d8b05f63a20
+retry_recommendation: none
+confidence: high
+handoff: Pass. Stale-number attack clean: 17-file sweep green (327 / 293|2 / 410|6 expected fail, all known), live probe confirms fit.md head cell at 217 points, shield cell 0.47 m live-bound at 0.4657 m, and the recorded heights 1.612/1.931/1.545 within 5 mm of the live builds. New file tests/riven-phase4-adversarial-r3.test.ts (commit be7d8e4c, ADV4-28 and ADV4-29) closes the last two unbound measured numbers; 4 of 4 mutants die; tsc 53/0 owned. No new blocker or major. Known minors unchanged: ADV4-F2 (PORTING.md:15, live goblin scale 1.45), test-strategy.md:1238 '223 points' token, TD-83 items, the preset-colour baseline of another track, OBS-2 knight freshness for the closeout. No user question from this role.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+run_id: 13866
+role: mid-red
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+task: T4
+status: pass
+red_kind: gap_closing
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 1f975a2683eea77ca6501d678198ed73e0139f0f
+head: 67f34a318f25c9d3c54b7d70c4c8e4d98b14618c
+commits: ac3ac8cf 67f34a31
+files: tests/apk3d/avatar-compose-riven.test.ts; measure/tracks/riven_base_character_20261009/plan.md; measure/runs/riven_base_character_20261009/proof-13866.{json,log}
+tests: PROOF_P4T4 vitest_exit=0 rows_guard=29 rows_fixture=3 rows_real=0 rows_failed=0 composer_frozen=1
+gaps: GLB attachment, socket placement, layer visibility, starter and preset tints, exact error messages
+breakage_proof: Each mutation exited 1. M54 failed both CP-4 rows. M55 failed CP-6 wizard and witch and CP-7 night. M56 failed CP-5a. M57 failed CP-2 and both CP-3 rows.
+remaining_failures: tsc_exit=2 tsc_errors=53 tsc_owned_errors=0 tsc_new_lines=0
+handoff: No composer change. No red window. Strategy gap 24: “The mid-red role gate cannot apply”.
+RESULT: PASS

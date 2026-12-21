@@ -1,0 +1,46 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-phase4-adversarial.test.ts (24 tests) 44649ms
+   ✓ adversarial: each declared colour slot reaches the tint mask of the built rig (3)
+     ✓ [adv] ADV4-10 all four base colour slots reach the tint mask on their carrier bodies 4905ms
+     ✓ [adv] ADV4-11 all four goblin colour slots reach the tint mask on their carrier bodies 4498ms
+     ✓ [adv] ADV4-12 the knight hair, skin, and cloth slots reach the tint mask on their carrier bodies 9656ms
+   ✓ adversarial: each Phase 4 GLB carries the source slot table, bones, and clips (3)
+     ✓ [adv] ADV4-14 the base GLB matches the source slots, presets, bones, and clips 2520ms
+     ✓ [adv] ADV4-15 the goblin GLB matches the source slots, presets, bones, and clips 3176ms
+     ✓ [adv] ADV4-16 the knight GLB matches the source slots, presets, bones, and clips 6643ms
+   ✓ adversarial: two builds of the same source are byte-identical (3)
+     ✓ [adv] ADV4-17 two vertex-colour GLB builds of base are byte-identical 2245ms
+     ✓ [adv] ADV4-17 two vertex-colour GLB builds of knight are byte-identical 5595ms
+     ✓ [adv] ADV4-17 two vertex-colour GLB builds of goblin are byte-identical 2795ms
+   ✓ adversarial: PORTING.md Route B states the goblin kind as it is built (2)
+     ✓ [adv][defect ADV4-F2] ADV4-19 PORTING.md Route B does not claim the goblin keeps the Chibi Quest head and body ratios 2343ms
+ ✓ tests/riven-knight.test.ts (57 tests) 31354ms
+   ✓ KN-12 ./forge check knight --pack riven-lands (3)
+     ✓ [real] KN-12a the check exits 0 19442ms
+   ✓ KN-13 one in-process build without textures (2)
+     ✓ [real] KN-13 the top of the skin mesh equals the top of the Riven base skin mesh within 0.005 m 11525ms
+ ✓ tests/riven-phase4-adversarial-r2.test.ts (10 tests) 31045ms
+   ✓ adversarial rerun: every knight colour slot reaches the tint mask (1)
+     ✓ [adv] ADV4-21 all four knight colour slots reach the tint mask on their carrier bodies, including eyes 10335ms
+   ✓ adversarial rerun: the base and goblin eye presets recolour both irises (2)
+     ✓ [adv] ADV4-25 the base eye presets recolour the pure iris on both sides to the option colour 4685ms
+     ✓ [adv] ADV4-25 the goblin eye presets recolour the pure iris on both sides to the option colour 5193ms
+   ✓ adversarial rerun: two knight vertex-colour builds agree mesh by mesh (1)
+     ✓ [adv] ADV4-27 two vertex-colour builds of the knight have identical positions and vertex colours 10522ms
+ ✓ tests/riven-phase4-adversarial-r3.test.ts (2 tests) 22947ms
+   ✓ adversarial rerun 3: the shield cell keeps a live base number (1)
+     ✓ [adv] ADV4-28 the chibi tower shield is 0.47 m tall on the worn chibi base, and the shield cell states that live number 4416ms
+   ✓ adversarial rerun 3: the recorded Phase 5 measures still match the live builds (1)
+     ✓ [adv] ADV4-29 the built Riven base, knight, and goblin warrior heights equal the recorded measures within 5 mm 18528ms
+ ✓ tests/riven-goblin.test.ts (32 tests) 9860ms
+   ✓ [real] GB-7a height 4137ms
+   ✓ [real] GB-12a check exit 5613ms
+
+ Test Files  5 passed (5)
+      Tests  123 passed | 2 expected fail (125)
+   Start at  01:18:46
+   Duration  142.23s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/adv-p4-14355-combined.json

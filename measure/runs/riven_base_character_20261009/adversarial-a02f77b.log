@@ -1,0 +1,43 @@
+Adversarial testing rerun, Phase 4: Style proofs and review (run_id 14308, route deepseek/deepseek-flash#high). Verdict: pass. The ADV4-F1 remediation is closed and no new blocker or major defect was found.
+
+Phase base: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+Role base and audited HEAD: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa. The only commit added is the test-only commit 85c8416efed3cf05a3a6ea2c6b9e407753ed1061 (tests/riven-phase4-adversarial-r2.test.ts).
+Repository: /home/daniebo/Desktop/advantage-forge, branch master.
+
+Result:
+- F1 withdrawn: commit 63a6a21f changes packs/riven-lands/assets/knight.ts:55 to paint the iris with h.tint.iris and flips ADV4-20 to a plain row. ADV4-20 passes. The knight eyes mask has 31 hit vertices of 43,268 (both sides, both iris points [1,1,1]); the default iris colour is the eyes slot default brown #5a4030 at both eyes; the eyes default #ff00ff gives [1,0,1] at both eyes; the presets royal (blue), warden (green), and champion (brown) recolour both irises to the option colours. Reverting knight.ts:55 to '#3a2a1c' makes ADV4-20 fail (exit 1: eyes mask hits 0 > 0), so the flipped row is not vacuous.
+- New file: tests/riven-phase4-adversarial-r2.test.ts (commit 85c8416e, 10 plain rows). ADV4-21 all four knight slots reach the tint mask on their carrier bodies including eyes; ADV4-22 the knight eyes mask covers the left and the right iris; ADV4-23 the knight iris default colour is #5a4030 at both eyes; ADV4-24 the three knight presets recolour both irises to the option colours; ADV4-25 the base and goblin eye presets recolour the pure iris on both sides; ADV4-26 every slot option colour is distinct and every preset names every slot, changes the look, and leaves no slot unused; ADV4-27 two knight vertex-colour builds agree byte for byte in every mesh position and colour buffer.
+- Other slots: all 12 declared slots across the base, knight, and goblin reach the tint mask on their carrier bodies (base skin 4,789 / hair 2,758 / eyes 61 / cloth 2,009; knight eyes 31 / hair 1,356 / skin 4,763 / cloth 12,142; goblin eyes 399 / skin 4,949 / clothing 4,061 / scarf 2,131).
+- Mutations: 10 of 10 mutants die on the targeted new rows in a scratch copy (R2-M1 to R2-M10, adv-p4-14308-mutations.json). R2-S1 reverts the fix and kills ADV4-20. The scratch copy under ~/.cache/opencode-scratch/adv-p4-14308 was removed.
+- Known open: ADV4-F2 (PORTING.md:15 scale and ratios text; ADV4-18 and ADV4-19 stay it.fails) is not new. OBS-2 [Minor process]: G5-R6 freshness names packs/riven-lands/assets/knight.ts for the knight round 3 row because commit 63a6a21f changed a source that row builds from; the closeout needs a newer knight round or a recorded PM follow-up decision.
+
+Checks:
+- Baseline at a02f77ba (three files): exit 0, Test Files 3 passed (3), Tests 111 passed | 2 expected fail (113).
+- New file at 85c8416e: exit 0, Test Files 1 passed (1), Tests 10 passed (10).
+- Combined four files: exit 0, Test Files 4 passed (4), Tests 121 passed | 2 expected fail (123).
+- Frozen riven-variants: exit 0, Tests 67 passed (67).
+- Typecheck: exit 2, 53 error lines (the base value), 0 in the new file or packs.
+- A9 scans on the new file print nothing; no production or frozen file changed.
+
+Records (untracked for the orchestrator): measure/runs/riven_base_character_20261009/adversarial-a02f77b.json, .log, adv-p4-14308-baseline.log, adv-p4-14308-r2.json, adv-p4-14308-r2.log, adv-p4-14308-combined.json, adv-p4-14308-combined.log, adv-p4-14308-tsc.log, adv-p4-14308-variants.log, adv-p4-14308-probe.mts, adv-p4-14308-probe.log, adv-p4-14308-mutations.json, adv-p4-14308-mutate.mjs, adv-p4-14308-adv420-revert.log.
+
+MEASURE_AGENT_RESULT
+run_id: 14308
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+route: deepseek/deepseek-flash#high
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+baseline_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+audited_head_sha: a02f77ba19b6b9d5410d24513ae6614e71c7a7fa
+current_head_sha: 85c8416efed3cf05a3a6ea2c6b9e407753ed1061
+audited_head_is_current: false
+commits: 85c8416efed3cf05a3a6ea2c6b9e407753ed1061 (tests/riven-phase4-adversarial-r2.test.ts only); result files untracked under measure/runs/riven_base_character_20261009/
+tests_run: baseline three files (exit 0, 111 passed | 2 expected fail, 113); new file alone (exit 0, 10 passed, 10 rows); combined four files (exit 0, 121 passed | 2 expected fail, 123); frozen riven-variants (exit 0, 67 passed); typecheck (exit 2, 53 errors, 0 owned); 10 mutants in a scratch copy (10 killed by the new rows, 0 survivors); ADV4-20 revert proof (exit 1, 1 failed)
+files_changed: tests/riven-phase4-adversarial-r2.test.ts (commit 85c8416e); measure/runs/riven_base_character_20261009/adversarial-a02f77b.json, adversarial-a02f77b.log, adv-p4-14308-baseline.log, adv-p4-14308-r2.json, adv-p4-14308-r2.log, adv-p4-14308-combined.json, adv-p4-14308-combined.log, adv-p4-14308-tsc.log, adv-p4-14308-variants.log, adv-p4-14308-probe.mts, adv-p4-14308-probe.log, adv-p4-14308-mutations.json, adv-p4-14308-mutate.mjs, adv-p4-14308-adv420-revert.log
+plan_updates: none (audit role)
+known_failures: ADV4-F2 PORTING.md:15 scale and ratios text (ADV4-18 and ADV4-19 it.fails, known minor, not new); OBS-2 [Minor process] G5-R6 freshness names packs/riven-lands/assets/knight.ts for the knight round 3 row after commit 63a6a21f; known debt TD-83 ADV3-F1, P3-B-F2, stale iron-helmet comments, PORTING.md:40, fit.md:68 not repeated; G5 below-bar follow-up rows are recorded in the plan
+handoff: Pass at a02f77ba (base 103c3f8a). F1 is closed and verified; tests/riven-phase4-adversarial-r2.test.ts is committed at 85c8416e. No new blocker or major finding. Minors: ADV4-F2 remains the known open minor (ADV4-18 and ADV4-19 stay it.fails); OBS-2 asks the orchestrator and PM to handle the G5-R6 freshness for the knight row in the closeout (a newer knight round or a recorded follow-up decision), because commit 63a6a21f changed packs/riven-lands/assets/knight.ts after the round 3 built_by_commit 1cf75189. Do not edit the frozen Phase 4 files. Any later implementation commit invalidates this result and requires an adversarial rerun.
+END_MEASURE_AGENT_RESULT
