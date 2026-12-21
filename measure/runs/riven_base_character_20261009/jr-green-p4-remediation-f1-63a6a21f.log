@@ -1,0 +1,31 @@
+MEASURE_AGENT_RESULT
+run_id: 14234
+role: measure-jr-green
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+route: deepseek/deepseek-flash#high
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f
+commits: 63a6a21f0e4706359c272577ed108fc6b1c5e1ff (the knight iris tint and the ADV4-20 flip), the log-evidence commit follows
+summary: ADV4-F1 is fixed. packs/riven-lands/assets/knight.ts paints the iris with h.tint.iris instead of the fixed hex '#3a2a1c', so the eyes colour slot reaches the knight tint mask and the iris follows the slot. The only edit to tests/riven-phase4-adversarial.test.ts flips ADV4-20 from it.fails to it; ADV4-18 and ADV4-19 stay it.fails (ADV4-F2 is minor and goes to the follow-up list). Two builds of the knight with the eyes default #5a4030 and #ff00ff now differ in the iris colour, and ADV4-20 passes. The knight keeps its default eyes option brown #5a4030, and the preset names and slot options are unchanged.
+commands:
+  git rev-parse HEAD => 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f at the start of the round (role_base_sha)
+  git merge-base --is-ancestor 103c3f8ad0d13932252b96838e8a8a3f0a66b61e HEAD => exit 0, phase_base_sha is an ancestor of the implementation HEAD
+  git merge-base --is-ancestor 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f HEAD => exit 0, the committed Red file tests/riven-phase4-adversarial.test.ts lies inside phase_base_sha..HEAD
+  heavy-run: node node_modules/vitest/vitest.mjs run tests/riven-phase4-adversarial.test.ts --maxWorkers=1 (before the edit at role_base_sha) => exit 0, Test Files 1 passed (1), Tests 21 passed | 3 expected fail (24)
+  heavy-run: node node_modules/vitest/vitest.mjs run tests/riven-knight.test.ts tests/riven-port-parity.test.ts tests/riven-fit-proof.test.ts tests/riven-fit-anchors.test.ts tests/apk3d/avatar-compose-riven.test.ts tests/equip-pack.test.ts tests/riven-goblin.test.ts tests/riven-phase4-adversarial.test.ts --maxWorkers=1 (after the edit) => exit 0, Test Files 8 passed (8), Tests 585 passed | 2 expected fail (587); the 2 expected fail rows are ADV4-18 and ADV4-19 only
+  heavy-run: ./forge check knight --pack riven-lands => exit 0, result ok: no held item passes through the head (contact limit 0.3 cm; closest more than 5.0 cm), ground ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.4 cm)
+  heavy-run: node node_modules/typescript/bin/tsc --noEmit => exit 2, 53 error TS lines (the baseline), 0 lines in packs/riven-lands and 0 lines in tests/riven-phase4-adversarial.test.ts
+  bash measure/generate.sh => exit 0, Generated 4 Measure facts
+  node measure/tools/generate.mjs --check => exit 0, Measure facts are current (4 files)
+  bash measure/doctor.sh => exit 0, Measure doctor found no structural errors (Tests 4 passed)
+files_changed: packs/riven-lands/assets/knight.ts, tests/riven-phase4-adversarial.test.ts, measure/runs/riven_base_character_20261009/jr-green-p4-remediation-f1-63a6a21f.log
+new_files: measure/runs/riven_base_character_20261009/jr-green-p4-remediation-f1-63a6a21f.log
+plan_updates: none; the handoff asked for the evidence in this log only, and no plan.md checkbox or task line changed
+tasks_flipped_to_x: none
+tasks_flipped_to_b: none
+known_failures: the preset pin row of the card tests_preset_colour_pin_20261216 (outside this scope), the 53 baseline tsc errors in 15 files, and the expected-fail rows ADV4-18 and ADV4-19 for minor finding ADV4-F2
+handoff: ADV4-F1 is fixed. The implementation commit 63a6a21f changes packs/riven-lands/assets/knight.ts line 55 from '#3a2a1c' to h.tint.iris and flips only the ADV4-20 row of tests/riven-phase4-adversarial.test.ts from it.fails to it. ADV4-18 and ADV4-19 stay it.fails; ADV4-F2 is minor and belongs to the follow-up list. The eight-file gate exits 0 with Test Files 8 passed (8) and Tests 585 passed | 2 expected fail (587). ./forge check knight --pack riven-lands exits 0. tsc stays at 53 errors with no owned error. measure/generate.sh, generate.mjs --check, and measure/doctor.sh all exit 0. No task was flipped to [x] or [b]. New files are listed above. The immutable phase_base_sha is 103c3f8ad0d13932252b96838e8a8a3f0a66b61e, role_base_sha is 9497ac4f1b3e7b0460ca36d7e2b631887e741d4f, and the Green implementation HEAD is 63a6a21f0e4706359c272577ed108fc6b1c5e1ff; this log-evidence commit follows.
+dispositions: ADV4-F1=FIX
+END_MEASURE_AGENT_RESULT
