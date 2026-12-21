@@ -586,7 +586,7 @@ Rules for every phase:
 
 ## Phase 4: Style proofs and review
 
-- [x] Task: Build the knight on the base (Route A): `packs/riven-lands/assets/knight.ts` and its Riven parts under `packs/riven-lands/assets/parts/`.
+- [x] Task: Build the knight on the base (Route A): `packs/riven-lands/assets/knight.ts` and its Riven parts under `packs/riven-lands/assets/parts/`. Red 13741 `979ef458`; Green 13838 `35673b9a`; rework `1cf75189`; G5 7.5 (round 3).
   Files: create the knight source, the parts that the knight needs (helm, feathers, armor, sword, and shield), and `tests/riven-knight.test.ts`.
   Red: `tests/riven-knight.test.ts`.
   Normal cases: `portParity` of the Chibi Quest knight and the Riven knight gives no difference when the call lists exactly these proposed exceptions: omit the bone `plume`; add the bones `knife.L` and `knife.R`; add the clips `rest`, `cheer`, and `cast`; change the rigid bone of the `feathers` body from `plume` to `head`; rename the slot `clothing` to `cloth`. Each listed exception passes on its own. The clip names include idle, walk, run, attack, attack2, hit, death, and victory.
@@ -617,7 +617,7 @@ Rules for every phase:
   - See the `green-13838` logs and JSON report in `measure/runs/riven_base_character_20261009/`. Task 1 stays `[~]` for review and acceptance.
   Result: Commits `979ef458`, `b70a6dc5`, `01a5d1b3`, `35673b9a`, and `c905ff61`. Rework `1cf75189`.
   Final G5 rating: 7.5 (round 3). Record: `measure/runs/riven_base_character_20261009/g5-round3-c55de58.json`.
-- [x] Task: Build the Riven goblin kind (Route B) and the goblin warrior from its turnaround (`reference-designs/riven-goblin-warrior-20260925/`): `packs/riven-lands/assets/parts/goblin-kind.ts` and `packs/riven-lands/assets/goblin-warrior.ts`.
+- [x] Task: Build the Riven goblin kind (Route B) and the goblin warrior from its turnaround (`reference-designs/riven-goblin-warrior-20260925/`): `packs/riven-lands/assets/parts/goblin-kind.ts` and `packs/riven-lands/assets/goblin-warrior.ts`. Red 13851 `956ebd28`; Green 13853 `f7e723f9`; rework `62c98ebb`, `ad3afcb3`; G5 5.0 (round 3), follow-up.
   Files: create the two sources and `tests/riven-goblin.test.ts`.
   Red: `tests/riven-goblin.test.ts`.
   Normal cases: `portParity` of the Chibi Quest goblin warrior and the Riven goblin warrior gives no difference. The bone names are the shared humanoid bones plus `ear.L`, `ear.R`, `knot`, and `dagger`. The clip names are idle, walk, run, attack, hit, death, and taunt.
@@ -643,7 +643,7 @@ Rules for every phase:
   - Visual gap, open for review: the scaled copy keeps the chibi head and body ratios. The head joint is 0.79 m. The render shows a large-headed, short-legged goblin. It does not read as the wiry, hunched turnaround. The rows pass, because they check height, joints, and parity, not the look. A reshape of the goblin shapes is the next step for the review of Phase 4. Task 2 stays `[~]`.
   Result: Red `db2bac8e` and `956ebd28`. Green `f7e723f9`. Reworks `62c98ebb` and `ad3afcb3`.
   Final G5 rating: 5.0, below the bar after three rounds. Follow-up list: Phase 5 Task 1.
-- [x] Task: Run the independent review of the base, the knight, and the goblin warrior (gate G5, bar 7.5). Rework until each reaches the bar or three reviews are done.
+- [x] Task: Run the independent review of the base, the knight, and the goblin warrior (gate G5, bar 7.5). Rework until each reaches the bar or three reviews are done. Three rounds done: round 1 `db711c3f`, rounds 2 and 3 `08ea9c1e`; base 6.5, knight 7.5, goblin 5.0; check `4f8cac19` (exit 1, see the block).
   Process: run `./forge all <name> --pack riven-lands` for each name, one textured build at a time. Make the cards with `python3 scripts/review-cards.py <out-dir> avatar-base knight goblin-warrior --pack riven-lands`.
   Process (review): a vision reviewer rates the cards on the route of `spec.md` (Review gates). The reviewer reads the brief `measure/tracks/asset_review_audit_20261005/reviewer-brief.md`. Save the reviewer JSON of each round as `measure/runs/riven_base_character_20261009/g5-<name>-r<n>.json`. The `measure_prereq` checker reads a file name that starts with `review-a` as a Review A result, so the G5 files start with `g5-`.
   Process (brief override): "Mockup match" compares the built asset with its named identity reference, not with a mockup. A card without a mockup shows the "no mockup" panel (`scripts/review-cards.py`:79-86). The knight identity reference is `docs/hero-mockups/knight_001.jpg`. The goblin warrior identity reference is `reference-designs/riven-goblin-warrior-20260925/`. The Riven style reference is `reference-designs/riven-base-mockups-20261216/c-sheet-try1.png`. "Proportion and appeal" scores the base against the Measures table of `spec.md` and the Riven style cues, not chibi appeal. The bar of 7.5 stays.
@@ -723,7 +723,7 @@ Rules for every phase:
   - The check reads the per-row judge_family dicts as zero overlaps. The real overlaps are: goblin round 2 (no rating, reviewer routes failed), avatar-base round 3 and goblin round 3 (judge claude-agent/opus#high, builder family claude).
   - Gate G5 did not pass: 1 row at the bar, 2 rows below the bar after three rounds (G5-R7 wording).
   - An independent judge for avatar-base and goblin-warrior from another family is owed in Phase 5. The follow-up list holds it.
-- [x] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
+- [x] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope. Proof 13866 `ac3ac8cf`, `67f34a31`; 29 guard, 3 fixture rows.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
   Normal cases: `loadoutErrors` is empty. Each attach bone exists in the Riven base. The world position of the asset point `equip.origin` of each piece lies within 0.005 m of its socket point in the Riven table. A `tints` pair of each starter set resolves through `tintScales` on the Riven `variants` table.
@@ -742,7 +742,7 @@ Rules for every phase:
 
 ## Phase 5: Close
 
-- [x] Task: Record the measures, the ratings, the evidence paths, and the follow-up list in this plan and in `packs/riven-lands/reviews.json`. Update the Riven Lands roadmap.
+- [x] Task: Record the measures, the ratings, the evidence paths, and the follow-up list in this plan and in `packs/riven-lands/reviews.json`. Update the Riven Lands roadmap. Measures, ratings, evidence and follow-up list `4cf08366`; the follow-up list is items (a) to (g).
   Normal case: This plan names the measured height, head count, build time, and rating of each of the three rows. Each evidence path exists.
   Edge case: A row below the bar after three reviews is on the follow-up list with its last rating.
   Result: Measures, ratings, evidence, and follow-up list recorded below. Roadmap updated in `measure/riven-lands-roadmap.md`.
