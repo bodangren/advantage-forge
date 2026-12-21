@@ -514,7 +514,7 @@ Rules for every phase:
   - The live check measured a nearest distance of -1.5 cm to the built skin and hidden contact at 223 points (up to 1.5 cm). The dome reached y 1.601 m. FP-6b replaces the Chibi Quest clearance rule for the Riven iron helmet only.
   - ADV3-22b and ADV3-22c failed before the fix. The seven-file command above exited 0 after the fix: 533 passed and 6 expected failures. Both Forge checks exited 0 with `fit     ok:`. TypeScript exited 2 with 53 identical baseline errors and no owned error. See `measure/runs/riven_base_character_20261009/f1b-13600-final-*.log`.
   - `bash measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `bash measure/doctor.sh` each exited 0.
-- [x] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
+- [~] Task: Write `packs/riven-lands/PORTING.md` with the three routes and the transfer table (spec FR-7), and write the port check `portParity`. Green 13516 `426c2073`, 82/82.
   Files: create `packs/riven-lands/PORTING.md`, `tests/helpers/port-parity.ts`, and `tests/riven-port-parity.test.ts`.
   Red: `tests/riven-port-parity.test.ts`.
   Normal cases: The Chibi Quest `avatar-base` and the Riven `avatar-base` give no difference. A source pair with a listed omission or a listed extra bone gives no difference.

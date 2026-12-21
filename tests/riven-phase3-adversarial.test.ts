@@ -3,8 +3,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { buildAsset, defineAsset } from '../src/asset.js';
+import { buildAsset, collectBodies, defineAsset } from '../src/asset.js';
 import type { AssetDefinition, BuildOptions } from '../src/asset.js';
+import { checkEquip } from '../src/equip-check.js';
 import { BASE_JOINTS, CHIBI_SOCKET_TABLE, HAND_FIT, SOCKETS, resolveEquip, socketTableOf, validateEquip, wearAsset } from '../src/equip.js';
 import type { EquipDeclaration, SocketTable, WornPiece } from '../src/equip.js';
 import { sdf } from '../src/index.js';
@@ -497,6 +498,107 @@ describe('adversarial: the fit anchors of fit.md and sockets.ts agree', () => {
     expect(cell, 'hidden contact depth').toContain('1.5 cm');
     expect(cell, 'crown rule of the iron helmet').toContain('iron helmet top within 0.005 m of the crown');
   });
+
+  // ADV3-22d to ADV3-22f (run 13622) bind each remaining number of the head row to iron-helmet.ts or to
+  // the live fit check. Without them, a DOME ry or rz change, a center change, a band change, or a crown
+  // hole (a cavity top above the dome top, which the crest hides from FP-6b) passes every row.
+  const HELMET_SOURCE = 'packs/riven-lands/assets/iron-helmet.ts';
+  /** A number of the head cell, by a pattern with one capture group. */
+  const cellNumber = (cell: string, pattern: RegExp, what: string): number => {
+    const match = pattern.exec(cell);
+    expect(match, `the head fit shape states ${what}`).not.toBeNull();
+    return Number(match![1]);
+  };
+  /** The worn frame of iron-helmet.ts: its HC, and the worn y of a piece-frame y expression (`HC`, `HC + n`, `HC - n`). */
+  const helmetFrame = (source: string, headY: number) => {
+    const hc = /const HC = (-?[\d.]+);/.exec(source);
+    expect(hc, 'iron-helmet.ts declares const HC').not.toBeNull();
+    expect(source, 'equip.origin is the head center HC').toContain("equip: { slot: 'head', origin: [0, HC, 0]");
+    const HC = Number(hc![1]);
+    const worn = (expr: string): number => {
+      const match = /^HC(?:\s*([+-])\s*([\d.]+))?$/.exec(expr);
+      expect(match, `the y expression '${expr}' has the form HC, HC + n, or HC - n`).not.toBeNull();
+      return headY + (match![1] === '-' ? -1 : 1) * Number(match![2] ?? 0);
+    };
+    return { HC, worn };
+  };
+
+  it('[adv] ADV3-22d the dome radii, the two centers, the dome top, the side gap, and the head center of the head fit shape equal iron-helmet.ts and the fit table', () => {
+    const source = readFileSync(resolve(ROOT, HELMET_SOURCE), 'utf8');
+    const cell = headCellOf();
+    const fit = readFitTable();
+    const headY = fit.rows.get('head center')!.y!;
+    const radii = fit.rows.get('head radii')!;
+    const { cav, dome } = helmetNumbers(source);
+    const { worn } = helmetFrame(source, headY);
+    // The head ellipsoid center of the cell is the `head center` row.
+    expect(cellNumber(cell, /center at y (-?[\d.]+) m/, 'the head ellipsoid center')).toBeCloseTo(headY, 9);
+    // The dome radii of the cell are DOME of the source.
+    const domeText = /dome has radii (-?[\d.]+), (-?[\d.]+), (-?[\d.]+) m/.exec(cell);
+    expect(domeText, 'the head fit shape states the dome radii').not.toBeNull();
+    expect(domeText!.slice(1, 4).map(Number)).toEqual([Number(dome.rx), Number(dome.ry), Number(dome.rz)]);
+    // The wall thickness of the cell is DOME.rx - CAV.rx, so its axis is X.
+    expect(cell).toMatch(/\(wall thickness [\d.]+ m along X\)/);
+    // Both centers: the worn y of DOME.y and of CAV.y.
+    const centers = cellNumber(cell, /Both centers sit at y (-?[\d.]+) m/, 'the worn y of both centers');
+    expect(worn(dome.y), 'the worn dome center').toBeCloseTo(centers, 9);
+    expect(worn(cav.y), 'the worn cavity center').toBeCloseTo(centers, 9);
+    // The dome top: the worn dome center plus DOME.ry, to the millimeter of the text.
+    const domeTop = worn(dome.y) + Number(dome.ry);
+    expect(Math.abs(cellNumber(cell, /The dome reaches y (-?[\d.]+) m/, 'the dome top') - domeTop), `the dome top ${domeTop}`).toBeLessThanOrEqual(0.0005);
+    // The crown is closed in the source: the cavity top lies below the dome top.
+    expect(worn(cav.y) + Number(cav.ry), 'the cavity top must lie below the dome top').toBeLessThan(domeTop);
+    // The largest side gap: the larger of the X and Z gaps between the cavity and the head ellipsoid.
+    const sideGap = Math.max(Number(cav.rx) - radii.x!, Number(cav.rz) - radii.z!);
+    expect(cellNumber(cell, /largest side gap is (-?[\d.]+) m/, 'the largest side gap').toFixed(3)).toBe(sideGap.toFixed(3));
+    // The departure from the Chibi Quest clearance names a real clearance, and the rule for other items stays.
+    expect(cell).toContain('departs from the 0.01 m helmet clearance in `docs/equipment-fit.md`');
+    expect(readFileSync(resolve(ROOT, 'docs/equipment-fit.md'), 'utf8')).toContain('the head ellipsoid + 0.01 m clearance');
+    expect(cell).toContain('Other head items need not reach the crown.');
+  });
+
+  it('[adv] ADV3-22e the head fit shape states the live fit check of iron-helmet: the hidden contact count, its depth, the nearest distance, and the dome top', async () => {
+    const cell = headCellOf();
+    const def = ((await import(pathToFileURL(resolve(ROOT, HELMET_SOURCE)).href)) as { default: AssetDefinition }).default;
+    const base = ((await import(pathToFileURL(resolve(ROOT, 'packs/riven-lands/assets/avatar-base.ts')).href)) as { default: AssetDefinition }).default;
+    const r = await checkEquip({ name: 'iron-helmet', def }, base, { sockets: await rivenTable() });
+    expect(r.ok, 'the live fit check of iron-helmet').toBe(true);
+    const skin = r.contacts.find((c) => c.base === 'skin')!;
+    const cm = (m: number) => (m * 100).toFixed(1);
+    const hidden = /hidden contact at (\d+) points \(up to (-?[\d.]+) cm\)/.exec(cell);
+    expect(hidden, 'the head fit shape states the hidden contact').not.toBeNull();
+    expect(skin.hidden, 'the live hidden contact count').toBe(Number(hidden![1]));
+    expect(cm(skin.hiddenDepth), 'the live hidden contact depth').toBe(hidden![2]);
+    const nearest = /nearest distance of (-?[\d.]+) cm/.exec(cell);
+    expect(nearest, 'the head fit shape states the nearest distance').not.toBeNull();
+    expect(cm(skin.nearest), 'the live nearest distance').toBe(nearest![1]);
+    expect(skin.hidden > 0 && skin.nearest < 0, 'the built skin enters the wall').toBe(true);
+    expect(cell).toContain('The built skin enters the wall');
+    // bounds.max is rounded to the millimeter, as the text is.
+    expect(Math.abs(r.bounds.max[1] - cellNumber(cell, /The dome reaches y (-?[\d.]+) m/, 'the dome top')), `the live top ${r.bounds.max[1]}`).toBeLessThanOrEqual(0.0005);
+  }, LONG);
+
+  it('[adv] ADV3-22f the worn iron helmet has no hole in its crown: each vertical line beside the crest meets the shell (FP-6b reads only the top, which the crest holds)', async () => {
+    const source = readFileSync(resolve(ROOT, HELMET_SOURCE), 'utf8');
+    const def = ((await import(pathToFileURL(resolve(ROOT, HELMET_SOURCE)).href)) as { default: AssetDefinition }).default;
+    const { HC } = helmetFrame(source, 0);
+    const solidOn = (dist: (x: number, y: number, z: number) => number, x: number, z: number): boolean => {
+      for (let y = HC; y <= HC + 0.25; y += 0.0005) if (dist(x, y, z) < 0) return true;
+      return false;
+    };
+    // Lines at 0.03 m and 0.06 m from the axis, every 45 degrees; the crest is about 0.026 m wide.
+    const lines: [number, number][] = [];
+    for (const r of [0.03, 0.06]) for (let deg = 0; deg < 360; deg += 45) lines.push([r * Math.sin((deg * Math.PI) / 180), r * Math.cos((deg * Math.PI) / 180)]);
+    const bodies = (await collectBodies(def)).pending;
+    expect(bodies.map((b) => b.name)).toEqual(['iron']);
+    const open = lines.filter(([x, z]) => !solidOn(bodies[0]!.shape.dist, x, z));
+    expect(open, 'the crown lines with no shell').toEqual([]);
+    // Control: the same scan finds the hole of a dome whose cavity top (ry 0.17) lies above the dome top.
+    const { cav, dome } = helmetNumbers(source);
+    const outer = sdf.ellipsoid([Number(dome.rx), Number(dome.ry), Number(dome.rz)]).at(0, HC, 0);
+    const holed = outer.subtract(sdf.ellipsoid([Number(cav.rx), 0.17, Number(cav.rz)]).at(0, HC, 0));
+    expect(lines.filter(([x, z]) => !solidOn(holed.dist, x, z)).length, 'the control finds the hole').toBeGreaterThan(0);
+  }, LONG);
 
   it('[adv] ADV3-23 the hand scales are 1 and the exact 1/0.72; 1.40 and the chibi 1/0.45 fail each hand socket; 1 and 1/0.72 pass', async () => {
     const riven = await rivenTable();
