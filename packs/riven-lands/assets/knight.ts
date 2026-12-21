@@ -31,6 +31,9 @@ export default rivenHumanoid({
   shoes: false,
   hair: false,
   handClearance: 0.025,
+  // The shield arm holds its guard in every kind clip, as the Chibi Quest knight's does, so the
+  // shield stays by the body in the walk. The extra clips still move it.
+  pose: { L: { elbow: [0.19, 1.0, 0.012], wrist: [0.205, 0.77, 0.055] } },
   paintSkin(skin, h) {
     // The cheek guards frame a narrower smile than the one on the bare head.
     const chin = sdf.box([0.17, 0.07, 0.2]).at(0, 1.337, 0.12);

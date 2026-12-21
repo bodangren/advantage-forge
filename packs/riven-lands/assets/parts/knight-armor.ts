@@ -37,14 +37,43 @@ export function knightArmor(k: AssetContext, torso: sdf.Shape) {
   const scarf = sdf.torus(0.103, 0.04).scale([1.15, 1, 1]).rotateX(14).at(0, 1.255, 0)
     .union(sdf.torus(0.118, 0.029).rotateX(19).at(0, 1.229, 0));
   k.body('scarf', scarf, { ...cloth, bone: 'chest' });
-  const cape = sdf.extrude(profile.polygon([[-0.14, 0], [0.14, 0], [0.245, -0.77], [0, -0.82], [-0.245, -0.77]]), 0.027, 0.007)
-    .displace(0.009, (x) => Math.sin(68 * x)).rotateX(12).at(0, 1.25, -0.128);
+  // The cape is a shell of revolution: it wraps the back, hangs close at the shoulders, and
+  // flares below the waist. Angular folds and a scalloped hem give it cloth volume.
+  const capeProfile = profile.polygon([
+    [0.1, 1.29], [0.128, 1.29], [0.142, 1.2], [0.165, 1.02], [0.182, 0.86],
+    [0.208, 0.68], [0.245, 0.48], [0.278, 0.3], [0.256, 0.27], [0.228, 0.42],
+    [0.195, 0.62], [0.172, 0.8], [0.158, 0.96], [0.135, 1.14], [0.098, 1.29],
+  ]);
+  const capeShell = sdf.revolve(capeProfile)
+    .displace(0.008, (x, y, z) => Math.sin(5 * Math.atan2(x, -z) + 1.6 * y))
+    .intersect(sdf.halfSpace([0, 0, 1], -0.015))
+    .intersect(sdf.halfSpace([0, -1, 0], -0.27));
+  const capeNotch = (x: number, z: number) => sdf.sphere(0.05).at(x, 0.28, z);
+  const cape = capeShell
+    .smoothSubtract(0.02, capeNotch(-0.2, -0.16), capeNotch(-0.08, -0.25), capeNotch(0.08, -0.25), capeNotch(0.2, -0.16));
   k.body('cape', cape.bone('cloak'), cloth);
   k.body('leggings', pair(sdf.cone(hip, knee, 0.064, 0.049).bone('leg.L')), { color: '#343640', roughness: 0.83 });
-  const shin = sdf.cone(knee, ankle, 0.059, 0.044)
-    .union(sdf.ellipsoid([0.069, 0.074, 0.061]).at(0.088, 0.43, 0.039))
+  // The greave follows the calf: widest below the knee, a shin ridge in front, and a narrow ankle.
+  const calf = sdf.revolve(profile.polygon([
+    [0, 0.45], [0.048, 0.445], [0.058, 0.4], [0.066, 0.32], [0.062, 0.26],
+    [0.051, 0.18], [0.04, 0.11], [0.036, 0.068], [0, 0.062],
+  ])).at(0.089, 0, 0);
+  const ridge = sdf.capsule([0.089, 0.42, 0.05], [0.089, 0.12, 0.032], 0.013);
+  // A knee cop that blends into the greave: a flat plate with rounded edges and a point below.
+  const poleyn = sdf.box([0.142, 0.096, 0.05], 0.02).rotateX(-8).at(0.088, 0.448, 0.038)
+    .union(sdf.cone([0.088, 0.418, 0.056], [0.088, 0.386, 0.044], 0.033, 0.012));
+  const shin = calf.smoothUnion(0.012, ridge).smoothUnion(0.014, poleyn)
     .paintWhere(band(0.346, 0.019).union(band(0.131, 0.023)), '#ac874e').bone('shin.L');
-  const boot = sdf.ellipsoid([0.069, 0.069, 0.122]).at(0.09, 0.049, 0.054)
-    .smoothIntersect(0.008, band(0.1, 0.2)).paintWhere(band(0, 0.036), '#383941').bone('foot.L');
-  k.body('greaves', pair(shin.union(boot)), steel);
+  // A long pointed sabaton: a heel, a raised instep, and a toe that tapers to a point.
+  const sabaton = sdf.chain([
+    [0.09, 0.048, -0.062, 0.044],
+    [0.09, 0.062, -0.005, 0.06],
+    [0.09, 0.055, 0.055, 0.056],
+    [0.09, 0.038, 0.115, 0.042],
+    [0.09, 0.022, 0.165, 0.024],
+    [0.09, 0.014, 0.205, 0.006],
+  ], 0.008).scale([1.12, 0.85, 1]).smoothIntersect(0.006, sdf.halfSpace([0, -1, 0], -0.004))
+    .paintWhere(band(0.006, 0.012), '#383941')
+    .paintWhere(band(0.05, 0.008), '#8e959f').bone('foot.L');
+  k.body('greaves', pair(shin.union(sabaton)), steel);
 }

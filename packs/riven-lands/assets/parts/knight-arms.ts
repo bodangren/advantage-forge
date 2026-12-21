@@ -40,7 +40,8 @@ const heart = profile.polygon(
 );
 
 export function knightArms(k: AssetContext) {
-    const T = { enamel: k.tint('cloth'), heart: k.tint('cloth', 0.25), clothDark: k.tint('cloth', -0.35) };
+  // The heart keeps one saturated red-orange in every preset, as the identity reference shows.
+  const T = { enamel: k.tint('cloth'), heart: '#cf451c', heartShade: '#8e2a10' };
   // ------------------------------------------------------------------ sword in the right hand
   // Local frame: the grip center at the origin, the blade toward -Y, the flat facing +Z.
   const BLADE_W = 0.038;
@@ -112,7 +113,7 @@ export function knightArms(k: AssetContext) {
   );
   const face = sdf
     .union(sdf.extrude(profile.offsetProfile(heater, -0.018), 0.028, 0.005), heartShape.paint(T.heart))
-    .paintWhere(swirl.scale([1.2, 1.2, 1]).at(0, -0.014, 0), T.clothDark);
+    .paintWhere(swirl.scale([1.2, 1.2, 1]).at(0, -0.014, 0), T.heartShade);
   k.body('shield-face', shieldPose(face), { color: T.enamel, roughness: 0.45, metalness: 0.1, bone: 'forearm.L' });
   const goldBand = sdf
     .extrude(profile.offsetProfile(heater, -0.024), 0.032, 0.004)
@@ -129,7 +130,20 @@ export function knightArms(k: AssetContext) {
     0.032,
     0.004,
   );
-  k.body('shield-gold', shieldPose(sdf.union(goldBand, yoke)), {
+  // A gold chevron over the heart, as on the identity reference.
+  const chevron = sdf.extrude(
+    profile.polygon([
+      [-0.1, 0.086],
+      [-0.08, 0.086],
+      [0, 0.016],
+      [0.08, 0.086],
+      [0.1, 0.086],
+      [0, -0.01],
+    ]),
+    0.034,
+    0.004,
+  );
+  k.body('shield-gold', shieldPose(sdf.union(goldBand, yoke, chevron)), {
     color: C.gold,
     roughness: 0.3,
     metalness: 0.9,
