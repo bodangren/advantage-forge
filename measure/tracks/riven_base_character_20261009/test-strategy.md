@@ -2,9 +2,9 @@
 
 Track: `riven_base_character_20261009`. Role base: `078f60c338f418aba235b1959caa44be397f4305`.
 
-This file plans the tests of all five phases. Phase 1 ("Phase 1: Contract") and Phase 3 ("Phase 3: Fit contract and porting recipe") have full cases. Phase 2 ran from its outline in section 5. Phases 4 and 5 have outlines.
+This file plans the tests of all five phases. Three phases have full cases: Phase 1 ("Phase 1: Contract"), Phase 3 ("Phase 3: Fit contract and porting recipe"), and Phase 4 ("Phase 4: Style proofs and review"). Phase 2 ran from its outline in section 5. Phase 5 has an outline.
 
-The strategy role refreshes each outline before the Red task of that phase. The Phase 3 refresh has the role base `0924901aebf210c668021a3f880c99fbc6aedb60`. Gate G1 (the design pick) stays with Daniel.
+The strategy role refreshes each outline before the Red task of that phase. The Phase 3 refresh has the role base `0924901aebf210c668021a3f880c99fbc6aedb60`. The Phase 4 refresh has the role base `bf4f66bd260bc417d584ec05df44a1d2e8e78e73`. Gate G1 (the design pick) stays with Daniel.
 
 Gates G2 to G5 are vision reviews. They are closeout items and not part of the Red and Green gates.
 
@@ -46,7 +46,7 @@ The full suite is `PROJECT_TESTS` of `measure/gates.json`.
 | 1 Contract | medium | `$VITEST tests/riven-fit-table.test.ts` | Same command exits 0. Flip line. Frozen check. Typecheck record. | The closeout list and section 4.4. |
 | 2 Build the base | high | T1 `tests/riven-skeleton.test.ts tests/riven-proportions.test.ts`; T3 `tests/riven-clips.test.ts`; T4 `tests/riven-variants.test.ts tests/preset-colour.test.ts` | The Red files of the phase exit 0. In `tests/preset-colour.test.ts` the new rows pass and the foreign row stays red (B0). Command checks of section 5. | The closeout list, and gates G2, G3, and G4. |
 | 3 Fit contract and recipe | high | T1 `tests/equip-pack.test.ts`; T2 `tests/riven-fit-anchors.test.ts`; T3 `tests/riven-fit-proof.test.ts`; T4 `tests/riven-port-parity.test.ts` | The Red file of the task exits 0. The regression set of section 6.8 exits 0. `tests/equip.test.ts` is unchanged. The chibi pin holds. | The closeout list, and section 6.12. |
-| 4 Style proofs and review | high | T1 `tests/riven-knight.test.ts`; T2 `tests/riven-goblin.test.ts`; T4 `tests/apk3d/avatar-compose-riven.test.ts` | The Red files exit 0. Command checks of section 7. | The closeout list, and gate G5. |
+| 4 Style proofs and review | high | T1 `tests/riven-knight.test.ts`; T2 `tests/riven-goblin.test.ts`; T4 `tests/apk3d/avatar-compose-riven.test.ts` (a proof file with no red window); T3 none (the G5 check) | The Red file of the task exits 0. `REGRESS_P4` exits 0. The command checks and the freeze checks of section 7.7. | The closeout list, section 7.11, and the G5 check of section 7.5. |
 | 5 Close | low | None (records) | `./measure/generate.sh`, then `./measure/doctor.sh`. | Section 8. |
 
 ### 2.1 Applicability of the audit roles
@@ -60,7 +60,7 @@ A phase without a row keeps the defaults of the checker. Reviews A, B, and C are
 | Phase 1 | Yes | Not applicable (section 4.7) | Not applicable (section 4.7) | Yes (section 4.5) | Not applicable (TD-43) |
 | Phase 2 | Yes | Yes (the review ran and passed at `1bd2763d`) | Yes (API only) | Yes | Not applicable (TD-43) |
 | Phase 3 | Yes | Yes (a pack id leads to an import of `packs/<id>/sockets.ts`) | Yes (the `SocketTable` API, the CLI texts, and `PORTING.md`) | Yes (mutations M1 to M36) | Not applicable (TD-43; the phase has no browser surface) |
-| Phase 4 | Yes | Not applicable (section 7) | Yes (limited; the `PORTING.md` additions) | Yes | Not applicable (TD-43; gate G5 stands in) |
+| Phase 4 | Yes | Not applicable (section 7.10; no `src/` change and no new input path) | Yes (limited; the `PORTING.md` additions and the exports `goblinAsset` and `RIVEN_GOBLIN`) | Yes (mutations M37 to M60) | Not applicable (TD-43; gate G5 judges the look) |
 | Phase 5 | Yes | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) |
 
 The Phase 2 outline in section 5 says "Security review: no". The Phase 2 run overrode it, and the row above records what ran. The lines of section 5 stay as they are. The checker reads this table and not those lines.
@@ -817,49 +817,434 @@ The orchestrator confirms the `--exclude` form at its first use. The precedent i
 
 Intentionally red. From the Red commit of a task to its Green commit, the `[real]` rows of that task fail on purpose. The aggregate suite is red in that window. The window holds no push. `tests/equip.test.ts` and the `[pin]` rows stay green in every window.
 
-## 7. Phase 4: Style proofs and review (outline)
+## 7. Phase 4: Style proofs and review (full cases)
 
-| Task | Red | Cases to pin | Live proof |
+The Phase 4 refresh has the role base `bf4f66bd260bc417d584ec05df44a1d2e8e78e73`. Phase 4 adds two Riven sources on two routes, a vision gate, and a composer proof. It changes no file under `src/`.
+
+| Task | Red files (the Red role writes them) | Green files (the Green role writes them) |
+| --- | --- | --- |
+| T1 knight (Route A) | `tests/riven-knight.test.ts`, `tests/helpers/riven-port-allowances.ts` | `packs/riven-lands/assets/knight.ts`, the knight parts under `packs/riven-lands/assets/parts/`, additions to `packs/riven-lands/PORTING.md` |
+| T2 goblin (Route B) | `tests/riven-goblin.test.ts` | `packs/riven-lands/assets/parts/goblin-kind.ts`, `packs/riven-lands/assets/goblin-warrior.ts`, additions to `packs/riven-lands/PORTING.md` |
+| T3 gate G5 | None (a process with an artifact check, section 7.5) | The round records under `measure/runs/riven_base_character_20261009/` and `packs/riven-lands/reviews.json` (through `scripts/record-reviews.py`). Rework edits go to the T1 or T2 Green files. |
+| T4 composer | `tests/apk3d/avatar-compose-riven.test.ts` (a proof file: it passes at its first commit, section 7.6) | None. `src/apk3d/avatar/` stays unchanged. |
+
+Measured at the role base by read-only commands. No test, build, or typecheck ran.
+
+| Item | Result |
+| --- | --- |
+| Working tree | `git status --short packs tests src assets` prints nothing. |
+| Missing files | `packs/riven-lands/assets/knight.ts`, `packs/riven-lands/assets/goblin-warrior.ts`, `packs/riven-lands/assets/parts/goblin-kind.ts`, and the three test files above do not exist. |
+| Pack sources | `packs/riven-lands/assets/` holds `avatar-base.ts`, `iron-helmet.ts`, `leather-armor.ts`, `pack-smoke.ts`, and `parts/humanoid-kind.ts`. |
+| `packs/riven-lands/reviews.json` | `{}`. SHA-256 `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356`. |
+| Frozen Phase 3 helper | `tests/helpers/port-parity.ts` SHA-256 `801f311756c522f471a1328cabc7fd27f9fbc7d681277bcadb54bf2185370ae7` and `tests/riven-port-parity.test.ts` SHA-256 `9439826e2707e07b0c286a5736215b7d175270748de12a2cca55a53362e1e60a`. Both equal the Phase 3 Red record. |
+| Chibi files of the spec rule (NFR) | SHA-256: `assets/avatar-base.ts` `0a19e2f9...4c633`; `assets/parts/humanoid-kind.ts` `5b868e79...caaa7`; `assets/parts/goblin-kind.ts` `e50154ee...38023`; `assets/knight.ts` `91a45868...94f26`; `assets/goblin-warrior.ts` `79da3e72...faed`; `docs/equipment-fit.md` `d48f7209...4ba9ca`. |
+| Recorded build times | `out/knight/stats.json` (chibi, vertex colors) 10 112 ms. `out/goblin-warrior/stats.json` (chibi, textured 1024) 75 722 ms, of which the bake is 66 876 ms. `out/riven-lands/avatar-base/stats.json` (textured) 25 978 ms. |
+| B0 reuse | `git diff --name-only fbbf8115 HEAD -- tests src assets packs scripts` prints nothing (`diff_lines=0`). |
+
+### 7.1 Risks
+
+| Risk | Effect | Level | Falsifier |
 | --- | --- | --- | --- |
-| T1 knight (Route A) | `tests/riven-knight.test.ts` | `portParity` with exactly the five listed exceptions gives no difference. Each exception passes alone. Any other difference fails and names it. The clip set holds the eight hero names. Preset and option names equal the chibi knight. `feathers` is rigid on `head`. No `Duplicate animation` error. | `./forge check knight --pack riven-lands` exits 0 with `ground  ok` and `result  ok`. `./forge render knight --pack riven-lands --fast` prints no `warning:` line. |
-| T2 goblin (Route B) | `tests/riven-goblin.test.ts` | `portParity` of the chibi and Riven goblin warrior: no difference. Bones, clips, slots, presets as listed. Height 1.3 to 1.65 m. `shin.L` and `shin.R` have `split` above 0. `git diff` of the chibi goblin files is empty. | Same two commands for `goblin-warrior`. |
-| T3 review | None | The artifact check below. | Gate G5 rounds. |
-| T4 composer | `tests/apk3d/avatar-compose-riven.test.ts` | `loadoutErrors` is empty. Each attach bone exists. The `equip.origin` world point is within 0.005 m of the socket point. `tintScales` resolves each starter `tints` pair. A missing attach bone and a missing tint option fail and name it. The helmet hides the `hair` body. | None. `git diff --name-only <phase_base_sha>..HEAD -- src/apk3d/avatar` prints nothing. |
+| The knight accepts a difference that the five exceptions do not name | The owner rule "keep every original name" breaks silently. | high | KN-3, KN-4a to KN-4e, KN-N rows |
+| The kind adds bodies (`undershirt`, `pants`, `shoes`) that the chibi knight lacks | `portParity` reports extra bodies, and no exception covers them. | high | KN-3 (an extra body fails). Interface rule J4. |
+| The `feathers` allowance accepts any new rigid bone | The feathers ride the chest or a hand. | medium | KN-9 |
+| A knight clip defines a kind clip name | `Duplicate animation` at build, or a lost kind clip. | medium | KN-2 |
+| The kind clips `cheer` and `cast` lift the sword or the shield through the head | `./forge check` prints `result  FAIL`. | high | KN-12b |
+| The goblin port re-exports the chibi kind, or keeps the chibi joints | The goblin stays a 0.93 m chibi. | high | GB-7a, GB-9, GB-10 |
+| The goblin table does not drive the joints | Later goblin users cannot read the table. | medium | GB-9 |
+| A port drops `equip.hold` (ADV3-F1) | A shield moves to `grip.L`, and `portParity` reports nothing. | high, latent | KN-G1 and KN-F1 (no Riven asset declares `hold` in this phase) |
+| The G5 record names the default reviewer, a builder family, or a stale build | The bar of 7.5 proves nothing. | high | The G5 check of section 7.5, the freshness rule G5-R6 |
+| A per-round file name starts with `review-a` | The prerequisite checker reads `review-avatar-base-r1.json` as a Review A result. | high | Rule G5-R2: the files are `g5-<name>-r<n>.json`. |
+| The composer finds no bone because a GLB renames `hand.L` to `handL` | The proof passes on an in-process scene and fails on a real GLB. | medium | CP-0 builds GLBs and loads them with `GLTFLoader` |
+| The composer test passes on the chibi socket points | The proof proves nothing. | high | CP-4 asserts the gap to the chibi point first |
+| A test row runs a heavy build for each row | The gate runs for hours, or a build slot blocks. | medium | Rule J9: one build per file, kept in a promise |
+| Green edits a Red file or the frozen Phase 3 helper | The gate proves nothing. | high | The frozen check of section 7.7 |
 
-Artifact check for T3 (A3 and A4: a labeled count and three exact names). The strategy role tested it on four fixtures:
+Phase risk: `high`. Two new rigs with clips, a list of owner exceptions, and a rating bar.
 
-- `{}` exits 1 with `reviews_below_bar=3`.
-- A set with one row at 7.4 exits 1.
-- A set with the default reviewer `independent-agent` exits 1.
-- A valid set, with one row at exactly 7.5, exits 0.
+### 7.2 Interface between Red and Green
+
+Each default is reversible. The Red role may rename an item and records the change in the plan.
+
+| Id | Rule |
+| --- | --- |
+| J1 | Owner exceptions. The orchestrator accepts the five exceptions of spec FR-8 as written. It records them in `plan.md` under Phase 4 Task 1 as "owner pending; default accepted by the orchestrator on <date>". The tests pin exactly these five and no other. The record is not an owner decision (A6). |
+| J2 | The list lives in one place: `KNIGHT_EXCEPTIONS` in `tests/helpers/riven-port-allowances.ts`, a `PortAllowed` value: `omitBones: ['plume']`, `extraBones: ['knife.L', 'knife.R']`, `extraClips: ['rest', 'cheer', 'cast']`, `rigid: ['feathers']`, `slotMap: { clothing: 'cloth' }`. The same file exports `GOBLIN_EXCEPTIONS = {}` and `EXCEPTION_LINES`, the exact `portParity` lines of each knight exception (E1 to E5, KN-4). |
+| J3 | An owner reversal changes the Red files only, in a new Red commit by the Red role. A rejected exception leaves `KNIGHT_EXCEPTIONS` and `EXCEPTION_LINES` with its KN-4 row. An added exception joins both with a new KN-4 row. A rejection of E1, E4, or E5 cannot be built on the kind (the kind calls `k.skeleton` once and needs the slot `cloth`). The orchestrator then reports `blocked`, and the strategy moves the knight to Route B. |
+| J4 | The five exceptions name no body. So the knight turns off the kind bodies that the chibi knight lacks (`undershirt: false`, `pants: false`, `shoes: false`) and keeps the chibi body names. If a body cannot match, Green stops and the orchestrator asks the owner. Green never adds an allowance. |
+| J5 | The knight adds `attack2`, `death`, and `victory` in `extra`. The kind runs `extra` before its own clips (`assets/parts/humanoid-kind.ts`:837), so the knight never defines a kind clip name. |
+| J6 | Route B names. `packs/riven-lands/assets/parts/goblin-kind.ts` exports `goblinAsset(kind)` (the chibi name) and `RIVEN_GOBLIN`. `RIVEN_GOBLIN.joints` is a record from each of the 21 bone names to the rest `at` triple of `k.skeleton`. The module reads its joints from that record. Other fields of `RIVEN_GOBLIN` are free. |
+| J7 | References. The knight `reference` is `docs/hero-mockups/knight_001.jpg`. The goblin warrior `reference` is `reference-designs/riven-goblin-warrior-20260925/riven-goblin-warrior-turnaround.png`. The G5 card shows this file in its mockup panel. |
+| J8 | Labels of `[real]` rows: `missing source: <path>`, `missing export: <name>`, `contract: <text>`, or `check failed: <text>`. Each row reads its source inside its own `it` and fails first with the label. Add `check failed: ` to the LABEL pattern of the parse script (section 7.7). |
+| J9 | Heavy work runs once per file. A helper `once(fn)` keeps one promise. Each row calls it inside its own `it`, never in `beforeAll`. A rejected promise fails every row that needs it with the same labeled message, so `rows_not_run=0` holds. No test row runs a textured build. |
+| J10 | `./forge check <name> --pack riven-lands` runs once per file as a child process, kept by `once`. The rows read its exit code and its text. The row timeout is 600 s. `./forge render` and `./forge all` never run inside a test. |
+| J11 | `tests/helpers/port-parity.ts` and `tests/riven-port-parity.test.ts` stay frozen in Phase 4 (gap 21). |
+| J12 | T4 builds three GLBs in process with `buildToGlb(def, source, 0, undefined, undefined, undefined, table)` and loads them with `GLTFLoader.parseAsync` and `avatarModelOf`. The precedent for `GLTFLoader` under node is `tests/games/magic-defense/views-regress.test.ts`:1392-1411 (the `self` and `createImageBitmap` stand-ins). `table` is the default export of `packs/riven-lands/sockets.ts`. |
+
+Build time classes. The numbers are estimates from the recorded stats of section 7. The Red role records the measured values.
+
+| Work | Class | Estimate | Build slot |
+| --- | --- | --- | --- |
+| `collectBodies` (all `portParity` rows) | light | below 5 s for each source | none |
+| `buildAsset(def, { textureSize: 0 })` in process (knight, goblin, Riven base) | medium | 15 to 60 s each | none |
+| `./forge check <name> --pack riven-lands` (a fast build and a sample of each clip) | medium | 1 to 4 min | never waits |
+| `./forge render <name> --pack riven-lands --fast` | medium | 20 to 90 s | never waits |
+| The T4 proof (three GLB builds and loads) | medium | 1 to 4 min | none |
+| `./forge all <name> --pack riven-lands` (textures, sprites for each preset, every clip) | heavy | 10 to 30 min each | takes one of 2 slots |
+
+Slot rules. A textured command takes one of 2 build slots for the whole machine. `--fast` commands and `check` never wait. Run each `./forge all` alone through the heavy-run wrapper, one name at a time. Give it a timeout of 3600 s. Never start two textured commands from one role.
+
+### 7.3 Task 1: the knight (`tests/riven-knight.test.ts`)
+
+Each `[real]` row fails at Red with `missing source: packs/riven-lands/assets/knight.ts`. The chibi source is `assets/knight.ts`.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| KN-1 | real | The source exists. The default export has `name: 'knight'` and a `build` function. | A missing source passes. |
+| KN-2 | real | `collectBodies(knight)` resolves. No `Duplicate animation` error. | A knight clip that repeats a kind clip passes (M40). |
+| KN-3 | real | `portParity(chibiKnight, rivenKnight, KNIGHT_EXCEPTIONS)` gives `differences` equal to `[]`. The row first asserts `compared`: bones 19, clips 8, slots 4, options 12, presets 3, bodies at least 20. | A hidden difference passes, or the call compares nothing (M37, M41, M42, M43). |
+| KN-4a to KN-4e | real | One row for each exception E1 to E5. The row removes that one item from `KNIGHT_EXCEPTIONS`. The sorted `differences` equal its `EXCEPTION_LINES` entry exactly: E1 one line, E2 two lines, E3 three lines, E4 one line, E5 eight lines. | An exception that matches nothing, or an allowance that hides a second difference. |
+| KN-5 | real | The allowance list has exactly five items: the keys of `KNIGHT_EXCEPTIONS` are `omitBones`, `extraBones`, `extraClips`, `rigid`, and `slotMap`, with the values of J2. | A sixth item joins the list. The frozen check also guards it. |
+| KN-6 | real | One row for each hero clip: `idle`, `walk`, `run`, `attack`, `attack2`, `hit`, `death`, and `victory`. The row names the clip. The clip set has 11 names. | A missing `attack2` passes. |
+| KN-7a | real | The preset names are `royal`, `warden`, and `champion`, in any order, and no other. | A renamed preset passes. |
+| KN-7b | real | One row for each slot (`eyes`, `hair`, `skin`, `cloth`): the option names and their order equal the chibi slot (`clothing` for `cloth`). | A renamed option passes. |
+| KN-8 | real | The bone names and the parent of each bone deep-equal the Riven `avatar-base` skeleton. The row asserts 20 bones first. | An extra bone such as `mouth` passes (M43). |
+| KN-9 | real | The `feathers` body is rigid on `head`. | The `rigid` allowance accepts `chest` (M39). |
+| KN-10 | real | One row for each joint: `hips` equals `RIVEN.bones.hips`, `head` equals `RIVEN.bones.head`, `foot.L` equals `RIVEN.ankle`, and `foot.R` equals `RIVEN.ankle` mirrored in x. Each within 1e-6 m. | A knight on other proportions passes (M45). |
+| KN-11 | real | `reference` equals the path of J7, and the file exists. | The card shows the wrong mockup (M52 for the goblin). |
+| KN-12a | real | `./forge check knight --pack riven-lands` exits 0. | A failing check passes. |
+| KN-12b | real | Its text holds one line that matches `^ground  ok: ` and one that matches `^result  ok: `. | A clip sinks, or the sword passes through the head. |
+| KN-12c | real | Its text holds no `warning:` line. | A build warning passes. |
+| KN-13 | real | One in-process build (`textureSize: 0`). The top of the `skin` mesh equals the top of the Riven base `skin` mesh within 0.005 m. The lowest point of the figure lies in -0.01 to 0.005 m. | The knight floats, sinks, or changes the base height. |
+| KN-N1 to KN-N6 | real | Each row wraps the real knight definition (its variants, its presets, or a proxy of the build context) and injects one change. Then `portParity` with `KNIGHT_EXCEPTIONS` gives exactly the line of that change. N1 adds a bone `tail`. N2 adds a clip `dance`. N3 binds `scarf` to `head`. N4 renames the slot `cloth` to `livery`. N5 drops `attack2`. N6 renames the `cloth` option `blue` to `navy`. | The plan edge cases do not fail on the real source. |
+| KN-G1 | guard | ADV3-F1 guard. Each top-level source of `packs/riven-lands/assets/` imports, and no `equip` block declares `hold`. The row asserts at least 4 sources first. After T2 the count is 6. | A Riven piece with `hold` ports while `portParity` cannot see it (M44). |
+| KN-G2 | guard | The chibi facts are real: the chibi knight has the bone `plume`, the slot `clothing`, `feathers` rigid on `plume`, 8 clips, and no `knife.L`. | The exceptions match nothing, so KN-4 is vacuous. |
+| KN-F1 | fixture | The guard of KN-G1 flags a fixture source with `equip: { slot: 'offhand', hold: 'shield' }` and names it. | The guard cannot fail. |
+
+The guard of KN-G1 reads the `equip` value of the asset definition. It never greps for `hold:`, because the kind option `hold` (an arm pose) uses the same word (A7).
+
+Minimums at Red: `rows_real` at least 30, `rows_guard` at least 2, `rows_fixture` at least 1.
+
+### 7.4 Task 2: the goblin (`tests/riven-goblin.test.ts`)
+
+Each `[real]` row fails at Red with `missing source: packs/riven-lands/assets/parts/goblin-kind.ts` or `missing source: packs/riven-lands/assets/goblin-warrior.ts`. The chibi source is `assets/goblin-warrior.ts`.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| GB-1a, GB-1b | real | Each source exists. The warrior exports `name: 'goblin-warrior'`. | A missing source passes. |
+| GB-2 | real | The kind exports `goblinAsset` (a function) and `RIVEN_GOBLIN` (an object with `joints`). | A missing export passes. |
+| GB-3 | real | `portParity(chibiGoblin, rivenGoblin, GOBLIN_EXCEPTIONS)` gives `[]`. The row asserts `compared` first: bones 21, clips 7, slots 4, options 12, presets 3. | A hidden difference passes (M48, M50). |
+| GB-4a | real | The bone set equals the 17 shared humanoid bones plus `ear.L`, `ear.R`, `knot`, and `dagger` (21). There is no `cloak`, `knife.L`, or `knife.R`. | An extra kind bone passes. |
+| GB-4b | real | One row for each of `ear.L`, `ear.R`, `knot`, and `dagger`. Each row names the bone. | A missing `knot` passes (M48). |
+| GB-5 | real | One row for each clip: `idle`, `walk`, `run`, `attack`, `hit`, `death`, and `taunt`. The clip set has 7 names. | A missing `taunt` passes. |
+| GB-6a | real | The slots are `eyes`, `skin`, `clothing`, and `scarf`. | A renamed slot passes. |
+| GB-6b | real | The presets are `bog`, `cave`, and `raider`. | A renamed preset passes. |
+| GB-7a | real | Height. One in-process build (`textureSize: 0`). The height is the top of the mesh bounds of every body except the bodies rigid on `dagger`. The ears and the tuft count. The height lies in 1.3 to 1.65 m. | A chibi goblin (0.93 m) passes (M47). |
+| GB-7b | real | The lowest point of the figure lies in -0.01 to 0.005 m. | A floating goblin passes. |
+| GB-8 | real | One row for each of `shin.L` and `shin.R`: `split` is above 0. | A knee without a split passes (M49). |
+| GB-9 | real | The key set of `RIVEN_GOBLIN.joints` equals the 21 bone names. Each skeleton `at` equals its entry within 1e-6 m. | Literal joints that differ from the table pass (M51). |
+| GB-10 | real | The port is not the chibi rig: the `head` joint y is at least 1.5 times the chibi `head` joint y (0.51 m). | A re-export of the chibi kind passes (M47). |
+| GB-11 | real | `reference` equals the path of J7, and the file exists. | The chibi turnaround passes (M52). |
+| GB-12a to GB-12c | real | `./forge check goblin-warrior --pack riven-lands`: exit 0; one `^ground  ok: ` line and one `^result  ok: ` line; no `warning:` line. | A failing check passes. |
+| GB-N1 | real | A proxy without the bone `knot` gives exactly `bone 'knot' is missing in the port`. | The plan edge case does not fail on the real source. |
+| GB-N2 | real | A proxy without the clip `taunt` gives exactly `clip 'taunt' is missing in the port`. | The same. |
+| GB-G1 | guard | The chibi goblin warrior has 21 bones, 7 clips, the 4 slots, and the 3 presets. | GB-3 compares a changed chibi source. |
+| GB-F1 | fixture | The height rule of GB-7a on a fixture: a body rigid on `dagger` above the tuft does not change the height. A body rigid on `head` above the tuft does. | The rule counts the dagger, or ignores the head (M53). |
+
+Minimums at Red: `rows_real` at least 26, `rows_guard` at least 1, `rows_fixture` at least 1.
+
+The spec rule "no change to the chibi goblin files" is a gate command, not a test row (gap 28). A test that pins a SHA-256 would break when another track edits the chibi file.
+
+### 7.5 Task 3: gate G5 (process, records, and check)
+
+Gate G5 has no Red file. The judge is a vision reviewer. The builder never judges its own work.
+
+Process rules:
+
+| Id | Rule |
+| --- | --- |
+| G5-R1 | Who. The orchestrator dispatches one vision-review session on the route of `ra-quota pick vision-review`. The pick passes `--not-family` once for each builder family of the three rows and once for `minimax`. The base builder family is `deepseek` (Phase 2 Green). The T1 and T2 Green routes give the other families. The session reads the brief `measure/tracks/asset_review_audit_20261005/reviewer-brief.md` and the overrides of `plan.md` Phase 4 Task 3. |
+| G5-R2 | Files. The reviewer writes one JSON for each name and round: `measure/runs/riven_base_character_20261009/g5-<name>-r<n>.json`, with one key (the name). These names replace the plan name `review-<name>-r<n>.json` (gap 22). The prerequisite checker reads a name that starts with `review-a` as a Review A result, for example `review-avatar-base-r1.json`. The orchestrator writes `g5-round<n>-<short-head>.json` for each round. |
+| G5-R3 | Builds. Before round 1, run `./forge all <name> --pack riven-lands` for each name, one at a time (section 7.2 slot rules). Then run `python3 scripts/review-cards.py out/riven-lands/g5-cards-r<n> avatar-base knight goblin-warrior --pack riven-lands`. The cards stay under `out/` (Git ignores it). The round record lists each card path and its SHA-256. |
+| G5-R4 | Record. After the reviewer JSON check passes, run `python3 scripts/record-reviews.py <g5-name-rn.json> --pack riven-lands --group "Riven base" --reviewer <route>` once for each name. Run the three calls one after the other. No other session writes `packs/riven-lands/reviews.json` meanwhile, because the script has no lock (TD-83). |
+| G5-R5 | Rounds 2 and 3. A row below 7.5 goes back to its build task with the reviewer `issues` and `next` as the rework note. The Green role of that task changes the source. Its Green gate runs again (section 7.7). Then `./forge all` runs for that name only, and a new card is made. The same route judges the next round when the pick allows it. Otherwise another route that meets G5-R1 judges it, and the round record names the change. The reviewer may read the JSON of the previous round. A row at or above the bar is not judged again, unless G5-R6 applies. |
+| G5-R6 | Freshness. A rating holds for the commit that built its card (`built_by_commit` in the round record). If a later commit changes a source that the row builds from, the row is judged again. A change of `packs/riven-lands/assets/parts/humanoid-kind.ts` affects the base and the knight. The closeout runs `git diff --name-only <built_by_commit> HEAD -- packs/riven-lands/assets packs/riven-lands/sockets.ts src` for each row. It must print nothing, or the changed rows hold a newer round. |
+| G5-R7 | Stop rule. After round 3, a row below the bar goes on the follow-up list of Phase 5 Task 1 with its last rating (roadmap rule). The task can close with a follow-up row. The plan then writes "<n> rows below the bar after three rounds" and never "gate G5 passed" (A5). |
+| G5-R8 | No card, no rating. If `review-cards.py` cannot make a card (no render, no sprites, or no strip), the row has no rating. It does not count as a round, and it is never a pass. The orchestrator sends the row back to its build task. If the build still fails after the rework, the row goes on the follow-up list with the rating `none` and the reason. |
+
+The round record `g5-round<n>-<short-head>.json` uses the schema of section 9 with these fields:
+
+- `gate` (`G5`), `round`, `judge_route`, `judge_family`, and `builder_families` (a list).
+- `built_by_commit` for each name.
+- `inputs`: the card paths with SHA-256, and the three identity references.
+- `ratings` (name to `overall`) and `verdict` for each name (`pass`, `below`, or `followup`).
+
+The G5 check replaces the `node` check of the outline. The outline check counted a missing entry as a row below the bar and did not read the rounds. The strategy role tested this check on ten fixture trees. At the role base it prints `g5_named=0 g5_missing=3` and exits 1.
+
+| Fixture | Result |
+| --- | --- |
+| A valid set with one row at exactly 7.5 | exit 0 |
+| One row at 7.4 in round 1 | exit 1, `g5_below_bar_open=1` |
+| One row at 7.4 in round 3 | exit 0, `g5_followup=1` |
+| A skipped round 2 | exit 1, `g5_bad_json=1` |
+| The default reviewer `independent-agent` | exit 1, `g5_record_mismatch=3` |
+| 10 scores | exit 1, `g5_bad_json=3` |
+| A missing name | exit 1, `g5_missing=1` |
+| A `reviews.json` value that differs from the round JSON | exit 1, `g5_record_mismatch=1` |
+| A judge family equal to a builder family | exit 1, `g5_family_violations=1` |
+| The judge family `minimax` | exit 1, `g5_family_violations=1` |
 
 ```text
-node -e '
-const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));
-const names=["avatar-base","knight","goblin-warrior"];
-const ok=(k)=>r[k]&&typeof r[k].overall==="number"&&r[k].overall>=7.5&&typeof r[k].reviewer==="string"&&r[k].reviewer.includes("/")&&r[k].reviewer!=="independent-agent"&&r[k].group==="Riven base";
-const bad=names.filter((k)=>!ok(k));
-console.log(`reviews_entries=${Object.keys(r).length} reviews_named=${names.filter((k)=>r[k]).length} reviews_below_bar=${bad.length}`);
-process.exit(bad.length===0?0:1);
-' packs/riven-lands/reviews.json
+python3 -I - . <<'PY'
+import json, os, re, sys
+ROOT = sys.argv[1]
+NAMES = ("avatar-base", "knight", "goblin-warrior")
+RUNS = os.path.join(ROOT, "measure/runs/riven_base_character_20261009")
+rev = json.load(open(os.path.join(ROOT, "packs/riven-lands/reviews.json")))
+files = os.listdir(RUNS)
+def rounds(name):
+    out = {}
+    for f in files:
+        m = re.fullmatch(r"g5-" + re.escape(name) + r"-r([1-3])\.json", f)
+        if m:
+            out[int(m.group(1))] = os.path.join(RUNS, f)
+    return out
+def num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+def good(name, j):
+    if not isinstance(j, dict) or list(j) != [name] or not isinstance(j[name], dict):
+        return False
+    e = j[name]
+    s = e.get("scores")
+    return (num(e.get("overall")) and 1 <= e["overall"] <= 10
+            and isinstance(s, list) and len(s) == 11
+            and all(num(v) and 1 <= v <= 5 and v * 2 == int(v * 2) for v in s)
+            and all(isinstance(e.get(k), str) and e[k].strip() for k in ("summary", "next"))
+            and isinstance(e.get("strengths"), list) and isinstance(e.get("issues"), list)
+            and (e["overall"] >= 7.5 or len(e["issues"]) > 0))
+missing, bad, mismatch, below, followup = [], [], [], [], []
+for name in NAMES:
+    rs = rounds(name)
+    if not rs:
+        missing.append(name)
+        continue
+    last = max(rs)
+    if sorted(rs) != list(range(1, last + 1)):
+        bad.append(name)
+        continue
+    j = json.load(open(rs[last]))
+    if not good(name, j):
+        bad.append(name)
+        continue
+    e = rev.get(name)
+    ok = (isinstance(e, dict) and isinstance(e.get("reviewer"), str) and "/" in e["reviewer"]
+          and e["reviewer"] != "independent-agent" and e.get("group") == "Riven base"
+          and e.get("overall") == j[name]["overall"] and isinstance(e.get("scores"), dict) and len(e["scores"]) == 11)
+    if not ok:
+        mismatch.append(name)
+        continue
+    if j[name]["overall"] < 7.5:
+        (followup if last == 3 else below).append(name)
+fam = 0
+records = [f for f in files if re.fullmatch(r"g5-round[1-3]-[0-9a-f]{7,40}\.json", f)]
+for f in records:
+    r = json.load(open(os.path.join(RUNS, f)))
+    judge = str(r.get("judge_family", "")).lower()
+    builders = [str(b).lower() for b in r.get("builder_families", [])]
+    if not judge or not builders or judge in builders or judge == "minimax":
+        fam += 1
+print(f"g5_named={len(NAMES) - len(missing)} g5_missing={len(missing)} g5_bad_json={len(bad)} "
+      f"g5_record_mismatch={len(mismatch)} g5_below_bar_open={len(below)} g5_followup={len(followup)} "
+      f"g5_round_records={len(records)} g5_family_violations={fam}")
+for label, names in (("missing", missing), ("bad_json", bad), ("record_mismatch", mismatch), ("below_bar_open", below), ("followup", followup)):
+    for n in names:
+        print(f"g5_{label}: {n}")
+sys.exit(0 if not (missing or bad or mismatch or below or fam) and records else 1)
+PY
 ```
 
-`scripts/record-reviews.py` writes `overall`, `group`, `reviewer`, and `reviewedAt`. Its default `reviewer` is `independent-agent`, which is not a route. The check rejects that default, so a record without `--reviewer <route>` fails. A route holds a `/` (for example `claude-agent/sonnet#xhigh`).
+The check needs 11 scores, because `scripts/record-reviews.py` zips the scores with the 11 keys and drops extra or missing values without an error (gap 32). A G5 claim quotes the labeled line and the exit code. The full pass of the spec criterion is `g5_followup=0` with exit 0.
 
-Risk and reviews:
+Parts that only a person can do (A3, A4, A6):
 
-- Risk `high`: two hand-built rigs, an owner decision on five knight exceptions, and a rating bar.
-- Security review: no.
-- UX/API review: yes, limited. The `PORTING.md` additions are read by 15 later tracks.
-- Adversarial testing: yes. Mutations: a `portParity` that ignores the `feathers` binding, a `portParity` that accepts an unlisted extra bone, and a goblin without `knot`.
-- Browser review: no (TD-43). The vision gate stands in.
+- The owner decision on the five knight exceptions. The plan records "owner pending" and the default (J1). No file says "accepted by the owner" until Daniel answers.
+- Gate G1 (the design pick) stays with Daniel. A G5 pass does not close it.
+- The follow-up decision for a row below the bar after round 3. The plan lists the row and its rating. No file rounds a rating up.
 
-Anti-patterns:
+A record of a human item holds `pending` and the date. It never holds `pass`. The G5 check reads only the reviewer files and `reviews.json`, so a human item cannot make it pass.
 
-- A3 and A4: the artifact check above.
-- A5: a rating claim names its JSON round file.
-- A7: the exception list is exact, and each exception is tested alone.
-- A9: no track path.
+### 7.6 Task 4: the composer proof (`tests/apk3d/avatar-compose-riven.test.ts`)
+
+Every input exists at the role base: the Riven base, `leather-armor`, `iron-helmet`, `sockets.ts`, and the composer. So the file cannot be red for a real reason. It is a proof file: it passes at its first commit (gap 24). The tags are `[guard]` and `[fixture]`, so the parse of section 7.7 expects `rows_real=0`. The falsifiability comes from the mutation probes M54 to M57, which the role runs on a scratch copy.
+
+Fixtures. Three GLBs from `buildToGlb` with the Riven table (J12), loaded with `GLTFLoader` and `avatarModelOf`. The builds use vertex colors (`textureSize` 0), so `tintMask` is null. The composer then skips the tint shader, and the tints rule is proved through `tintScales` on the GLB `forgeVariants` table. The textured tint path stays with `riven_game_skin_20261009` (gap 30).
+
+World point rule. After `composeAvatar`, call `root.updateMatrixWorld(true)` and play no clip, so the bones stay in the rest pose. Take the holder `<piece id>@<bone>`. Transform the asset point `equip.origin` of the source definition (the default `[0, 0, 0]`) by the holder world matrix. The result lies within 0.005 m of the socket `at` of `packs/riven-lands/sockets.ts`. The tolerance covers the float32 GLB data and the bone rest transforms. The row first asserts that the chibi socket point lies at least 0.05 m away, so the check can fail.
+
+| Id | Tag | Case | Falsifier |
+| --- | --- | --- | --- |
+| CP-0 | guard | The three GLBs load. The base has 20 bones (count first), and each bone name is the `nodeName` of a Riven bone. | An in-process scene hides the GLB name rule. |
+| CP-1 | guard | `loadoutErrors([armor, helmet])` equals `[]`. | A slot clash passes. |
+| CP-2 | guard | `composeAvatar` does not throw. The holders `leather-armor@chest` and `iron-helmet@head` exist. | A piece is not attached. |
+| CP-3 | guard | One row for each piece: each attach bone exists in the composed base. | A bone the base lacks passes. |
+| CP-4 | guard | One row for each piece: the world point rule above. | The chibi table passes (M54). |
+| CP-5a | guard | With the helmet, the base node `hair` and its children are not visible, and `skin` is visible. | `hides` does not act (M56). |
+| CP-5b | guard | With the armor, the base node `undershirt` is not visible. | The same. |
+| CP-6 | guard | The row asserts 15 starter sets first. Then one row for each set of `STARTER_SETS`: `tintScales(base.variants, set.tints)` returns 4 triples, each value finite and above 0. | A starter option that the Riven base lacks passes (M55). |
+| CP-7 | guard | One row for each preset (`sunny`, `forest`, `night`, `frost`): `tintScales` succeeds. | A missing preset passes. |
+| CP-8 | fixture | A copy of the helmet record with the attach bone `plume` throws exactly `iron-helmet: the base has no bone 'plume'`. | A vague text, or no throw. |
+| CP-9a | fixture | The tints `{ ...knight tints, cloth: 'teal' }` throw exactly `no option 'teal' in color slot 'cloth'`. `teal` exists in the `hair` slot, so the row proves the lookup by slot. | A lookup across slots passes. |
+| CP-9b | fixture | The tints `{ outfit: 'sky' }` throw exactly `no color slot 'outfit'`. | An unknown slot passes. |
+
+Minimum: `rows_guard` at least 28 and `rows_fixture` at least 3. `rows_real=0`.
+
+If a row fails because the composer needs a change, the role does not change `src/apk3d/avatar/`. It writes the row as `it.fails` with the finding id. It adds a TD-83 line and a planned card for `riven_game_skin_20261009` through the orchestrator. The plan records the change that the skin track needs.
+
+### 7.7 Red proof, Green proof, and gate commands
+
+Run each command through the heavy-run wrapper of section 2. `<json>` and `<log>` are paths under `measure/runs/riven_base_character_20261009/`.
+
+```text
+RED_P4T1:   $HEAVY 'timeout -k 30 2400 $VITEST tests/riven-knight.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+RED_P4T2:   $HEAVY 'timeout -k 30 2400 $VITEST tests/riven-goblin.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+PROOF_P4T4: $HEAVY 'timeout -k 30 1200 $VITEST tests/apk3d/avatar-compose-riven.test.ts --reporter=default --reporter=json --outputFile.json=<json> > <log> 2>&1; echo vitest_exit=$?'
+GREEN_P4Tn: the same string as RED_P4Tn
+REGRESS_P4: $HEAVY 'timeout -k 30 4800 $VITEST tests/equip.test.ts tests/equip-pack.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/apk3d/avatar-compose.test.ts tests/apk3d/avatar-body.test.ts tests/apk3d/avatar-starters.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts tests/riven- <excludes> > <log> 2>&1; echo regress_exit=$?'
+CHECK_N:    $HEAVY './forge check <name> --pack riven-lands > <log> 2>&1; echo check_exit=$?; echo check_ground_ok=$(grep -c "^ground  ok: " <log>) check_result_ok=$(grep -c "^result  ok: " <log>) check_warnings=$(grep -c "warning:" <log>)'
+RENDER_N:   $HEAVY './forge render <name> --pack riven-lands --fast > <log> 2>&1; echo render_exit=$?; echo render_warnings=$(grep -c "warning:" <log>)'
+```
+
+`<excludes>` is `--exclude tests/riven-knight.test.ts` at the T1 Red head and `--exclude tests/riven-goblin.test.ts` at the T2 Red head. At a Green head it is empty. `tests/riven-` selects every `tests/riven-*` file, so a Red file inside its window would make `REGRESS_P4` red. `regress_exit=0` holds at every Red head (with the exclude) and at every Green head.
+
+Red proof. Use the python3 parse of section 6.8 with one change: the LABEL pattern adds `check failed: `.
+
+```text
+LABEL = re.compile(r"missing (source|export|doc): |no anchor table|no porting doc|contract: |table not applied: |check failed: ")
+```
+
+| Point | T1 | T2 | T4 (proof) |
+| --- | --- | --- | --- |
+| First run | `vitest_exit=1` | `vitest_exit=1` | `vitest_exit=0` |
+| `rows_real` | at least 30 | at least 26 | 0 |
+| `rows_real_failed` | equals `rows_real` | equals `rows_real` | 0 |
+| Rows that pass at the first run | `rows_guard` at least 2; `rows_fixture` at least 1 | `rows_guard` at least 1; `rows_fixture` at least 1 | `rows_guard` at least 28; `rows_fixture` at least 3 |
+| `rows_real_unlabeled`, `rows_real_crash` | 0 and 0 | 0 and 0 | 0 and 0 |
+| `rows_other_failed`, `rows_not_run`, `rows_untagged`, `rows_multi_tag` | 0 each | 0 each | 0 each |
+| Green exit | `vitest_exit=0` | `vitest_exit=0` | Not applicable |
+| Flip line | `rows_real_flipped` equals `rows_real` | same | Not applicable |
+| Mutation proof | Not required at Red | Not required at Red | M54 to M57 each fail at least the named row on a scratch copy |
+
+The row counts are minimums. The Red role may split or merge rows and records the counts.
+
+Green gate for T1 and T2 (all must hold):
+
+1. `GREEN_P4Tn` exits 0 with the Green column above.
+2. `REGRESS_P4` exits 0 (`regress_exit=0`).
+3. `CHECK_N` for the name of the task: `check_exit=0`, `check_ground_ok=1`, `check_result_ok=1`, `check_warnings=0`. `RENDER_N`: `render_exit=0` and `render_warnings=0`.
+4. Frozen check. `git diff --name-only <red_sha>..HEAD` lists only the Green paths of the task (section 7), `plan.md`, files under `measure/runs/riven_base_character_20261009/`, `measure/generated/status.md`, and `measure/generated/asset-inventory.json`. `frozen_changed=0` for the Red files of the task.
+5. Phase 3 freeze. `git diff --name-only <phase_base_sha>..HEAD -- tests/helpers/port-parity.ts tests/riven-port-parity.test.ts` prints nothing (`portparity_frozen=1`).
+6. Chibi freeze (spec NFR). `git diff --name-only <phase_base_sha>..HEAD -- assets/avatar-base.ts assets/parts/humanoid-kind.ts assets/parts/goblin-kind.ts assets/knight.ts assets/goblin-warrior.ts assets/parts/knight-helm.ts docs/equipment-fit.md src` prints nothing (`chibi_frozen=1`).
+7. The typecheck record of section 3. The owned paths of Phase 4 are `packs/`, `tests/riven-knight.test.ts`, `tests/riven-goblin.test.ts`, `tests/apk3d/avatar-compose-riven.test.ts`, and `tests/helpers/riven-port-allowances.ts`. The base values at the Phase 3 close are `tsc_exit=2` and `tsc_errors=53`. The role measures them again before the first edit.
+8. `./measure/generate.sh` runs, because each new source under `packs/riven-lands/assets/` changes `measure/generated/asset-inventory.json` (A10). Then `node measure/tools/generate.mjs --check` exits 0.
+9. A `PORTING.md` change: `$VITEST tests/riven-port-parity.test.ts` exits 0 with 82 rows (the PP-D rows stay exact), and the A11 scan of section 4.4 prints nothing.
+10. `grep -nE '\.(only|skip|todo)\b'` and `grep -nE 'measure/(tracks|archive)/'` print nothing on each new test file and helper (A9).
+
+Gate for T4: `PROOF_P4T4` exits 0 with the T4 column. `git diff --name-only <phase_base_sha>..HEAD -- src/apk3d/avatar` prints nothing (`composer_frozen=1`). The plan records the mutation proofs M54 to M57 with their failed row names. Items 7 and 10 above apply.
+
+Gate for T3: the G5 check of section 7.5 exits 0. The freshness command of G5-R6 prints nothing for each row. Each round record exists and names its route.
+
+### 7.8 Mutation probes
+
+The adversarial role (or the Red role) applies each mutation to a copy under the scratchpad. It never edits the real tree. Each mutation must make at least the named row fail.
+
+| Mutation | Killed by |
+| --- | --- |
+| M37 The knight keeps the kind body `undershirt`. | KN-3 |
+| M38 `KNIGHT_EXCEPTIONS` gains `extraBodies: ['undershirt']`. | KN-5, and the frozen check |
+| M39 The `feathers` body rides `chest`. | KN-9 |
+| M40 The knight defines `attack` in `extra`. | KN-2 |
+| M41 The knight drops `victory`. | KN-3, KN-6 |
+| M42 The `cloth` options of the knight change order. | KN-3, KN-7b |
+| M43 The knight sets the kind option `sing: true` (a `mouth` bone). | KN-3, KN-8 |
+| M44 A Riven top-level source declares `equip.hold: 'shield'`. | KN-G1 |
+| M45 The knight passes chibi `proportions` to the kind. | KN-10, KN-13 |
+| M46 `EXCEPTION_LINES` of E5 lists six lines and not eight. | KN-4e |
+| M47 The Riven warrior re-exports the chibi goblin kind. | GB-7a, GB-9, GB-10 |
+| M48 The Riven goblin drops `knot`. | GB-3, GB-4b |
+| M49 `shin.R` has `split: 0`. | GB-8 |
+| M50 `taunt` loops. | GB-3 |
+| M51 One goblin joint is a literal that differs from `RIVEN_GOBLIN.joints` by 0.01 m. | GB-9 |
+| M52 The goblin `reference` names the chibi turnaround. | GB-11 |
+| M53 The height of GB-7a counts the dagger bodies. | GB-F1 |
+| M54 The pieces build with the chibi table. | CP-4 |
+| M55 The Riven base loses the `cloth` option `slate`. | CP-6 (the `wizard` and `witch` rows) |
+| M56 The helmet declares `hides: []`. | CP-5a |
+| M57 A scratch copy of `compose.ts` drops the `nodeName` call of the bone lookup. | CP-2, CP-3 |
+| M58 The G5 record names `independent-agent`. | The G5 check (`g5_record_mismatch`) |
+| M59 A reviewer JSON holds 10 scores. | The G5 check (`g5_bad_json`) |
+| M60 The judge family equals a builder family. | The G5 check (`g5_family_violations`) |
+
+The strategy role ran M58 to M60 on fixture trees (section 7.5). Mutation M57 edits a scratch copy of `src/`. It never edits the real `src/apk3d/avatar/`.
+
+### 7.9 Anti-pattern coverage, Phase 4
+
+| Id | Defense | Falsifier |
+| --- | --- | --- |
+| A2 | Not applicable. The phase publishes nothing. `reviews.json` and the cards stay in the repository and in `out/`. | None. |
+| A3 | Gates read labeled integers: `rows_real_failed`, `regress_exit`, `check_ground_ok`, `check_result_ok`, `check_warnings`, `g5_below_bar_open`, `g5_followup`, `tsc_errors`. A rating is a labeled `overall` in a named file. | A gate accepts a bare digit or a rating with no file. |
+| A4 | KN-3, GB-3, CP-0, and CP-6 assert counts before a loop. KN-G2 and GB-G1 prove that the chibi facts exist. CP-4 asserts the gap to the chibi point. The G5 check fails on zero entries and on zero round records. | A loop passes on zero rows, or a check cannot fail. |
+| A5 | The plan quotes each command, exit code, and label. G5-R7 sets the wording for a follow-up row. G5-R6 ties a rating to the commit that built its card. The B0 wording of section 3 holds. | "Gate G5 passed" with a follow-up row, or a rating of an older build. |
+| A6 | The plan records the five exceptions as "owner pending" (J1). The registry keeps the track `[~]` until Phase 5. No file says that the owner accepted the list. | A "done" or "accepted" claim before the owner answers. |
+| A7 | Exact `portParity` lines (KN-4, KN-N, GB-N). Exact error texts (CP-8, CP-9). Anchored check lines (`^ground  ok: `, `^result  ok: `). KN-G1 reads the definition and never greps the word `hold`. | A filter drops a real difference. |
+| A9 | `grep -nE 'measure/(tracks\|archive)/'` prints nothing on the new tests and the helper. | A test names a track path. |
+| A10 | `./measure/generate.sh` after T1 and T2, because two or three sources join the pack. | `node measure/tools/generate.mjs --check` exits non-zero. |
+| A11 | PP-D5 and the A11 scan run on `PORTING.md` after each addition. The scan also runs on the comment blocks of the new sources. | A `DRIFT candidate` line. |
+
+### 7.10 Risk and reviews, Phase 4
+
+- T1 risk `high`. T2 risk `high`. T3 risk `medium`: a process, and the check guards the record. T4 risk `medium`: a proof of an unchanged composer. Phase risk `high`.
+- Review A: yes. It reads the two sources, the parts, the `PORTING.md` additions, the round records, and the G5 check result.
+- Review B (security): not applicable. Phase 4 changes no `src/` file, adds no loader or input path, and runs `scripts/record-reviews.py` unchanged. A pack source runs as code, as in Phase 3 (`docs/pack-layout.md`, Threat model).
+- Review C (UX/API): yes, limited. The `PORTING.md` additions, and the exports `goblinAsset` and `RIVEN_GOBLIN` that `riven_game_set_20261009` and `riven_enemies_20261009` read.
+- Adversarial testing: yes. Mutations M37 to M60.
+- Browser review: not applicable (TD-43). Gate G5 judges the look.
+- Order: T1, T2, and T4 first, then the G5 rounds (T3). The reviews run on the head after the last G5 rework, because a rework changes the sources.
+- Phase acceptance: yes.
+
+### 7.11 Closeout, the PROJECT_TESTS override, and the red window
+
+Closeout list of Phase 4. It adds items to the list of section 3.
+
+1. The Green gates of T1 and T2, the proof gate of T4, and the G5 gate of T3 pass with labeled counts.
+2. The typecheck record shows `tsc_owned_errors=0` and `tsc_new_lines=0`.
+3. The full suite fails a subset of B0 and no owned file. B0 reuse applies when `git diff --name-only fbbf8115 <phase_base_sha> -- tests src assets packs scripts` prints nothing. The B0 is then the Phase 3 acceptance aggregate at `fbbf8115` (`phase-acceptance-fbbf811.log`) plus the two foreign files run alone.
+4. `frozen_changed=0`, `portparity_frozen=1`, `chibi_frozen=1`, and `composer_frozen=1`.
+5. `./measure/generate.sh`, `node measure/tools/generate.mjs --check`, and `./measure/doctor.sh --structural-only` exit 0.
+6. The plan quotes each command, its exit code, and its labeled counts. It records the measured knight and goblin heights, the build times of section 7.2, the G5 ratings by round, and the follow-up rows.
+7. The A11 scan of `PORTING.md` prints nothing.
+8. The G5 freshness command (G5-R6) prints nothing for each row.
+
+PROJECT_TESTS override. The override of section 6.12 stays, with its four rules. The two foreign failures still exist at `fbbf8115`. The role that uses it runs the Phase 4 files and `REGRESS_P4` itself.
+
+Intentionally red. From the T1 Red commit to the T1 Green commit, the `[real]` rows of `tests/riven-knight.test.ts` fail on purpose. The same holds for T2 and `tests/riven-goblin.test.ts`. The aggregate suite is red in each window, and the window holds no push. T4 has no red window. T3 has no test. While a row is below the bar, the G5 check exits 1, but the check is not part of the suite. `tests/equip.test.ts`, the `[pin]` rows, and `tests/riven-port-parity.test.ts` stay green in every window.
+
+### 7.12 TD-83 items in Phase 4
+
+The role owns this file only. It adds no task to `plan.md`. These are proposed Green side tasks for the orchestrator.
+
+| Item | Proposal | Proof after the edit |
+| --- | --- | --- |
+| P3-ACC-F5 (`packs/riven-lands/fit.md`:68) | Side task S1 with the T1 Green: say that 1/0.72 is the hand fit of the Riven height ratio, not the reciprocal of 1/0.45. | `tests/riven-fit-table.test.ts`, `tests/riven-fit-table.adversarial.test.ts`, `tests/riven-fit-anchors.test.ts`, `tests/riven-phase3-adversarial.test.ts` exit 0. The A11 scan of `fit.md` prints nothing. |
+| A-N3 (the head cell of `fit.md`) | Side task S1: split the cell into sentences of 25 words or less. Name `tests/riven-fit-proof.test.ts` for FP-6b. Give the crown cap height (y 1.5915 m). Keep the tokens that ADV3-19 and ADV3-22c read (0.008 m, 223 points, 1.5 cm). | The same four files exit 0. |
+| ADV3-F6, A-N1, C-F3 (`packs/riven-lands/assets/iron-helmet.ts`:14 and :34) | Side task S2: correct the clearance and wall ranges in the comments only. Keep the `CAV` line that ADV3-22b reads. | `./forge build iron-helmet --pack riven-lands --fast` gives the same GLB SHA-256 before and after. `tests/riven-fit-proof.test.ts` and `tests/riven-phase3-adversarial.test.ts` exit 0. |
+| A-F2, C-F2, duel d-13539 (`PORTING.md`:26 and :40) | Fold into the T1 `PORTING.md` addition: `portParity` returns a sorted list; give the call `portParity(chibi, riven, allowed?)` and the allowance keys; make the `sockets` reason clear. Keep the row names and the results. | Gate item 9 of section 7.7. |
+| ADV3-F1 (`equip.hold`) | Stays open. Phase 4 ports no piece with `hold`, and KN-G1 fails if one appears. The fix belongs to the Red role and the spec owner before the first shield or weapon port. | KN-G1 |
+| ADV3-F2, ADV3-F3, A-F3, B-F1 (test regexes) | Stay open. They change frozen Phase 3 test files. The knight slot map is one to one, and no slot is named `constructor`. | None in Phase 4 |
+| B-F1 (EQ-L rows), B-F2 (plain data), C-F1 (`src/equip-check.ts`:266) | Stay open. They change `src/`, which Phase 4 does not touch, and they would reopen Review B. | None in Phase 4 |
+| A-F4, C-F3 (`docs/pack-layout.md`, `docs/equipment-parts.md`) | Stay with Phase 5 (section 8, gap 19). | The Phase 5 A11 scan |
+| ADV3-F5, A-N2 | Covered by ADV3-22d to 22f. No Phase 4 work. | None |
+
+S1 and S2 are documentation and comment edits. They do not change a Red file. Run them as separate commits with their own proof, so a failure does not mix with the T1 Green.
 
 ## 8. Phase 5: Close (outline)
 
@@ -890,11 +1275,11 @@ The spec says "one JSON file for each round" and gives no schema. This strategy 
 
 - G2 `checks` has 5 keys (the five style cues). G3 has 8 clips times 5 contact pairs (40 keys) and 8 `reads_as_name` keys. G4 has 4 features times 3 sprites (12 keys).
 - The check counts the keys. A verdict `pass` needs every key true. `judge_family` differs from `builder_family` and from `minimax`. Every path in `inputs` exists (A4, A5).
-- G5 uses the reviewer JSON of `scripts/record-reviews.py` and the check of section 7.
+- G5 uses one reviewer JSON for each name and round (`g5-<name>-r<n>.json`), one round record (`g5-round<n>-<short-head>.json`), and `packs/riven-lands/reviews.json`. Section 7.5 gives the fields, the rules G5-R1 to G5-R8, and the check.
 
 ## 10. Open points and defaults
 
-Rows 1 to 3 concern Phase 1. Rows 4 to 7 concerned Phase 2, and the Phase 2 run used the defaults. Rows 8 to 10 and 14 to 19 concern Phase 3, and the Phase 3 refresh settles them (section 6). Rows 11 to 13 concern later phases. Each row names a test that is impossible, or not runnable, as the plan states it today. The strategy role settles the open rows again in the refresh before each phase. The orchestrator can reverse any default.
+Rows 1 to 3 concern Phase 1. Rows 4 to 7 concerned Phase 2, and the Phase 2 run used the defaults. Rows 8 to 10 and 14 to 19 concern Phase 3, and the Phase 3 refresh settles them (section 6). Rows 11 to 13 concern later phases. Rows 20 to 33 concern Phase 4, and the Phase 4 refresh settles them (section 7). Each row names a test that is impossible, or not runnable, as the plan states it today. The strategy role settles the open rows again in the refresh before each phase. The orchestrator can reverse any default.
 
 | Id | Gap | Default |
 | --- | --- | --- |
@@ -917,6 +1302,20 @@ Rows 1 to 3 concern Phase 1. Rows 4 to 7 concerned Phase 2, and the Phase 2 run 
 | 17 | The plan words "display scale 0.65" and "display scale 1.40" name no column. | They are worn scales (rule A9). The fixture cases edit the `Worn scales` cell. |
 | 18 | `src/pack.ts` has no field for the `sockets.ts` path. A new field breaks the 11-key pin of `tests/pack.test.ts`. | `socketTableOf` builds the path from the pack id and `rootDir` after `checkPackId`. `src/pack.ts` and `src/index.ts` stay unchanged (I4). |
 | 19 | `docs/pack-layout.md` and `docs/equipment-parts.md` do not list `sockets.ts` or `PORTING.md`. The plan does not change them in Phase 3. | The Phase 5 A11 scan covers `docs/pack-layout.md`. The closeout of Phase 3 lists both documents as a follow-up (section 6.10). |
+| 20 | The owner has not answered the five knight exceptions of spec FR-8. The plan forbids an exception without the owner decision. | The orchestrator accepts the five as written and records them as an owner-pending default in `plan.md` (J1). The tests pin exactly the five in one list (J2). A reversal is a Red change (J3). |
+| 21 | `portParity` does not compare `equip.hold` (ADV3-F1). The helper is frozen since `4116ed27`. | Phase 4 Red leaves the helper frozen. No Riven knight or goblin source declares `hold`. KN-G1 fails if a Riven top-level source declares it, so ADV3-F1 cannot pass silently. |
+| 22 | The plan names the reviewer files `review-<name>-r<n>.json`. The prerequisite checker maps a file name that starts with `review-a` to Review A, so `review-avatar-base-r1.json` would count as a Review A result. | The files are `g5-<name>-r<n>.json` (G5-R2). The orchestrator records the name change in the plan. |
+| 23 | The heavy rows need one build for each file. Rule 4.4 forbids a real read in `beforeAll`, because a failing `beforeAll` hides the Red state. | A `once` promise, called inside each `it` (J9). |
+| 24 | Every input of T4 exists at the role base, so its test cannot be red for a real reason. | T4 is a proof file. It passes at its first commit. Mutations M54 to M57 carry the falsifiability. The mid-red role gate cannot apply, as in Phase 2 Task 3 (the orchestrator option a). |
+| 25 | Plan T1 compares "the joints `hips`, `head`, and `ankle`". `ankle` is not a bone. | `foot.L` equals `RIVEN.ankle`, and `foot.R` equals its mirror (KN-10). |
+| 26 | The plan gives the goblin height range but no rule for the held dagger. | The height counts every body except the bodies rigid on `dagger`. The ears and the tuft count (GB-7a). |
+| 27 | The spec names the table `RIVEN_GOBLIN` but no shape. | `RIVEN_GOBLIN.joints` maps each of the 21 bone names to its rest `at` (J6, GB-9). |
+| 28 | Plan T2 asks for an empty `git diff` of the chibi goblin files. A test cannot know `phase_base_sha`. | A gate command (Green gate item 6), not a test row. |
+| 29 | The five exceptions name no body. The kind adds `undershirt`, `pants`, and `shoes`. | The knight turns them off and keeps the chibi body names (J4). An extra body needs the owner. |
+| 30 | The T4 builds use vertex colors, so the GLBs have no tint mask, and the composer skips the tint shader. | `tintScales` on the GLB `forgeVariants` table proves the tints rule (CP-6, CP-7). The textured path stays with `riven_game_skin_20261009`. |
+| 31 | The plan does not say what happens when a G5 card cannot be built. | No card, no rating, no round, and never a pass (G5-R8). |
+| 32 | `scripts/record-reviews.py` zips the scores with 11 keys and drops a short or long list without an error. | The G5 check needs 11 scores in each reviewer JSON and 11 keys in `reviews.json` (section 7.5). |
+| 33 | The plan does not say how long a G5 rating stays valid. | A rating holds for the commit that built its card. A later source change needs a new round (G5-R6). |
 
 ## 11. Artifact tests, live tests, fixtures, and red windows
 
@@ -927,7 +1326,7 @@ An artifact test proves a property of a file: a table, a document, a record. A l
 | 1 | All cases of section 4.3. They prove a table. | None. | Inline text. The golden table `GOOD`. The stub text, pinned by SHA-256. No mock. | The 15 real cases, from the Red commit to the Green commit. |
 | 2 | `fit.md` equality, option names, document scans. | In-process build (`collectBodies`, `buildAsset`), `checkGround`, `./forge check`, `animate`, `sprites`, `all`. Gates G2 to G4. | A temp tree with a copied script for `--pack` rows. A fixture clip that sinks 0.03 m. | Each task, from its Red commit to its Green commit. The foreign preset row stays red in B0. |
 | 3 | The chibi pin (EQ-P rows), the `fit.md` anchors table (AN rows), `PORTING.md` rows (PP-D rows), and the `portParity` fixture rows. | `resolveEquip`, `validateEquip`, `wearAsset`, `checkEquip`, `buildAsset`, worker runs with `FORGE_WORKERS=1` and `2` (EQ-X6 to EQ-X8, FP-10), `./forge check`, and the GLB byte proof of section 6.3. | A `vi.fn` loader for `socketTableOf`. A temp-root pack tree (`writePack` in `tests/pack.test.ts` is the precedent). A temp tree with a copy of `src/` for CLI rows (`getTree` in `tests/preset-colour.test.ts`). `vi.doMock` of the Riven kind module (EQ-D1). The pin JSON. | Each task, from its Red commit to its Green commit. `tests/equip.test.ts` and the `[pin]` rows stay green in every window. |
-| 4 | The `reviews.json` check and the review JSON records. | Knight and goblin builds, `portParity`, `./forge check`, the composer with `composeAvatar`. Gate G5. | An `AvatarModel` that the test builds. No avatar pack exists. | Each task. |
+| 4 | The G5 check of section 7.5 (reviewer JSON, round records, `reviews.json`). The `PORTING.md` rows (PP-D) after each addition. The allowance list of `tests/helpers/riven-port-allowances.ts`. | `portParity` on the real knight and goblin (`collectBodies`), one in-process build for each source (`textureSize: 0`), `./forge check` and `./forge render --fast` (command checks), `composeAvatar` on three GLBs loaded with `GLTFLoader`. Gate G5 on cards from `./forge all`. | Proxy definitions that inject one change into the real knight or goblin (KN-N, GB-N). A fixture source with `equip.hold` (KN-F1). GLBs that the T4 test builds with the Riven table. No avatar pack exists. No mock of the composer. | T1 and T2, each from its Red commit to its Green commit. T4 has none. T3 has no test. |
 | 5 | All checks. | None. | None. | None. |
 
 ## 12. Phase base
@@ -941,3 +1340,5 @@ This file names no phase base SHA, because a SHA from before the strategy commit
 Phases 2 to 5 follow the same rule. The orchestrator captures the value after the closeout commit of the previous phase and after the refresh commit of this file. It captures it before the Red role of that phase writes its first line.
 
 Phase 3 capture point. The refresh commit of Phase 3 holds this file and the files `strategy-p3-<short-head>.json` and `strategy-p3-<short-head>.log`. The orchestrator captures `phase_base_sha` of Phase 3 as `git rev-parse HEAD` after that commit, and after any later commit of the strategy log. It captures the value before the Red role of Task 1 writes its first line. The Red role of Task 1 writes the chibi pin (section 6.3) first, and commits it before any `src/` edit. The value must be a descendant of the refresh commit. This check must exit 0: `git merge-base --is-ancestor <refresh_commit> <phase_base_sha>`. This file names no SHA for it.
+
+Phase 4 capture point. The refresh commit of Phase 4 holds this file and the files `strategy-p4-bf4f66b.json` and `strategy-p4-bf4f66b.log`. The orchestrator then commits the owner-pending default of the five knight exceptions in `plan.md` (J1) and the file name change of G5-R2. It captures `phase_base_sha` of Phase 4 as `git rev-parse HEAD` after that plan commit, and after any later commit of the strategy log. It captures the value before the Red role of Task 1 writes its first line. The value must be a descendant of the refresh commit. This check must exit 0: `git merge-base --is-ancestor <refresh_commit> <phase_base_sha>`. The B0 reuse diff of section 7.11 runs from `fbbf8115` to that value. This file names no SHA for it.

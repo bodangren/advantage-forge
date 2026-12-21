@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "measure-strategy",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": "13732",
+  "status": "complete",
+  "provisional": false,
+  "role_base_sha": "bf4f66bd260bc417d584ec05df44a1d2e8e78e73",
+  "refresh_commit": "the commit that adds this file",
+  "summary": "Section 7 of test-strategy.md now holds full Phase 4 cases (7.1 to 7.12): risks, the Red and Green interface J1 to J12 with build time classes and slot rules, the knight rows KN, the goblin rows GB, the G5 process rules G5-R1 to G5-R8 with a tested python3 check, the composer proof rows CP, gate commands, mutations M37 to M60, anti-pattern coverage, reviews, closeout, and the TD-83 disposition. Sections 2, 2.1, 9, 10 (rows 20 to 33), 11, and 12 are refreshed for Phase 4.",
+  "files_changed": [
+    "measure/tracks/riven_base_character_20261009/test-strategy.md",
+    "measure/runs/riven_base_character_20261009/strategy-p4-bf4f66b.json",
+    "measure/runs/riven_base_character_20261009/strategy-p4-bf4f66b.log"
+  ],
+  "checks": {
+    "generate_sh_exit": 0,
+    "generate_check_exit": 0,
+    "generated_status_clean": true,
+    "applicability_phase4": {
+      "review-a": true,
+      "review-b": false,
+      "review-c": true,
+      "adversarial-testing": true,
+      "ux-browser-review": false
+    },
+    "g5_check_fixture_trees": 10,
+    "g5_check_fixture_trees_as_expected": 10,
+    "g5_check_at_role_base": "g5_named=0 g5_missing=3, exit 1",
+    "sentence_scan_prose_over_25_words": 0
+  },
+  "risk": { "phase_4": "high", "t1": "high", "t2": "high", "t3": "medium", "t4": "medium", "phase_5": "low" },
+  "defaults": [
+    "J1-J3: the orchestrator accepts the five FR-8 knight exceptions as an owner-pending default; one list KNIGHT_EXCEPTIONS in tests/helpers/riven-port-allowances.ts; a reversal is a Red change.",
+    "Gap 21: tests/helpers/port-parity.ts stays frozen; KN-G1 fails if a Riven top-level source declares equip.hold (ADV3-F1 guard).",
+    "J9-J10 and section 7.2: one build per file in a once() promise called inside each it; forge check once per file; no textured build in any test; forge all only in the G5 process, one at a time.",
+    "G5-R1 to G5-R8: vision-review pick with --not-family for each builder family and minimax; files g5-<name>-r<n>.json (not review-<name>-r<n>.json); serial record-reviews.py; rating valid for built_by_commit; no card, no rating.",
+    "Section 7.6: T4 is a proof file with no red window; GLB roundtrip with GLTFLoader; world point within 0.005 m of the Riven socket after the chibi gap check; tints through tintScales on 15 starters and 4 presets; no src/apk3d/avatar change.",
+    "Section 7.12: S1 (fit.md:68 and the head cell) and S2 (iron-helmet.ts comments) as Green side tasks; PORTING.md wording folds into the T1 addition; the rest of TD-83 stays."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The plan file name review-<name>-r<n>.json collides with the review-a prefix of measure_prereq.canon_role for avatar-base; the strategy renames the files g5-<name>-r<n>.json; the orchestrator should record the change in plan.md.",
+    "The five FR-8 exceptions name no body; the kind bodies undershirt, pants, and shoes must be turned off (J4), or the owner must add an exception.",
+    "The kind clips cheer and cast lift the held sword and shield; forge check result ok is a real risk for T1 (KN-12b).",
+    "measure/anti-patterns.md is absent; the canonical catalog under the measure-orchestrator skill stands in."
+  ]
+}
