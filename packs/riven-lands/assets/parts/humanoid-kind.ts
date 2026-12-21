@@ -25,8 +25,8 @@ export const RIVEN: HumanoidProportions = {
     // High, flat cheekbones: a small sphere at y 1.42 that only widens the sides (no puffy lobe).
     cheekAt: [0.097, 1.42, 0.03],
     cheekR: 0.042,
-    chinSize: [0.05, 0.03, 0.05],
-    chinAt: [0, 1.325, 0.035],
+    chinSize: [0.04, 0.026, 0.042],
+    chinAt: [0, 1.322, 0.036],
     noseY: 1.39,
     earAt: [0.122, 1.4, -0.01],
     browY: 1.49,
@@ -53,14 +53,14 @@ export const RIVEN: HumanoidProportions = {
   split: 0.03,
   limb: { upper: [0.039, 0.035], fore: [0.038, 0.024], thigh: 0.026, shin: 0.03 },
   fist: {
-    palmSize: [0.042, 0.05, 0.048],
+    palmSize: [0.04, 0.046, 0.044],
     palmAt: [0.205, 0.725, 0.035],
-    rollA: [0.19, 0.705, 0.065],
-    rollB: [0.195, 0.725, 0.078],
-    rollR: 0.019,
-    thumbA: [0.218, 0.74, 0.06],
-    thumbB: [0.2, 0.73, 0.083],
-    thumbR: [0.018, 0.015],
+    rollA: [0.192, 0.705, 0.058],
+    rollB: [0.197, 0.72, 0.068],
+    rollR: 0.015,
+    thumbA: [0.218, 0.738, 0.055],
+    thumbB: [0.205, 0.73, 0.078],
+    thumbR: [0.015, 0.013],
   },
   torso: {
     profile: [
@@ -137,27 +137,29 @@ function carveJaw(skin: Sdf): Sdf {
 
 function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   // Taper the jaw below the cheekbones. Keep the crown and the neck intact.
-  const jaw = pair(sdf.box([0.15, 0.17, 0.18], 0.035).rotateZ(-30).at(0.169, 1.307, 0.159));
+  const jaw = pair(sdf.box([0.15, 0.17, 0.18], 0.035).rotateZ(-34).at(0.172, 1.307, 0.159));
   const face = skin.smoothSubtract(0.018, jaw);
   const [x, y] = h.joints.EYE;
-  const eye = pair(sdf.ellipsoid([0.026, 0.011, 0.08]).rotateZ(7).at(x, y, 0.132));
-  const iris = pair(sdf.ellipsoid([0.014, 0.015, 0.08]).at(x, y + 0.002, 0.132)).intersect(eye);
-  const lid = pair(sdf.chain([[0.031, 1.43, 0.14, 0.002], [0.052, 1.441, 0.13, 0.004],
-    [0.073, 1.44, 0.12, 0.004], [0.084, 1.436, 0.115, 0.002]], 0.003).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
-  const brow = pair(sdf.chain([[0.019, 1.455, 0.14, 0.006], [0.062, 1.465, 0.13, 0.006],
-    [0.092, 1.456, 0.11, 0.004]], 0.004).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
-  const mouth = sdf.ellipsoid([0.033, 0.003, 0.045]).at(0, 1.352, 0.12);
+  // Larger eyes: a wider white and a taller iris than the chibi-shaped default.
+  const eye = pair(sdf.ellipsoid([0.031, 0.015, 0.08]).rotateZ(7).at(x, y, 0.132));
+  const iris = pair(sdf.ellipsoid([0.017, 0.019, 0.08]).at(x, y + 0.002, 0.132)).intersect(eye);
+  const lid = pair(sdf.chain([[0.031, 1.432, 0.14, 0.002], [0.052, 1.443, 0.13, 0.004],
+    [0.073, 1.442, 0.12, 0.004], [0.084, 1.437, 0.115, 0.002]], 0.003).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
+  // Arched brows: the centre rises above the two ends, and the stroke is thicker.
+  const brow = pair(sdf.chain([[0.02, 1.462, 0.14, 0.007], [0.058, 1.472, 0.13, 0.007],
+    [0.094, 1.456, 0.11, 0.006]], 0.004).at(0, 0, -0.13).elongate(0, 0, 0.08).at(0, 0, 0.13));
+  const mouth = sdf.ellipsoid([0.036, 0.005, 0.045]).at(0, 1.352, 0.12);
   const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, 1.404, h.faceZ(0, 1.404) + 0.008).bone('head');
   return face.smoothUnion(0.008, bridge)
     .paintWhere(sdf.box([0.32, 0.26, 0.3]).at(0, 1.415, 0.16), h.tint.skin!)
     .paintWhere(eye, '#e2d4bf')
     .paintWhere(iris, h.tint.iris!)
-    .paintWhere(pair(sdf.ellipsoid([0.007, 0.009, 0.06]).at(x, y + 0.002, 0.13)), '#211713')
-    .paintWhere(lid, '#2a1c16')
-    .paintWhere(pair(sdf.ellipsoid([0.003, 0.003, 0.05]).at(x + 0.004, y + 0.005, 0.13)), '#fff5de')
-    .paintWhere(brow, '#39261b')
+    .paintWhere(pair(sdf.ellipsoid([0.009, 0.011, 0.06]).at(x, y + 0.002, 0.13)), '#211713')
+    .paintWhere(lid, '#24150f')
+    .paintWhere(pair(sdf.ellipsoid([0.004, 0.004, 0.05]).at(x + 0.004, y + 0.005, 0.13)), '#fff5de')
+    .paintWhere(brow, '#24170f')
     .paintWhere(sdf.ellipsoid([0.032, 0.009, 0.04]).at(0, 1.351, 0.12), '#996052', 0.004)
-    .paintWhere(mouth, '#502d27');
+    .paintWhere(mouth, '#3a1d18');
 }
 
 // ----------------------------------------------------------------------------- Riven tunic
@@ -202,12 +204,26 @@ function skinSurfaceTags(skin: Sdf): Sdf['tags'] {
   }));
 }
 
+/**
+ * The lower tunic (the skirt, the hem, the pouch, and the belt) binds to the hips and the spine
+ * only. Each arm and leg tag gets a penalty below the waist, which ramps in from y 0.97 to y 0.93.
+ * A penalty of 0.3 m puts the arm and leg weights out of the 0.075 m blend window, so the hand
+ * and the thigh no longer pull the hem into a tray when the arm swings.
+ */
+const LOWER_PENALTY = 0.3;
+function bindLowerToTrunk(tags: Sdf['tags']): Sdf['tags'] {
+  const ramp = (y: number) => LOWER_PENALTY * Math.min(1, Math.max(0, (0.97 - y) / 0.04));
+  return tags.map((t) => (t.bone === 'hips' || t.bone === 'spine'
+    ? t
+    : { bone: t.bone, dist: (x: number, y: number, z: number) => t.dist(x, y, z) + ramp(y) }));
+}
+
 function rivenTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
   const sleeves = h.perArm((j: ArmJoints) => {
     const [x, y, z] = j.ELBOW;
     const roll = (dy: number, angle: number) => sdf.cylinder(0.063, 0.035, 0.01)
       .rotateZ(angle).at(x, y + dy, z);
-    return sdf.union(sdf.cone(RIVEN.shoulder, j.ELBOW, 0.049, 0.051),
+    return sdf.union(sdf.cone(RIVEN.shoulder, j.ELBOW, 0.05, 0.042),
       roll(0.04, 12).paint('#a1937a'), roll(0.013, -4).paint('#847762'),
       roll(-0.014, 9).paint('#b0a087')).bone('upperarm.L');
   });
@@ -227,7 +243,7 @@ function rivenTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
   const tunic = sdf.union(sdf.smoothUnion(0.033, h.weighted(h.torso), skirt, sleeves),
     hem, belt, pouch, flap, sdf.sphere(0.012).at(-0.104, 0.733, 0.178).paint('#c79752'),
     sdf.torus(0.077, 0.012).rotateX(-19).at(0, 1.256, 0.014).paint(BELT));
-  return skin ? new Sdf(tunic.dist, tunic.bounds, tunic.color, skinSurfaceTags(skin)) : tunic;
+  return skin ? new Sdf(tunic.dist, tunic.bounds, tunic.color, bindLowerToTrunk(skinSurfaceTags(skin))) : tunic;
 }
 
 function rivenHair(): Sdf {
