@@ -1,0 +1,56 @@
+Green remediation of the Phase 3 Task 1 defect (run_id 13505, route opencode-go/mimo-v2.6-flash).
+
+Defect: the frozen existing test tests/apk3d/no-unpolyfilled-builtins.test.ts fails after commit 1e66a070 because src/equip.ts calls Object.hasOwn.
+
+Commands and exit codes (every test job ran through /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh):
+- Preflight (before the fix): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1 > measure/runs/riven_base_character_20261009/green-fix-preflight-ec23c18.log 2>&1"
+  exit 1; Test Files 1 failed (1); Tests 1 failed | 10 passed (11). Hits: src/equip.ts:170 Object.hasOwn, src/equip.ts:171 Object.hasOwn, src/equip.ts:184 Object.hasOwn, src/equip.ts:184 Object.hasOwn.
+- Targeted command (after the fix): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 3600 node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts --maxWorkers=1 > measure/runs/riven_base_character_20261009/green-fix-targeted-ec23c18.log 2>&1"
+  exit 0; Test Files 5 passed (5); Tests 384 passed (384) in 38.25s. Counts per file: 11 + 216 + 13 + 110 + 34.
+  The unpolyfilled test passes 11 of 11. The chibi pin holds: the 30 [pin] rows and the 13 tests/equip.test.ts rows pass. The fit anchors (110) and the fit proof (34) pass.
+- Typecheck: node node_modules/typescript/bin/tsc --noEmit > measure/runs/riven_base_character_20261009/tsc-after-remediation-ec23c18.log
+  tsc_exit=2, tsc_errors=53, tsc_owned_errors=0. The sorted error lines equal tsc-before-ee4f266.log (diff exit 0). No line names src/equip.ts.
+- node measure/tools/generate.mjs --check => exit 0 (Measure facts are current (4 files)).
+- bash measure/doctor.sh => exit 0 (Measure doctor found no structural errors).
+
+Scope: git diff --name-only ec23c182..b41e3ff0 lists src/equip.ts only. No file under tests/ changed. No committed Red test was edited.
+
+Commits of this role:
+- b41e3ff043e0c9975edead43c959f90490087b9a fix(equip): use Object.prototype.hasOwnProperty.call in the socket table check (track_id: riven_base_character_20261009)
+- a976c5d4ceef809e4c10264657af52f232291603 docs(measure): record the Green remediation evidence of the Phase 3 socket table task (track_id: riven_base_character_20261009)
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+task: Task 1 Green remediation (socket table; stays [~])
+run_id: 13505
+route: opencode-go/mimo-v2.6-flash
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: ec23c18252d1720e9ac937635d42a5d30c5cfb96
+commits:
+  - b41e3ff043e0c9975edead43c959f90490087b9a fix(equip): use Object.prototype.hasOwnProperty.call in the socket table check (track_id: riven_base_character_20261009)
+  - a976c5d4ceef809e4c10264657af52f232291603 docs(measure): record the Green remediation evidence of the Phase 3 socket table task (track_id: riven_base_character_20261009)
+tests_run:
+  - preflight before the fix: node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1 through heavy-run.sh => exit 1, Tests 1 failed | 10 passed (11), 4 Object.hasOwn hits in src/equip.ts (lines 170, 171, 184 twice); log green-fix-preflight-ec23c18.log
+  - targeted after the fix: node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts --maxWorkers=1 through heavy-run.sh => exit 0, Test Files 5 passed (5), Tests 384 passed (384) (11 + 216 + 13 + 110 + 34); log green-fix-targeted-ec23c18.log
+  - tsc --noEmit => tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, sorted lines equal tsc-before-ee4f266.log (diff exit 0); log tsc-after-remediation-ec23c18.log
+files_changed:
+  - src/equip.ts (commit b41e3ff0): four Object.hasOwn calls of checkSocketTable replaced with Object.prototype.hasOwnProperty.call(...), an allowed form with identical behavior
+  - measure/tracks/riven_base_character_20261009/plan.md (remediation evidence block under Task 1)
+  - measure/runs/riven_base_character_20261009/green-fix-preflight-ec23c18.log (new)
+  - measure/runs/riven_base_character_20261009/green-fix-targeted-ec23c18.log (new)
+  - measure/runs/riven_base_character_20261009/tsc-after-remediation-ec23c18.log (new)
+  - measure/runs/riven_base_character_20261009/jr-green-p3-t1-fix-b41e3ff0.log (new, this file)
+plan_updates:
+  - A Green remediation evidence block was added under Phase 3 Task 1. The task stays [~]. No task checkbox changed; no task flipped to [x] or [b].
+known_failures:
+  - tsc 53 errors in 15 files (baseline); this change adds no error line.
+  - tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts write errors are known baseline failures of other tracks; the full suite was not run.
+dispositions: none
+handoff: The Task 1 defect is fixed in b41e3ff0. src/equip.ts used Object.hasOwn four times in checkSocketTable; the unpolyfilled-builtin scan failed with 4 hits. Each call now uses Object.prototype.hasOwnProperty.call, which the scan allows and which tests the same own property. Behavior did not change: the targeted command exits 0 with 5 files and 384 tests, including the 216 equip-pack rows, the 13 equip rows, the 110 fit anchors, the 34 fit proof, and the 11 unpolyfilled rows. The chibi pin holds. tsc stays at 53 errors with identical lines and no owned error. No test file changed. Task 1 stays [~]: the review tasks, the Phase 3 acceptance, and the closeout follow. New files for review: src/equip.ts change, the plan.md block, and the three evidence logs plus this result log. No question for the orchestrator.
+final_green_head: the commit that holds this file (run git log -1 for measure/runs/riven_base_character_20261009/jr-green-p3-t1-fix-b41e3ff0.log); the fix commit is b41e3ff043e0c9975edead43c959f90490087b9a
+role_gate: env GREEN_TEST_COMMAND='node node_modules/vitest/vitest.mjs run tests/apk3d/no-unpolyfilled-builtins.test.ts tests/equip-pack.test.ts tests/equip.test.ts --maxWorkers=1' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role jr-green --track riven_base_character_20261009 --phase "Phase 3: Fit contract and porting recipe" --baseline ec23c18252d1720e9ac937635d42a5d30c5cfb96 --log-file measure/runs/riven_base_character_20261009/jr-green-p3-t1-fix-b41e3ff0.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+role_gate_exit: 1 (only feedback: "current phase still has 4 non-deferred incomplete tasks", expected while Task 1 stays [~]; GREEN_TEST_COMMAND and the baseline scope check passed)
+END_MEASURE_AGENT_RESULT
