@@ -21,34 +21,34 @@ import type { VariantPresets, VariantSlots } from '../../../../src/variants.js';
  */
 
 const GOBLIN_COLORS = {
-  skin: '#a0a446',
-  skinDark: '#868a3a',
-  earInner: '#7f8436',
-  blush: '#d9b048',
-  eyeWhite: '#f7f1e6',
+  skin: '#7f8752',
+  skinDark: '#5f6642',
+  earInner: '#6f7646',
+  blush: '#6d7548',
+  eyeWhite: '#d8d0bc',
   iris: '#5e2812',
-  irisLow: '#c4682a',
+  irisLow: '#7a4a24',
   pupil: '#1a1416',
   lid: '#1d1a22',
-  brow: '#392e2a',
-  mouth: '#3a2418',
-  tooth: '#f4ecd8',
-  tunic: '#86573a',
-  tunicDark: '#6a432c',
-  scarf: '#de6233',
-  scarfDark: '#b84a22',
-  leather: '#965d31',
-  leatherDark: '#6e4224',
-  pouch: '#c98c42',
-  brass: '#d0a052',
-  steel: '#7e8a9d',
-  steelLight: '#a4afbf',
-  wrap: '#e4c496',
-  wrapDark: '#c9a878',
-  pants: '#4f3a30',
-  boot: '#86593b',
-  cuff: '#c28c50',
-  sole: '#4a2e1e',
+  brow: '#2a2422',
+  mouth: '#3a2a22',
+  tooth: '#d8ccb0',
+  tunic: '#4a3b2e',
+  tunicDark: '#3a2e24',
+  scarf: '#3e3a34',
+  scarfDark: '#2c2925',
+  leather: '#6a4a2c',
+  leatherDark: '#4a321e',
+  pouch: '#7a5a34',
+  brass: '#9a6e33',
+  steel: '#7a5a34',
+  steelLight: '#a7834f',
+  wrap: '#7a5c3a',
+  wrapDark: '#5b4329',
+  pants: '#2f2a24',
+  boot: '#4a3426',
+  cuff: '#6f5030',
+  sole: '#2e1f15',
   blade: '#ece6de',
   bladeDark: '#c6c0bc',
   wood: '#8a5a36',
@@ -57,7 +57,7 @@ const GOBLIN_COLORS = {
 type V3 = readonly [number, number, number];
 
 const HEAD_Y = 0.7;
-const HEAD = [0.205, 0.168, 0.205] as const;
+const HEAD = [0.18, 0.15, 0.185] as const; // a smaller adult skull (the chibi head is 0.205, 0.168, 0.205)
 const EYE = [0.108, 0.655] as const; // x (each side), y
 const pair = (s: sdf.Shape) => s.mirror('x');
 const hard = (s: sdf.Shape) => s.mirror('x', 0);
@@ -194,6 +194,18 @@ export const RIVEN_GOBLIN = {
 const scaleMove = (move: readonly number[] | undefined): V3 | undefined =>
   move ? [move[0]! * RIVEN_SCALE, move[1]! * RIVEN_SCALE, move[2]! * RIVEN_SCALE] : undefined;
 
+/** The hunch: the upper body leans forward. A point moves forward by up to `HUNCH_FWD` (chibi meters) at the head top. The ramp starts at the hips. */
+const HUNCH_FWD = 0.07;
+const hunchShift = (y: number) => HUNCH_FWD * Math.min(1, Math.max(0, (y - 0.2) / 0.5)) ** 2;
+/** A shape bent forward by the hunch. The bone tags follow the same bend, so the skin weights match the mesh. */
+const hunched = (s: Sdf): Sdf =>
+  new Sdf(
+    (x, y, z) => s.dist(x, y, z - hunchShift(y)) * 0.8,
+    { min: s.bounds.min, max: [s.bounds.max[0], s.bounds.max[1], s.bounds.max[2] + HUNCH_FWD] },
+    (x, y, z, f) => s.color(x, y, z - hunchShift(y), f),
+    s.tags.map((tag) => ({ ...tag, dist: (x: number, y: number, z: number) => tag.dist(x, y, z - hunchShift(y)) })),
+  );
+
 /** The Chibi Quest context with the Riven scale on every body, detail, and pose move. */
 function toRiven(k: AssetContext): AssetContext {
   return {
@@ -204,7 +216,7 @@ function toRiven(k: AssetContext): AssetContext {
     ...(k.worn ? { worn: k.worn } : {}),
     body(name, shape: Sdf, options) {
       const detail = options?.detail;
-      k.body(name, shape.scale(RIVEN_SCALE), detail === undefined ? options : { ...options, detail: detail * RIVEN_SCALE });
+      k.body(name, hunched(shape).scale(RIVEN_SCALE), detail === undefined ? options : { ...options, detail: detail * RIVEN_SCALE });
     },
     animation(name, def) {
       const pose = (t: number, phase: number): Pose =>
@@ -285,7 +297,11 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         )
         .bone('head');
       const faceZ = (x: number, y: number) => sdf.raycast(head, [x, y, 1], [0, 0, -1])![2];
-      const nose = sdf.ellipsoid([0.037, 0.027, 0.029]).at(0, 0.6, faceZ(0, 0.6) - 0.006).bone('head');
+      // A long hooked nose: a bridge from the brow down to a tip that hangs past the lip.
+      const noseTip = sdf.sphere(0.03).at(0, 0.566, faceZ(0, 0.566) + 0.028);
+      const nose = sdf
+        .smoothUnion(0.012, sdf.capsule([0, 0.66, faceZ(0, 0.66) - 0.012], [0, 0.572, faceZ(0, 0.572) + 0.03], 0.027), noseTip)
+        .bone('head');
 
       // A flat leaf, drawn outward along +X with the base at the origin; the cup faces +Z.
       const earOutline = profile.polygon(
@@ -378,13 +394,14 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
 
       // Face paint: stencils cross the face along Z, so they always meet the curved surface.
       const at = (s: sdf.Shape, x: number, y: number) => s.at(x, y, faceZ(Math.abs(x), y));
-      const eyeWhite = pair(at(sdf.ellipsoid([0.06, 0.062, 0.07]), EYE[0], EYE[1]));
+      // Narrow eyes under a heavy lid: a stern, watchful look.
+      const eyeWhite = pair(at(sdf.ellipsoid([0.05, 0.036, 0.07]), EYE[0], EYE[1]));
       // The irises look in toward the nose: a sly, scheming glance.
       const IRIS_X = EYE[0] - 0.015;
-      const iris = pair(at(sdf.ellipsoid([0.04, 0.05, 0.07]), IRIS_X, EYE[1] - 0.008));
-      const irisLow = iris.intersect(sdf.halfSpace([0, 1, 0], EYE[1] - 0.02));
-      const pupil = pair(at(sdf.ellipsoid([0.02, 0.029, 0.07]), IRIS_X + 0.002, EYE[1] - 0.002));
-      const lid = pair(sdf.extrude(profile.arc(0.062, 0.015, 12, 172), 0.3).at(EYE[0], EYE[1] - 0.002, 0.1));
+      const iris = pair(at(sdf.ellipsoid([0.031, 0.033, 0.07]), IRIS_X, EYE[1] - 0.004));
+      const irisLow = iris.intersect(sdf.halfSpace([0, 1, 0], EYE[1] - 0.012));
+      const pupil = pair(at(sdf.ellipsoid([0.015, 0.02, 0.07]), IRIS_X + 0.002, EYE[1] - 0.002));
+      const lid = pair(sdf.extrude(profile.arc(0.05, 0.02, 10, 170), 0.3).at(EYE[0], EYE[1] - 0.004, 0.1));
       const lowLid = pair(sdf.extrude(profile.arc(0.061, 0.005, 200, 340), 0.3).at(EYE[0], EYE[1] + 0.001, 0.1));
       // One light for the whole face: both highlights up and to the +X side of the pupil.
       const shine = sdf.union(
@@ -414,8 +431,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           )
           .at(0, 0, 0.1),
       );
-      const MOUTH_R = 0.135;
-      const mouth = sdf.extrude(profile.arc(MOUTH_R, 0.008, 231, 309), 0.3).at(0, 0.542 + MOUTH_R, 0.1);
+      // A thin, downturned mouth: the arc bows up, so its corners sit below its middle.
+      const MOUTH_R = 0.12;
+      const mouth = sdf.extrude(profile.arc(MOUTH_R, 0.008, 58, 122), 0.3).at(0, 0.455, 0.1);
       const blush = pair(at(sdf.ellipsoid([0.03, 0.018, 0.07]), 0.152, 0.582));
       const noseFront = sdf.raycast(nose, [0, 0.59, 1], [0, 0, -1])![2];
       const nostrils = pair(sdf.sphere(0.0075).at(0.016, 0.581, noseFront - 0.012));
@@ -639,12 +657,12 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         const bootFoot = sdf
           .smoothUnion(
             0.04,
-            sdf.cylinder(0.062, 0.1, 0.02).at(0, 0.06, -0.01),
-            sdf.ellipsoid([0.078, 0.064, 0.13]).at(0, 0.058, 0.035),
+            sdf.cylinder(0.05, 0.1, 0.02).at(0, 0.06, -0.01),
+            sdf.ellipsoid([0.058, 0.06, 0.13]).at(0, 0.058, 0.035),
           )
           .intersect(sdf.halfSpace([0, -1, 0], 0));
         const sole = bootFoot.round(0.005).intersect(sdf.halfSpace([0, 1, 0], 0.018)).intersect(sdf.halfSpace([0, -1, 0], 0));
-        const bootCuff = sdf.cylinder(0.072, 0.04, 0.014).at(0, 0.106, -0.01);
+        const bootCuff = sdf.cylinder(0.058, 0.04, 0.012).at(0, 0.106, -0.01);
         const boot = sdf
           .union(bootFoot, sole.paint(C.sole), bootCuff.paint(C.cuff))
           .rotateY(16)
@@ -745,7 +763,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           };
         },
       });
-      k.animation('walk', stride(0.9, 0.1, 0.03, 0.58, 28, 3, 0.008));
+      k.animation('walk', stride(0.9, 0.15, 0.035, 0.58, 34, 5, 0.014));
       k.animation('run', stride(0.56, 0.15, 0.05, 0.38, 50, 12, 0.035));
 
       // A sneaky lunge-stab, solved by targets. The wrist follows a path in world space. Each frame
