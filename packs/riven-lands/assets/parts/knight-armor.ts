@@ -38,14 +38,16 @@ export function knightArmor(k: AssetContext, torso: sdf.Shape) {
     .union(sdf.torus(0.118, 0.029).rotateX(19).at(0, 1.229, 0));
   k.body('scarf', scarf, { ...cloth, bone: 'chest' });
   // The cape is a shell of revolution: it wraps the back, hangs close at the shoulders, and
-  // flares below the waist. Angular folds and a scalloped hem give it cloth volume.
+  // flares below the waist. Angular folds and a scalloped hem give it cloth volume. The shell is
+  // thick and stands clear of the cuirass, the belt, and the tassets, so the armor never shows
+  // through it, and the folds stay below the shell thickness.
   const capeProfile = profile.polygon([
-    [0.1, 1.29], [0.128, 1.29], [0.142, 1.2], [0.165, 1.02], [0.182, 0.86],
-    [0.208, 0.68], [0.245, 0.48], [0.278, 0.3], [0.256, 0.27], [0.228, 0.42],
-    [0.195, 0.62], [0.172, 0.8], [0.158, 0.96], [0.135, 1.14], [0.098, 1.29],
+    [0.135, 1.31], [0.17, 1.3], [0.18, 1.18], [0.19, 1.02], [0.204, 0.86],
+    [0.224, 0.68], [0.252, 0.48], [0.28, 0.3], [0.255, 0.272], [0.228, 0.42],
+    [0.2, 0.61], [0.185, 0.79], [0.172, 0.95], [0.16, 1.12], [0.122, 1.31],
   ]);
   const capeShell = sdf.revolve(capeProfile)
-    .displace(0.008, (x, y, z) => Math.sin(5 * Math.atan2(x, -z) + 1.6 * y))
+    .displace(0.006, (x, y, z) => Math.sin(5 * Math.atan2(x, -z) + 1.6 * y))
     .intersect(sdf.halfSpace([0, 0, 1], -0.015))
     .intersect(sdf.halfSpace([0, -1, 0], -0.27));
   const capeNotch = (x: number, z: number) => sdf.sphere(0.05).at(x, 0.28, z);

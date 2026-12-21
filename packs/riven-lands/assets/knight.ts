@@ -38,9 +38,56 @@ export default rivenHumanoid({
     // The cheek guards frame a narrower smile than the one on the bare head.
     const chin = sdf.box([0.17, 0.07, 0.2]).at(0, 1.337, 0.12);
     const smile = sdf.extrude(profile.arc(0.12, 0.009, 246, 294), 0.25).at(0, 1.46, 0.13);
-    return skin.paintWhere(chin, h.tint.skin!).paintWhere(smile, '#713f36');
+    // The face sits inside the helm, so the eyes and the brows carry more contrast than on the
+    // bare base: a bright sclera, a large dark iris, a dark lid line, and a heavy brow.
+    const [eyeX, eyeY] = h.joints.EYE;
+    const z = h.faceZ(eyeX, eyeY);
+    const both = (s: sdf.Shape) => s.mirror('x', 0);
+    const sclera = both(sdf.ellipsoid([0.032, 0.016, 0.06]).at(eyeX, eyeY, z + 0.01));
+    const iris = both(sdf.ellipsoid([0.013, 0.015, 0.05]).at(eyeX, eyeY - 0.001, z + 0.02));
+    const pupil = both(sdf.ellipsoid([0.007, 0.009, 0.04]).at(eyeX, eyeY - 0.001, z + 0.03));
+    const lid = both(sdf.ellipsoid([0.033, 0.004, 0.06]).at(eyeX, eyeY + 0.016, z + 0.01));
+    const brow = both(sdf.ellipsoid([0.04, 0.008, 0.06]).rotateZ(9).at(eyeX + 0.004, eyeY + 0.03, z + 0.005));
+    return skin
+      .paintWhere(chin, h.tint.skin!)
+      .paintWhere(smile, '#713f36')
+      .paintWhere(sclera, '#f7eedb')
+      .paintWhere(iris, '#3a2a1c')
+      .paintWhere(pupil, '#160f0b')
+      .paintWhere(lid, '#241611')
+      .paintWhere(brow, '#241611');
   },
   extra(k, h) {
+    // The kind's walk serves the whole base. The knight lifts the knee more in the swing and
+    // lets the sword arm counter-swing a little. The kind's walk pose is wrapped, not replaced:
+    // the clip keeps its name and its count.
+    const define = k.animation.bind(k);
+    k.animation = (name, def) => {
+      if (name !== 'walk') return define(name, def);
+      define(name, {
+        ...def,
+        pose: (t, p) => {
+          const out = { ...def.pose(t, p) };
+          const swing = (offset: number) => {
+            const q = (((p - 0.25 + offset) % 1) + 1) % 1;
+            return q >= 0.6 ? Math.sin((Math.PI * (q - 0.6)) / 0.4) : 0;
+          };
+          const add = (bone: string, rotate: readonly [number, number, number]) => {
+            const base = out[bone]?.rotate ?? ([0, 0, 0] as const);
+            out[bone] = { ...out[bone], rotate: [base[0] + rotate[0], base[1] + rotate[1], base[2] + rotate[2]] };
+          };
+          const s = Math.sin(2 * Math.PI * p);
+          add('leg.L', [-9 * swing(0), 0, 0]);
+          add('shin.L', [22 * swing(0), 0, 0]);
+          add('leg.R', [-9 * swing(0.5), 0, 0]);
+          add('shin.R', [22 * swing(0.5), 0, 0]);
+          add('upperarm.R', [-12 * s, 0, 0]);
+          add('forearm.R', [6 * Math.max(0, s), 0, 0]);
+          add('hand.R', [5 * s, 0, 0]);
+          return out;
+        },
+      });
+    };
     const helm = knightHelm(mapTint(k, { plume: 'cloth' }));
     const pose = (s: sdf.Shape) => s.at(0, RIVEN.headY, 0);
     addPart(k, helm, { pose });
