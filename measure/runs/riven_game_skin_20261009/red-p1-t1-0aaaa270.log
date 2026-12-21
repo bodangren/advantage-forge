@@ -1,0 +1,301 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/source-pack-contract.test.ts (21 tests | 14 failed) 38ms
+   ❯ launch pack contract (4)
+     × T1-01 LAUNCH_PACK_IDS and launchPackSchema hold chibi-quest then riven-lands 4ms
+     × T1-02 the default launch pack is chibi-quest, and a given pack wins 3ms
+     × T1-03 the reader gives the default for undefined and each id as given 0ms
+     × T1-04 the reader refuses a value that is not a launch pack id, with no fallback 0ms
+   ❯ model pack manifest (10)
+     × T1-05 a manifest with pack riven-lands parses and keeps the key 4ms
+     × T1-07a a manifest pack of a wrong value fails at the pack path 3ms
+     × T1-09a a manifest with the explicit default pack parses 1ms
+     × T1-10a the manifest schema has exactly the six keys 1ms
+     × T1-10b a Riven manifest carries no hash field 1ms
+     × T1-13 an edition keeps the pack of its manifest and resolves its files 0ms
+   ❯ launch context and pack drift (7)
+     × T1-11a SessionOptions takes a launch pack, and a non-pack is a type error 1ms
+     × T1-14 the launch pack ids match the source pack list of src/pack.ts 0ms
+     × T1-15 the pack contract imports only zod 2ms
+     × T1-17 factory types import LaunchPack from the contract file, not the barrel 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch pack contract > T1-01 LAUNCH_PACK_IDS and launchPackSchema hold chibi-quest then riven-lands
+TypeError: LAUNCH_PACK_IDS is not iterable
+ ❯ tests/apk3d/source-pack-contract.test.ts:67:26
+     65| describe('launch pack contract', () => {
+     66|   it('T1-01 LAUNCH_PACK_IDS and launchPackSchema hold chibi-quest then…
+     67|     expect([...contracts.LAUNCH_PACK_IDS]).toEqual(['chibi-quest', 'ri…
+       |                          ^
+     68|     expect(contracts.launchPackSchema.options).toEqual(['chibi-quest',…
+     69|     expect(contracts.launchPackSchema.safeParse('nope').success).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch pack contract > T1-02 the default launch pack is chibi-quest, and a given pack wins
+AssertionError: expected undefined to be 'chibi-quest' // Object.is equality
+
+- Expected:
+"chibi-quest"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/source-pack-contract.test.ts:73:43
+     71|
+     72|   it('T1-02 the default launch pack is chibi-quest, and a given pack w…
+     73|     expect(contracts.DEFAULT_LAUNCH_PACK).toBe('chibi-quest');
+       |                                           ^
+     74|     expect(contracts.launchPackOf(undefined)).toBe('chibi-quest');
+     75|     expect(contracts.launchPackOf({})).toBe('chibi-quest');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch pack contract > T1-03 the reader gives the default for undefined and each id as given
+TypeError: readLaunchPack is not a function
+ ❯ tests/apk3d/source-pack-contract.test.ts:80:22
+     78|
+     79|   it('T1-03 the reader gives the default for undefined and each id as …
+     80|     expect(contracts.readLaunchPack(undefined)).toEqual({ pack: 'chibi…
+       |                      ^
+     81|     expect(contracts.readLaunchPack('chibi-quest')).toEqual({ pack: 'c…
+     82|     expect(contracts.readLaunchPack('riven-lands')).toEqual({ pack: 'r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch pack contract > T1-04 the reader refuses a value that is not a launch pack id, with no fallback
+TypeError: readLaunchPack is not a function
+ ❯ tests/apk3d/source-pack-contract.test.ts:88:30
+     86|     const bad: unknown[] = ['', 'Riven-Lands', 'riven_lands', 'nope', …
+     87|     for (const value of bad) {
+     88|       const read = contracts.readLaunchPack(value);
+       |                              ^
+     89|       expect('error' in read, String(value)).toBe(true);
+     90|       if ('error' in read) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-05 a manifest with pack riven-lands parses and keeps the key
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "pack"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"pack\""
+  }
+]
+ ❯ tests/apk3d/source-pack-contract.test.ts:100:46
+     98| describe('model pack manifest', () => {
+     99|   it('T1-05 a manifest with pack riven-lands parses and keeps the key'…
+    100|     const parsed = contracts.modelPackSchema.parse({ ...fixturePack(),…
+       |                                              ^
+    101|     expect(parsed.pack).toBe('riven-lands');
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-07a a manifest pack of a wrong value fails at the pack path
+AssertionError: expected [ [] ] to deeply equal [ [ 'pack' ] ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "pack",
+-   ],
++   [],
+  ]
+
+ ❯ tests/apk3d/source-pack-contract.test.ts:115:83
+    113|       const result = contracts.modelPackSchema.safeParse({ ...fixtureP…
+    114|       expect(result.success, String(value)).toBe(false);
+    115|       if (!result.success) expect(result.error.issues.map((issue) => i…
+       |                                                                                   ^
+    116|     }
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-09a a manifest with the explicit default pack parses
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "pack"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"pack\""
+  }
+]
+ ❯ tests/apk3d/source-pack-contract.test.ts:147:38
+    145|
+    146|   it('T1-09a a manifest with the explicit default pack parses', () => {
+    147|     expect(contracts.modelPackSchema.parse({ ...fixturePack(), pack: '…
+       |                                      ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-10a the manifest schema has exactly the six keys
+AssertionError: expected [ 'byteSize', 'files', 'id', …(2) ] to deeply equal [ 'byteSize', 'files', 'id', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "byteSize",
+    "files",
+    "id",
+-   "pack",
+    "root",
+    "version",
+  ]
+
+ ❯ tests/apk3d/source-pack-contract.test.ts:155:65
+    153|
+    154|   it('T1-10a the manifest schema has exactly the six keys', () => {
+    155|     expect(Object.keys(contracts.modelPackSchema.shape).sort()).toEqua…
+       |                                                                 ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-10b a Riven manifest carries no hash field
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "pack"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"pack\""
+  }
+]
+ ❯ rivenFixture tests/apk3d/source-pack-contract.test.ts:34:65
+     32|
+     33| /** The manifest fixture with a Riven Lands `pack` value, parsed by th…
+     34| const rivenFixture = (): ModelPack => contracts.modelPackSchema.parse(…
+       |                                                                 ^
+     35|
+     36| /** The repository root, from this file at tests/apk3d/. */
+ ❯ tests/apk3d/source-pack-contract.test.ts:159:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > model pack manifest > T1-13 an edition keeps the pack of its manifest and resolves its files
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "pack"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"pack\""
+  }
+]
+ ❯ rivenFixture tests/apk3d/source-pack-contract.test.ts:34:65
+     32|
+     33| /** The manifest fixture with a Riven Lands `pack` value, parsed by th…
+     34| const rivenFixture = (): ModelPack => contracts.modelPackSchema.parse(…
+       |                                                                 ^
+     35|
+     36| /** The repository root, from this file at tests/apk3d/. */
+ ❯ tests/apk3d/source-pack-contract.test.ts:163:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch context and pack drift > T1-11a SessionOptions takes a launch pack, and a non-pack is a type error
+TypeError: readLaunchPack is not a function
+ ❯ tests/apk3d/source-pack-contract.test.ts:177:22
+    175|     expect(o).toMatchObject({ pack: 'riven-lands' });
+    176|     expect(bad).toMatchObject({ pack: 'nope' });
+    177|     expect(contracts.readLaunchPack('riven-lands')).toEqual({ pack: 'r…
+       |                      ^
+    178|   });
+    179|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch context and pack drift > T1-14 the launch pack ids match the source pack list of src/pack.ts
+TypeError: LAUNCH_PACK_IDS is not iterable
+ ❯ tests/apk3d/source-pack-contract.test.ts:195:26
+    193|
+    194|   it('T1-14 the launch pack ids match the source pack list of src/pack…
+    195|     expect([...contracts.LAUNCH_PACK_IDS]).toEqual(listKnownPackIds());
+       |                          ^
+    196|     expect(contracts.DEFAULT_LAUNCH_PACK).toBe(DEFAULT_PACK_ID);
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch context and pack drift > T1-15 the pack contract imports only zod
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/advantage-forge/src/apk3d/contracts/source-pack.ts'
+ ❯ tests/apk3d/source-pack-contract.test.ts:200:18
+    198|
+    199|   it('T1-15 the pack contract imports only zod', () => {
+    200|     const text = readFileSync(new URL('../../src/apk3d/contracts/sourc…
+       |                  ^
+    201|     const specifiers = [...text.matchAll(/(?:from\s+|import\s+)['"]([^…
+    202|     expect(specifiers).toEqual(['zod']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  tests/apk3d/source-pack-contract.test.ts > launch context and pack drift > T1-17 factory types import LaunchPack from the contract file, not the barrel
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/apk3d/source-pack-contract.test.ts:220:100
+    218|       return [...text.matchAll(pattern)].map((match) => match[0]);
+    219|     };
+    220|     expect(importsFrom('../contracts/source-pack.js').some((line) => /…
+       |                                                                                                    ^
+    221|     expect(importsFrom('../contracts/index.js').join('\n')).not.toCont…
+    222|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 7 passed (21)
+   Start at  04:56:53
+   Duration  380ms (import 40%, transform 40%, tests 18%, worker 2%)
+
+
+# Red summary: riven_game_skin_20261009, Phase 1 Task 1 (launch pack contract)
+# phase_base_sha b31ae0694bbfc4f2f03a751977ae0ec6114344a6, role_base_sha 5a2d6a4bbcb4ebc08eed15af3419620deb20a93a
+# Red test commit 0aaaa2701e1723fbcae42e9a9b8a292cd8c7f335
+# red_exit=1, Test Files 1 failed (1), Tests 14 failed | 7 passed (21)
+# Red rows failed, each for its own reason (missing symbol, strict schema, or missing file; no load error):
+#   T1-01, T1-02, T1-03, T1-04, T1-05, T1-07a, T1-09a, T1-10a, T1-10b, T1-11a, T1-13, T1-14, T1-15, T1-17
+# Guard rows passed: T1-06, T1-07b, T1-08, T1-09b, T1-11b, T1-12, T1-16
+# typecheck: tsc_errors=71 tsc_files=16 (baseline 53/15, TD-35); the 18 new errors sit only in
+#   tests/apk3d/source-pack-contract.test.ts, one of them on the T1-11a line (172,75).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: riven_game_skin_20261009
+phase: Phase 1: Contract
+commits: 0aaaa270 (the Red test file); the docs evidence commit that holds this log follows
+tests_run: node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/apk3d/source-pack-contract.test.ts -> exit 1, 14 failed / 7 passed (21)
+files_changed: tests/apk3d/source-pack-contract.test.ts (new), measure/tracks/riven_game_skin_20261009/plan.md (evidence line), measure/runs/riven_game_skin_20261009/red-p1-t1-0aaaa270.log (new)
+plan_updates: Task 1 stays [~]; one indented line "Red evidence: 0aaaa270, RED exit 1, 14 failed / 7 passed"
+known_failures: the 14 Red rows fail by design before Green: T1-01, T1-02, T1-03, T1-04, T1-05, T1-07a, T1-09a, T1-10a, T1-10b, T1-11a, T1-13, T1-14, T1-15, T1-17; no other failure
+handoff: Green owns src/apk3d/contracts/source-pack.ts (new), contracts/index.ts, contracts/model-asset.ts, and factory/types.ts; do not change the Red test file. Guard rows T1-06, T1-07b, T1-08, T1-09b, T1-11b, T1-12, T1-16 pass now. T1-11a is proven by tsc only.
+baseline_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6
+phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6
+role_base_sha: 5a2d6a4bbcb4ebc08eed15af3419620deb20a93a
+resulting_head_sha: 0aaaa2701e1723fbcae42e9a9b8a292cd8c7f335
+END_MEASURE_AGENT_RESULT

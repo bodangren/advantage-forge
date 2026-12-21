@@ -16,6 +16,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
   - `launchAvatarSchema` stays untouched (the monorepo owns it).
   - Drift test: `LAUNCH_PACK_IDS` matches `listKnownPackIds()` and `DEFAULT_LAUNCH_PACK` matches `DEFAULT_PACK_ID` of `src/pack.ts` (`DEFAULT_SOURCE_PACK` is the default manifest record).
   - Red rows: T1-01 to T1-16 of `measure/runs/riven_game_skin_20261009/spec-review-a2914e14.json`.
+  Red evidence: 0aaaa270, RED exit 1, 14 failed / 7 passed
 - [x] Task: Record the first game: Labyrinth.
   Default of 2026-12-22. The owner has not confirmed it. Daniel can change it before Phase 3 Task 2.
 
