@@ -665,6 +665,18 @@ Rules for every phase:
   Integration: cherry-picked `62c98ebb` (from `3d2ad214`), then `ad3afcb3` (from `426f62be`), from branch `duel/d-13918-a`. Each changes `packs/riven-lands/assets/goblin-warrior.ts` and `packs/riven-lands/assets/parts/goblin-kind.ts` only.
   Green logs kept: `measure/runs/riven_base_character_20261009/jr-green-p4-g5r2-goblin-warrior-a2.log` and `measure/runs/riven_base_character_20261009/jr-green-p4-g5r3-goblin-warrior-d-13918-a.log` (commit `a7755d01`).
   The task stays `[~]`. The G5 goblin ratings are not recorded here.
+  Evidence (knight G5 round 2 rework, duel d-13926): Side a (run 13926, `opencode/subq-savant-1.4-free`) won over side b (run 13927, `openkodo/beam-1.0-contributor#high`, branch `duel/d-13926-b`, commit `582555eb`).
+  Reasons for side a: the cape has volume with folds and a hem, so it hangs close to the back. Side b left a flat cape panel. Both sides fixed the legs, plume, cheek guards, and shield heart.
+  Not fixed: the nose spike is base geometry (`humanoid-kind.ts`). The delayed cape swing needs a change to the kind walk clip.
+  Integration: cherry-picked commit `cfc7d700b959b05b7a9d885ccd6ea470b97f4f4d`, from source commit `39564a8fbeb15ad79e860b7340f90acd53de67bb` on branch `duel/d-13926-a`. It changes `packs/riven-lands/assets/knight.ts`, `packs/riven-lands/assets/parts/knight-armor.ts`, `packs/riven-lands/assets/parts/knight-arms.ts`, and `packs/riven-lands/assets/parts/knight-helm.ts` only.
+  Green log kept: `measure/runs/riven_base_character_20261009/jr-green-p4-g5r2-knight-d-13926-a.log` (commit `9c2d9c6dcdb0a31e7ca410363ccb1a5a3cca0a1b`).
+  Verification on master at `9c2d9c6d`, with vitest and forge check through `heavy-run.sh`:
+    - Vitest, 6 files (`riven-knight`, `riven-port-parity`, `riven-fit-proof`, `riven-fit-anchors`, `avatar-compose-riven`, `equip-pack`): exit 0, 531 tests passed.
+    - `./forge check knight --pack riven-lands`: exit 0. It prints one `ground  ok` line, one `result  ok` line, and no `warning:` line.
+    - `bash measure/generate.sh`: exit 0.
+    - `node measure/tools/generate.mjs --check`: exit 0.
+    - `bash measure/doctor.sh`: exit 0.
+  The task stays `[~]`. Tasks 1 and 2 stay `[~]`. The G5 round 2 knight ratings are not recorded here.
 - [~] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
