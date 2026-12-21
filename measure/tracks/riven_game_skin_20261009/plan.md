@@ -4,15 +4,32 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 
 ## Phase 1: Contract
 
+- [ ] Task: Decide and record the model path rule per pack (default D1: `packs/<pack>/<id>/<version>` for Riven; Chibi Quest keeps its paths) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`.
 - [~] Task: Add `pack` to the launch context contract and to the model-pack manifest (`src/apk3d/contracts/`); write the contract tests (default `chibi-quest`; no hash field).
-- [ ] Task: Decide and record the model path rule per pack (`demo/public/models/<pack>/` or a pack id in each runtime pack) in `docs/pack-layout.md` and `docs/apk3d-cartridge.md`.
+  - Contract file: NEW `src/apk3d/contracts/source-pack.ts`, exported through `src/apk3d/contracts/index.ts`; it imports only `zod`.
+  - Symbols: `LAUNCH_PACK_IDS`, `launchPackSchema`, `DEFAULT_LAUNCH_PACK`, `launchPackOf`, `readLaunchPack`.
+  - Values: exactly `'chibi-quest' | 'riven-lands'`. The default is `'chibi-quest'` when `pack` is absent. Any other value is refused.
+  - `modelPackSchema` gets `pack: launchPackSchema.optional()` with no default; `.strict()` and the byte-sum refine stay.
+  - `SessionOptions` (`src/apk3d/factory/types.ts`) gets `pack?: LaunchPack`; `SESSION_OPTIONS_DEFAULT` gains no key.
+  - Old manifests and launch contexts stay valid: `modelPackJson(modelPackSchema.parse(file))` equals each committed manifest byte for byte; no hash field.
+  - `launchAvatarSchema` stays untouched (the monorepo owns it).
+  - Drift test: `LAUNCH_PACK_IDS` matches `listKnownPackIds()` and `DEFAULT_LAUNCH_PACK` matches `DEFAULT_PACK_ID` of `src/pack.ts` (`DEFAULT_SOURCE_PACK` is the default manifest record).
+  - Red rows: T1-01 to T1-16 of `measure/runs/riven_game_skin_20261009/spec-review-a2914e14.json`.
 - [ ] Task: Owner confirms the first game (proposal: Labyrinth). Record it in this plan and in the Riven Lands roadmap.
 
 ## Phase 2: Generators and packs
 
-- [ ] Task: Teach the model pack generator the pack: build the eight runtime packs from `packs/riven-lands/` sources; the budget test runs per pack.
+- [ ] Task: Teach the model pack generator the pack: build the eleven runtime packs from `packs/riven-lands/` sources; the budget test runs per pack.
+  - Output folder for Riven: `demo/public/packs/<pack>/<id>/<version>/` (D1).
+  - Generator scripts in play: `scripts/demo-models.ts`, `scripts/apk3d-models.ts`, `scripts/apk-pack-models.ts`.
+  - `tests/apk3d/budget.test.ts`: the folder list, the `root` check, and the version folder check accept the Riven tree; `PACK_VERSIONS` and `packVersion(id)` get a per-pack table.
 - [ ] Task: Teach `scripts/apk2d-pack.ts` the pack: build `secondary-riven-2d` and a test that proves one-to-one coverage against `primary-chibi-2d`.
+  - 2D pack id: the source pack manifest `spritePackId` (`src/pack.ts`; `secondary-riven-2d` for Riven).
+  - The one 2D constant today is `SPRITE_PACK_ID` (`src/apk3d/contracts/model-pack.ts`), and `PACK_VERSIONS` holds `primary-chibi-2d`.
 - [ ] Task: Build the Riven Lands avatar pack with `scripts/rpg-skin.ts --pack riven-lands`; `pack-version.ts` versions it per pack; check the tint mask in the packed GLB.
+  - Avatar paths and version: `AVATAR_ROOT` (`src/host/main.ts`), `avatarPackPath` (`src/apk3d/avatar/pack.ts`), `AVATAR_PACK_VERSION` (`src/apk3d/avatar/pack-version.ts`).
+  - `scripts/avatar-pack.ts`, `scripts/rpg-skin.ts`, and `scripts/avatar-price.ts` take `--pack`; update the Tools table of `docs/pack-layout.md` (they refuse it today).
+  - Decide and record how a saved `catalogVersion` pairs with a pack.
 
 ## Phase 3: Host and games
 
@@ -24,6 +41,7 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 ## Phase 4: Release
 
 - [ ] Task: Teach `scripts/apk-release.ts` and `scripts/monorepo-sync.ts` the pack; `--check` reports drift per pack.
+  - `--check` gives one drift report per pack (`scripts/apk-release.ts`, `scripts/monorepo-sync.ts`).
 - [ ] Task: Hand the release to the monorepo session for `apps/reading-advantage`; record the monorepo commit and the deployment check in `docs/apk-port.md`.
 
 ## Phase 5: Close

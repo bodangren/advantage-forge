@@ -20,16 +20,29 @@ Every asset comes from `riven_game_set_20261009`: the game rows that the 28 game
 presets, the 142 avatar pieces, and the sunken vault. The base comes from `riven_base_character_20261009`. This track packages and
 delivers them. It does not wait for the family tracks.
 
+## Definitions
+
+- `pack`: the skin id of the launch context, `chibi-quest` or `riven-lands`.
+- `source pack`: a folder under `packs/` with its own sources and manifest, such as `packs/riven-lands/`.
+- Do not use the bare word `pack` for both. Name the launch pack, the source pack, the APK model pack, the 2D sprite pack, or
+  the avatar pack.
+
 ## Functional requirements
 
-- FR-1: The model pack generator builds the eight runtime packs (heroes, folk, dungeon-monsters, potion-shop, outdoor-props, flight-land, mounts, sunken-vault) from the Riven Lands sources into `demo/public/models/riven-lands/` or `demo/public/packs/<pack>/<version>/` with a pack id. The Chibi Quest files keep their paths. The model-pack format stays without a hash field (monorepo rule).
+- FR-1: The model pack generator builds the eleven runtime packs (heroes, dungeon-monsters, folk, potion-shop, library-furniture, outdoor-props, mounts, flight-land, missile-defense, chapel, sunken-vault) from the Riven Lands sources with a pack id. The Chibi Quest files keep their paths. The model-pack format stays without a hash field (monorepo rule).
 - FR-2: The 2D pack `secondary-riven-2d` holds every actor and clip that `primary-chibi-2d` holds, one to one (owner rule of 2026-10-06), with the Riven Lands presets.
 - FR-3: The avatar pack of the Riven Lands base (`demo/public/avatar-pack/riven-lands/<version>/`) carries the base, the tint mask, the presets, and the ready pieces; `pack-version.ts` versions it per pack.
-- FR-4: The host and every game pick the pack from the launch context (`pack: 'chibi-quest' | 'riven-lands'`, default `chibi-quest`). Every `loader.get(model(...))` call resolves through the pack. No game code names a pack.
-- FR-5: The per-game budgets hold for the Riven Lands packs: 4.0 MB before the first interaction and the total per game (`docs/apk3d-cartridge.md` section 7.3; TD-21 for the first-load model).
+- FR-4: The launch context is the TypeScript interface `SessionOptions` (`src/apk3d/factory/types.ts`) plus the new contract file `src/apk3d/contracts/source-pack.ts` (`pack: 'chibi-quest' | 'riven-lands'`, default `chibi-quest`). The game code calls `stage.loader.modelPath(name)`. The host binds the pack at the one choke point (`src/host/main.ts`, `ModelLoader.fetchPacks`), and the 2D pack id comes from the source pack manifest `spritePackId`. The host refuses a present unknown pack with a diagnostic and never falls back (D5). No game code names a pack.
+- FR-5: The per-game budget is the existing `MODEL_BUDGET` per skin: 6.0 MB total per game, 200 KB per set piece, and 600 KB, 16,000 triangles, and 512 px per character (`docs/apk3d-cartridge.md` section 7.3). The 4.0 MB first-load limit stays TD-21 and this track does not enforce it (D3).
 - FR-6: The browser QC (`qc/run.mjs`, `--phone`, `--phone-landscape`) passes all 28 games in the Riven Lands skin in 3D and 2D. If `game_typing_duel_20261009` is complete when this track starts, the QC includes it too.
 - FR-7: `scripts/apk-release.ts` and `scripts/monorepo-sync.ts` take the pack and release the Riven Lands packs to the monorepo for Reading Advantage (`apps/reading-advantage`). The monorepo session makes every monorepo change (owner rule of 2026-10-06). `docs/apk-port.md` records each difference.
-- FR-8: The first game ships alone as the proof before the other 27. Proposal: Labyrinth (11 models, the game of the avatar check in the app). The owner confirms the first game.
+- FR-8: The first game ships alone as the proof before the other 27. The default is Labyrinth (8 listed models plus the hero pack, the game of the avatar check in the app). The owner confirmation is not yet given. The default stands until Daniel answers (D2).
+
+## Decisions
+
+Defaults recorded on 2026-12-22 after the spec review; the owner may reverse each. D2, D3, and D5 sit in FR-8, FR-5, and FR-4.
+
+- D1 model path rule: Riven Lands files live at `packs/<pack>/<id>/<version>`. Chibi Quest files keep their paths. A manifest has the `pack` key only for a non-default pack. The pack ids in `MODEL_PACKS`, `GAME_LOADS`, and the game manifests stay skin-neutral, so no game names a pack.
 
 ## Non-functional requirements
 
