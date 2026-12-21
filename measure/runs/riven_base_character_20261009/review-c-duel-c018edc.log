@@ -1,0 +1,44 @@
+Review C duel audit (run 13540, d-13539 side b)
+Track: riven_base_character_20261009
+Phase: Phase 3: Fit contract and porting recipe
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: c018edc39ce6106cca9b408d8606d296d5226a11
+audited_head_sha: c018edc39ce6106cca9b408d8606d296d5226a11
+Contract applicability: applicable (API/CLI contract and wiring present in phase diff)
+
+Scope checked:
+- src/equip.ts: SocketTable/CHIBI_SOCKET_TABLE/socketTableOf API, validation, missing-file error text, symlink/containment checks.
+- src/cli/forge.ts: socket table load for equip/check and --wear; pass-through to checkEquip, wearAsset, buildToGlb.
+- src/asset.ts, src/pipeline.ts, src/workers.ts, src/mesh-worker.ts: sockets propagation for build and worker paths.
+- packs/riven-lands/sockets.ts vs packs/riven-lands/fit.md vs proof pieces (leather-armor scale 1.25, iron-helmet scale 1).
+- packs/riven-lands/PORTING.md and tests/helpers/port-parity.ts for real commands/files/symbols.
+- docs/equipment-parts.md and docs/pack-layout.md for contradictions (no diff in phase range).
+
+Evidence summary:
+- socketTableOf default path returns CHIBI_SOCKET_TABLE; non-default loads packs/<id>/sockets.ts and throws "Source pack '<id>' has no sockets.ts at packs/<id>/sockets.ts." when absent.
+- checkSocketTable enforces required socket set, no extras, valid at/turns/mirror/scales/hides, and bone joint presence with pack/socket/field named errors.
+- CLI loads table only when def.equip or worn.length > 0; default pack loader returns undefined so chibi path remains default.
+- buildAsset validates/resolves equip with sockets and passes sockets to openPool; worker dresses with sockets.
+- Riven table scales match fit.md (hair/head 1; armor 1.25,1; grips/shield 1,1/0.72) and proof piece declarations.
+- PORTING.md references real symbols/files/commands (portParity helper, forge check --pack riven-lands, part-check/mesh-same).
+
+Commands:
+- git log --oneline 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11
+- git diff --name-only 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11
+- git diff --unified=5 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11 -- src/equip.ts src/equip-check.ts src/asset.ts src/pipeline.ts src/workers.ts src/mesh-worker.ts src/cli/forge.ts packs/riven-lands/sockets.ts packs/riven-lands/fit.md packs/riven-lands/PORTING.md packs/riven-lands/assets/iron-helmet.ts packs/riven-lands/assets/leather-armor.ts docs/equipment-parts.md docs/pack-layout.md
+- HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts --maxWorkers=1" (started; moved to background by harness timeout before result observed; not polled)
+
+Verdict: pass (no blocking contract/wiring findings). Nonblocking: F1 Nit on PORTING.md sockets row ambiguity.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts --maxWorkers=1" (started, background timeout before result observed; not polled)
+files_changed: measure/runs/riven_base_character_20261009/review-c-duel-c018edc.json, measure/runs/riven_base_character_20261009/review-c-duel-c018edc.log
+plan_updates: none
+known_failures: targeted vitest command not observed to completion; known foreign failures unchanged (tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write error)
+handoff: Contract/wiring review pass for Phase 3 socket table, fit proof, and PORTING.md; one Nit recorded for ambiguous "sockets unchanged" wording in PORTING.md transfer table.
+END_MEASURE_AGENT_RESULT

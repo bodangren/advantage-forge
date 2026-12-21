@@ -1,0 +1,53 @@
+Review B (security and data handling), run 13541, track riven_base_character_20261009, Phase 3: Fit contract and porting recipe.
+Audited head c018edc39ce6106cca9b408d8606d296d5226a11 (current). Phase base 465a94d09c75ae8fadf1474c490f3bddcea58703.
+Result file: measure/runs/riven_base_character_20261009/review-b-c018edc.json
+
+Verdict: pass. No blocking finding. Two Nits (F1, F2).
+
+security_applicability: applicable (narrow). The strategy marks Review B "Yes" for this phase (a pack id leads to an import of packs/<id>/sockets.ts).
+Surface that holds I/O: src/equip.ts (socketTableOf), src/cli/forge.ts (the loader), src/workers.ts and src/mesh-worker.ts (the table as workerData),
+and the temporary-tree and spawn helpers of the Phase 3 tests. Not applicable: asset.ts, pipeline.ts, equip-check.ts (pass-through), sockets.ts (data),
+the two Riven pieces, fit.md, PORTING.md, the pin, the fixtures, and tests/helpers/port-parity.ts.
+
+Area 1 (pack id to import path):
+- socketTableOf runs checkPackId first, joins one safe segment, refuses a link at the file (lstat) and at the folder or the packs root (assertContainedPath),
+  and calls the loader only after both checks. The worker never imports sockets.ts: it gets the table as workerData.
+- Probes through heavy-run.sh (probe_exit=0): 15 hostile ids refused with 0 loader calls (packs, preview, review, 65 characters, LF, NUL, "..", ".", "/etc",
+  __proto__, riven_lands, Riven-Lands, leading space, "riven-lands/.."). A linked pack folder and a linked packs root outside the tree throw the link text, 0 loader calls.
+  Tables: own constructor, toString, and inherited joint or socket keys, Infinity, an array, and a throwing proxy are refused.
+- Accepted by design or out of scope: a packs root linked to a folder inside the repository (the same rule as resolveSourcePack), a hard link (no hard-link guard exists in src/pack.ts),
+  an own __proto__ joint key (harmless data).
+- The import guard: sockets.ts is code of the pack owner. The Threat model of docs/pack-layout.md puts a hostile pack author out of scope. The phase adds no allowlist and needs none.
+
+Area 2 (link guard and hostile rows):
+- tests/equip-pack.test.ts has rows for a link outside, a link inside, a dangling link, a folder, four bad ids, bad modules, 11 missing sockets, halo, own __proto__, no joint, knife.R, 8 bad fields, and the CLI link row.
+  vitest run (EQ-L, EQ-X2 to EQ-X4, EQ-P7, PP-D5, AN-F15, PP-G): 3 files passed, 100 passed, 308 skipped, vitest_exit=0.
+- F1: no row reaches the second guard (a linked folder). F2: the table check does not enforce plain data (I7).
+
+Area 3 (A10 and A11 scans): they read checked-in docs and call existsSync on a token. A token can name a path outside the repository, but nothing is read.
+readAnchorTable has no caller with a path. No file read from a user-controlled path.
+
+Area 4: no secret, no network call, no eval, no shell string built from input. The only child process is spawnSync with an argument array in two tests.
+A2 (consent-blind publish gate) does not apply: no draft-to-published flip, no named subject. A6 (registry overstatement) does not apply: no registry line claims a security state.
+
+Nits (round 1 of the phase, so the late-finding stop rule does not apply):
+- F1 [Nit] src/equip.ts:204-211: the assertContainedPath guard has no test row. Probes A and B show that only this guard stops a linked folder. Add two EQ-L rows.
+- F2 [Nit] src/equip.ts:165-187: a function field passes the load (probe G11) and throws DataCloneError only with FORGE_WORKERS of 2 or more. Run structuredClone at load and add one row.
+
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (the shell permission denied git add and git commit; the two result files are untracked and the orchestrator must commit them)
+tests_run: heavy-run.sh vitest run tests/equip-pack.test.ts tests/riven-port-parity.test.ts tests/riven-fit-anchors.test.ts -t 'EQ-L|EQ-X2|EQ-X3|EQ-X4|EQ-P7|PP-D5|AN-F15|PP-G' --maxWorkers=1 => 3 files passed, 100 passed | 308 skipped, vitest_exit=0. heavy-run.sh node probe of socketTableOf (15 ids, 5 path shapes, 13 tables) => probe_exit=0 with the results listed in the JSON evidence. node -e probes: new Worker with a function in workerData => DataCloneError; the A11 token pattern admits ../../etc/passwd (existence test only).
+files_changed: measure/runs/riven_base_character_20261009/review-b-c018edc.json, measure/runs/riven_base_character_20261009/review-b-c018edc.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited)
+known_failures: none blocking. Nits F1 (no row for the linked-folder guard) and F2 (the table check does not enforce plain data). Known foreign failures were not run and are not findings: tests/preset-colour.test.ts pin row, tests/storytime-u2-delivery.test.ts write error.
+handoff: Pass with no blocking finding on audited head c018edc39ce6106cca9b408d8606d296d5226a11 (HEAD is current; no product path is dirty). security_applicability is applicable and narrow. The pack id cannot leave packs/<id>/: checkPackId, one joined segment, an lstat link check, and assertContainedPath run before the loader, and the worker never imports sockets.ts. Two Nits for Green or a decline: F1 add two EQ-L rows for a linked pack folder and a linked packs root (probes A and B prove the guard works and that no test covers it); F2 reject a non-cloneable table at load with a text that names the pack (probe G11 passes the load, and workers of 2 or more throw a native DataCloneError). Observed and not raised: tests/riven-fit-proof.test.ts:351 deletes one fixed leaf of the real out/ folder with no link check; a hard link and a packs root linked inside the repository are accepted, the same as the resolver. A2 and A6 do not apply. The brief held no CONTEST item. Scratch: the probe tree under ~/.cache/opencode-scratch/review-b-c018edc was removed by the probe. Gate: the literal brief command (log-file only) exits 1 with 'FAIL: --result-file is required for audit roles'; the same command with --result-file measure/runs/riven_base_character_20261009/review-b-c018edc.json exits 0 with 'PASS: review-b gate passed'. Commit: git add and git commit were denied ('Permission denied: shell'), so the two files are untracked; commit them with an explicit-path commit whose message ends with (track_id: riven_base_character_20261009).
+run_id: 13541
+baseline_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: c018edc39ce6106cca9b408d8606d296d5226a11
+audited_head_sha: c018edc39ce6106cca9b408d8606d296d5226a11
+END_MEASURE_AGENT_RESULT

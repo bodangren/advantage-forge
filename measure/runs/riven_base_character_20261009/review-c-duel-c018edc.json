@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "audited_head_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "run_id": "13540",
+  "duel": "d-13539 side b",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Phase 3 diff wires the per-pack socket table end to end. socketTableOf returns the chibi table for the default pack and loads/validates packs/<id>/sockets.ts for other packs with the specified missing-file and validation errors. The CLI passes the table to equip check, wear, and build paths; buildAsset/pipeline/workers/mesh-worker propagate it; the default path stays undefined. fit.md, sockets.ts, and the two proof pieces agree on chest 1.25 and head 1. PORTING.md names real symbols, files, and commands and matches the portParity helper contract.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: packs/riven-lands/PORTING.md transfer table row 'sockets | unchanged' is slightly ambiguous because socket points and scales differ per pack while socket names stay unchanged. Rationale: the row matches spec FR-7 wording and the names/identity meaning is clear in context, but a porter could read it as 'no sockets.ts work'."
+  ],
+  "evidence": [
+    "src/equip.ts:241-279 defines SocketTable, CHIBI_SOCKET_TABLE, and socketTableOf; default pack returns CHIBI_SOCKET_TABLE, non-default loads packs/<id>/sockets.ts, rejects symlink/escape, and throws \"Source pack '<id>' has no sockets.ts at packs/<id>/sockets.ts.\" when missing.",
+    "src/equip.ts:176-239 checkSocketTable validates required socket set, no extra sockets, at/turns/mirror/scales/hides/bone joint, and names pack/socket/field in errors.",
+    "src/cli/forge.ts:297-370 loads table only for equip or --wear; passes sockets to checkEquip and to wearAsset/buildToGlb; default pack loadSocketTable returns undefined.",
+    "src/asset.ts:323-327,447 buildAsset validates and resolves equip with options.sockets and passes sockets to openPool.",
+    "src/pipeline.ts:60-76 buildToGlb forwards sockets to buildAsset.",
+    "src/workers.ts:18-38 and src/mesh-worker.ts:8-21 carry sockets through workerData and apply to wearAsset in worker dress path.",
+    "packs/riven-lands/sockets.ts:48-69 exports table with chest scales [1.25,1], head [1], shield/grips [1,1/0.72], and joints/points derived from RIVEN.",
+    "packs/riven-lands/fit.md:76-105 lists worn scales matching sockets.ts and states scales equal packs/riven-lands/sockets.ts.",
+    "packs/riven-lands/assets/leather-armor.ts:141-147 declares slot chest, fitScale 1.25, origin [0,HEM,0], hides undershirt; packs/riven-lands/assets/iron-helmet.ts:38-45 declares slot head, fitScale 1 (default), origin [0,HC,0], hides hair.",
+    "packs/riven-lands/PORTING.md names portParity, tests/helpers/port-parity.ts, ./forge check <name> --pack riven-lands, scripts/part-check.mjs, scripts/mesh-same.mjs, rivenHumanoid, headSwell/stretch/legStretch/headSwellPoint/stretchPoint; helper exists at tests/helpers/port-parity.ts and test at tests/riven-port-parity.test.ts.",
+    "docs/equipment-parts.md and docs/pack-layout.md unchanged in 465a94d..c018edc and still describe equip sockets and --pack/pack-paths behavior without contradiction."
+  ],
+  "commands": [
+    "git log --oneline 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11 (inspected phase diff commits)",
+    "git diff --name-only 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11 (inspected changed files)",
+    "git diff --unified=5 465a94d09c75ae8fadf1474c490f3bddcea58703..c018edc39ce6106cca9b408d8606d296d5226a11 -- src/equip.ts src/equip-check.ts src/asset.ts src/pipeline.ts src/workers.ts src/mesh-worker.ts src/cli/forge.ts packs/riven-lands/sockets.ts packs/riven-lands/fit.md packs/riven-lands/PORTING.md packs/riven-lands/assets/iron-helmet.ts packs/riven-lands/assets/leather-armor.ts docs/equipment-parts.md docs/pack-layout.md (inspected contract diff)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-port-parity.test.ts --maxWorkers=1\" (started; moved to background by harness timeout before result was observed; not polled)"
+  ],
+  "changed_files": [
+    "src/equip.ts",
+    "src/equip-check.ts",
+    "src/asset.ts",
+    "src/pipeline.ts",
+    "src/workers.ts",
+    "src/mesh-worker.ts",
+    "src/cli/forge.ts",
+    "packs/riven-lands/sockets.ts",
+    "packs/riven-lands/fit.md",
+    "packs/riven-lands/PORTING.md",
+    "packs/riven-lands/assets/iron-helmet.ts",
+    "packs/riven-lands/assets/leather-armor.ts",
+    "tests/equip-pack.test.ts",
+    "tests/riven-fit-anchors.test.ts",
+    "tests/riven-fit-proof.test.ts",
+    "tests/riven-port-parity.test.ts",
+    "tests/helpers/port-parity.ts",
+    "tests/helpers/riven-fit-anchors.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "opencode/iceman-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "src/equip.ts:241-279 and src/cli/forge.ts:297-370 show socket table load/validation and end-to-end wiring for check, wear, and build paths."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Phase 3 tests exist (tests/equip-pack.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-fit-proof.test.ts, tests/riven-port-parity.test.ts) but this audit did not observe a completed test run."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 465a94d..c018edc shows contract/wiring/docs/tests for Phase 3 plus unrelated Card2D run artifacts; no implementation edits by this audit."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Findings cite file:line evidence and command results; one targeted vitest command was started but not observed to completion."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Measure Review A (correctness and architecture). Track riven_base_character_20261009, Phase 3: Fit contract and porting recipe.
+Audited head c018edc39ce6106cca9b408d8606d296d5226a11 (equal to git rev-parse HEAD). phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703.
+Run 13537. Route claude-agent/opus#high.
+Verdict: pass. No blocking finding. Four nonblocking findings (F1 Major, F2 to F4 Nit).
+
+Checks and their results.
+1. FR-4 API and wiring. The socket table goes through the CLI, buildAsset, openPool, workerData, and wearAsset. Every new parameter is optional and last, with the chibi default.
+2. Chibi pin. The 30 [pin] rows and the 13 rows of tests/equip.test.ts pass. The output of './forge check iron-helmet' and './forge check avatar-base' is byte-identical to the stored base logs (diff exit 0).
+3. Riven points. The joints come from RIVEN. The shield point is the wrist plus 1.6 times the chibi offset. The hand fit is exactly 1/0.72, and 1.40 throws. EQ-A1 derives every point from fit.md on its own.
+4. Command checks. './forge check leather-armor --pack riven-lands' and './forge check iron-helmet --pack riven-lands' exit 0, and each last line starts with 'fit     ok:'.
+5. Tests. The six targeted files exit 0 with 466 passed (466). The full suite run stopped at the server restart; not re-run on orchestrator instruction.
+6. Typecheck. 53 errors in 15 files, the baseline, none in a Phase 3 file.
+7. Callers and imports. Only the seven src files and vite.config.ts call the changed functions. No browser entry imports src/equip.ts. src/pack.ts and src/index.ts are unchanged.
+
+Findings (nonblocking).
+F1 [Major] packs/riven-lands/fit.md:73 says helmets have 0.01 m clearance (inner crown 1.61). FP-6b (tests/riven-fit-proof.test.ts:256-262) and iron-helmet.ts:33-35 put the top at 1.601, and the skull goes into the dome wall. Owner: plan and test strategy with fit.md.
+F2 [Nit] packs/riven-lands/PORTING.md:40 says that portParity prints each difference. It returns a list (tests/helpers/port-parity.ts:53,229).
+F3 [Nit] tests/riven-fit-proof.test.ts:241 FP-5c title states the opposite of the check at :244. The PP-G0 existsSync assertion at tests/riven-port-parity.test.ts:203-205 cannot fail by itself.
+F4 [Nit] docs/pack-layout.md does not record packs/<id>/sockets.ts (now required by socketTableOf) or PORTING.md.
+
+MEASURE_AGENT_RESULT
+run_id: 13537
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (audited head c018edc39ce6106cca9b408d8606d296d5226a11; the orchestrator commits the two result files)
+tests_run: heavy-run vitest 6 targeted files: exit 0, 466 passed (466); heavy-run tsc --noEmit: 53 errors in 15 files, none owned; heavy-run ./forge check leather-armor and iron-helmet --pack riven-lands: exit 0, fit ok; heavy-run ./forge check iron-helmet and avatar-base: exit 0, byte-identical to the base logs; full suite stopped at server restart, not re-run on instruction
+files_changed: measure/runs/riven_base_character_20261009/review-a-c018edc.json, measure/runs/riven_base_character_20261009/review-a-c018edc.log
+plan_updates: none
+known_failures: tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts write error (foreign, not run here); 53 TypeScript baseline errors in 15 files
+handoff: Pass on c018edc. FR-4 and FR-7 met, chibi pin byte-identical, Riven points derive from fit.md, 1.40 throws. Nonblocking: F1 Major (fit.md:73 head clearance contradicts FP-6b and iron-helmet.ts:33-35; owner plan/strategy), F2 Nit PORTING.md:40, F3 Nit riven-fit-proof.test.ts:241 and riven-port-parity.test.ts:203, F4 Nit docs/pack-layout.md has no sockets.ts record. Register these as nits; continue the Phase 3 chain.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+commits: none (the role permission denied git add; the orchestrator must commit the two result files)
+tests_run: run 13539 duel d-13539 side a; heavy-run forge check leather-armor --pack riven-lands exit 0 fit ok; forge check iron-helmet --pack riven-lands exit 0 fit ok; forge check leather-armor (chibi) exit 0; FORGE_WORKERS=2 forge render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast exit 0; forge check leather-armor --pack nope exit 1 unknown pack text; vitest tests/riven-port-parity.test.ts tests/riven-fit-anchors.test.ts tests/equip.test.ts exit 0 (205 passed)
+files_changed: measure/runs/riven_base_character_20261009/review-c-c018edc.json, measure/runs/riven_base_character_20261009/review-c-c018edc.log
+plan_updates: none
+known_failures: none in scope; foreign tests/preset-colour.test.ts pin row and tests/storytime-u2-delivery.test.ts write error not run
+handoff: pass, 0 blockers, 3 Nits for Green or Phase 4: F1 src/equip-check.ts:266 fit line reads chibi SOCKETS bone not the pack table; F2 PORTING.md:37 says portParity prints, but it returns differences[], and the text omits the call shape, allowance keys, and the reference test; F3 docs/pack-layout.md and docs/equipment-parts.md do not name packs/<id>/sockets.ts or PORTING.md. audited_head_sha c018edc39ce6106cca9b408d8606d296d5226a11, phase_base_sha 465a94d09c75ae8fadf1474c490f3bddcea58703
+END_MEASURE_AGENT_RESULT

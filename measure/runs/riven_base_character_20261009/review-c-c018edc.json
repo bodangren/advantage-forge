@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "13539",
+  "duel": "d-13539 side a",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 3: Fit contract and porting recipe",
+  "baseline_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+  "role_base_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "audited_head_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "current_head_sha": "c018edc39ce6106cca9b408d8606d296d5226a11",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned c018edc39ce6106cca9b408d8606d296d5226a11 at audit start. The audit reads the diff 465a94d0..c018edc3.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:62 sets Review C to Yes for Phase 3: the SocketTable API, the CLI texts, and PORTING.md.",
+    "The phase diff changes src/equip.ts, src/cli/forge.ts, src/asset.ts, src/pipeline.ts, src/equip-check.ts, src/workers.ts, src/mesh-worker.ts, and adds packs/riven-lands/sockets.ts, fit.md rows, and PORTING.md."
+  ],
+  "status": "pass",
+  "summary": "The socket table reaches every build path end to end. The CLI loads packs/<id>/sockets.ts only for a non-default pack and only for an equip piece, a check of a piece, or --wear (src/cli/forge.ts:297-301,314,369). The table goes to checkEquip, wearAsset, buildToGlb, buildAsset, openPool, and the worker wearAsset. The default pack returns undefined, so every chibi call takes the CHIBI_SOCKET_TABLE default. Live runs: check leather-armor and iron-helmet with --pack riven-lands exit 0 with 'fit     ok:'; render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast with FORGE_WORKERS=2 exits 0 and the pieces sit on the chest and the head; the chibi check of leather-armor exits 0 at fit scale 2. fit.md worn scales equal sockets.ts SCALES, and PORTING.md names real symbols and files. Three Nits: the fit line of formatEquipCheck reads the chibi table, PORTING.md does not describe the portParity call shape, and the pack docs do not name sockets.ts.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: src/equip-check.ts:266 formatEquipCheck prints the socket bone from the chibi SOCKETS, not from options.sockets. Today packs/riven-lands/sockets.ts spreads each chibi socket, so the bone is the same and the output is true. checkSocketTable (src/equip.ts:165-189) accepts a pack table with another bone, and then the 'fit     ok:' line names the wrong bone. Route to Green: carry the socket bone in the EquipCheckResult or pass the table to formatEquipCheck.",
+    "F2 [Nit] review-c: packs/riven-lands/PORTING.md:37 says 'The check prints one line for each difference', but portParity (tests/helpers/port-parity.ts:145) prints nothing and returns differences[] and compared. The text also does not give the call portParity(chibiDef, rivenDef, allowed), the allowance keys (omitBodies, extraBodies, rigid, omitBones, extraBones, omitClips, extraClips, slotMap), the fact that a bone parent, a loop flag, an option, a preset pick, and the equip slot have no allowance, or the reference test tests/riven-port-parity.test.ts. A porter must read the helper to write the test. Route to Green or Phase 4 (PORTING.md says Phase 4 adds what it finds).",
+    "F3 [Nit] review-c: docs/pack-layout.md:40-50,66-75 (folder layout) and docs/equipment-parts.md:200-227 (Sockets) do not name packs/<id>/sockets.ts, which socketTableOf requires for an equip piece or --wear in a non-default pack (src/equip.ts:198-214), or packs/riven-lands/PORTING.md. The chibi socket table and fit-scale list in equipment-parts.md stay true for chibi-quest but give no pointer to packs/riven-lands/fit.md. The no-file error text tells a pack author what to add, so the gap is a docs gap only."
+  ],
+  "evidence": [
+    "src/equip.ts:198-214 socketTableOf: default pack returns CHIBI_SOCKET_TABLE with no load; other pack checks the id, refuses a link, refuses a missing file with the FR-4 text, then validates the default export.",
+    "src/equip.ts:165-189 checkSocketTable names the pack, the socket, and the field in each error.",
+    "src/cli/forge.ts:297-301 loadSocketTable returns undefined for the default pack, caches the table per run.",
+    "src/cli/forge.ts:314-321 check of an equip piece passes the table to checkEquip; src/cli/forge.ts:369-379 render/build passes it to wearAsset and buildToGlb only for an equip piece or --wear (EQ-X3 guard).",
+    "src/pipeline.ts:68,76 -> src/asset.ts:327,342,449 -> src/workers.ts:35 -> src/mesh-worker.ts:17: the same table reaches validateEquip, resolveEquip, openPool, and the worker wearAsset.",
+    "src/equip-check.ts:105-107 validateEquip, resolveEquip, wearAsset take options.sockets.",
+    "vite.config.ts:59 dev viewer builds the default pack only; it passes no table and keeps the chibi default, unchanged behaviour.",
+    "packs/riven-lands/sockets.ts:23 SCALES one [1], armor [1.25,1], hand [1,1/0.72] equal the Worn scales column of packs/riven-lands/fit.md:73-83 and spec FR-4 table.",
+    "packs/riven-lands/assets/leather-armor.ts fitScale 1.25 passes validateEquip under the Riven table (live check exit 0); the chibi table would reject 1.25.",
+    "PORTING.md symbols exist: rivenHumanoid and kind.extra (packs/riven-lands/assets/parts/humanoid-kind.ts:319-349); headSwell, stretch, legStretch, headSwellPoint, stretchPoint (assets/parts/head-swell.ts:19,36,63,75,97); scripts/part-check.mjs and scripts/mesh-same.mjs exist.",
+    "PORTING.md transfer table has the 7 unchanged rows and 7 new-build rows of spec FR-7.",
+    "tests/equip-pack.test.ts:423-424,897-916 pin the no-file and link texts and the EQ-X1/EQ-X3 CLI rows; tests/equip-pack.test.ts:821 pins FORGE_WORKERS=1 and 2.",
+    "Rendered out/riven-lands/avatar-base+leather-armor+iron-helmet/render.png: the armor sits on the torso and the helmet on the head in four views (wiring only, not a visual audit)."
+  ],
+  "commands": [
+    "git rev-parse HEAD => c018edc39ce6106cca9b408d8606d296d5226a11",
+    "git diff 465a94d0..HEAD -- src/ packs/riven-lands/sockets.ts packs/riven-lands/fit.md packs/riven-lands/PORTING.md (read)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"./forge check leather-armor --pack riven-lands\" => riven_armor_exit=0, last line 'fit     ok: leather-armor fits the avatar base in the chest socket'",
+    "heavy-run.sh -c \"./forge check iron-helmet --pack riven-lands\" => riven_helmet_exit=0, last line 'fit     ok: iron-helmet fits the avatar base in the head socket'",
+    "heavy-run.sh -c \"./forge check leather-armor\" => chibi_armor_exit=0, fit scale 2, 'fit     ok:'",
+    "heavy-run.sh -c \"env FORGE_WORKERS=2 ./forge render avatar-base --pack riven-lands --wear leather-armor,iron-helmet --fast\" => riven_wear_exit=0, 35,582 triangles, 0.494 x 1.601 x 0.378 m",
+    "heavy-run.sh -c \"./forge check leather-armor --pack nope\" => badpack_exit=1, \"Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.\"",
+    "heavy-run.sh -c \"npx vitest run tests/riven-port-parity.test.ts tests/riven-fit-anchors.test.ts tests/equip.test.ts\" => vitest_exit=0, 3 files, 205 tests passed"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-c018edc.json",
+    "measure/runs/riven_base_character_20261009/review-c-c018edc.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#medium",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Both Riven proof checks and the FORGE_WORKERS=2 --wear render exit 0, and the chibi check of leather-armor still exits 0 at fit scale 2."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/equip-pack.test.ts:897-916 pin the CLI error texts and the EQ-X3 guard; the bone name of the fit line (src/equip-check.ts:266) has no pack-table test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The src diff only threads an optional table with a chibi default through src/equip.ts, src/cli/forge.ts, src/asset.ts, src/pipeline.ts, src/workers.ts, src/mesh-worker.ts, and src/equip-check.ts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim in this result has a file:line or a labeled exit code from heavy-run.sh."}
+  ]
+}
