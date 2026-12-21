@@ -658,6 +658,13 @@ Rules for every phase:
     - `node measure/tools/generate.mjs --check`: exit 0.
     - `bash measure/doctor.sh`: exit 0.
   The task stays `[~]`. The G5 round 2 ratings are not recorded here.
+  Evidence (goblin warrior G5 rework, rounds 2 and 3):
+    - Round 2: side a (haiku, run 13898) won over side b (iceman, run 13893, branch `duel/d-13891-b`, commit `1cec6478`). Side a has a stern face. Side b has a smiling face.
+    - Round 3, duel d-13918: side a (haiku, run 13918) did the rig pass. Joints, shapes, and clip points moved together. Height 1.545 m. Head about 0.25 m. Legs about 0.62 m. Left wrist at knee height.
+    - Side b (subq trial route, run 13919) failed twice with a provider error. It gave no work.
+  Integration: cherry-picked `62c98ebb` (from `3d2ad214`), then `ad3afcb3` (from `426f62be`), from branch `duel/d-13918-a`. Each changes `packs/riven-lands/assets/goblin-warrior.ts` and `packs/riven-lands/assets/parts/goblin-kind.ts` only.
+  Green logs kept: `measure/runs/riven_base_character_20261009/jr-green-p4-g5r2-goblin-warrior-a2.log` and `measure/runs/riven_base_character_20261009/jr-green-p4-g5r3-goblin-warrior-d-13918-a.log` (commit `a7755d01`).
+  The task stays `[~]`. The G5 goblin ratings are not recorded here.
 - [~] Task: Dress the Riven base in the avatar composer with fixtures, and record any composer change that `riven_game_skin_20261009` needs. Building the avatar pack stays out of scope.
   Files: create `tests/apk3d/avatar-compose-riven.test.ts`. Make no change in `src/apk3d/avatar/`.
   Red: `tests/apk3d/avatar-compose-riven.test.ts` builds the Riven base, `leather-armor`, and `iron-helmet` in process, and makes an `AvatarModel` for each. It dresses the base through `composeAvatar`.
