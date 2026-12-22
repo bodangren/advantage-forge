@@ -1,0 +1,16 @@
+{
+  "track_id": "forge_vite_cache_20261222",
+  "type": "bug",
+  "status": "new",
+  "lane": "light",
+  "created_at": "2026-12-22T00:00:00Z",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "description": "A forge render does not overwrite the Vite cache of a running test suite",
+  "estimated_tasks": 2,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-22. No spec review, review role, gate, or final acceptance role.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [],
+  "dependencies": []
+}

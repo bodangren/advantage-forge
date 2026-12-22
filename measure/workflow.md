@@ -144,6 +144,16 @@ Run a long gate through the heavy runner:
 HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
 ```
 
+Test-run note for the full suite (2026-12-22):
+
+```bash
+export XAUTHORITY="$(ls /run/user/1001/.mutter-Xwaylandauth.*)"   # after a reboot
+export FORGE_VITE_CACHE="$HOME/.cache/forge-vite"
+HEAVY_MEMORY_MAX=10G bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1'
+```
+
+A file can fail only on its time limit. Run that file again alone.
+
 - `PROJECT_TESTS` gave 211 files and 3,233 tests with exit 0 on 2026-11-21. The command excluded `tests/storytime-book-pictures.test.ts` while TD-40 was open; TD-40 closed 2026-12-02 (`17c955ce`), the file passes 142 of 142, and the exclusion is removed.
 - `PROJECT_LINT` gave exit 0, and `PROJECT_CHECKS` printed `Measure facts are current (4 files)` with exit 0, on 2026-11-21.
 - `prettier --check .` is not the lint. It reports 3,317 files on 2026-11-21, including 441 in `src/` and 464 in `measure/`. No formatting track owns that work.
