@@ -67,7 +67,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 - [ ] Task: Make the mmx mockups for the world rows.
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
-  - Progress on 2026-12-23: `door`, `farm-field`, `barn`, `gate`, `pillar`, and `plaster-wall` are built and in review.
+  - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` is unfinished. The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
   - Open: `cottage` is unfinished. Its stone base fails the textured build.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
