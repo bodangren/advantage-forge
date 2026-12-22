@@ -4,14 +4,14 @@ import { defineAsset, mixRgb, noise, rgb, sdf } from '../src/index.js';
  * Design note — ritual circle, lit (props/world/ritual-circle).
  *
  * Role: floor landmark in the Sunken Vault dungeon; reads at 128 px as a ring of
- *   purple-gray stones, a glowing violet pentagram, and five lit violet candles.
+ *   purple-gray stones, glowing violet rings and dots, and five lit violet candles.
  * Size: 2.0 x 0.37 x 1.97 m, slab 0.05 m; on y = 0, faces +Z; flames rise to 0.37 m (one candle on the axis).
- * One idea: five purple candles with violet teardrop flames on the star points.
- * Shape language: round dominant (stones, wax, flames), triangular secondary (star).
+ * One idea: five purple candles with violet teardrop flames on an even circle.
+ * Shape language: round dominant (stones, wax, flames), ring secondary.
  * Palette: dark slab #4b525c, stones #6a5a7e / tops #8a7aa0, wax #3a2350,
  *   glow #a060ff (emissive 0.3), flames #f4e2ff -> #c070ff -> #7a2cd0.
  * Materials: slab, stones, runes (low emissive), wax, flames (rough 0.95, emissive 0.25).
- * Detail: slab worley cells, star + circle lines, wax drips and puddles.
+ * Detail: slab worley cells, rings and dots, wax drips and puddles.
   * Rig/animation: none (static prop).
  */
 
@@ -27,10 +27,11 @@ const GLOW_BASE = '#2a1540';
 
 const SLAB_R = 1.0;
 const STONE_R = 0.87; // ring of stones
-const STAR_R = 0.72; // pentagram circumradius (candles sit on its points)
+const RING_R = 0.72; // radius of the candle circle
 const N_CANDLES = 5;
 const N_STONES = 10;
-// Vertex i of the pentagon: angle from +Z so one point faces the viewer.
+const N_DOTS = 12;
+// Candle i: angle from +Z so one candle faces the viewer.
 const vertexAt = (i: number, r: number, y: number): [number, number, number] => {
   const a = (i / N_CANDLES) * Math.PI * 2;
   return [Math.sin(a) * r, y, Math.cos(a) * r];
@@ -39,7 +40,7 @@ const vertexAt = (i: number, r: number, y: number): [number, number, number] => 
 export default defineAsset({
   name: 'ritual-circle',
   description:
-    'A 2 m ritual circle on the floor: dark painted stones around a glowing purple pentagram, with five black candles burning small violet flames.',
+    'A 2 m ritual circle on the floor: dark painted stones around a set of glowing purple rings and dots, with five black candles burning small violet flames.',
   detail: 0.008,
   texture: { size: 1024 },
   reference: 'docs/item-mockups/ritual-circle-mock.jpg',
@@ -119,19 +120,18 @@ export default defineAsset({
       bump: (x, y, z) => 0.002 * noise.fbm(x * 22, y * 14, z * 22, 2),
     });
 
-    // ------------------------------------------------------------------ glowing runes
-    // Pentagram chords between every second vertex, the pentagon outline between
-    // adjacent vertices, and a center gem. Dark purple base, violet emissive.
-    const R = STAR_R;
+    // ------------------------------------------------------------------ glowing rings
+    // Plain concentric rings, a circle of dots between them, and a center gem.
+    // Dark purple base, violet emissive.
+    const R = RING_R;
     const yLine = 0.056;
-    const lines: ReturnType<typeof sdf.capsule>[] = [];
-    for (let i = 0; i < N_CANDLES; i++) {
-      lines.push(sdf.capsule(vertexAt(i, R, yLine), vertexAt((i + 2) % N_CANDLES, R, yLine), 0.02));
-      lines.push(sdf.capsule(vertexAt(i, R, yLine), vertexAt((i + 1) % N_CANDLES, R, yLine), 0.014));
-    }
-    const circle = sdf.torus(R + 0.05, 0.012).at(0, yLine, 0);
+    const rings = [R + 0.05, R * 0.66, R * 0.24].map((r) => sdf.torus(r, 0.018).at(0, yLine, 0));
+    const dots = Array.from({ length: N_DOTS }, (_, i) => {
+      const a = ((i + 0.5) / N_DOTS) * Math.PI * 2;
+      return sdf.sphere(0.034).scale([1, 0.45, 1]).at(Math.sin(a) * R * 0.45, yLine, Math.cos(a) * R * 0.45);
+    });
     const gem = sdf.sphere(0.055).scale([1, 0.42, 1]).at(0, yLine, 0);
-    k.body('runes', sdf.union(...lines, circle, gem), {
+    k.body('runes', sdf.union(...rings, ...dots, gem), {
       color: GLOW_BASE,
       roughness: 0.4,
       metalness: 0,
