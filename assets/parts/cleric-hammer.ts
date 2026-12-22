@@ -3,7 +3,7 @@ import { noise, profile, rgb, sdf, type Part, type Vec3 } from '../../src/index.
 /**
  * Cleric warhammer (part of `assets/cleric.ts`; standalone `assets/cleric-hammer.ts`).
  *
- * A long leather-wrapped haft, a big octagonal steel head with a gold cross on each face, a gold
+ * A long leather-wrapped haft, a big octagonal steel head with a gold diamond on each face, a gold
  * spike on top, and a gold pommel.
  * Class: hand-held. Local frame: the origin is the grip center in the fist, the axes are the
  * character axes (the haft tilts along HAFT_AXIS, the head up). A host or a standalone turns it.
@@ -51,8 +51,12 @@ export const HEAD_T = HAFT_UP + 0.1; // the head's center, along the haft from t
 export function clericHammer(): Part {
   const local = (s: sdf.Shape) => s.at(-MOUNT[0], -MOUNT[1], -MOUNT[2]);
   const haftAt = (t: number): Vec3 => add(GRIP, [HAFT_AXIS[0] * t, HAFT_AXIS[1] * t, HAFT_AXIS[2] * t]);
-  const crossP = (w: number, h: number, t: number) =>
-    sdf.union(sdf.extrude(profile.rect([t, h], t * 0.3), 0.4), sdf.extrude(profile.rect([w, t], t * 0.3), 0.4).at(0, h * 0.18, 0));
+  const diamond = profile.polygon([
+    [0, 0.064],
+    [0.044, 0],
+    [0, -0.064],
+    [-0.044, 0],
+  ]);
 
   const haft = sdf
     .capsule(haftAt(-HAFT_DOWN), haftAt(HAFT_UP), 0.018)
@@ -80,7 +84,7 @@ export function clericHammer(): Part {
     sdf.cylinder(0.034, 0.014, 0.005).at(0, -0.148, 0),
   );
   const headPose = (s: sdf.Shape) => s.at(...headCenter);
-  const faceCross = (z: number) => crossP(0.1, 0.13, 0.028).scale([1, 1, 0.04]).at(0, -0.008, z);
+  const faceEmblem = (z: number) => sdf.extrude(diamond, 0.032, 0.003).at(0, 0, Math.sign(z) * 0.086);
   const spike = sdf.smoothUnion(
     0.01,
     sdf.cylinder(0.04, 0.02, 0.006).at(0, 0.1, 0),
@@ -101,7 +105,7 @@ export function clericHammer(): Part {
       },
       {
         name: 'hammer-gold',
-        shape: local(sdf.union(headPose(sdf.union(faceCross(0.094), faceCross(-0.094), spike)), pommel, gripRing)),
+        shape: local(sdf.union(headPose(sdf.union(faceEmblem(1), faceEmblem(-1), spike)), pommel, gripRing)),
         options: { color: C.gold, roughness: 0.3, metalness: 0.9 },
         bone: 'hand.R',
       },
