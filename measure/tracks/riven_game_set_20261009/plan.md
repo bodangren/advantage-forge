@@ -10,8 +10,23 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 ## Phase 2: Characters (21 rows)
 
-- [~] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
+- [ ] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
   - Carried from the closeout of `riven_base_character_20261009`: rows (a), (b), and (g) of its [follow-up list](../../archive/riven_base_character_20261009/plan.md). Base 6.5 and goblin warrior 5.0 are below the bar of 7.5. The independent judge is not from the claude family and not from a builder family.
+  - Result: the art round did not pass. It had three independent reviews, and both figures are below the bar of 7.5. The `spec.md` stop rule ends the reviews.
+  - Avatar base scores for rounds 1, 2, and 3: 6.0, 7.0, 7.2.
+  - Goblin warrior scores for rounds 1, 2, and 3: 6.5, 7.0, 7.3.
+  - Round 3 commits on branch `riven-game-set`: `9304d1ae` and `8e3d1dbb`.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-art-round-{1,2,3}.json`.
+  - Hold: the character tasks and the avatar-piece tasks stay on hold until the PM answers. The hold covers no world asset.
+  - Follow-up (open findings of review 3):
+    - F2 (blocker), avatar face: the eyes look like shiny inserts, and the small, pinched mouth weakens the expression.
+    - F1 (blocker), avatar stance: the upright shoulders and nearly parallel arms still look like a rigid display pose.
+    - F5 (blocker), goblin face: the broad brow shelf and soft lower face do not make the angular scowl of the reference.
+    - F8 (blocker for equipment production), worn fit: the leather caps look separate from the shoulders. The iron helmet sits around the head like a shell.
+    - F3 (nonblocking), avatar hair: the ridged cap, round bun, and long braid differ from Design C.
+    - F4 (nonblocking), goblin profile: the chest leans more than in the reference. The hunch now reads.
+    - F6 (nonblocking), goblin gear: narrow skirt strips and regular wraps differ from the broad torn panels of the reference.
+    - Knight: the round 3 still is the same file as the round 2 still. It does not prove parity for round 3.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
@@ -22,6 +37,10 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 - [ ] Task: Make the mmx mockups for the world rows.
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
+  - Progress on 2026-12-22: 14 of 68 world assets passed review.
+  - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
+  - `round-table` awaits its re-check.
+  - Evidence: `packs/riven-lands/reviews.json` on branch `riven-game-set`.
 - [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 

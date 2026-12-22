@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "15212",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "art-review",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 2",
+  "phase_base_sha": null,
+  "art_round_base_sha": "162e204821418cd31545da9535436cf2e4e4558a",
+  "role_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+  "audited_head_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.5,
+  "images_viewed": true,
+  "summary": "Avatar 7.2/10, fail against Design C. Goblin 7.3/10, fail against its turnaround. The goblin hunch now reads. The avatar lacks the reference's confident face and relaxed stance. The goblin still lacks the reference's angular scowl. Do not start production on the 142 avatar pieces.",
+  "retry_recommendation": "retry_implementation",
+  "blocking_findings": [
+    "F2 [Blocker] Avatar face: The eyes read as shiny inserts and the small, pinched mouth weakens the expression. This breaks Design C's confident adult face for the player avatar (base-character spec.md:54,59,71; game-set plan.md:13).",
+    "F1 [Blocker] Avatar stance: The feet now look planted, but the upright shoulders and nearly parallel arms still read as a rigid display pose. This breaks the relaxed default avatar silhouette in the reference (game-set plan.md:13).",
+    "F5 [Blocker] Goblin face: The deeper sockets help, but the broad brow shelf and soft lower face do not form the reference's angular scowl. This breaks the goblin style proof against the turnaround (base-character spec.md:90; game-set spec.md:26–29).",
+    "F8 [Blocker for equipment production] The leather proof has tall caps that look separate from the sloping shoulders. The iron helmet also sits around the small head like a shell. The still does not show a convincing worn fit for a student's equipped avatar (game-set spec.md:57; fit.md:46–63)."
+  ],
+  "nonblocking_findings": [
+    "F3 Avatar hair: The ridged cap, round bun, and long braid differ from Design C's swept hair and shorter loose end. The player avatar remains identifiable.",
+    "F4 Goblin profile: The chest leans more than in the reference. The connected back and neck now give a readable hunch, so this difference does not break the hunched adult requirement (base-character spec.md:90).",
+    "F6 Goblin gear: Narrow repeating skirt strips and regular wraps differ from the reference's broad torn panels. The key gear and the earth palette still read in these views (game-set spec.md:26–29)."
+  ],
+  "evidence": [
+    "I opened the round 2 and round 3 comparisons, both full references, and the larger avatar, goblin, and knight turnarounds.",
+    "I opened the current and older equipped avatar stills. The older still is from Dec 21, not a matched round 2 equipped still.",
+    "The supplied role base equals HEAD. The handoff does not give a formal phase base. The art round base is the parent of the first round 3 art commit, 9304d1ae.",
+    "The round 3 comparison is the primary evidence. Its file time follows the HEAD commit, but the loose renders predate that commit. Image checksums identify what I saw but do not prove the source revision of each render.",
+    "The active task and art bar are in game-set plan.md:13–18. The archived base-character test-strategy.md:9 separates the vision gates from Red and Green tests.",
+    "This review does not measure student preference, readability at 128 px, clip behavior, or equipment clearance."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 8e3d1dbb",
+    "git show --stat --oneline 9304d1ae 8e3d1dbb",
+    "git rev-parse 9304d1ae^",
+    "git diff --name-status 9304d1ae^..HEAD -- packs/riven-lands/assets/avatar-base.ts packs/riven-lands/assets/parts/goblin-kind.ts packs/riven-lands/assets/parts/humanoid-kind.ts packs/riven-lands/fit.md",
+    "stat -c '%y %n' out/riven-lands/{avatar-base,goblin-warrior,knight,avatar-base+leather-armor+iron-helmet}/render.png ../advantage-forge/measure/runs/riven_game_set_20261009/art-round-{2,3}.png",
+    "sha256sum ../advantage-forge/measure/runs/riven_game_set_20261009/art-round-{2,3}.png ../advantage-forge/reference-designs/riven-base-mockups-20261216/c-sheet-try1.png ../advantage-forge/reference-designs/riven-goblin-warrior-20260925/riven-goblin-warrior-turnaround.png out/riven-lands/{avatar-base,goblin-warrior,knight,avatar-base+leather-armor+iron-helmet}/render.png ../advantage-forge/out/riven-lands/avatar-base+leather-armor+iron-helmet/render.png"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "scope": "Art review of supplied images only. No formal phase or code audit, test, browser, server, or render.",
+  "image_sha256": {
+    "comparison": "c6761308efc2ebc6897f615cc35b7ca7773a32ad05937eeb0b80d4a36bcaa32d",
+    "round_2_comparison": "e2e190246ce75a7b50969f5dad96fb75eb2fae02fbda05e6099bc9c486dcdf67",
+    "avatar_reference": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97",
+    "goblin_reference": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f",
+    "avatar_render": "79cded9e026890b778794bb1e7ccbb66f28cc3ac3ba4496f4ea16b3f8b8cc5d0",
+    "goblin_render": "fdf2314d77f0721a43b3d7c153f306079db3e011dd80e594d53b65268d14abc2",
+    "knight_render": "94b3cd5abe36f4c743e3875bee3db7b2b40fb22a8be5e30795294c07eb7e3a1c",
+    "equipped_avatar_render": "569b9e1f81608b91064b389cc19a0f7b4d60b62212d7b2e7ae681440b4d3595f",
+    "older_equipped_avatar_render": "606bbb9222111dad9ef1814ee1b0c23fdeda9e39a783957d1ab3dfa816f7ff49"
+  },
+  "assets": [
+    {
+      "id": "avatar-base",
+      "score": 7.2,
+      "pass": false,
+      "verdict": "fail",
+      "appeal": "The render looks older and less toy-like than round 2. I would not choose it as the default for grades 7 to 12. The rigid pose and fixed expression take away the confidence that makes Design C appealing.",
+      "round_2_blockers": {
+        "F2": "Partly fixed, not closed. The darker brow arches and raised cheeks correct the flat mask. The shiny eyes, pinched mouth, and blunt chin still weaken the confident expression.",
+        "F1": "Partly fixed, not closed. The wider, turned-out feet improve the stance. The shoulders, forearms, and hands still look stiff against Design C."
+      },
+      "largest_differences": [
+        {
+          "finding": "F2",
+          "difference": "Design C has a clear gaze and relaxed mouth. The render has faceted eye rims, dark lower lids, and lips that pinch toward the center.",
+          "fix": "Rebuild the eye and mouth planes on the existing head: seat the eyes under smooth upper lids and shape wider, less pinched mouth corners.",
+          "mesh_feasibility": "Fixable with local mesh forms and a local material pass. Keep the skull and the helmet contact surfaces unchanged."
+        },
+        {
+          "finding": "F1",
+          "difference": "Design C has a relaxed line from each shoulder to its hand. The render still has close elbows and nearly parallel forearms.",
+          "fix": "Set a relaxed display pose with dropped shoulders and a small outward elbow bend; retain the planted, turned-out feet.",
+          "mesh_feasibility": "Fixable with the display rig. Keep the fit pose, joint positions, and socket transforms unchanged if the display pose solves it."
+        },
+        {
+          "finding": "F3",
+          "difference": "The hair forms a ridged cap and a round bun. The braid falls toward the belt instead of ending high on the chest.",
+          "fix": "Use broad swept locks with an open center part and shorten the front braid to the upper chest.",
+          "mesh_feasibility": "Fixable with shaped locks. Fine hair strands are a texture detail and are not needed for the match."
+        }
+      ]
+    },
+    {
+      "id": "goblin-warrior",
+      "score": 7.3,
+      "pass": false,
+      "verdict": "fail",
+      "appeal": "The crouch and long ears read as a wiry game enemy. The face still reads as a generic goblin rather than the distinctive warrior in the reference.",
+      "round_2_blockers": {
+        "F5": "Partly fixed, not closed. The nose now hooks and the brow shadows the eyes. The nose tip remains blunt, and the diffuse cheek and mouth planes soften the scowl.",
+        "F4": "Fixed as a visual requirement. The side and three-quarter views connect the neck into the rounded upper back. The crouch reads without the comparison."
+      },
+      "largest_differences": [
+        {
+          "finding": "F5",
+          "difference": "The reference has an angled brow, a sharp nose tip, and a distinct mouth crease. The render has one heavy brow shelf and a soft lower face.",
+          "fix": "Shape a slanted brow for each eye, taper the nose tip, and cut a thin downturned mouth crease into the lower face.",
+          "mesh_feasibility": "Fixable with local cuts and smaller blends. Reduce skin mottling around the eyes and mouth so the forms remain visible."
+        },
+        {
+          "finding": "F4",
+          "difference": "The reference rounds the upper back over a more upright waist. The render pitches more of the chest forward with the head.",
+          "fix": "Bring the lower chest back over the hips while keeping the upper back curved and the neck joined to it.",
+          "mesh_feasibility": "Fixable with torso shape and posture. The current crouch already meets the visual hunch requirement."
+        },
+        {
+          "finding": "F6",
+          "difference": "The reference has broad, overlapping leather panels. The render has many thin strips with nearly parallel edges.",
+          "fix": "Replace the thin skirt strips with three broad overlapping panels. Give each panel a different torn edge.",
+          "mesh_feasibility": "Fixable with extruded profiles. Fine torn fibers belong in the texture."
+        }
+      ]
+    }
+  ],
+  "equipment_readiness": {
+    "ready_for_142": false,
+    "reason": "The base fails the reference gate. The helmet and leather still do not show a stable visual fit on the changed body.",
+    "shoulder_caps_got_worse": "Yes in appearance, not as a proven movement. In the current still, the tall caps look more detached against the sloping arms. The cap outline and mounting look about the same as in the older still. No matched round 2 equipped still proves a mechanical regression.",
+    "fix": "Fit lower leather caps over the deltoids and bring their inside edges into the chest silhouette. Fit the iron helmet to the built head and eye line.",
+    "mesh_feasibility": "Fixable with shaped caps and a smaller helmet cavity. Stills cannot prove clearance through motion.",
+    "later_change_impact": [
+      "Face-only work inside the same skull and hair limits should leave the fit unchanged. Changes at the nose, brow, ears, skull, or hair require checks on nearby head items.",
+      "Shoulder, chest, neck, or back shape changes can require refits for armor, mantles, and capes. Waist or leg changes can require refits for belts, boots, and greaves.",
+      "Wrist, hand, or grip changes can move gloves, held weapons, and shields. A display-pose change preserves the fit pose but can change clearance in motion.",
+      "Changes to joints, anchors, or the worn contact surfaces require new fit checks for affected pieces and clip checks for affected characters."
+    ],
+    "before_batch": "Freeze the visible head and body fit surfaces as well as the joints and sockets. Keep the same scale and compare the head and chest proofs before production."
+  },
+  "knight": {
+    "render_opened": true,
+    "regression": "The still has the same SHA-256 as the round 2 evidence. It does not show a current-round regression or prove current-round parity."
+  },
+  "handoff": "Record both failed rows on the follow-up list under the three-review rule (game-set spec.md:63). Keep the character and equipment production gate closed (game-set plan.md:13). Green owns the art corrections."
+}

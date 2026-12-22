@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+run_id: 15212
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 2
+tests_run: None. Visual review only.
+files: review-art-round-3.json, review-art-round-3.log
+plan_updates: None.
+known_failures: Avatar 7.2/10 and goblin 7.3/10 fail the reference gate. The goblin hunch passes. The avatar is not ready for 142 pieces.
+handoff: Green: correct the avatar face and stance, the goblin face, and the worn proof. Orchestrator: record the round 3 result and the follow-up.
+END_MEASURE_AGENT_RESULT
