@@ -26,6 +26,7 @@ proportions and the surface treatment change (`docs/pack-layout.md`, `docs/hamle
 - Characters: no chibi proportions, no gore, and no realistic horror detail. Soft, color-matched edges and smooth shading. The face, the ears, and the key gear read at 128 pixels.
 - Palette example (goblin warrior): olive skin, dark earth cloth, brown leather, and bronze metal.
 - Content: rated G (owner, 2026-10-04).
+- No real runes, no religious or political signs, no inverted cross, no five-point star in a circle. Neutral drawn marks such as a leaf, a moon, an eye or a paw are allowed. The art review checks this line for each asset.
 - References: `docs/hamlet-mockups/riven-lands-v2.png` and `reference-designs/riven-goblin-warrior-20260925/`.
 
 ## Scope

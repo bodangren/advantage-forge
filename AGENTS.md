@@ -345,6 +345,7 @@ textures (UV unwrap and bake); a render adds about 1 s; an animation strip about
   ends with `result ok`.
 - No `warning:` lines in the build output.
 - `pnpm test` and `pnpm typecheck` pass if you changed `src/`.
+- No real runes, no religious or political signs, no inverted cross, no five-point star in a circle. Neutral drawn marks such as a leaf, a moon, an eye or a paw are allowed. The art review checks this line for each asset.
 
 ## Tests
 

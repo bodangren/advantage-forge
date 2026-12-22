@@ -1,0 +1,165 @@
+{
+  "run_id": "15301",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "25688d02fddc38d82ee873752d501e43623141ee",
+  "audited_head_sha": "25688d02fddc38d82ee873752d501e43623141ee",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "hanging-cage",
+      "commit": "550ae6e4",
+      "score": 7.0,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The bars, hoop, chain, and door read as a hanging cage. The bars look chalky, but they separate from the black interior. The iron mesh connects at the tray, cap, door, and chain.",
+      "largest_difference_from_mockup": "The source has a dark core, a wide belly, and an ajar door. Keeping them is correct. The mockup has finer, darker iron.",
+      "one_fix": "Reduce roughness only on the worn rims to make the iron read against the mottled bars.",
+      "footprint": {
+        "original_size_m": [0.42907, 0.97417, 0.46590],
+        "render_size_m": [0.42920, 0.97351, 0.46620],
+        "result": "pass",
+        "note": "The origin, hinge at x and z = 0.134 m, and chain centers remain. The floor of the cage stays near y = 1 m. The maximum chain height changes by 0.26 mm."
+      },
+      "triangles": {"textured": 3400, "budget": 3400, "maximum_integer": 4080, "pass": true},
+      "sprites_128": "Pass at the bar. The chain and domed bars identify the cage. The door reads best from the front and front quarter.",
+      "render_sha256": "be1849cdec79040ff567e58a66d283c71a941cee3028784cf3abbfa844bf8de5",
+      "sprite_preview_sha256": "6716a0755d5942d8fff64b8104f15f6c2674555e82cb466cff3a08938e70135a",
+      "glb_sha256": "9fb1aea35756a9f2a48d67cc4f14bca77ce2a4b2027989aec29600ac4566e86d"
+    },
+    {
+      "id": "dirt-ground",
+      "commit": "34985b61",
+      "score": 7.2,
+      "verdict": "fail",
+      "pass": false,
+      "seen": "Muted tan separates this floor from the darker forest floor. The five pebbles reach the slab. The fine cracks almost disappear in the sprite.",
+      "largest_difference_from_mockup": "The square rim and sparse pebbles follow the source. A raised rubble rim would make a grid around the walking surface.",
+      "one_fix": "Export a box with a level top at y = 0 and sharp 2 m tile edges. Keep the existing periodic surface finish.",
+      "footprint": {
+        "original_size_m": [2.00106, 0.33239, 2.00105],
+        "render_size_m": [2.00106, 0.33163, 2.00105],
+        "result": "fail",
+        "note": "The slab triangles match the source, including the rounded-off mesh edge. At the midpoint of a 2 m X joint, both roof sections are at y = -6.87 mm. At 10 mm from the joint the roof is at y = +1.00 mm. The join forms a 7.87 mm trough."
+      },
+      "triangles": {"textured": 350, "budget": 348, "maximum_integer": 417, "pass": true},
+      "sprites_128": "Pass in isolation. The tan top reads as bare ground. The preview does not show the joint between copies.",
+      "render_sha256": "2ec16eaaa47eac1ba01d8932a0844177a13de7c940ba9f50410e7b36d7e791ac",
+      "sprite_preview_sha256": "a24e1d79388e4af6bd0ce6a9043b204b2a71f8c75168fe6108e9e46efed0a51b",
+      "glb_sha256": "e9301763e22ce684d083dbe04c5363cdffa29aa9ad2f88bde3cfc63882ede162"
+    },
+    {
+      "id": "forest-ground",
+      "commit": "d69a68af",
+      "score": 7.1,
+      "verdict": "fail",
+      "pass": false,
+      "seen": "The muted moss, dark loam, and warm leaf colors identify forest ground. The similar leaf shapes read as evenly scattered chips in the sprite.",
+      "largest_difference_from_mockup": "The source scatters leaves over the top. It has no raised border of roots, rocks, and moss. The asset correctly avoids that border.",
+      "one_fix": "Export a box with a level top at y = 0 and sharp edges. Make the top fill the exported bounds that the game uses for spacing.",
+      "footprint": {
+        "original_size_m": [2.002, 0.33089, 2.002],
+        "render_size_m": [2.002, 0.33089, 2.002],
+        "result": "fail",
+        "note": "The slab triangles match the source. At the center of the 2 m X joint the two roof heights are +0.79 mm and -14.59 mm. At 2.002 m spacing, neither slab intersects the vertical line through the joint midpoint."
+      },
+      "triangles": {"textured": 1886, "budget": 1890, "maximum_integer": 2268, "pass": true},
+      "sprites_128": "Pass in isolation. The tile reads as moss and leaf litter. The preview does not show the joint between copies.",
+      "render_sha256": "af61395ad81b8f0817af590c21e10d00c6b99b170a06743c590ae2da8bc7df3e",
+      "sprite_preview_sha256": "120f15939106f7e24d6347c17fd767714269db30c168c5cd87c701321644c01b",
+      "glb_sha256": "3c0859cf86486ceea6c680d11e89cffc6e96cce28f5b4855e1d53fe1b8e63dfb"
+    },
+    {
+      "id": "fence",
+      "commit": "25688d02",
+      "score": 7.6,
+      "verdict": "fail",
+      "pass": false,
+      "seen": "The picket and rail openings read at 128 px. The cuts are geometry. The earlier dark wedges are absent in the four views. The remaining dark lines follow the mortar joints.",
+      "largest_difference_from_mockup": "The mockup uses heavier stones and deeper wood grain. The thinner posts keep the outer bounds of the source, but the joint section is too broad.",
+      "one_fix": "Taper the stone posts in plan near their X ends to the source round section. Keep the centers, log caps, and rail heights.",
+      "footprint": {
+        "original_size_m": [1.93196, 1.09994, 0.14374],
+        "render_size_m": [1.93184, 1.09974, 0.14383],
+        "result": "fail",
+        "note": "At the source 1.8 m pitch, the post centers coincide and the fence has no open gap. At the 1.9 m pitch in Village Guardian, two copies overlap. At y = 60 mm the combined post is 127.15 mm deep at the joint, against 84.22 mm for the source. The 2 m placements keep the source's approximately 68 mm open gap."
+      },
+      "triangles": {"textured": 5116, "budget": 5072, "maximum_integer": 6086, "pass": true},
+      "sprites_128": "Pass. The front, rear, and quarter views show both rails and all three pickets. The end view shows the post depth.",
+      "render_sha256": "986290e9eeefe693cc3f1e5bc518534d74be6581babdfba52d7b74ed9fc38ff6",
+      "sprite_preview_sha256": "261586a0f1ea019892784918ffc66cc079c911036b5a4f71ec8b36e9942010e4",
+      "glb_sha256": "928337e77b63a87a8390290ec25e640b3b95cc4fda7d1ad41bfb5d12996a5efb"
+    },
+    {
+      "id": "altar",
+      "commit": "af1afdfa",
+      "score": 7.5,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "Re-check of batch 7 F1 only. The lower bevel restores the floor section. The two changed outer marks match the source's inward-pointing triangles. The art score stays at 7.5.",
+      "largest_difference_from_mockup": "The broad stone slab, two lamps, and five front marks follow the source. The mockup's third lamp and central plaque are not required.",
+      "one_fix": null,
+      "footprint": {
+        "original_size_m": [1.20000, 1.03291, 0.79918],
+        "render_size_m": [1.19989, 1.03094, 0.79998],
+        "original_ground_section_xz_mm": [1024.17, 686.61],
+        "render_ground_section_xz_mm": [1023.79, 686.26],
+        "ground_section_y_m": 0.005,
+        "result": "pass",
+        "note": "At y = 5 mm, the section spans differ by less than 0.4 mm on each axis. Individual section edges differ by at most 4.2 mm. The slab top stays at y = 0.9 m."
+      },
+      "triangles": {"textured": 4760, "budget": 4170, "maximum_integer": 5004, "pass": true},
+      "sprites_128": "The stepped base, slab, and two lamps remain clear. No new art score was assigned.",
+      "render_sha256": "5cb95d62bccb3384cd4dd34d05c117efb71448857f934827c4ed31e403118f04",
+      "sprite_preview_sha256": "fe9835636a4b26b8439edf5791e428659441e16f11715b7592507a4247f2f3db",
+      "glb_sha256": "4134fc3da81ebc6c03c8667ff469c61f5aaa13eff3da60d7a2cac68e959e058a"
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] Acceptance criterion FR-7 and seamless walking floor: the dirt-ground GLB has a 7.87 mm trough across a 2 m join. Export a slab with square coplanar roof edges at packs/riven-lands/assets/dirt-ground.ts:202–220. Keep the body names, pivot, and periodic finish.",
+    "F2 [Green] Acceptance criterion FR-7 and seamless walking floor: the forest-ground GLB has a 15.38 mm surface step at a 2 m join. It has an open joint at the 2.002 m bounds-based pitch. Export exact, square slab edges at packs/riven-lands/assets/forest-ground.ts:271–282. Keep the body names, pivot, and moss finish.",
+    "F3 [Green] Acceptance criterion FR-7, fence join: the stone foot is too wide where Village Guardian overlaps two copies at 1.9 m pitch. At x = +0.95 m and y = 0.06 m, the front edge reaches z = 63.40 mm instead of 41.98 mm. Taper the end profile at packs/riven-lands/assets/fence.ts:43–80 to the round source envelope. Keep the post centers and rail heights."
+  ],
+  "nonblocking_findings": [
+    "Hanging cage finish, packs/riven-lands/assets/hanging-cage.ts:118–139,164–172: the gray edge wear looks chalky. Reduce roughness on the worn rims. The prop remains easy to identify.",
+    "Dirt finish, packs/riven-lands/assets/dirt-ground.ts:90–92,144–147,212–216: the cracks are too faint to read as dry ground detail at 128 px. Widen only the main segments in the periodic bump. The floor remains legible without them.",
+    "Forest litter, packs/riven-lands/assets/forest-ground.ts:129–174: similar leaf outlines lose their character at 128 px. Vary the aspect ratio of the current leaves without moving their centers. The moss and litter still distinguish forest ground.",
+    "Forest twig contact, packs/riven-lands/assets/forest-ground.ts:203–225: two twigs sit about 0.7 and 1.5 mm above the slab. Lower the two meshes until their ends meet the slab. The raised twigs do not change the standing plane.",
+    "Plan evidence, measure/tracks/riven_game_set_20261009/plan.md:57: merge e0d1fcbf includes the earlier prefix, not batch 8. Name the last integrated commit, 1e317a70. The art verdicts do not depend on this line."
+  ],
+  "evidence": [
+    "Batch 7 records the Phase 3 base; git confirms that it is the parent of 4e53f208, the first Phase 3 asset commit.",
+    "The fence commit is the last commit named in the brief. Git resolved it to the same full SHA as the role base and worktree HEAD.",
+    "Reviewed the exact range 8dfa3db503192d5444af303900f62922d23ccb38..25688d02fddc38d82ee873752d501e43623141ee. git diff --check exited 0. The range also contains earlier asset batches and separate character work.",
+    "The range changes no Measure orchestration scripts, framework contract tests, or framework registry. The five changed test files are Riven character tests.",
+    "The Read tool opened all 20 required images. All five mockups match the tracked copies. Each Riven asset has eight direction PNGs at 128 by 128 px.",
+    "All ten GLB index counts agree with stats.json. All five Riven counts meet the budget at game-set-draft.md:89–100. No GLB node applies a transform.",
+    "Vertical intersections through the existing GLB triangles show the ground trough, step, and opening. Both slabs use the same triangles as their sources. The 1 mm export allowance does not explain the measured joins.",
+    "Abyssal Well well.ts:47 and Realm Carver realm.ts:49–54 place the ground on a 2 m pitch. Typing Duel scene.ts:202–218 uses the exported X bounds for both axes.",
+    "Village Guardian village.ts:53–56 uses fence pitches of 1.8, 1.9, and 2 m. At y = 60 mm and x = +954 mm, the front of the Riven foot reaches z = +63.54 mm against +37.19 mm for the source.",
+    "Vault vault-places.ts:166,178 loads the altar and hanging cage without changes. The cage keeps its source hinge, nominal chain attachment, and mounting origin.",
+    "Batch 7 F1 is closed. At the original cut height of y = 5 mm, the altar section now measures 1023.79 by 686.26 mm against 1024.17 by 686.61 mm.",
+    "At Phase 3 plan lines 50–56, the 20 passes through batch 6 and 24 through batch 7 agree with the review artifacts. The branch ratings name three follow-ups: brazier, cauldron, and fireplace.",
+    "The Phase 3 plan claims no test or final export pass. Its merge commit e0d1fcbf has parent 1e317a70 and does not contain the batch 8 head."
+  ],
+  "limits": [
+    "No test, render, server, or browser ran. The art review uses existing images and GLB data.",
+    "This track has no test-strategy.md. The archived base character strategy covers separate work.",
+    "The files in out are ignored. Their hashes identify what the audit reviewed. Git does not attest when the builder wrote them.",
+    "The audit measures the mesh at the stated game pitches. It does not prove runtime collision, lighting, or the appearance of assembled copies.",
+    "Neither checkout has a usable graph database. The audit checked model IDs and placement call sites in source. Build-graph checkpoint: no-report-warranted."
+  ],
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The GLB section measurements show three FR-7 failures and close the original altar finding."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The vertical GLB sections check both game pitches but do not show a joined tile in a live scene."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The five requested asset commits change only their Riven assets and mockups."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The read-tool images, GLB hashes, triangle counts, and caller lines identify the evidence without a fresh build."}
+  ]
+}

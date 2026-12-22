@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 15301
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3
+commits: none; audited 25688d02fddc38d82ee873752d501e43623141ee
+tests_run: none; inspected 20 images and 10 existing GLBs
+files: measure/runs/riven_game_set_20261009/review-batch8.json, measure/runs/riven_game_set_20261009/review-batch8.log
+plan_updates: none
+known_failures: Dirt-ground and forest-ground do not join on a level surface. The fence joint exceeds the source contact profile at 1.9 m pitch.
+handoff: Green restores both tile edges and the fence joint profile. The orchestrator records the hanging-cage pass and closes the altar finding.
+END_MEASURE_AGENT_RESULT

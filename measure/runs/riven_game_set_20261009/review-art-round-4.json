@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "15327",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "art-review",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 2",
+  "phase_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+  "art_round_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+  "role_base_sha": "f05aecf60aff78b681cf64c733b530c0682e62b2",
+  "audited_head_sha": "f05aecf60aff78b681cf64c733b530c0682e62b2",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.5,
+  "images_viewed": true,
+  "summary": "Body and stance pass. The iron helmet fits visually, but the leather shoulder caps still look separate from the chest piece. Hold the 142 pieces.",
+  "retry_recommendation": "retry_implementation",
+  "blocking_findings": [
+    "F8 [Blocker: equipment start criterion] The round leather caps still look like separate pads above the upper arms (art-round-4-worn.png, three-quarter and back; plan.md:26–27). The wearer fit fails even though the helmet fits visually. Shape the caps to follow the deltoids and overlap the chest piece."
+  ],
+  "nonblocking_findings": [
+    "F9 The bare arms look thin and the elbow contours have sharp bulges (art-round-4-worn.png, front and three-quarter). This is a body detail, not an anchor fault. Blend the bulges inward if the PM later approves a body edit.",
+    "F2 The avatar eyes still look glossy and the mouth still looks pinched (art-round-4.png, avatar face). Seat the eyes under smoother lids, reduce the shine, and relax the mouth corners.",
+    "F5 The goblin has a clearer nose hook, but the heavy brows and soft mouth do not form the reference scowl (art-round-4.png, goblin face). Shape two slanted brow ridges and cut a clear downturned mouth crease.",
+    "F6 The goblin skirt has narrow, regular strips instead of broad torn panels (goblin-warrior/render.png, back). Replace the strips with three broad panels with uneven edges."
+  ],
+  "evidence": [
+    "The round 4 worktree returned f05aecf60aff78b681cf64c733b530c0682e62b2 at the start and again before the report. Role base is the first observed HEAD for this read-only review.",
+    "The exact base-to-head path list establishes the range. The verdict uses the pictures, not a phase diff or a code gate.",
+    "The active task and the three-part gate are in plan.md:13 and 20–30. The archived base test strategy separates the vision reviews from the Red and Green gates at line 9.",
+    "The comparison, worn proof, student view, round 3 proof, references, and available round 4 turnarounds and avatar sprites opened. The worktree has no knight turnaround or equipped sprites.",
+    "The worn proof and the equipped turnaround have the same SHA-256. Hashes identify the pictures but do not prove which commit generated them.",
+    "The 128 px sprite frame shows a 99 px figure. At the supplied 51 px game size, the head, tunic, and stance still read. The expression does not.",
+    "The builder reports up to 4.9 cm of pants show-through at the lower flare. The stills do not measure that value or show clearance in motion."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 rev-parse HEAD",
+    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 rev-parse --verify '8e3d1dbb^{commit}'",
+    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 diff --name-status 8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc..f05aecf60aff78b681cf64c733b530c0682e62b2",
+    "sha256sum on the identified pictures"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "scope": "Image-only art gate for grades 7 to 12. No test, new render, browser, server, or clearance measurement.",
+  "image_sha256": {
+    "comparison": "8a477da456959af40971cd436c29be94cc9b65eaebf290fe4d999dde79c62a5d",
+    "worn": "cba84b247ea8923e0ec0bc9960034c8ee6f4b7e65bb3f0b36d9faca0206b49e0",
+    "student_size": "d4b2bb306689063516432d164a26bdc166e9fccb872dfdaa455282bb1b34138c",
+    "round_3_comparison": "c6761308efc2ebc6897f615cc35b7ca7773a32ad05937eeb0b80d4a36bcaa32d",
+    "avatar_reference": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97",
+    "goblin_reference": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f",
+    "avatar_render": "891df9fa999d53a48c59070e18c1f4dd15ae30cca673ee7709cae7665b10e9f8",
+    "goblin_render": "62c5ff1eff638f7426329417159d472fc20884cf866dfb79fba0d5bd424db03b",
+    "equipped_avatar_render": "cba84b247ea8923e0ec0bc9960034c8ee6f4b7e65bb3f0b36d9faca0206b49e0",
+    "avatar_sprite_preview": "218959b716c2b917d37c2a489d15606be45b727d4203096779a43a6e109ce2e7",
+    "avatar_sprite_sheet": "745ed1b117c09162ac504a3427a921011d24c1365a1e2adbd66b370ef4772d68",
+    "knight_main_checkout_context_only": "202f79d459dc4092585912d1c04ca63c1d3717cc72507ee3dbf4c01c8a195d12"
+  },
+  "assets": [
+    {
+      "id": "avatar-body",
+      "score": 7.8,
+      "pass": true,
+      "verdict": "pass",
+      "gates_equipment": true,
+      "main_fault": "The bare elbow contour is sharp, but the shorter neck and larger, wider head now read as a stylized teen rather than an older adult.",
+      "fix": "Keep the head, neck, and shoulder dimensions. If the PM later approves a body edit, soften the elbow contour without adding outer volume."
+    },
+    {
+      "id": "avatar-stance",
+      "score": 7.7,
+      "pass": true,
+      "verdict": "pass",
+      "gates_equipment": true,
+      "main_fault": "The hands still hang close to the thighs. The shoulders slope, the elbows bend slightly, and the profile shows the hands a little forward.",
+      "fix": "If needed, move the hands slightly forward in the idle pose without moving the fit anchors."
+    },
+    {
+      "id": "avatar-caps-and-helmet-fit",
+      "score": 7.1,
+      "pass": false,
+      "verdict": "fail",
+      "gates_equipment": true,
+      "main_fault": "The round caps look separate from the chest piece. The helmet follows the head and clears the eyes in these stills.",
+      "fix": "Flatten the caps over the deltoids and extend their inner edges over the chest piece."
+    },
+    {
+      "id": "avatar-face",
+      "score": 7.0,
+      "pass": false,
+      "verdict": "fail",
+      "gates_equipment": false,
+      "main_fault": "The eyes look too glossy and the pinched mouth lacks Design C's confident expression.",
+      "fix": "Refine the lids, eye finish, and mouth corners without changing the skull, brow clearance, ears, or hair limits."
+    },
+    {
+      "id": "goblin-warrior",
+      "score": 7.4,
+      "pass": false,
+      "verdict": "fail",
+      "gates_equipment": false,
+      "main_fault": "The hunch and long ears read well. The softer brow and mouth still lack the reference scowl.",
+      "fix": "Use two slanted brow ridges and a thin downturned mouth crease."
+    }
+  ],
+  "equipment_readiness": {
+    "ready_for_142": false,
+    "reason": "The shoulder caps fail the visual fit gate. The reported pants show-through adds a local armor clearance concern.",
+    "deciding_answer": "Yes for the existing leather armor. No body or shared fit-point change is indicated. These stills do not certify the other equipment or clearance in motion.",
+    "fit_findings": [
+      {
+        "item": "Shoulder caps",
+        "classification": "piece",
+        "finding": "The pads make separate round bumps instead of following the shoulders. The bare and tunic views do not indicate a shoulder anchor change.",
+        "fix": "Flatten each cap over the deltoid and extend its inner edge over the chest piece."
+      },
+      {
+        "item": "Undershirt hidden by armor",
+        "classification": "piece",
+        "finding": "The worn chest piece removes the visible undershirt and leaves the arms bare. This is a layering choice, not a body fit fault.",
+        "fix": "Give this armor a short contrasting liner if it should retain Design C's sleeve silhouette."
+      },
+      {
+        "item": "Thin arms and knobby elbows",
+        "classification": "body",
+        "finding": "The worn view exposes a sharp elbow contour. It does not indicate a joint or anchor fault.",
+        "fix": "For this proof, use the armor liner. If the PM later approves a body edit, blend the elbow inward without enlarging the fit surface."
+      },
+      {
+        "item": "Nape and part of each ear visible",
+        "classification": "harmless",
+        "finding": "The open helmet edge shows skin without an obvious intersection in the supplied views.",
+        "fix": "None for fit."
+      },
+      {
+        "item": "Reported pants show-through of up to 4.9 cm",
+        "classification": "piece",
+        "finding": "Treat the lower flare as the local part to refit. The stills do not independently prove the penetration or its depth.",
+        "fix": "Move only the interfering part of the flare outward. Verify clearance against the stock pants before production."
+      }
+    ],
+    "pm_proposal": "Keep the round 4 body and fit points. Ask the PM to authorize a leather-only fit correction and proof before production. Do not open a fifth body round."
+  },
+  "marks": {
+    "pass": true,
+    "finding": "I saw no real runes, religious signs, political signs, or inverted cross. The helmet's brow rim and nose guard are structural, not an emblem."
+  },
+  "knight": {
+    "round_4_worktree_render_opened": false,
+    "context_render_opened": true,
+    "note": "The knight file was absent in the round 4 worktree. The main checkout image is context only and cannot establish round 4 parity."
+  },
+  "handoff": "Orchestrator: hold the 142 pieces and send the worn proof to the PM. Recommend one leather-only correction by Green if the PM authorizes it."
+}

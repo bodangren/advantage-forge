@@ -19,6 +19,10 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
+- [~] **Track: Release of the redrawn marks**
+  *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
+  *Light card. PM order (2026-12-23): before the world assets. Status: in progress. Redraw of marks, items and backdrops, by 26 December 18:00. The monorepo sync and the demo publish are open.*
+
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -44,7 +48,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: build since 2026-12-22. World assets: 24 of 68 passed review, 3 on follow-up. Base art round 4 is allowed (PM decision, 2026-12-23).*
+  *Status: build since 2026-12-22. World assets: 26 of 68 passed review, 3 on follow-up. Art round 4: body and stance pass; the leather cap fit and the two faces are below the bar. Pieces that do not touch the shoulders start now (PM decision, 2026-12-23).*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
@@ -94,10 +98,6 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [ ] **Track: Riven Lands effects geometry: 33 catalog rows outside the game set**
   *Link: [./tracks/riven_fx_geometry_20261009/](./tracks/riven_fx_geometry_20261009/)*
-
-- [ ] **Track: Release of the redrawn marks**
-  *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. Status: the sources and the Forge packs are done. The monorepo sync and the demo publish wait.*
 
 - [ ] **Track: Sorcerer Ziggurat 2D: the Thai line covers the middle word card**
   *Link: [./tracks/sorcerer_thai_line_overlap_20261223/](./tracks/sorcerer_thai_line_overlap_20261223/)*

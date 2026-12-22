@@ -27,16 +27,27 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
     - Equipment production starts when the body, the stance, and the fit of the caps and the helmet pass. This also applies if a face is under 7.5.
     - If the body does not pass, stop. Send the PM the picture with the best proposal.
   - PM decision (2026-12-23), student view: add one picture of the avatar at 128 px and one at its size in the game.
-  - Hold: the avatar-piece tasks stay on hold until the gate above passes. The hold covers no world asset.
-  - Follow-up (open findings of review 3):
-    - F2 (blocker), avatar face: the eyes look like shiny inserts, and the small, pinched mouth weakens the expression.
-    - F1 (blocker), avatar stance: the upright shoulders and nearly parallel arms still look like a rigid display pose.
-    - F5 (blocker), goblin face: the broad brow shelf and soft lower face do not make the angular scowl of the reference.
-    - F8 (blocker for equipment production), worn fit: the leather caps look separate from the shoulders. The iron helmet sits around the head like a shell.
-    - F3 (nonblocking), avatar hair: the ridged cap, round bun, and long braid differ from Design C.
-    - F4 (nonblocking), goblin profile: the chest leans more than in the reference. The hunch now reads.
-    - F6 (nonblocking), goblin gear: narrow skirt strips and regular wraps differ from the broad torn panels of the reference.
-    - Knight: the round 3 still is the same file as the round 2 still. It does not prove parity for round 3.
+  - Result of the round 4 review (`measure/runs/riven_game_set_20261009/review-art-round-4.json`, bar 7.5):
+    - Pass: body 7.8 and stance 7.7.
+    - Fail: caps and helmet fit 7.1. Only the leather caps fail.
+    - Fail: avatar face 7.0 and goblin warrior 7.4.
+    - Round 4 commits: `3878ae40`, `fb50db2c`, `10e71903`, `09bd16b4`, `f05aecf6` (branch `riven-art-r4`).
+  - PM decision (2026-12-23), after review 4:
+    - The body, the stance, and the fit points are frozen.
+    - "No round 5" meant the body.
+    - The leather armor correction is right.
+    - It passes when the caps sit on the shoulder as one part with the chest piece.
+    - It also needs a lower edge that covers the trousers and a short sleeve that shows below the cap.
+    - The face and the goblin warrior go on the follow-up list.
+  - Hold: the body armor and cape tasks wait until the caps pass the fit check. Pieces that do not touch the shoulders start now. The hold covers no world asset.
+  - Follow-up (open findings after review 4):
+    - F2, avatar face (7.0): the eyes look glossy and the mouth looks pinched.
+    - F5, goblin face (7.4): the heavy brows and the soft mouth do not make the scowl of the reference.
+    - F6, goblin gear: narrow, regular skirt strips differ from the broad torn panels of the reference.
+    - F9, avatar arms: the bare arms look thin and the elbow contours have sharp bulges. A body edit needs PM approval.
+    - F3, avatar hair (from review 3): the ridged cap, round bun, and long braid differ from Design C.
+    - F4, goblin profile (from review 3): the chest leans more than in the reference.
+    - Knight: review 4 had no round 4 knight render. It does not prove knight parity for round 4.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
@@ -54,7 +65,10 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
   - Result: `altar` is fixed (`af1afdfa`) and waits for a new check.
   - Result: `hanging-cage` is built and waits for review.
   - Result: 3 assets are on follow-up.
-  - Result: the branch is merged to `master` as `e0d1fcbf`.
+  - Result: the branch is merged to `master` as `e0d1fcbf`. The merge holds the branch through `1e317a70` only.
+  - Result of batch 8 (`measure/runs/riven_game_set_20261009/review-batch8.json`): `hanging-cage` and `altar` pass. 26 of 68 assets passed.
+  - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is in progress.
+  - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
 - [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
@@ -62,7 +76,9 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 ## Phase 4: Avatar pieces (142 pieces)
 
-- [ ] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
+- [~] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
+  - PM decision (2026-12-23): pieces that do not touch the shoulders start now (weapons, shields, helmets, belts, boots, items).
+  - PM decision (2026-12-23): body armor and capes start when the caps pass the fit check.
   - Before the first shield or weapon port: close TD-83 ADV3-F1 (row (d) of [the base follow-ups](../riven_base_followup_20261222/plan.md)).
 - [ ] Task: Run `./forge check <piece> --pack riven-lands` on every piece; fix show-through, gaps, floor, and clip clearance.
 - [ ] Task: Independent review per slot batch (bar 7.0); rework pieces below the bar.
