@@ -27,7 +27,7 @@ const BREW_DARK = '#165448';
 const BREW_LIGHT = '#7cc9b0';
 
 const POT_BOTTOM = 0.17;
-const POT_DROP = -0.03;
+const POT_DROP = 0.04;
 const RIM_Y = 0.47;
 const RIM_R = 0.228;
 const LEG_ANGLES = [32, 148, 270];
@@ -60,7 +60,7 @@ export default defineAsset({
     const stones = sdf.union(
       ...stoneDefs.map((s) =>
         sdf
-          .extrude(profile.polygon(s.pts), s.h, 0.011)
+          .extrude(profile.polygon(s.pts), s.h, 0.004)
           .rotateX(90)
           .rotateZ(s.tilt)
           // local +z of each polygon points away from the fire
@@ -149,22 +149,27 @@ export default defineAsset({
         return sdf.smoothUnion(
           0.016,
           sdf.cone(at(0.15, 0.22), at(LEG_R + 0.006, 0.13), 0.062, 0.044),
-          sdf.cone(at(LEG_R + 0.006, 0.13), at(LEG_R + 0.012, 0.072), 0.044, 0.036),
-          sdf.ellipsoid([0.05, 0.036, 0.05]).at(...at(LEG_R + 0.016, 0.066)),
+          sdf.cone(at(LEG_R + 0.006, 0.13), at(LEG_R + 0.012, 0.005), 0.044, 0.036),
+          sdf.ellipsoid([0.05, 0.036, 0.05]).at(...at(LEG_R + 0.016, -0.004)),
         );
       }),
     );
 
     const ironPaint = (x: number, y: number, z: number) => {
+      // Broad mottle first: soot clouds and rust blooms about 20 cm across, readable at 128 px.
+      const blotch = 0.5 + 0.5 * noise.fbm(x * 4.5, y * 4.5, z * 4.5, 3);
       const patch = 0.5 + 0.5 * noise.fbm(x * 9, y * 9, z * 9, 3);
-      let c = mixRgb(rgb(IRON), rgb(SOOT), 0.7 * patch);
-      const rust = sat(noise.fbm(x * 15 + 3, y * 15, z * 15, 3) * 3.2 - 0.75);
-      c = mixRgb(c, rgb(RUST), 0.18 * rust);
-      c = mixRgb(c, rgb(IRON_WORN), 0.22 * sat((y - 0.24) / 0.2) * (1 - patch));
+      let c = mixRgb(rgb(IRON), rgb(SOOT), sat(0.75 * patch * (0.35 + 0.9 * blotch)));
+      const rust = sat(noise.fbm(x * 5 + 3, y * 5, z * 5, 3) * 2.4 - 0.55) * (0.4 + 0.6 * patch);
+      c = mixRgb(c, rgb(RUST), 0.42 * rust);
+      // Sooty runs down from the rim.
+      const drip = sat(noise.fbm(x * 20 + 7, y * 3, z * 20 - 5, 2) * 2.4 - 0.85) * sat((0.52 - y) / 0.14);
+      c = mixRgb(c, rgb(SOOT), 0.55 * drip);
+      c = mixRgb(c, rgb(IRON_WORN), 0.22 * sat((y - 0.31) / 0.2) * (1 - patch));
       const lip = sat(1 - Math.hypot(Math.hypot(x, z) - RIM_R - 0.012, y - POT_DROP - RIM_Y - 0.022) / 0.03);
       c = mixRgb(c, rgb(IRON_WORN), 0.9 * lip);
       // Firelight catches the underside of the belly; the legs stay dark iron.
-      const g = sat((0.225 - y) / 0.085) * sat((y - 0.105) / 0.04);
+      const g = sat((0.295 - y) / 0.085) * sat((y - 0.175) / 0.04);
       const leg = Math.max(
         ...LEG_ANGLES.map((a) => sat((0.1 - Math.hypot(x - LEG_R * Math.cos(rad(a)), z - LEG_R * Math.sin(rad(a)))) / 0.035)),
       );
@@ -184,7 +189,9 @@ export default defineAsset({
       metalness: 0.55,
       detail: 0.007,
       paintWeight: 2,
-      bump: (x, y, z) => 0.0017 * noise.fbm(x * 40, y * 40, z * 40, 2),
+      bump: (x, y, z) =>
+        0.0017 * noise.fbm(x * 40, y * 40, z * 40, 2) +
+        0.0055 * noise.fbm(x * 7 + 9, y * 7, z * 7, 2),
       maxTriangles: 1500,
     });
 
@@ -204,11 +211,11 @@ export default defineAsset({
       sdf
         .smoothUnion(
           0.008,
-          sdf.cylinder(0.212, 0.04, 0.008).at(0, 0.438, 0),
-          sdf.ellipsoid([0.19, 0.016, 0.19]).at(0, 0.455, 0),
-          sdf.sphere(0.034).at(-0.06, 0.447, 0.08),
-          sdf.sphere(0.022).at(0.05, 0.456, -0.05),
-          sdf.sphere(0.017).at(-0.1, 0.456, -0.06),
+          sdf.cylinder(0.212, 0.04, 0.008).at(0, 0.502, 0),
+          sdf.ellipsoid([0.19, 0.016, 0.19]).at(0, 0.519, 0),
+          sdf.sphere(0.034).at(-0.06, 0.511, 0.08),
+          sdf.sphere(0.022).at(0.05, 0.52, -0.05),
+          sdf.sphere(0.017).at(-0.1, 0.52, -0.06),
         )
         .paintFn(brewPaint),
       {
@@ -300,7 +307,7 @@ export default defineAsset({
         const tilt = (Math.atan2(l.y1 - l.y0, len) * 180) / Math.PI;
         ends.push([l.to * c, l.y1, l.to * s]);
         return sdf
-          .box([len, l.w, l.w * 0.94], 0.013)
+          .box([len, l.w, l.w * 0.94], 0.006)
           .rotateX(l.roll)
           .rotateZ(tilt)
           .rotateY(-l.a)
@@ -335,21 +342,23 @@ export default defineAsset({
     });
 
     // ------------------------------------------------------------------ stirring paddle
-    const top: [number, number, number] = [0.305, 0.63, 0.085];
+    const top: [number, number, number] = [0.36, 0.875, 0.11];
     k.body(
       'stick',
       sdf
         .smoothUnion(
           0.018,
-          sdf.cone([0.07, 0.36, 0.02], [0.272, 0.592, 0.075], 0.022, 0.026),
-          sdf.cone([0.272, 0.592, 0.075], top, 0.03, 0.04),
-          sdf.sphere(0.024).at(0.333, 0.638, 0.09),
+          sdf.cone([0.07, 0.36, 0.02], [0.3, 0.65, 0.08], 0.022, 0.028),
+          sdf.cone([0.3, 0.65, 0.08], top, 0.03, 0.04),
+          sdf.sphere(0.024).at(0.365, 0.888, 0.112),
         )
         .paintFn((x, y, z) => {
           const grain = 0.5 + 0.5 * noise.fbm(x * 45, y * 12, z * 45, 2);
+          const weather = 0.5 + 0.5 * noise.fbm(x * 5, y * 5, z * 5, 2);
           let c = mixRgb(rgb(TIMBER), rgb(TIMBER_DARK), 0.7 * grain);
-          c = mixRgb(c, rgb(END_GRAIN), 0.5 * sat((y - 0.6) / 0.05));
-          c = mixRgb(c, rgb(BREW_DARK), sat((0.47 - y) / 0.04));
+          c = mixRgb(c, rgb(TIMBER_DARK), 0.5 * sat(weather * 1.7 - 0.62));
+          c = mixRgb(c, rgb(END_GRAIN), 0.5 * sat((y - 0.85) / 0.05));
+          c = mixRgb(c, rgb(BREW_DARK), sat((0.535 - y) / 0.04));
           return c;
         }),
       {
