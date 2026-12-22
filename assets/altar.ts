@@ -149,51 +149,46 @@ export default defineAsset({
 
     // ---------------------------------------------------------------- rune glyphs
     type Seg = readonly [number, number, number, number];
-    const GLYPHS: readonly (readonly Seg[])[] = [
-      [
+    const RY = 0.8;
+    const RZ = 0.363; // sunk into the 45 mm recess floor, well behind the front face
+    const strokes = (gx: number, segs: readonly Seg[]) =>
+      sdf.smoothUnion(
+        0.008,
+        ...segs.map(([x1, y1, x2, y2]) =>
+          sdf.capsule([gx + x1, RY + y1, RZ], [gx + x2, RY + y2, RZ], 0.017),
+        ),
+      );
+    const dot = (x: number, y: number, r: number) => sdf.sphere(r).at(x, RY + y, RZ);
+    const ringDot = (gx: number) =>
+      sdf.union(sdf.torus(0.043, 0.013).rotateX(90).at(gx, RY, RZ), dot(gx, 0, 0.016));
+    const threeDots = (gx: number) =>
+      sdf.union(dot(gx, 0.027, 0.02), dot(gx - 0.033, -0.025, 0.02), dot(gx + 0.033, -0.025, 0.02));
+    const runes = sdf.union(
+      strokes(-0.4, [
         [-0.03, -0.043, -0.03, 0.043],
         [-0.03, 0.043, 0.035, 0],
         [0.035, 0, -0.03, -0.043],
-      ],
-      [
+      ]),
+      strokes(-0.2, [
         [-0.03, 0.043, 0.02, 0],
         [0.02, 0, -0.03, -0.043],
         [0.035, -0.03, 0.035, 0.03],
-      ],
-      [
-        [0, 0.03, 0.032, 0],
-        [0.032, 0, 0, -0.03],
-        [0, -0.03, -0.032, 0],
-        [-0.032, 0, 0, 0.03],
-      ],
-      [
-        [-0.035, 0.043, 0.035, -0.043],
-        [0.035, 0.043, -0.035, -0.043],
-      ],
-      [
+      ]),
+      ringDot(0),
+      threeDots(0.2),
+      strokes(0.4, [
         [0.03, -0.043, 0.03, 0.043],
         [0.03, 0.043, -0.035, 0],
         [-0.035, 0, 0.03, -0.043],
-      ],
-    ];
-    const RY = 0.8;
-    const RZ = 0.363; // sunk into the 45 mm recess floor, well behind the front face
-    const runes = sdf.union(
-      ...GLYPHS.map((glyph, i) => {
-        const gx = -0.4 + i * 0.2;
-        return sdf.smoothUnion(
-          0.008,
-          ...glyph.map(([x1, y1, x2, y2]) =>
-            sdf.capsule([gx + x1, RY + y1, RZ], [gx + x2, RY + y2, RZ], 0.017),
-          ),
-        );
-      }),
+      ]),
     );
     k.body('runes', runes, {
       color: RUNE,
       roughness: 0.4,
       metalness: 0,
-      detail: 0.016,
+      detail: 0.008,
+      maxTriangles: 900,
+      maxError: 0.0024,
       textureDensity: 2,
       emissive: RUNE,
       emissiveIntensity: 0.4,
