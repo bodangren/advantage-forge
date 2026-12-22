@@ -1,0 +1,23 @@
+{
+  "math-p4-b1-L10-m10-pic-warm-up": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "math-p4-b1-L10.tsv"
+  },
+  "math-p4-b1-L10-m10-pic-learn": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "math-p4-b1-L10.tsv"
+  },
+  "math-p4-b1-L10-m10-pic-problem": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "math-p4-b1-L10.tsv"
+  }
+}

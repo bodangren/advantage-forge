@@ -1,0 +1,60 @@
+{
+  "result": "L01",
+  "track": "book1_art_20261215",
+  "book": "science-p4",
+  "lesson": "L01",
+  "model": "meta/muse-image",
+  "source_tsv": "/home/daniebo/Desktop/handoff/book1-redesign/art-requests/science-p4-b1-L01.tsv",
+  "notes": "Slot pictures of the rebuilt pages (plan Task 14 or Task 10a). The TSV subject and file name are kept. The card style rules replace the TSV style words: Math and Zhongwen are picture-book art, Science is a photorealistic daylight photo. Numbers, price cards, signs and writing are removed. Every prompt ends with the card closing sentence. Two tries per generated slot, named -try1 and -try2.",
+  "reused": {},
+  "requests": [
+    {
+      "id": "science-p4-b1-L01-pic-1-try1",
+      "output_file": "science-p4-b1-L01-pic-1-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a bright classroom, a smiling girl about nine with short black hair, light brown skin and a white school shirt looks at a small flowering plant in a terracotta pot on a desk. The window is bright behind her. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-b1-L01-pic-1-try2",
+      "output_file": "science-p4-b1-L01-pic-1-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a bright classroom, a smiling girl about nine with short black hair, light brown skin and a white school shirt looks at a small flowering plant in a terracotta pot on a desk. The window is bright behind her. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-b1-L01-pic-2-try1",
+      "output_file": "science-p4-b1-L01-pic-2-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A whole flowering plant with roots in dark soil. The green stem, the leaves and an open orange flower show clearly. A little soil stays on the roots. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-b1-L01-pic-2-try2",
+      "output_file": "science-p4-b1-L01-pic-2-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A whole flowering plant with roots in dark soil. The green stem, the leaves and an open orange flower show clearly. A little soil stays on the roots. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-b1-L01-pic-3-try1",
+      "output_file": "science-p4-b1-L01-pic-3-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A boy with short black hair, brown skin and a white school shirt leans over a small flowering plant on a desk. A girl with a black ponytail, warm tan skin and a white school shirt points at the flower. A closed notebook lies beside them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-b1-L01-pic-3-try2",
+      "output_file": "science-p4-b1-L01-pic-3-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A boy with short black hair, brown skin and a white school shirt leans over a small flowering plant on a desk. A girl with a black ponytail, warm tan skin and a white school shirt points at the flower. A closed notebook lies beside them. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}

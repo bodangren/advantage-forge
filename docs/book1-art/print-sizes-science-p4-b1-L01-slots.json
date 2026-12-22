@@ -1,0 +1,23 @@
+{
+  "science-p4-b1-L01-pic-1": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "science-p4-b1-L01.tsv"
+  },
+  "science-p4-b1-L01-pic-2": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "science-p4-b1-L01.tsv"
+  },
+  "science-p4-b1-L01-pic-3": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "science-p4-b1-L01.tsv"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "result": "L01",
+  "track": "book1_art_20261215",
+  "book": "zhongwen-b1",
+  "lesson": "L01",
+  "model": "meta/muse-image",
+  "source_tsv": "/home/daniebo/Desktop/handoff/book1-redesign/art-requests/zhongwen-b1-L01.tsv",
+  "notes": "Slot pictures of the rebuilt pages (plan Task 14 or Task 10a). The TSV subject and file name are kept. The card style rules replace the TSV style words: Math and Zhongwen are picture-book art, Science is a photorealistic daylight photo. Numbers, price cards, signs and writing are removed. Every prompt ends with the card closing sentence. Two tries per generated slot, named -try1 and -try2.",
+  "reused": {
+    "zhongwen-b1-L01-card-03": "icons/zhongwen-b1-l1-icon-05.png",
+    "zhongwen-b1-L01-card-05": "icons/zhongwen-b1-l1-icon-08.png",
+    "zhongwen-b1-L01-card-06": "icons/zhongwen-b1-l1-icon-06.png",
+    "zhongwen-b1-L01-card-08": "icons/zhongwen-b1-l1-icon-10.png",
+    "zhongwen-b1-L01-card-09": "icons/zhongwen-b1-l1-icon-09.png",
+    "zhongwen-b1-L01-card-10": "icons/zhongwen-b1-l1-icon-03.png"
+  },
+  "requests": [
+    {
+      "id": "zhongwen-b1-L01-pic1-try1",
+      "output_file": "zhongwen-b1-L01-pic1-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A tall smiling father holds a bowl of noodles. He has short black hair, light brown skin and a light blue shirt. Steam rises from the bowl. A teal shuttered wall stands behind him. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-pic1-try2",
+      "output_file": "zhongwen-b1-L01-pic1-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A tall smiling father holds a bowl of noodles. He has short black hair, light brown skin and a light blue shirt. Steam rises from the bowl. A teal shuttered wall stands behind him. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-pic2-try1",
+      "output_file": "zhongwen-b1-L01-pic2-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        },
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/characters/lin-flat-turnaround.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A group of Thai children in white school shirts and dark shorts walks through a red gate into a school. A girl with a black bob, warm tan skin and a yellow shirt holds a boy's hand. The boy has short black hair, brown skin and a white shirt. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-pic2-try2",
+      "output_file": "zhongwen-b1-L01-pic2-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        },
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/characters/lin-flat-turnaround.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A group of Thai children in white school shirts and dark shorts walks through a red gate into a school. A girl with a black bob, warm tan skin and a yellow shirt holds a boy's hand. The boy has short black hair, brown skin and a white shirt. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-pic3-try1",
+      "output_file": "zhongwen-b1-L01-pic3-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A friendly round cartoon face with a clear nose and ears. Warm tan skin, a small smile and short black hair. A yellow shirt at the bottom of the frame. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-pic3-try2",
+      "output_file": "zhongwen-b1-L01-pic3-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/zhongwen/covers/zhongwen-book1-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A friendly round cartoon face with a clear nose and ears. Warm tan skin, a small smile and short black hair. A yellow shirt at the bottom of the frame. Use the reference picture as a style reference only: same picture-book style. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-01-try1",
+      "output_file": "zhongwen-b1-L01-card-01-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A mother hugs a child. The mother has short black hair, warm tan skin and a fuchsia blouse. The child has a black bob, light brown skin and a yellow shirt. A small red heart floats above them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-01-try2",
+      "output_file": "zhongwen-b1-L01-card-01-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A mother hugs a child. The mother has short black hair, warm tan skin and a fuchsia blouse. The child has a black bob, light brown skin and a yellow shirt. A small red heart floats above them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-02-try1",
+      "output_file": "zhongwen-b1-L01-card-02-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A child laughs with arms raised. The child has short black hair, brown skin and an orange t-shirt. A small yellow sun floats above. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-02-try2",
+      "output_file": "zhongwen-b1-L01-card-02-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A child laughs with arms raised. The child has short black hair, brown skin and an orange t-shirt. A small yellow sun floats above. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-04-try1",
+      "output_file": "zhongwen-b1-L01-card-04-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A father holds a child on his shoulders. The father has short black hair, light brown skin and a light blue shirt. The child has a black bob, warm tan skin and a yellow shirt. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-04-try2",
+      "output_file": "zhongwen-b1-L01-card-04-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A father holds a child on his shoulders. The father has short black hair, light brown skin and a light blue shirt. The child has a black bob, warm tan skin and a yellow shirt. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-07-try1",
+      "output_file": "zhongwen-b1-L01-card-07-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A girl holds a red ball in her hands. She has a black ponytail, brown skin and an orange dress. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-L01-card-07-try2",
+      "output_file": "zhongwen-b1-L01-card-07-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Flat gouache icon, soft pencil outlines, warm light, no gradients, no 3D shading, on a plain white background. A girl holds a red ball in her hands. She has a black ponytail, brown skin and an orange dress. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}

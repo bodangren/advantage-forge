@@ -1,0 +1,16 @@
+{
+  "math-p4-b1-L01-m01-pic-warm-up": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "math-p4-b1-L01.tsv"
+  },
+  "math-p4-b1-L01-m01-pic-problem": {
+    "px": [
+      1200,
+      1200
+    ],
+    "source": "math-p4-b1-L01.tsv"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "result": "L10",
+  "track": "book1_art_20261215",
+  "book": "math-p4",
+  "lesson": "L10",
+  "model": "meta/muse-image",
+  "source_tsv": "/home/daniebo/Desktop/handoff/book1-redesign/art-requests/math-p4-b1-L10.tsv",
+  "notes": "Slot pictures of the rebuilt pages (plan Task 14 or Task 10a). The TSV subject and file name are kept. The card style rules replace the TSV style words: Math and Zhongwen are picture-book art, Science is a photorealistic daylight photo. Numbers, price cards, signs and writing are removed. Every prompt ends with the card closing sentence. Two tries per generated slot, named -try1 and -try2.",
+  "reused": {},
+  "requests": [
+    {
+      "id": "math-p4-b1-L10-m10-pic-warm-up-try1",
+      "output_file": "math-p4-b1-L10-m10-pic-warm-up-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A school shop counter holds open boxes of pens and a wooden ruler. A girl about nine with a black ponytail, warm tan skin and a yellow t-shirt waits with a small purse in her hands. Wooden shelves stand behind her. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-b1-L10-m10-pic-warm-up-try2",
+      "output_file": "math-p4-b1-L10-m10-pic-warm-up-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A school shop counter holds open boxes of pens and a wooden ruler. A girl about nine with a black ponytail, warm tan skin and a yellow t-shirt waits with a small purse in her hands. Wooden shelves stand behind her. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-b1-L10-m10-pic-learn-try1",
+      "output_file": "math-p4-b1-L10-m10-pic-learn-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A teacher stands at a classroom board. She is a Thai woman about forty with short black hair, light brown skin and a green blouse. Her hand rests on the blank board. A boy with short black hair, brown skin and a white shirt sits at a desk. A girl with a black bob, warm tan skin and a white shirt sits beside him. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-b1-L10-m10-pic-learn-try2",
+      "output_file": "math-p4-b1-L10-m10-pic-learn-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A teacher stands at a classroom board. She is a Thai woman about forty with short black hair, light brown skin and a green blouse. Her hand rests on the blank board. A boy with short black hair, brown skin and a white shirt sits at a desk. A girl with a black bob, warm tan skin and a white shirt sits beside him. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-b1-L10-m10-pic-problem-try1",
+      "output_file": "math-p4-b1-L10-m10-pic-problem-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. At a school fair, a boy about nine with short black hair, brown skin and a blue t-shirt pours orange juice from a jug into paper cups. A metal bucket of ice stands on the wooden table. Striped cloth hangs over the stall. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-b1-L10-m10-pic-problem-try2",
+      "output_file": "math-p4-b1-L10-m10-pic-problem-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. At a school fair, a boy about nine with short black hair, brown skin and a blue t-shirt pours orange juice from a jug into paper cups. A metal bucket of ice stands on the wooden table. Striped cloth hangs over the stall. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}

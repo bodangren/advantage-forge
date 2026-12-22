@@ -1,0 +1,60 @@
+{
+  "result": "L01",
+  "track": "book1_art_20261215",
+  "book": "science-p3",
+  "lesson": "L01",
+  "model": "meta/muse-image",
+  "source_tsv": "/home/daniebo/Desktop/handoff/book1-redesign/art-requests/science-p3-b1-L01.tsv",
+  "notes": "Slot pictures of the rebuilt pages (plan Task 14 or Task 10a). The TSV subject and file name are kept. The card style rules replace the TSV style words: Math and Zhongwen are picture-book art, Science is a photorealistic daylight photo. Numbers, price cards, signs and writing are removed. Every prompt ends with the card closing sentence. Two tries per generated slot, named -try1 and -try2.",
+  "reused": {},
+  "requests": [
+    {
+      "id": "science-p3-b1-L01-pic-1-try1",
+      "output_file": "science-p3-b1-L01-pic-1-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a Thai school yard, a smiling girl about eight with a black ponytail, warm tan skin and a white school shirt bends to give a bowl of food to a friendly brown dog. The dog wags its tail. A school building stands behind them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-b1-L01-pic-1-try2",
+      "output_file": "science-p3-b1-L01-pic-1-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a Thai school yard, a smiling girl about eight with a black ponytail, warm tan skin and a white school shirt bends to give a bowl of food to a friendly brown dog. The dog wags its tail. A school building stands behind them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-b1-L01-pic-2-try1",
+      "output_file": "science-p3-b1-L01-pic-2-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A farm yard in daylight. A brown cow eats green grass. A small bird drinks from a bowl of water beside it. A wooden fence and banana leaves stand behind. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-b1-L01-pic-2-try2",
+      "output_file": "science-p3-b1-L01-pic-2-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A farm yard in daylight. A brown cow eats green grass. A small bird drinks from a bowl of water beside it. A wooden fence and banana leaves stand behind. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-b1-L01-pic-3-try1",
+      "output_file": "science-p3-b1-L01-pic-3-try1.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a tidy Thai classroom, a boy with short black hair, brown skin and a white school shirt raises his hand. A girl with a black ponytail, warm tan skin and a white school shirt stands beside her desk and answers. No food or drink on the desks. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-b1-L01-pic-3-try2",
+      "output_file": "science-p3-b1-L01-pic-3-try2.png",
+      "aspect_ratio": "1:1",
+      "theme": "science",
+      "references": [],
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. In a tidy Thai classroom, a boy with short black hair, brown skin and a white school shirt raises his hand. A girl with a black ponytail, warm tan skin and a white school shirt stands beside her desk and answers. No food or drink on the desks. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}
