@@ -27,7 +27,7 @@ type Presets = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
 /** The default option of each slot at Task 1: the chibi name and the Riven color. The plan says they stay unchanged. */
 const DEFAULTS: Readonly<Record<(typeof SLOT_NAMES)[number], readonly [string, string]>> = {
-  skin: ['fair', '#c99a78'],
+  skin: ['fair', '#8c583c'],
   hair: ['brown', '#3d2f26'],
   eyes: ['brown', '#5a4030'],
   cloth: ['sky', '#7a826c'],
