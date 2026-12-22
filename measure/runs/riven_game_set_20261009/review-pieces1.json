@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "run_id": "15347",
+  "role": "review-a",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 4",
+  "baseline_sha": "9c65dc9f47cbdc487d4b0cb238573d2acb9931a2",
+  "phase_base_sha": "9c65dc9f47cbdc487d4b0cb238573d2acb9931a2",
+  "role_base_sha": "d1bd860309e05238c3f46ad299167345cfef5f70",
+  "audited_head_sha": "d1bd860309e05238c3f46ad299167345cfef5f70",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "summary": "Five of the six pieces pass the 7.0 art bar. The round shield fails the worn fit criterion because the rear view does not show a grip in the hand.",
+  "assets": [
+    {
+      "id": "short-sword",
+      "verdict": "pass",
+      "pass": true,
+      "score": 7.1,
+      "worn_fit": "The close three-quarter and back views show the brown grip in the right hand. The blade and guard clear the body.",
+      "source_and_style": "It keeps the Chibi Quest sword's straight blade, guard, and pommel. The slimmer steel blade and darker wrap fit the goblin reference.",
+      "readability_128_px": "The point, guard, and pommel identify it in the broadside sprites. The edge-on sprites are thin but retain the grip and pommel.",
+      "readability_51_px": "The three-quarter view separates the blade from the hand and body. The front view shows only a narrow sliver at the hand.",
+      "art_rule": "Pass. Only the functional guard and plain fittings are visible; there is no prohibited insignia."
+    },
+    {
+      "id": "round-shield",
+      "verdict": "fail",
+      "pass": false,
+      "score": 6.7,
+      "worn_fit": "The upper rear loop sits at the forearm. The lower fixture meets the outside of the palm, and the fingers curl below it.",
+      "source_and_style": "It keeps the Chibi Quest round disc, iron rim, central boss, and blue ring. Straight planks and worn paint fit the hamlet reference.",
+      "readability_128_px": "The rim, boss, and paint ring give the shield a clear silhouette. The raised boss remains visible edge-on.",
+      "readability_51_px": "The circular outline and dark central boss remain clear in both batch views.",
+      "art_rule": "Pass. The blue ring and rivets are plain; no star, rune, or other prohibited insignia is visible.",
+      "one_fix": "Seat the lower grip in the fixed palm. Keep the body, stance, and fit point unchanged.",
+      "fit_evidence": "out/riven-lands/avatar-base+round-shield/views/back.png"
+    },
+    {
+      "id": "leather-cap",
+      "verdict": "pass",
+      "pass": true,
+      "score": 7.8,
+      "worn_fit": "The crown sits on the head. The brim clears the eyes, and the side flaps lie against the ears without visible show-through.",
+      "source_and_style": "It keeps the source cap's stitched leather crown and visor. A shorter visor, ear flaps, and subdued brass fit the Riven leather and iron palette.",
+      "readability_128_px": "The peak, side flaps, and stitched panels distinguish the cap from bare hair.",
+      "readability_51_px": "The raised brown crown and dark visor remain visible. The stitch detail does not need to survive at that size.",
+      "art_rule": "Pass. The seams, studs, and plain crown button show no prohibited insignia."
+    },
+    {
+      "id": "belt",
+      "verdict": "pass",
+      "pass": true,
+      "score": 7.5,
+      "worn_fit": "The band follows the tunic at the waist without a visible gap. The buckle, small pouch, and ring appear attached.",
+      "source_and_style": "It keeps the source utility belt's buckle, pouch, and ring. Dark leather and aged brass match the goblin reference.",
+      "readability_128_px": "The rectangular buckle and pouch silhouette identify the belt. The stitched edge and hanging ring remain distinct.",
+      "readability_51_px": "The wide brown band and brass buckle read. The small pouch and rope tails crowd the left side of the front view.",
+      "art_rule": "Pass. The buckle, stitches, and ring are functional trim; there is no prohibited insignia."
+    },
+    {
+      "id": "boots",
+      "verdict": "pass",
+      "pass": true,
+      "score": 8.0,
+      "worn_fit": "The cuffs meet the trousers, the boots cover both feet, and the soles sit on the ground. No toes show through.",
+      "source_and_style": "It keeps the source pair's rolled cuffs and buckles. Taller shafts, dark leather, and restrained hardware fit the goblin reference.",
+      "readability_128_px": "The shafts, soles, and pale lacing distinguish the pair. The small buckles remain visible from the front.",
+      "readability_51_px": "The brown shafts and toes separate from the dark trousers. The laces merge into a narrow accent.",
+      "art_rule": "Pass. The repeated X shapes are functional lacing, not prohibited insignia."
+    },
+    {
+      "id": "lantern-handheld",
+      "verdict": "pass",
+      "pass": true,
+      "score": 8.2,
+      "worn_fit": "A close view shows the carrying ring inside the left fingers. The cage hangs upright and clear of the leg.",
+      "source_and_style": "It keeps the source lantern's carrying ring, enclosed candle, and metal frame. The square iron cage and warm light fit the hamlet reference.",
+      "readability_128_px": "The ring, roof, and lit candle identify the lantern. A cage post hides part of the flame in diagonal sprites.",
+      "readability_51_px": "The warm pane inside the dark cage reads beside the leg in both batch views.",
+      "art_rule": "Pass. The ring, rails, and plain latch show no prohibited insignia."
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Blocker] Worn fit (acceptance criterion, spec.md:58): the round shield's lower fixture does not seat in the hand. See out/riven-lands/avatar-base+round-shield/views/back.png."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] The current Phase 4 plan cites the hold check as a precondition (measure/tracks/riven_game_set_20261009/plan.md:82). The follow-up remains open (measure/tracks/riven_base_followup_20261222/plan.md:36). The audited helper compares equipHold at tests/helpers/port-parity.ts:227, but this image review does not verify test execution."
+  ],
+  "evidence": [
+    "In advantage-forge-riven-set, git rev-parse HEAD returned d1bd860309e05238c3f46ad299167345cfef5f70.",
+    "The diff from the original picture revision changes only barn.ts, door.ts, and mockups/game-set/barn.jpg.",
+    "The acceptance bar is 7.0 for avatar pieces (measure/tracks/riven_game_set_20261009/spec.md:64).",
+    "Opened pieces-batch1.png, each Riven standalone render and sprite preview, each worn render, and all six Chibi Quest standalone renders.",
+    "Opened docs/hamlet-mockups/riven-lands-v2.png and reference-designs/riven-goblin-warrior-20260925/riven-goblin-warrior-turnaround.png.",
+    "Inspected the four assembled views at 51 px per figure. Resized only the supplied picture in memory.",
+    "The checkout had no graph.db and the track has no test-strategy.md. The brief excludes tests, new renders, and judgment of the frozen body, stance, and fit points."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 9c65dc9f47cbdc487d4b0cb238573d2acb9931a2..d1bd860309e05238c3f46ad299167345cfef5f70",
+    "git diff --name-only 3a6fef76383aaf84fee9acaaa6fb8cb0b3477882..d1bd860309e05238c3f46ad299167345cfef5f70"
+  ],
+  "changed_files": [
+    "packs/riven-lands/assets/short-sword.ts",
+    "packs/riven-lands/assets/round-shield.ts",
+    "packs/riven-lands/assets/leather-cap.ts",
+    "packs/riven-lands/assets/belt.ts",
+    "packs/riven-lands/assets/boots.ts",
+    "packs/riven-lands/assets/lantern-handheld.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

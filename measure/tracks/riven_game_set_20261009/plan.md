@@ -10,7 +10,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 ## Phase 2: Characters (21 rows)
 
-- [~] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
+- [x] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
   - Carried from the closeout of `riven_base_character_20261009`: rows (a), (b), and (g) of its [follow-up list](../../archive/riven_base_character_20261009/plan.md). Base 6.5 and goblin warrior 5.0 are below the bar of 7.5. The independent judge is not from the claude family and not from a builder family.
   - Result: the art round did not pass. It had three independent reviews, and both figures are below the bar of 7.5. The `spec.md` stop rule ends the reviews.
   - Avatar base scores for rounds 1, 2, and 3: 6.0, 7.0, 7.2.
@@ -48,6 +48,14 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
     - F3, avatar hair (from review 3): the ridged cap, round bun, and long braid differ from Design C.
     - F4, goblin profile (from review 3): the chest leans more than in the reference.
     - Knight: review 4 had no round 4 knight render. It does not prove knight parity for round 4.
+    - Armor pieces are rigid. The sleeves do not follow the arms.
+      In the run clip, the belly and the thighs pass through the leather armor.
+      Bendable pieces are necessary before a game shows a Riven avatar that walks or runs. No game shows one today.
+  - Evidence: the fit gate passes. The leather armor scored 7.6 against a bar of 7.5 (`measure/runs/riven_game_set_20261009/review-recheck-hem-shield.json`).
+  - Evidence: the caps and the sleeves passed (`measure/runs/riven_game_set_20261009/review-leather-17f667e5.json`).
+  - Evidence: the body (7.8) and the stance (7.7) passed in review 4.
+  - Evidence: commits `17f667e5` and `a9a3f604` (branch `riven-art-r4`).
+  - The avatar face (7.0) and the goblin warrior (7.4) stay on the follow-up list.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
@@ -59,6 +67,8 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 - [ ] Task: Make the mmx mockups for the world rows.
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
+  - Progress on 2026-12-23: `door`, `farm-field`, `barn`, `gate`, `pillar`, and `plaster-wall` are built and in review.
+  - Open: `cottage` is unfinished. Its stone base fails the textured build.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
   - Result: batches 6 and 7 are reviewed (`measure/runs/riven_game_set_20261009/review-batch6.json` and `review-batch7.json`). 24 of 68 assets passed.
@@ -79,6 +89,15 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 - [~] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
   - PM decision (2026-12-23): pieces that do not touch the shoulders start now (weapons, shields, helmets, belts, boots, items).
   - PM decision (2026-12-23): body armor and capes start when the caps pass the fit check.
+  - Result: the first six pieces are built on branch `riven-game-set`:
+    - `short-sword` `67cb515d`
+    - `round-shield` `cac836fa` and `4e7b3ad9`
+    - `leather-cap` `0fc4d959`
+    - `belt` `f6b7fced`
+    - `boots` `34a7f861`
+    - `lantern-handheld` `703895dd`
+  - Result: all six pieces passed the image review (`measure/runs/riven_game_set_20261009/review-pieces1.json` and `review-recheck-hem-shield.json`).
+  - Body armor and capes may start. They started on 2026-12-23.
   - Before the first shield or weapon port: close TD-83 ADV3-F1 (row (d) of [the base follow-ups](../riven_base_followup_20261222/plan.md)).
 - [ ] Task: Run `./forge check <piece> --pack riven-lands` on every piece; fix show-through, gaps, floor, and clip clearance.
 - [ ] Task: Independent review per slot batch (bar 7.0); rework pieces below the bar.

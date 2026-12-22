@@ -9,8 +9,10 @@ Track: `redrawn_marks_release_20261223`.
 - [x] Task: Redraw of marks in the sources.
   - Result: commits `924fec82`, `8fae9e19`, `7e99d898`, `cb0faf34`, `dac90d3b`.
   - Commit `c5665f68` completes one of the five (local `master`).
+  - Evidence: commits 924fec82, 8fae9e19, 7e99d898, cb0faf34, dac90d3b, c5665f68
 - [x] Task: Release the packs in Forge.
   - Result: `db9ca264` (sunken-vault 1.0.1, 2D pack 1.6.1) and `9c22b513` (2D pack 1.6.2).
+  - Evidence: commits db9ca264, 9c22b513
 - [b] Task: Sync the release to the monorepo. — deferred:monorepo
   - Handoff: `out/monorepo-sync/handoff-ed8f045c.md`, sent to the PM on 2026-12-23.
   - Wait: only for Primary, with the release of 28 December. Owner: the monorepo project.
@@ -30,5 +32,6 @@ Track: `redrawn_marks_release_20261223`.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
+  - Evidence: gh-pages commit b7c71ebd
   - Only `models/altar.glb` was on the demo, and it changed. The other four assets are not on the demo.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb

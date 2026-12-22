@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "15343",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "art-review",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 2",
+  "phase_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+  "fix_base_sha": "f05aecf60aff78b681cf64c733b530c0682e62b2",
+  "role_base_sha": "17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
+  "audited_head_sha": "17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.5,
+  "score": 7.4,
+  "images_viewed": true,
+  "summary": "The caps and sleeves pass. The lower edge covers the trousers at rest, but the trousers poke through it during the walk.",
+  "retry_recommendation": "retry_implementation",
+  "blocking_findings": [
+    "F8 [Blocker: lower-edge coverage criterion] The raised thigh pokes through the front leather hem in the three-quarter walk frame at t=0.11. The dark cloth interrupts the stitched edge. Give the hem more clearance without changing the frozen body or fit points."
+  ],
+  "nonblocking_findings": [
+    "Rigid sleeve in the walk: at full size, the upper arm swings past the cuff, most clearly in profile at t=0.22 and t=0.67. At 51 px, the cuff reads as a thin line and the separation is minor. No run frames were available."
+  ],
+  "conditions": [
+    {
+      "condition": "Each cap sits on the shoulder as one part with the chest piece.",
+      "verdict": "pass",
+      "evidence": "In the new three-quarter and back views, both caps slope out from the vest without a visible gap. The old round pads looked separate."
+    },
+    {
+      "condition": "The lower edge covers the trousers.",
+      "verdict": "fail",
+      "evidence": "All four still views show coverage at rest. The walk strip shows dark trouser cloth above the front hem at t=0.11 in three-quarter view."
+    },
+    {
+      "condition": "A short sleeve shows below the cap.",
+      "verdict": "pass",
+      "evidence": "A short olive linen cuff shows below each cap in the front and back views. The side view and standalone armor show the same layering."
+    }
+  ],
+  "marks": {
+    "pass": true,
+    "finding": "The armor shows buckles, studs, and stitching. I saw no real runes, religious or political signs, inverted cross, or five-point star in a circle."
+  },
+  "evidence": [
+    "The first and final observed worktree HEAD match the supplied audited head. The first observed HEAD is the role base for this read-only review.",
+    "The exact fix range changes only packs/riven-lands/assets/leather-armor.ts. The body, stance, and fit points were not judged again.",
+    "The current plan lists all three conditions at plan.md:35–42. The base test strategy separates vision reviews from test gates at test-strategy.md:9.",
+    "I opened both worn proofs, the standalone armor turnaround, two worn stills, the walk strip, and the walk GIF.",
+    "The supplied new worn proof matches the worktree worn turnaround byte for byte. The hashes identify the pictures, not the commit that made them.",
+    "The full walk strip has three-quarter and side views. I sampled the existing GIF in memory at a 51 px figure height without making a new render."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse --verify '8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc^{commit}'",
+    "git diff --name-status f05aecf60aff78b681cf64c733b530c0682e62b2..17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
+    "git diff f05aecf60aff78b681cf64c733b530c0682e62b2..17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
+    "git status --short",
+    "sha256sum on the worn proofs, standalone armor turnaround, walk strip, and walk GIF",
+    "Python 3 with Pillow: read existing walk frames and sample the GIF at a 51 px figure height in memory"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "scope": "Image-only re-check of F8. No tests, new renders, browser, or server.",
+  "image_sha256": {
+    "old_worn": "cba84b247ea8923e0ec0bc9960034c8ee6f4b7e65bb3f0b36d9faca0206b49e0",
+    "new_worn": "acd0a055347a22c2e4efab5575caac6ee7f96c76db2c713ef12974d7a8c9c49d",
+    "worktree_worn": "acd0a055347a22c2e4efab5575caac6ee7f96c76db2c713ef12974d7a8c9c49d",
+    "standalone_armor": "a54d6781ff4cb4b7e1bb8ccc84ca2d5ff5013c44bf5bbf488cbe2556db89fca6",
+    "walk_strip": "b5e965d0da5ca6c1c718755dcd6706817205aadeae4bbffb1493765ebf49763d",
+    "walk_gif": "26aebe3d14257be38011f478e42533456ed6da04b9bcf2f23a264de10401aed3"
+  },
+  "handoff": "Orchestrator: route the front hem to Green. Keep the caps, sleeves, body, stance, and fit points unchanged."
+}

@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+run_id: 15343
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 2
+tests_run: None; image-only.
+files: review-leather-17f667e5.json; review-leather-17f667e5.log
+known_failures: F8: The trousers poke through the front hem in the walk at t=0.11.
+handoff: Orchestrator: route the front hem to Green. Keep the caps, sleeves, body, stance, and fit points unchanged.
+END_MEASURE_AGENT_RESULT

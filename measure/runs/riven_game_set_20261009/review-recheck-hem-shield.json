@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "run_id": "15366",
+  "route": "opencode/subq-savant-1.4-free",
+  "role": "review-a",
+  "track": "riven_game_set_20261009",
+  "images_viewed": true,
+  "scope": "Image-only re-check of two fixes. No tests, new renders, browser, or server.",
+  "items": [
+    {
+      "id": "leather-armor-hem",
+      "phase": "Phase 2",
+      "repository": "/home/daniebo/Desktop/advantage-forge-riven-r4",
+      "phase_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+      "fix_base_sha": "17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
+      "role_base_sha": "a9a3f604721d080b5458526159c0ef46e44ef184",
+      "audited_head_sha": "a9a3f604721d080b5458526159c0ef46e44ef184",
+      "head_matches": true,
+      "verdict": "pass",
+      "bar": 7.5,
+      "score": 7.6,
+      "summary": "The walk finding is fixed: the front hem covers the trousers in every walk frame. The hem is still good at rest, and the piece still reads as leather armor.",
+      "conditions": [
+        {
+          "condition": "The lower edge covers the trousers (walk at t=0.11 and t=0.56).",
+          "verdict": "pass",
+          "evidence": "In the supplied sheet and in the worktree walk strip, the stitched hem edge is unbroken in the front, three-quarter, and side views of all eight walk frames."
+        },
+        {
+          "condition": "The lower edge covers the trousers at rest.",
+          "verdict": "pass",
+          "evidence": "The rest row shows the hem over the trousers in front, three-quarter, side, and back views."
+        },
+        {
+          "condition": "The armor reads as leather armor.",
+          "verdict": "pass",
+          "evidence": "Matte brown leather, stitched edges, studs, a belt buckle, and new panel seams read at rest and in the walk."
+        },
+        {
+          "condition": "Each cap sits on the shoulder as one part with the chest piece (plan.md:39).",
+          "verdict": "pass",
+          "evidence": "The caps slope out of the vest with no gap in the rest views."
+        },
+        {
+          "condition": "A short sleeve shows below the cap (plan.md:40).",
+          "verdict": "pass",
+          "evidence": "The olive linen band shows below each cap in the front and back rest views."
+        }
+      ],
+      "blocking_findings": [],
+      "nonblocking_findings": [
+        "F-run [nonblocking] The rigid skirt still lets the belly and the raised thigh through in the run, worst at t=0.26. At full size the leather front is interrupted: the belly skin shows where the vest front should be, and the stitched hem crosses the dark trousers in the front and three-quarter views. At 51 px figure height the interruption is not distinguishable; the figure reads as a normal torso and skirt. The builder names the cause as rigidity on the chest bone. This is a follow-up, not a blocker for this re-check."
+      ],
+      "marks": {
+        "pass": true,
+        "finding": "Stitching, studs, a buckle, and plain panel seams. No real runes, religious or political signs, inverted cross, or five-point star in a circle."
+      },
+      "evidence": [
+        "git rev-parse HEAD returned a9a3f604721d080b5458526159c0ef46e44ef184, equal to the supplied audited head, with a clean worktree.",
+        "The exact fix range 17f667e5..a9a3f604 changes only packs/riven-lands/assets/leather-armor.ts: a squarer front skirt wall, its rows, and panel seam paint.",
+        "I opened the supplied sheet art-round-4-worn-r3.png, then its rest, walk t=0.11, walk t=0.56, and run t=0.26 rows at 2x.",
+        "I opened the worktree walk strip (8 frames, 3 views) and run strip; the supplied sheet poses match the strip frames.",
+        "I sampled the run figure at a 51 px figure height in memory and read it at 12x nearest to judge the small size.",
+        "I zoomed the three-quarter walk frame at t=0.11 in the worktree strip at 3x: the stitched edge is continuous, and the trousers show only below it."
+      ],
+      "commands": [
+        "git rev-parse HEAD",
+        "git status --short",
+        "git diff --stat 17f667e51c009b06e5b8e26674ce4d4a1ffc2f85..a9a3f604721d080b5458526159c0ef46e44ef184",
+        "git cat-file -t 8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
+        "git merge-base --is-ancestor 8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc a9a3f604721d080b5458526159c0ef46e44ef184",
+        "sha256sum measure/runs/riven_game_set_20261009/art-round-4-worn-r3.png"
+      ],
+      "image_sha256": {
+        "supplied_worn_sheet": "86b16449343477501d39d9691896184a5dfc6ab5a7353f372f1a83ed2582b434"
+      }
+    },
+    {
+      "id": "round-shield-grip",
+      "phase": "Phase 4",
+      "repository": "/home/daniebo/Desktop/advantage-forge-riven-set",
+      "phase_base_sha": "9c65dc9f47cbdc487d4b0cb238573d2acb9931a2",
+      "fix_base_sha": "d1bd860309e05238c3f46ad299167345cfef5f70",
+      "role_base_sha": "4e7b3ad937ea53687df332223b2767be41603104",
+      "audited_head_sha": "4e7b3ad937ea53687df332223b2767be41603104",
+      "head_matches": true,
+      "verdict": "pass",
+      "bar": 7.0,
+      "score": 7.2,
+      "summary": "The hand holds the grip now: the bar lies inside the finger curl. The shield is not worse from any side.",
+      "conditions": [
+        {
+          "condition": "The hand holds the lower grip (spec.md:58 worn fit).",
+          "verdict": "pass",
+          "evidence": "In the back and back-three-quarter views the grip bar passes behind the index, middle, and ring fingertips, and the fingertips wrap past it. The bar sits between the fingers and the palm instead of below the fingers."
+        },
+        {
+          "condition": "The shield is not worse from any side.",
+          "verdict": "pass",
+          "evidence": "Front, side, three-quarter, and sprite views show the same disc, blue paint ring, rivets, iron rim, and boss. Only the lower back fixture changed: a slanted capsule with two posts."
+        }
+      ],
+      "blocking_findings": [],
+      "nonblocking_findings": [
+        "The thumb stays free above the grip. That is normal for a shield hold and is not a defect. The side view shows the lower grip as a short stub off the boards; it reads as a handle from the back."
+      ],
+      "marks": {
+        "pass": true,
+        "finding": "A plain blue paint ring, rivets, and an iron boss. No real runes, religious or political signs, inverted cross, or five-point star in a circle."
+      },
+      "evidence": [
+        "git rev-parse HEAD returned 4e7b3ad937ea53687df332223b2767be41603104, equal to the supplied audited head. Two untracked cottage files belong to another session and I left them.",
+        "The exact fix range d1bd8603..4e7b3ad9 changes only packs/riven-lands/assets/round-shield.ts: the lower strap becomes a slanted fist grip with posts.",
+        "The supplied round-shield-grip.png has sha256 b46d9ca5..., byte for byte equal to out/riven-lands/avatar-base+round-shield/render.png in this worktree.",
+        "I opened the grip sheet at 2x and 3x, the worn back and back-three-quarter views, the standalone front, back, side, and three-quarter views, and the 8-direction sprite preview."
+      ],
+      "commands": [
+        "git rev-parse HEAD",
+        "git status --short",
+        "git diff --stat d1bd860309e05238c3f46ad299167345cfef5f70..4e7b3ad937ea53687df332223b2767be41603104",
+        "git cat-file -t 9c65dc9f47cbdc487d4b0cb238573d2acb9931a2",
+        "git merge-base --is-ancestor 9c65dc9f47cbdc487d4b0cb238573d2acb9931a2 4e7b3ad937ea53687df332223b2767be41603104",
+        "sha256sum measure/runs/riven_game_set_20261009/round-shield-grip.png (advantage-forge)",
+        "sha256sum out/riven-lands/avatar-base+round-shield/render.png (advantage-forge-riven-set)"
+      ],
+      "image_sha256": {
+        "supplied_grip_sheet": "b46d9ca599eb19855850aa004336b7164598dca4271d422d8e6879797bac33fe",
+        "worktree_worn_render": "b46d9ca599eb19855850aa004336b7164598dca4271d422d8e6879797bac33fe"
+      }
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "handoff": "Orchestrator: accept both fixes. No retry is needed. The run clipping of the leather skirt is a follow-up card."
+}
