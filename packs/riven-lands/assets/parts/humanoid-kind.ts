@@ -343,9 +343,9 @@ function sculptedArm(): Sdf {
   // the hips. The shoulder, the fit pose, and the grip point stay those of `RIVEN`.
   const upper = limb([
     [0.14, 1.186, -0.004, 0.022],
-    [0.16, 1.138, -0.01, 0.028],
-    [0.178, 1.065, -0.02, 0.0295],
-    [0.196, 1.005, -0.025, 0.027],
+    [0.16, 1.136, -0.01, 0.0315],
+    [0.178, 1.065, -0.02, 0.0325],
+    [0.196, 1.005, -0.025, 0.028],
   ]).bone('upperarm.L');
   const fore = sdf.smoothUnion(0.008,
     limb([
@@ -467,12 +467,12 @@ function sculptedSkin(skin: Sdf, h: HumanoidShape, browColor: string): Sdf {
     [0.042, EYE_Y + 0.009, 0.103, 0.0037], [0.06, EYE_Y + 0.0056, 0.0915, 0.0022]], 0.0015));
   // Dark arched brows: low at the nose, the peak over the outer third, and a short tail down.
   const browHair = both(sdf.extrude(profile.polygon([
-    [0.0085, 1.4838], [0.022, 1.4895], [0.043, 1.4962], [0.056, 1.4952], [0.069, 1.485], [0.055, 1.4884], [0.043, 1.4886],
-    [0.024, 1.4826], [0.0105, 1.4778],
+    [0.0085, 1.4838], [0.022, 1.4895], [0.043, 1.4962], [0.056, 1.4952], [0.069, 1.485], [0.055, 1.4874], [0.043, 1.4872],
+    [0.024, 1.4812], [0.0105, 1.4766],
   ], { smooth: true, samples: 4 }), 0.1).at(0, 0, 0.11));
   return sculpted
     .paintWhere(sdf.box([0.3, 0.4, 0.3]).at(0, 1.45, 0.05), h.tint.skin!)
-    .paintWhere(eye, '#b09e90')
+    .paintWhere(eye, '#9c897c')
     .paintWhere(iris, h.tint.iris!)
     .paintWhere(pupil, '#140c09')
     .paintWhere(shine, '#fff1d8')
@@ -512,9 +512,9 @@ function sculptedTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
     .bone('chest');
   const sleeve = both(limb([
     [0.116, 1.19, -0.003, 0.043],
-    [0.144, 1.174, -0.005, 0.042],
-    [0.163, 1.122, -0.011, 0.037],
-    [0.18, 1.062, -0.019, 0.034],
+    [0.145, 1.174, -0.005, 0.044],
+    [0.164, 1.123, -0.011, 0.041],
+    [0.18, 1.062, -0.019, 0.037],
   ], 0.012).bone('upperarm.L'));
   // A worn hem: the cut line rises and falls with two waves round the body, and tilts to one side.
   const hemLine = (x: number, z: number) => {
@@ -792,7 +792,7 @@ export function rivenHumanoid(kind: RivenKind): AssetDefinition {
         body: (name, shape, options) =>
           name === 'skin'
             ? k.body(name, faceShade(shape, k.tint('skin', -0.1),
-              k.tint('skin', { color: '#743a30', follow: 0.6 }), k.tint('skin', -0.62), k.tint('eyes', -0.55), k.tint('skin', 0.05),
+              k.tint('skin', { color: '#743a30', follow: 0.6 }), k.tint('skin', -0.62), k.tint('eyes', -0.55), k.tint('skin', 0.03),
               k.tint('skin', { color: '#8f5039', follow: 0.6 })),
               { ...options, detail: SKIN_DETAIL })
             : k.body(name, shape, options),
