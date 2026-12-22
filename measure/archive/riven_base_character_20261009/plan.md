@@ -818,7 +818,8 @@ Rules for every phase:
 - [x] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`. (8f425906)
   Result: Evidence: `bash measure/generate.sh` exit 0. `node measure/tools/generate.mjs --check` exit 0. `bash measure/doctor.sh` exit 0. Head 8f425906ba8f9e4fdebdd4ea5d0ae35354449629 after Phase 4 acceptance 8f425906.
   Normal case: Both exit 0, and `git status` shows no uncommitted generated file.
-- [ ] Task: Run the final acceptance and the closeout. (deferred: this is the closeout step itself; the closeout marks it done with its commit sha)
+- [x] Task: Run the final acceptance and the closeout. (7d053852)
+  Result: Final acceptance passed at 8dfa3db5 (run 14861). The closeout commit is 7d053852. Manifest: `automation-supervisor-closeout-manifest.json`.
 Delta re-reviews on 2026-12-22 at 7dd94381: Review A (run 14472) passed Phases 1, 2, 3 and 5; Review C (run 14474) passed Phases 2 and 3.
 Delta re-reviews of Phase 4 on 2026-12-22 at 804e340a: Review A (run 14585) and Review C (run 14592) passed.
 Adversarial reruns at a0e9ecbe: run 14677 (Phases 1 to 3) and run 14615 (Phase 4) passed; all four adversarial role gates exit 0. The full suite minus tests/preset-colour.test.ts passed at a0e9ecbe in the Phase 4 gate. The Phase 1 to 3 gates ran the tests/riven files only. Phases 2 and 3 acceptance waits for Review B.

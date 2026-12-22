@@ -1,0 +1,20 @@
+Closeout of riven_base_character_20261009, run 15207.
+The track moved to measure/archive/ in commit 7d053852.
+The follow-up rows and gate G1 are on measure/tracks/riven_base_followup_20261222/ and on the game set card.
+Test evidence: the final-acceptance role gate on a0d8ac62 (exit 0, 2026-12-22 22:32 to 23:11). No test suite ran after the move.
+Not run: closeout role rule "After archive: update test references", step 2, by the order of the orchestrator.
+Changed after the test gate: one text path in packs/riven-lands/fit.md line 9 and in docs/riven-base-mockups.md line 13.
+
+MEASURE_AGENT_RESULT
+run_id: 15207
+role: measure-closeout
+status: pass
+track: riven_base_character_20261009
+phase: Phase 5: Close
+commits: 7d0538523e7ac5300aa9f3315f55a62f58d70e81, then the record commit that holds this log
+tests_run: final-acceptance role gate on a0d8ac62 exit 0 (cited, not rerun); generate.sh exit 0; doctor.sh --structural-only exit 0; generate.mjs --check exit 0; measure-tools node tests 17/17; full doctor.sh on 7d053852 exit 0; one magic-defense shard stopped by order (exit 143, no result)
+files: measure/archive/riven_base_character_20261009/, measure/tracks/riven_base_followup_20261222/, measure/runs/riven_base_character_20261009/, measure/tracks.md, measure/tracks/riven_game_set_20261009/plan.md, measure/riven-lands-roadmap.md, measure/status.md, measure/tech-debt.md, measure/generated/status.md, docs/riven-base-mockups.md, packs/riven-lands/fit.md
+plan_updates: archived plan: Status line set to done; closeout task [x] (7d053852). Game set plan: two indented carry-over lines. New follow-up plan: 7 tasks.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216); gate G5 not passed (base 6.5, goblin warrior 5.0); gate G1 pending; TD-83 open
+handoff: The orchestrator. The branch riven-game-set can merge now that the base card is closed; it also changes packs/riven-lands/fit.md and PORTING.md.
+END_MEASURE_AGENT_RESULT

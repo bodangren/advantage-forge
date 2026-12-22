@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "15207",
+  "route": "claude-agent/sonnet#high",
+  "role": "measure-closeout",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 5: Close",
+  "status": "pass",
+  "role_base_sha": "a0d8ac6273870cb30fa617a545d3bafb50bd552b",
+  "audited_head_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "pre_closeout_head_sha": "a0d8ac6273870cb30fa617a545d3bafb50bd552b",
+  "closeout_commit_sha": "7d0538523e7ac5300aa9f3315f55a62f58d70e81",
+  "test_evidence": "final-acceptance role gate on a0d8ac62: exit 0, 2026-12-22 22:32 to 23:11 (reported by the orchestrator). Not rerun.",
+  "commands": [
+    "bash measure/generate.sh: exit 0",
+    "bash measure/doctor.sh --structural-only: exit 0",
+    "node measure/tools/generate.mjs --check: exit 0",
+    "node --test measure/tests/measure-tools.node.mjs: 17 of 17 passed",
+    "bash measure/doctor.sh on 7d053852: exit 0, boundary test 4 of 4",
+    "magic-defense shard 1 of 3 after the move: stopped on the order of the orchestrator, exit 143, no result"
+  ],
+  "follow_ups": {
+    "G1": "measure/tracks/riven_base_followup_20261222/plan.md, Phase 1",
+    "a": "riven_game_set_20261009, Phase 2 art round task; listed on the follow-up card",
+    "b": "riven_game_set_20261009, Phase 2 art round task; listed on the follow-up card",
+    "c": "riven_base_followup_20261222, Phase 1",
+    "d": "riven_base_followup_20261222, Phase 1; also a limit on riven_game_set_20261009 Phase 4; TD-83",
+    "e": "riven_base_followup_20261222, Phase 1",
+    "f": "riven_base_followup_20261222, Record only",
+    "g": "riven_game_set_20261009, Phase 2 art round task; listed on the follow-up card",
+    "h": "riven_base_followup_20261222, Phase 1",
+    "i": "riven_base_followup_20261222, Phase 1",
+    "j": "riven_base_followup_20261222, Phase 1",
+    "k": "tests_preset_colour_pin_20261216; listed on the follow-up card"
+  },
+  "rule_not_run": "Closeout role rule \"After archive: update test references\", step 2 (run the project test gate once after the move): not run, by the order of the orchestrator.",
+  "changed_after_the_test_gate": "packs/riven-lands/fit.md line 9 and docs/riven-base-mockups.md line 13: one text path in each. Tests read fit.md; no test ran on this edit."
+}
