@@ -1,4 +1,4 @@
-import { folds, RIVEN, rivenHumanoid } from './parts/humanoid-kind.js';
+import { folds, RIVEN, rivenHumanoid, STANCE_OUT, TOE_OUT } from './parts/humanoid-kind.js';
 import { rgb, sdf, Sdf } from '../../../src/index.js';
 
 /**
@@ -45,10 +45,10 @@ export default rivenHumanoid({
     const [kx, ky, kz] = RIVEN.knee;
     const thigh = sdf.chain([[0.072, 0.765, -0.002, 0.048], [0.08, 0.69, -0.001, 0.056], [0.095, 0.61, 0, 0.063],
       [0.112, 0.52, 0.004, 0.058], [kx, ky, kz + 0.002, 0.052]], 0.012).bone('leg.L');
-    const calf = sdf.chain([[kx, ky, kz + 0.002, 0.052], [0.134, 0.375, -0.002, 0.066],
-      [0.137, 0.318, 0, 0.047]], 0.014).bone('shin.L');
+    const calf = sdf.chain([[kx, ky, kz + 0.002, 0.052], [0.138, 0.375, -0.002, 0.066],
+      [0.145, 0.318, 0, 0.047]], 0.014).bone('shin.L');
     const leg = sdf.smoothUnion(0.018, thigh, calf).mirror('x', 0);
-    const hips = sdf.ellipsoid([0.116, 0.07, 0.084]).at(0, RIVEN.pants.hipsY + 0.01, -0.002).bone('hips');
+    const hips = sdf.ellipsoid([0.11, 0.07, 0.084]).at(0, RIVEN.pants.hipsY + 0.01, -0.002).bone('hips');
     // The x of the leg axis at height y.
     const axis = (y: number) => 0.072 + (kx - 0.072) * clamp01((0.765 - y) / (0.765 - ky)) + 0.012 * clamp01((ky - y) / 0.1);
     const trousers = sdf.smoothUnion(0.014, hips, leg).displace(0.0085, (x, y, z) => {
@@ -67,7 +67,7 @@ export default rivenHumanoid({
     k.body('pants', trousers, { color: '#343a3a', roughness: 0.9 });
 
     // Wrapped boot shafts with a turned cuff, on open sandals: a thin sole, a leather heel cup, and
-    // two broad straps over the bare foot. The foot is built at x 0 and turned out 9 degrees.
+    // two broad straps over the bare foot. The foot is built at x 0 and turned out with the toes.
     const sole = sdf.smoothUnion(0.018,
       sdf.cylinder(0.037, 0.018, 0.005).at(0, 0.009, -0.012),
       sdf.cylinder(0.046, 0.018, 0.005).at(0.003, 0.009, 0.092),
@@ -82,7 +82,7 @@ export default rivenHumanoid({
     const straps = round.round(0.0016).intersect(sdf.union(slab(0.04, 0.024, -12), slab(0.083, 0.022, 0))).paint('#7d5a39');
     const foot = sdf.union(sole, heelCup, straps)
       .intersect(sdf.halfSpace([0, -1, 0], 0))
-      .rotateY(11).bone('foot.L');
+      .rotateY(TOE_OUT).bone('foot.L');
     const shaft = sdf.chain([[0, 0.07, -0.004, 0.0385], [0, 0.13, -0.004, 0.041], [0, 0.23, -0.004, 0.05], [0, 0.31, 0, 0.052]], 0.01)
       .displace(0.0032, (x, y, z) => {
         const a = Math.atan2(x, z);
@@ -96,12 +96,13 @@ export default rivenHumanoid({
     const tieBand = sdf.cylinder(0.0445, 0.016, 0.006).rotateZ(-7).at(0, 0.105, -0.004).paint('#8a6a45');
     // The shaft follows the shin, which runs in from the wide ankle to the knee.
     const lean = (x: number, y: number) => x + 0.024 * clamp01((y - 0.08) / 0.23);
+    const ankleX = RIVEN.ankle[0] + STANCE_OUT;
     const straight = sdf.union(shaft, cuff, tieBand);
     const boot = new Sdf(
       (x, y, z) => straight.dist(lean(x, y), y, z) * 0.95,
       { min: [straight.bounds.min[0] - 0.03, straight.bounds.min[1], straight.bounds.min[2]], max: straight.bounds.max },
       (x, y, z, f) => straight.color(lean(x, y), y, z, f),
     ).bone('shin.L');
-    k.body('shoes', sdf.union(foot, boot).at(RIVEN.ankle[0], 0, 0).mirror('x', 0), { color: '#4a3524', roughness: 0.75 });
+    k.body('shoes', sdf.union(foot, boot).at(ankleX, 0, 0).mirror('x', 0), { color: '#4a3524', roughness: 0.75 });
   },
 });

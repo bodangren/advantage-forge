@@ -339,29 +339,39 @@ function openHand(): Sdf {
 }
 
 function sculptedArm(): Sdf {
+  // The elbow stands out and back of its bone, so the arm hangs loose with a soft bend and a gap to
+  // the hips. The shoulder, the fit pose, and the grip point stay those of `RIVEN`.
   const upper = limb([
-    [0.148, 1.196, -0.004, 0.03],
-    [0.176, 1.14, -0.008, 0.036],
-    [0.19, 1.065, -0.012, 0.03],
-    [0.196, 1.005, -0.012, 0.024],
+    [0.14, 1.186, -0.004, 0.022],
+    [0.16, 1.138, -0.01, 0.028],
+    [0.178, 1.065, -0.02, 0.0295],
+    [0.196, 1.005, -0.025, 0.027],
   ]).bone('upperarm.L');
   const fore = sdf.smoothUnion(0.008,
     limb([
-      [0.196, 1.0, -0.01, 0.0245],
-      [0.205, 0.945, 0.004, 0.031],
-      [0.208, 0.87, 0.019, 0.027],
-      [0.206, 0.792, 0.029, 0.02],
-      [0.206, 0.755, 0.032, 0.019],
+      [0.196, 1.003, -0.025, 0.027],
+      [0.208, 0.945, -0.01, 0.0315],
+      [0.217, 0.87, 0.012, 0.028],
+      [0.218, 0.792, 0.028, 0.0212],
+      [0.216, 0.755, 0.032, 0.0205],
     ], 0.012),
-    sdf.sphere(0.019).at(0.196, 1.002, -0.022),
+    sdf.sphere(0.0165).at(0.196, 1.002, -0.033),
   ).bone('forearm.L');
-  return sdf.smoothUnion(0.014, upper, fore).smoothUnion(0.012, openHand().bone('hand.L')).mirror('x', 0);
+  return sdf.smoothUnion(0.014, upper, fore).smoothUnion(0.012, openHand().at(HAND_OUT, 0, 0).bone('hand.L')).mirror('x', 0);
 }
+
+/** How far the built hand stands outside the grip column (the grip point itself does not move). */
+const HAND_OUT = 0.011;
+
+/** The toes turn out by this angle (degrees): the sculpted feet and the sandals share it. */
+export const TOE_OUT = 20;
+/** The built feet stand this far outside the ankle joint, for a wider stance. The joint does not move. */
+export const STANCE_OUT = 0.012;
 
 /** The lower leg and the bare foot inside the wrapped boot. */
 function sculptedFeet(): Sdf {
   const [kx, ky, kz] = RIVEN.knee;
-  const ax = RIVEN.ankle[0];
+  const ax = RIVEN.ankle[0] + STANCE_OUT;
   const shin = limb([[kx, ky, kz, 0.034], [(kx + ax) / 2, 0.255, 0.002, 0.031], [ax, 0.08, -0.004, 0.026]], 0.01)
     .bone('shin.L');
   const toe = (x: number, z: number, r: number) => sdf.capsule([x * 0.7, 0.03, 0.082], [x, 0.0285, z], r);
@@ -370,7 +380,7 @@ function sculptedFeet(): Sdf {
     sdf.ellipsoid([0.037, 0.022, 0.062]).at(0.002, 0.038, 0.044),
     sdf.capsule([0, 0.08, -0.004], [0, 0.04, 0.01], 0.027),
   ).smoothUnion(0.004, sdf.union(toe(-0.024, 0.132, 0.013), toe(-0.001, 0.128, 0.0112), toe(0.019, 0.121, 0.0104), toe(0.035, 0.111, 0.0096)))
-    .rotateY(11).at(ax, 0, 0).bone('foot.L');
+    .rotateY(TOE_OUT).at(ax, 0, 0).bone('foot.L');
   return sdf.smoothUnion(0.012, shin, foot).mirror('x', 0);
 }
 
@@ -390,14 +400,15 @@ function adultHead(): Sdf {
   ], 0.016));
   const lower = sdf.ellipsoid([0.055, 0.045, 0.062]).at(0, 1.398, 0.041);
   const chin = sdf.ellipsoid([0.017, 0.013, 0.015]).at(0, 1.364, 0.09);
-  const cheekbone = both(sdf.ellipsoid([0.024, 0.014, 0.022]).rotateZ(18).at(0.047, 1.435, 0.077));
-  const cheek = both(sdf.ellipsoid([0.026, 0.028, 0.025]).at(0.033, 1.412, 0.076));
+  const cheekbone = both(limb([[0.028, 1.431, 0.095, 0.0085], [0.051, 1.441, 0.081, 0.012], [0.067, 1.449, 0.054, 0.009]], 0.008));
+  const cheek = both(sdf.ellipsoid([0.023, 0.025, 0.023]).at(0.03, 1.409, 0.077));
+  const hollow = both(sdf.ellipsoid([0.015, 0.016, 0.016]).rotateZ(30).at(0.065, 1.399, 0.108));
   const brow = both(limb([[0.006, 1.485, 0.1, 0.006], [0.032, 1.4905, 0.1, 0.0076], [0.061, 1.483, 0.083, 0.006]], 0.006));
   const socket = both(sdf.ellipsoid([0.0205, 0.013, 0.0145]).at(EYE_X, EYE_Y - 0.001, 0.109));
   const eyeball = both(sdf.sphere(0.0172).at(EYE_X, EYE_Y - 0.001, 0.0815));
-  const upperLid = both(limb([[0.0155, EYE_Y - 0.0015, 0.096, 0.0022], [0.026, EYE_Y + 0.0072, 0.1012, 0.0027],
-    [0.042, EYE_Y + 0.0078, 0.0998, 0.0027], [0.0545, EYE_Y + 0.0022, 0.09, 0.002]], 0.002));
-  const lowerLid = both(limb([[0.017, EYE_Y - 0.0035, 0.096, 0.0016], [0.034, EYE_Y - 0.0095, 0.0996, 0.0019],
+  const upperLid = both(limb([[0.0145, EYE_Y - 0.0015, 0.096, 0.0022], [0.026, EYE_Y + 0.0086, 0.1014, 0.0027],
+    [0.042, EYE_Y + 0.0098, 0.1, 0.0027], [0.056, EYE_Y + 0.0042, 0.09, 0.002]], 0.002));
+  const lowerLid = both(limb([[0.017, EYE_Y - 0.0035, 0.096, 0.0016], [0.034, EYE_Y - 0.0083, 0.1, 0.002],
     [0.052, EYE_Y - 0.0015, 0.09, 0.0015]], 0.002));
   const nose = sdf.smoothUnion(0.008,
     limb([[0, 1.482, 0.101, 0.0052], [0, 1.452, 0.109, 0.0054], [0, 1.431, 0.119, 0.0076]], 0.006),
@@ -418,7 +429,9 @@ function adultHead(): Sdf {
     .smoothUnion(0.022, midface)
     .smoothUnion(0.028, jawLine, lower)
     .smoothUnion(0.016, chin)
-    .smoothUnion(0.024, cheekbone, cheek)
+    .smoothUnion(0.018, cheek)
+    .smoothUnion(0.017, cheekbone)
+    .smoothSubtract(0.028, hollow)
     .smoothUnion(0.012, brow)
     .smoothSubtract(0.01, socket)
     .union(eyeball)
@@ -431,7 +444,7 @@ function adultHead(): Sdf {
     .smoothUnion(0.006, ear);
 }
 
-function sculptedSkin(skin: Sdf, h: HumanoidShape): Sdf {
+function sculptedSkin(skin: Sdf, h: HumanoidShape, browColor: string): Sdf {
   const neck = sdf.cone([0, 1.19, -0.014], [0, 1.41, -0.008], 0.042, 0.037).bone('neck');
   const throat = sdf.capsule([0, 1.33, 0.016], [0, 1.26, 0.022], 0.012).bone('neck');
   const cords = both(sdf.capsule([0.036, 1.39, -0.006], [0.014, 1.255, 0.022], 0.01)).bone('neck');
@@ -446,29 +459,30 @@ function sculptedSkin(skin: Sdf, h: HumanoidShape): Sdf {
     .smoothUnion(0.009, adultHead().bone('head'))
     .union(sculptedArm(), sculptedFeet());
 
-  const eye = both(sdf.ellipsoid([0.0172, 0.009, 0.05]).rotateZ(5).at(EYE_X + 0.001, EYE_Y - 0.0004, 0.11));
-  const iris = both(sdf.sphere(0.0108).at(EYE_X, EYE_Y, 0.098)).intersect(eye);
-  const pupil = both(sdf.sphere(0.0062).at(EYE_X, EYE_Y, 0.0995)).intersect(eye);
-  const shine = both(sdf.sphere(0.0023).at(EYE_X + 0.0035, EYE_Y + 0.003, 0.099));
-  const lash = both(limb([[0.0155, EYE_Y - 0.001, 0.0985, 0.0015], [0.026, EYE_Y + 0.0064, 0.1036, 0.0022],
-    [0.042, EYE_Y + 0.007, 0.1026, 0.0025], [0.057, EYE_Y + 0.0028, 0.0915, 0.0018]], 0.0015));
-  // Thick, low, straight brows: the eyes read serious and adult.
+  const eye = both(sdf.ellipsoid([0.019, 0.011, 0.05]).rotateZ(6).at(EYE_X + 0.0012, EYE_Y - 0.0002, 0.11));
+  const iris = both(sdf.sphere(0.0134).at(EYE_X, EYE_Y, 0.098)).intersect(eye);
+  const pupil = both(sdf.sphere(0.008).at(EYE_X, EYE_Y, 0.1)).intersect(eye);
+  const shine = both(sdf.sphere(0.0025).at(EYE_X + 0.004, EYE_Y + 0.0038, 0.0992));
+  const lash = both(limb([[0.0145, EYE_Y - 0.001, 0.099, 0.0019], [0.026, EYE_Y + 0.0078, 0.104, 0.0032],
+    [0.042, EYE_Y + 0.009, 0.103, 0.0037], [0.06, EYE_Y + 0.0056, 0.0915, 0.0022]], 0.0015));
+  // Dark arched brows: low at the nose, the peak over the outer third, and a short tail down.
   const browHair = both(sdf.extrude(profile.polygon([
-    [0.0085, 1.4808], [0.026, 1.4896], [0.049, 1.4915], [0.066, 1.4835], [0.049, 1.4852], [0.028, 1.4836], [0.011, 1.4764],
+    [0.0085, 1.4838], [0.022, 1.4895], [0.043, 1.4962], [0.056, 1.4952], [0.069, 1.485], [0.055, 1.4884], [0.043, 1.4886],
+    [0.024, 1.4826], [0.0105, 1.4778],
   ], { smooth: true, samples: 4 }), 0.1).at(0, 0, 0.11));
   return sculpted
     .paintWhere(sdf.box([0.3, 0.4, 0.3]).at(0, 1.45, 0.05), h.tint.skin!)
-    .paintWhere(eye, '#c9bbae')
+    .paintWhere(eye, '#b09e90')
     .paintWhere(iris, h.tint.iris!)
     .paintWhere(pupil, '#140c09')
     .paintWhere(shine, '#fff1d8')
-    .paintWhere(lash, '#1c110d', 0.001)
-    .paintWhere(browHair, h.tint.brow!, 0.0012)
+    .paintWhere(lash, '#140b08', 0.001)
+    .paintWhere(browHair, browColor, 0.0012)
     .paintWhere(both(sdf.sphere(0.0031).at(0.0058, 1.4185, 0.116)), '#4a2a22', 0.002);
 }
 
 /** The soft shade of the face under the brow and beside the nose, and the lips. */
-function faceShade(skin: Sdf, shade: string, lip: string, parting: string, rim: string): Sdf {
+function faceShade(skin: Sdf, shade: string, lip: string, parting: string, rim: string, light: string, blush: string): Sdf {
   const under = both(sdf.ellipsoid([0.019, 0.004, 0.05]).at(EYE_X, EYE_Y + 0.0125, 0.11));
   const sides = both(sdf.ellipsoid([0.0028, 0.018, 0.05]).at(0.0105, 1.454, 0.11));
   const lips = sdf.extrude(profile.polygon([
@@ -477,7 +491,11 @@ function faceShade(skin: Sdf, shade: string, lip: string, parting: string, rim: 
   const line = sdf.extrude(profile.polygon([
     [-0.025, 1.3916], [-0.01, 1.3913], [0, 1.3918], [0.01, 1.3913], [0.025, 1.3916], [0.01, 1.3892], [0, 1.3897], [-0.01, 1.3892],
   ], { smooth: true, samples: 4 }), 0.08).at(0, 0, 0.11);
+  const high = both(sdf.ellipsoid([0.012, 0.005, 0.07]).rotateZ(20).at(0.048, 1.442, 0.09));
+  const warm = both(sdf.ellipsoid([0.007, 0.004, 0.07]).rotateZ(22).at(0.043, 1.429, 0.09));
   return skin
+    .paintWhere(warm, blush, 0.022)
+    .paintWhere(high, light, 0.018)
     .paintWhere(sdf.union(under, sides), shade, 0.007)
     .paintWhere(lips, lip, 0.0025)
     .paintWhere(line, parting, 0.0008)
@@ -487,21 +505,22 @@ function faceShade(skin: Sdf, shade: string, lip: string, parting: string, rim: 
 /** A loose travel tunic: sloped shoulders, a V neck, creases, thick rolled sleeves, a rope belt, and two worn hems. */
 function sculptedTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
   const bodice = sdf.revolve(profile.polygon([
-    [0, 0.75], [0.146, 0.75], [0.14, 0.82], [0.122, 0.91], [0.111, 0.95], [0.126, 0.99],
+    [0, 0.75], [0.132, 0.75], [0.128, 0.82], [0.116, 0.91], [0.109, 0.95], [0.126, 0.99],
     [0.132, 1.05], [0.132, 1.12], [0.126, 1.17], [0.102, 1.228], [0.066, 1.26], [0, 1.272],
   ])).scale([1, 1, 0.82]);
-  const shoulder = both(limb([[0.03, 1.242, -0.012, 0.03], [0.088, 1.215, -0.008, 0.033], [0.14, 1.186, -0.002, 0.044]], 0.03))
+  const shoulder = both(limb([[0.03, 1.242, -0.012, 0.03], [0.088, 1.215, -0.008, 0.033], [0.128, 1.186, -0.002, 0.036]], 0.03))
     .bone('chest');
   const sleeve = both(limb([
-    [0.128, 1.184, -0.003, 0.047],
-    [0.163, 1.166, -0.003, 0.047],
-    [0.181, 1.12, -0.004, 0.044],
-    [0.19, 1.06, -0.002, 0.04],
+    [0.116, 1.19, -0.003, 0.043],
+    [0.144, 1.174, -0.005, 0.042],
+    [0.163, 1.122, -0.011, 0.037],
+    [0.18, 1.062, -0.019, 0.034],
   ], 0.012).bone('upperarm.L'));
   // A worn hem: the cut line rises and falls with two waves round the body, and tilts to one side.
   const hemLine = (x: number, z: number) => {
     const a = Math.atan2(x, z);
-    return 0.766 + 0.011 * Math.sin(2 * a + 0.7) + 0.007 * Math.sin(5 * a + 2.1) + 0.004 * Math.sin(11 * a) + 0.04 * x;
+    return 0.768 + 0.008 * Math.sin(2 * a + 0.7) + 0.004 * Math.sin(7 * a + 2.1) + 0.05 * x
+      - 0.024 * gauss(a, 0.75, 0.2) + 0.016 * gauss(a, -0.45, 0.14) - 0.014 * gauss(a, -2.3, 0.3) + 0.012 * gauss(a, 1.5, 0.12);
   };
   // The torso solid stops inside the under layer, so it does not show through the trousers.
   const torso = h.weighted(h.torso).intersect(sdf.halfSpace([0, -1, 0], -0.775));
@@ -530,7 +549,7 @@ function sculptedTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
   ).paintWhere(sdf.extrude(profile.polygon([[-0.053, 1.31], [0.053, 1.31], [0.006, 1.192], [-0.006, 1.192]]), 0.2).at(0, 0, 0.1), '#7d7059', 0.0015);
 
   // The under layer shows below the tunic hem, with its own uneven edge.
-  const underSolid = sdf.revolve(profile.polygon([[0, 0.7], [0.14, 0.7], [0.136, 0.8], [0, 0.8]]))
+  const underSolid = sdf.revolve(profile.polygon([[0, 0.7], [0.128, 0.7], [0.126, 0.8], [0, 0.8]]))
     .scale([1, 1, 0.8])
     .displace(0.005, (x, y, z) => Math.sin(8 * Math.atan2(x, z) + 30 * y));
   const under = new Sdf(
@@ -547,10 +566,10 @@ function sculptedTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
 
   // The sleeves are turned back twice above each elbow: a soft, creased, uneven roll of the under cloth.
   const roll = (y: number, tilt: number, r: number, height: number, color: string) =>
-    sdf.cylinder(r, height, height * 0.45).rotateZ(tilt).at(0.1925, y, -0.004)
-      .displace(0.0028, (x, yy, z) => Math.sin(150 * (yy - y) + 2 * Math.atan2(x - 0.19, z) + 1.4 * Math.sin(3 * Math.atan2(x - 0.19, z))))
+    sdf.cylinder(r, height, height * 0.45).rotateZ(tilt).at(0.181 + (1.064 - y) * 0.3, y, -0.022)
+      .displace(0.0042, (x, yy, z) => Math.sin(150 * (yy - y) + 2 * Math.atan2(x - 0.186, z + 0.02) + 1.4 * Math.sin(3 * Math.atan2(x - 0.186, z + 0.02))), 1.3)
       .paint(color);
-  const cuffs = both(sdf.union(roll(1.064, 11, 0.046, 0.032, '#7f735d'), roll(1.038, -3, 0.0435, 0.027, '#8d8069')).bone('upperarm.L'));
+  const cuffs = both(sdf.union(roll(1.056, 20, 0.0405, 0.038, '#817660'), roll(1.029, 2, 0.038, 0.031, '#908470')).bone('upperarm.L'));
 
   // The rope belt: two twisted turns, a knot, and two cords down to the pouch.
   const twist = (s: Sdf) => s.displace(0.0022, (x, y, z) => Math.sin(46 * Math.atan2(x, z) + 520 * y));
@@ -733,6 +752,7 @@ export function rivenHumanoid(kind: RivenKind): AssetDefinition {
   const withHair = kind.hair !== false;
   const withShirt = kind.undershirt !== false;
   let skinShape: Sdf | undefined;
+  let browColor = '#1c110d';
   let hairShade: (s: number) => string = () => '#000000';
   const definition = humanoidAsset({
     ...kind,
@@ -740,7 +760,7 @@ export function rivenHumanoid(kind: RivenKind): AssetDefinition {
     undershirt: false,
     proportions: sculpted ? SCULPTED : RIVEN,
     paintSkin(skin, h) {
-      const repainted = sculpted ? sculptedSkin(skin, h) : rivenFace(carveJaw(skin), h);
+      const repainted = sculpted ? sculptedSkin(skin, h, browColor) : rivenFace(carveJaw(skin), h);
       const out = paintSkin ? paintSkin(repainted, h) : repainted;
       skinShape = out;
       return out;
@@ -766,12 +786,15 @@ export function rivenHumanoid(kind: RivenKind): AssetDefinition {
     ...definition,
     build: (k) => {
       hairShade = (s) => k.tint('hair', s);
+      browColor = k.tint('hair', { color: '#231710', follow: 0.6 });
       definition.build({
         ...k,
         body: (name, shape, options) =>
           name === 'skin'
             ? k.body(name, faceShade(shape, k.tint('skin', -0.1),
-              k.tint('skin', { color: '#7c362f', follow: 0.6 }), k.tint('skin', -0.62), k.tint('eyes', -0.55)), { ...options, detail: SKIN_DETAIL })
+              k.tint('skin', { color: '#743a30', follow: 0.6 }), k.tint('skin', -0.62), k.tint('eyes', -0.55), k.tint('skin', 0.05),
+              k.tint('skin', { color: '#8f5039', follow: 0.6 })),
+              { ...options, detail: SKIN_DETAIL })
             : k.body(name, shape, options),
       });
     },

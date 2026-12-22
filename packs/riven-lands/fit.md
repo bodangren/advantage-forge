@@ -53,6 +53,15 @@ The head rows of the table give the envelope for head items. The avatar base bui
 - The built hair hides inside x 0.11.
 - A new head item fits this built head and the built hair. The iron helmet of the fit proof still follows the envelope, so it looks large.
 
+## Built arms and feet of the sculpted base
+
+The joint rows of the table give the fit pose. The sculpted avatar base keeps each joint and builds its body in a relaxed stance near the joints. A new equipment piece covers the built body.
+
+- The built elbow is at x 0.196 and z -0.025. The `elbow` row is at x 0.185 and z 0.01.
+- The built hand stands 0.011 m outside the grip column. The grip point stays on the `grip` row.
+- The built feet stand 0.012 m outside the `ankle` row.
+- The toes turn out by 20 degrees.
+
 ## Torso revolve
 
 The torso is a revolve of this profile, from the neck down to the hem. The build scales the revolve by 0.78 in z. The first and the last radii are 0, which closes the shape. The y values descend. The top row lies below the chin (y 1.28). The hem lies 0.065 m below the hip joint.

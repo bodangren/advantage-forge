@@ -26,7 +26,7 @@ const GOBLIN_COLORS = {
   skinDark: '#36351f',
   earInner: '#6e4a3a',
   blush: '#66503a',
-  eyeWhite: '#8d7450',
+  eyeWhite: '#685232',
   iris: '#5e2812',
   irisLow: '#7a4a24',
   pupil: '#1a1416',
@@ -93,10 +93,10 @@ const SPINE: V3 = [0, 0.89, -0.045];
 const CHEST: V3 = [0, 1.0, -0.025];
 const NECK: V3 = [0, 1.155, 0.04];
 const HEAD: V3 = [0, 1.235, 0.125];
-const SHOULDER: V3 = [0.17, 1.115, 0.0];
-const ELBOW: V3 = [0.268, 0.905, -0.035];
+const SHOULDER: V3 = [0.166, 1.122, 0.038];
+const ELBOW: V3 = [0.272, 0.912, -0.012];
 const WRIST: V3 = [0.305, 0.69, 0.045];
-const ELBOW_R: V3 = [-0.268, 0.905, -0.02];
+const ELBOW_R: V3 = [-0.272, 0.912, 0.0];
 const WRIST_R: V3 = [-0.285, 0.715, 0.1];
 const HIP: V3 = [0.09, 0.755, -0.035];
 const KNEE: V3 = [0.168, 0.44, 0.085];
@@ -311,59 +311,63 @@ function toRiven(k: AssetContext): AssetContext {
 /** The skull, the brow, the nose, the jaw, the eyes, and the mouth of the adult goblin (untagged). */
 function goblinHead(nose: boolean): sdf.Shape {
   const skull = sdf.smoothUnion(
-    0.045,
+    0.04,
     sdf.ellipsoid([0.101, 0.11, 0.122]).at(0, 1.362, 0.165), // the bald dome, long to the back
-    sdf.ellipsoid([0.072, 0.052, 0.07]).at(0, 1.248, 0.205), // the narrow jaw
-    sdf.ellipsoid([0.05, 0.05, 0.045]).at(0, 1.29, 0.248), // the middle of the face
+    sdf.ellipsoid([0.05, 0.044, 0.062]).at(0, 1.248, 0.208), // the narrow jaw
+    sdf.ellipsoid([0.046, 0.048, 0.045]).at(0, 1.29, 0.248), // the middle of the face
   );
-  const cheekbone = hard(sdf.ellipsoid([0.032, 0.02, 0.03]).rotateZ(16).at(0.07, 1.315, 0.245));
-  const chin = sdf.ellipsoid([0.028, 0.023, 0.028]).at(0, 1.202, 0.262);
-  const muzzle = sdf.ellipsoid([0.046, 0.028, 0.032]).at(0, 1.238, 0.268);
-  const hollow = hard(sdf.ellipsoid([0.026, 0.03, 0.03]).at(0.088, 1.262, 0.268));
+  const cheekbone = hard(limb([[0.04, 1.31, 0.268, 0.011], [0.069, 1.318, 0.246, 0.0165], [0.092, 1.33, 0.205, 0.011]], 0.01));
+  // The jaw line: from under the ear, through a sharp corner, to a small pointed chin.
+  const jawLine = hard(limb([[0.076, 1.3, 0.175, 0.012], [0.052, 1.228, 0.212, 0.014], [0.024, 1.198, 0.258, 0.011],
+    [0.006, 1.19, 0.276, 0.01]], 0.008));
+  const chin = sdf.ellipsoid([0.018, 0.017, 0.019]).at(0, 1.191, 0.27);
+  const muzzle = sdf.ellipsoid([0.034, 0.03, 0.03]).at(0, 1.236, 0.266);
+  const hollow = hard(sdf.ellipsoid([0.028, 0.036, 0.04]).rotateZ(24).at(0.078, 1.258, 0.272));
   const temple = hard(sdf.ellipsoid([0.03, 0.04, 0.045]).at(0.122, 1.375, 0.24));
   const base = sdf
-    .smoothUnion(0.022, skull, cheekbone, chin, muzzle)
-    .smoothSubtract(0.022, hollow)
+    .smoothUnion(0.02, skull, cheekbone, jawLine, chin, muzzle)
+    .smoothSubtract(0.018, hollow)
     .smoothSubtract(0.025, temple);
 
-  // A heavy brow that drops hard to the nose: the angry V.
-  const brow = hard(limb([[0.09, 1.394, 0.232, 0.011], [0.054, 1.382, 0.28, 0.017], [0.013, 1.36, 0.293, 0.0145]], 0.012));
-  const socket = hard(sdf.ellipsoid([0.031, 0.018, 0.03]).rotateZ(18).at(0.045, 1.34, 0.3));
-  const eyeball = hard(sdf.sphere(0.021).at(0.043, 1.342, 0.262));
-  const upperLid = hard(limb([[0.017, 1.339, 0.283, 0.0042], [0.04, 1.3545, 0.288, 0.0048], [0.071, 1.362, 0.271, 0.004]], 0.003));
-  const lowerLid = hard(limb([[0.019, 1.332, 0.282, 0.0036], [0.044, 1.3275, 0.285, 0.0042], [0.069, 1.346, 0.272, 0.0034]], 0.003));
+  // A heavy brow ledge that drops hard to the nose: the angry V. It shades the eyes.
+  const brow = hard(limb([[0.09, 1.388, 0.23, 0.01], [0.054, 1.376, 0.28, 0.0155], [0.014, 1.358, 0.29, 0.0135]], 0.012));
+  const socket = hard(sdf.ellipsoid([0.034, 0.023, 0.036]).rotateZ(18).at(0.045, 1.336, 0.303));
+  const eyeball = hard(sdf.sphere(0.02).at(0.043, 1.34, 0.2575));
+  const upperLid = hard(limb([[0.016, 1.3345, 0.277, 0.0048], [0.04, 1.349, 0.2815, 0.0055], [0.071, 1.361, 0.266, 0.0045]], 0.003));
+  const lowerLid = hard(limb([[0.018, 1.33, 0.2765, 0.0038], [0.043, 1.3265, 0.279, 0.0045], [0.069, 1.346, 0.267, 0.0036]], 0.003));
   const forehead = sdf.union(
-    ...[1.405, 1.428].map((y) =>
+    ...[1.407, 1.431].map((y) =>
       limb([[-0.06, y - 0.006, 0.268, 0.003], [-0.022, y + 0.003, 0.287, 0.0036], [0, y - 0.004, 0.289, 0.003],
         [0.022, y + 0.003, 0.287, 0.0036], [0.06, y - 0.006, 0.268, 0.003]], 0.004)),
-    hard(limb([[0.009, 1.392, 0.292, 0.004], [0.012, 1.362, 0.31, 0.0042]], 0.002)),
+    hard(limb([[0.009, 1.394, 0.293, 0.0042], [0.012, 1.364, 0.316, 0.0045]], 0.002)),
     // Crow's feet and the bags under the eyes.
     hard(limb([[0.076, 1.349, 0.268, 0.0024], [0.094, 1.356, 0.245, 0.0016]], 0.002)),
     hard(limb([[0.075, 1.336, 0.268, 0.0024], [0.092, 1.326, 0.246, 0.0016]], 0.002)),
-    hard(limb([[0.022, 1.322, 0.288, 0.0028], [0.045, 1.316, 0.286, 0.003], [0.068, 1.327, 0.27, 0.0022]], 0.002)),
+    hard(limb([[0.022, 1.315, 0.289, 0.003], [0.045, 1.31, 0.287, 0.0034], [0.068, 1.323, 0.27, 0.0022]], 0.002)),
   );
-  // A long hooked nose that hangs past the mouth line.
+  // A long narrow nose with a high bridge that hooks down over the mouth.
   const noseShape = sdf.smoothUnion(
     0.012,
-    limb([[0, 1.362, 0.277, 0.012], [0, 1.33, 0.315, 0.0128], [0, 1.302, 0.34, 0.0155], [0, 1.279, 0.345, 0.0175],
-      [0, 1.262, 0.336, 0.0085]], 0.012),
-    limb([[0, 1.31, 0.285, 0.016], [0, 1.284, 0.33, 0.015]], 0.012),
-    hard(limb([[0.013, 1.281, 0.332, 0.0105], [0.012, 1.288, 0.292, 0.01]], 0.008)),
+    limb([[0, 1.358, 0.282, 0.012], [0, 1.334, 0.31, 0.0122], [0, 1.31, 0.336, 0.0132], [0, 1.288, 0.349, 0.0148],
+      [0, 1.269, 0.346, 0.0105], [0, 1.253, 0.336, 0.004]], 0.008),
+    limb([[0, 1.318, 0.285, 0.015], [0, 1.288, 0.325, 0.0135]], 0.01),
+    hard(limb([[0.012, 1.285, 0.322, 0.0098], [0.015, 1.292, 0.29, 0.0088]], 0.007)),
   );
-  const folds = hard(limb([[0.034, 1.286, 0.302, 0.0048], [0.05, 1.255, 0.296, 0.0052], [0.056, 1.222, 0.268, 0.0035]], 0.004));
-  const mouth = limb([[-0.052, 1.199, 0.262, 0.0034], [-0.026, 1.223, 0.296, 0.004], [0, 1.227, 0.302, 0.0038],
-    [0.026, 1.223, 0.296, 0.004], [0.052, 1.199, 0.262, 0.0034]], 0.004);
-  const lip = limb([[-0.03, 1.214, 0.282, 0.0062], [0, 1.215, 0.293, 0.0085], [0.03, 1.214, 0.282, 0.0062]], 0.006);
+  const folds = hard(limb([[0.03, 1.288, 0.3, 0.0046], [0.047, 1.25, 0.292, 0.0052], [0.05, 1.208, 0.264, 0.0034]], 0.004));
+  // A thin closed mouth: nearly straight, the corners pulled down.
+  const mouth = limb([[-0.046, 1.205, 0.269, 0.0026], [-0.032, 1.2185, 0.288, 0.0033], [0, 1.2215, 0.299, 0.0032],
+    [0.032, 1.2185, 0.288, 0.0033], [0.046, 1.205, 0.269, 0.0026]], 0.003);
+  const lip = limb([[-0.022, 1.2125, 0.282, 0.0042], [0, 1.213, 0.29, 0.0055], [0.022, 1.2125, 0.282, 0.0042]], 0.004);
   const face = base
-    .smoothUnion(0.022, brow)
-    .smoothSubtract(0.012, socket)
+    .smoothUnion(0.03, brow)
+    .smoothSubtract(0.01, socket)
     .union(eyeball)
     .smoothUnion(0.004, upperLid, lowerLid)
     .smoothSubtract(0.004, forehead)
     .smoothSubtract(0.005, folds)
-    .smoothSubtract(0.003, mouth)
-    .smoothUnion(0.006, lip);
-  return nose ? face.smoothUnion(0.01, noseShape) : face;
+    .smoothUnion(0.005, lip)
+    .smoothSubtract(0.0025, mouth);
+  return nose ? face.smoothUnion(0.008, noseShape) : face;
 }
 
 /** One ear along +X from its root: a long pointed leaf with a cup and a rim. */
@@ -504,18 +508,22 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const head = headShape.bone('head');
       const faceZ = (x: number, y: number) => sdf.raycast(head, [x, y, 1], [0, 0, -1])![2];
 
-      // A long forward neck with two cords, over lean shoulders and a hunched back.
+      // The hunch: a thick neck root that rises out of the upper back in one curve to the skull, two
+      // cords at the throat, and lean shoulders rolled forward under the head.
       const neck = sdf.smoothUnion(
         0.016,
-        limb([[0, 1.11, -0.012, 0.072], [0, 1.168, 0.075, 0.055], [0, 1.238, 0.165, 0.054]], 0.028),
-        hard(sdf.capsule([0.05, 1.25, 0.182], [0.014, 1.135, 0.078], 0.016)),
+        limb([[0, 1.14, -0.02, 0.078], [0, 1.195, 0.065, 0.06], [0, 1.24, 0.162, 0.052]], 0.03),
+        hard(sdf.capsule([0.05, 1.25, 0.182], [0.016, 1.135, 0.09], 0.015)),
       ).bone('neck');
+      // The back of the neck: from the hump to the base of the skull.
+      const nape = limb([[0, 1.125, -0.09, 0.062], [0, 1.212, -0.035, 0.058], [0, 1.272, 0.05, 0.048], [0, 1.31, 0.11, 0.04]], 0.05);
       const chestSkin = sdf.smoothUnion(
         0.035,
-        sdf.ellipsoid([0.098, 0.1, 0.07]).at(0, 1.045, -0.022),
-        sdf.ellipsoid([0.108, 0.085, 0.072]).at(0, 1.115, -0.075), // the hunch
-        hard(limb([[0.025, 1.158, 0.012, 0.03], [0.09, 1.148, -0.008, 0.033], [0.162, 1.12, 0.0, 0.03]], 0.02)),
-        hard(sdf.capsule([0.012, 1.128, 0.052], [0.11, 1.135, 0.02], 0.014)), // collarbones
+        sdf.ellipsoid([0.098, 0.1, 0.07]).at(0, 1.045, -0.02),
+        sdf.ellipsoid([0.11, 0.092, 0.076]).at(0, 1.12, -0.07), // the hunch
+        nape,
+        hard(limb([[0.025, 1.205, -0.01, 0.036], [0.085, 1.168, -0.005, 0.038], [0.158, 1.126, 0.036, 0.031]], 0.02)),
+        hard(sdf.capsule([0.012, 1.128, 0.066], [0.11, 1.138, 0.046], 0.014)), // collarbones
       ).bone('chest');
       const armsL = goblinArm(SHOULDER, ELBOW, WRIST, 'L');
       const armsR = goblinArm(mx(SHOULDER), ELBOW_R, WRIST_R, 'R');
@@ -545,31 +553,31 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
 
       // Paint: shade in the hollows, a mottled hide, then the face.
       const shade = headAt(sdf.union(
-        hard(sdf.ellipsoid([0.036, 0.024, 0.045]).rotateZ(16).at(0.045, 1.343, 0.285)),
-        hard(sdf.ellipsoid([0.02, 0.028, 0.03]).at(0.075, 1.262, 0.265)),
+        hard(sdf.ellipsoid([0.04, 0.028, 0.05]).rotateZ(16).at(0.044, 1.34, 0.283)),
+        hard(sdf.ellipsoid([0.018, 0.034, 0.035]).rotateZ(24).at(0.07, 1.255, 0.262)),
       ));
       // The eye stencils are cut in the head frame and then placed once.
-      const eyeCut = hard(sdf.ellipsoid([0.022, 0.0112, 0.07]).rotateZ(18).at(0.044, 1.342, 0.3));
+      const eyeCut = hard(sdf.ellipsoid([0.0205, 0.0084, 0.07]).rotateZ(19).at(0.0435, 1.339, 0.3));
       const eye = headAt(eyeCut);
-      const irisCut = hard(sdf.sphere(0.0122).at(0.04, 1.342, 0.283)).intersect(eyeCut);
+      const irisCut = hard(sdf.sphere(0.0102).at(0.0405, 1.3395, 0.277)).intersect(eyeCut);
       const iris = headAt(irisCut);
-      const irisLow = headAt(irisCut.intersect(sdf.halfSpace([0, 1, 0], 1.3395)));
-      const pupil = headAt(hard(sdf.sphere(0.0052).at(0.0395, 1.342, 0.285)).intersect(eyeCut));
-      const shine = headAt(hard(sdf.sphere(0.0022).at(0.0435, 1.346, 0.284)));
-      const lidLine = headAt(hard(limb([[0.017, 1.338, 0.29, 0.0024], [0.04, 1.352, 0.296, 0.0028], [0.072, 1.36, 0.276, 0.0022]], 0.002)));
-      const browShade = headAt(hard(limb([[0.086, 1.375, 0.252, 0.006], [0.052, 1.362, 0.297, 0.007], [0.015, 1.345, 0.304, 0.006]], 0.005)));
-      const lips = headAt(limb([[-0.052, 1.199, 0.264, 0.005], [-0.026, 1.218, 0.297, 0.0075], [0, 1.218, 0.302, 0.0075],
-        [0.026, 1.218, 0.297, 0.0075], [0.052, 1.199, 0.264, 0.005]], 0.004));
-      const slit = headAt(sdf.extrude(profile.polygon([[-0.056, 1.196], [-0.04, 1.217], [-0.02, 1.2275], [0, 1.229], [0.02, 1.2275],
-        [0.04, 1.217], [0.056, 1.196], [0.04, 1.2095], [0.02, 1.2205], [0, 1.222], [-0.02, 1.2205], [-0.04, 1.2095]]), 0.12).at(0, 0, 0.3));
-      const nostrils = headAt(hard(sdf.sphere(0.0052).at(0.01, 1.267, 0.332)));
+      const irisLow = headAt(irisCut.intersect(sdf.halfSpace([0, 1, 0], 1.3375)));
+      const pupil = headAt(hard(sdf.sphere(0.0048).at(0.04, 1.34, 0.279)).intersect(eyeCut));
+      const shine = headAt(hard(sdf.sphere(0.0019).at(0.0438, 1.3428, 0.2785)));
+      const lidLine = headAt(hard(limb([[0.016, 1.334, 0.283, 0.003], [0.04, 1.347, 0.289, 0.0036], [0.072, 1.359, 0.271, 0.0028]], 0.002)));
+      const browShade = headAt(hard(limb([[0.088, 1.374, 0.254, 0.006], [0.052, 1.36, 0.304, 0.0075], [0.014, 1.343, 0.31, 0.0065]], 0.005)));
+      const lips = headAt(limb([[-0.046, 1.205, 0.271, 0.0035], [-0.028, 1.214, 0.29, 0.0052], [0, 1.215, 0.298, 0.0056],
+        [0.028, 1.214, 0.29, 0.0052], [0.046, 1.205, 0.271, 0.0035]], 0.003));
+      const slit = headAt(sdf.extrude(profile.polygon([[-0.048, 1.202], [-0.032, 1.2205], [0, 1.2245], [0.032, 1.2205],
+        [0.048, 1.202], [0.031, 1.2163], [0, 1.2188], [-0.031, 1.2163]]), 0.12).at(0, 0, 0.3));
+      const nostrils = headAt(hard(sdf.sphere(0.0046).at(0.0092, 1.277, 0.327)));
       const painted = bare
         .paintWhere(blotches(16, 0.16), TS.skinDark, 0.012)
         .paintWhere(blotches(55, 0.32), TS.skinDark, 0.004)
         .paintWhere(bands.round(0.002), tunicDark, 0.001);
       const skin = kind.face === false ? painted : painted
         .paintWhere(shade, TS.skinDark, 0.02)
-        .paintWhere(headAt(sdf.sphere(0.016).at(0, 1.272, 0.352)), TS.blush, 0.03)
+        .paintWhere(headAt(sdf.sphere(0.014).at(0, 1.282, 0.356)), TS.blush, 0.03)
         .paintWhere(lips, TS.mouth, 0.004)
         .paintWhere(slit, C.lid, 0.001)
         .paintWhere(browShade, TS.skinDark, 0.006)
@@ -595,7 +603,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
 
       // Two lower fang tips barely show in the scowl.
       const fangY = (y: number): V3 => [0.0245, y + HEAD_UP, faceZ(0.0245, y + HEAD_UP)];
-      const fangs = hard(sdf.cone(add(fangY(1.214), [0, 0, -0.003], 1), add(fangY(1.2235), [0, 0, -0.0004], 1), 0.0024, 0.0008));
+      const fangs = hard(sdf.cone(add(fangY(1.213), [0, 0, -0.0055], 1), add(fangY(1.217), [0, 0, -0.0028], 1), 0.002, 0.0006));
       if (kind.face !== false) k.body('teeth', fangs.bone('head'), { color: C.tooth, roughness: 0.35, detail: 0.0022 });
 
       // ------------------------------------------------------------------ the trunk under the clothes
@@ -653,8 +661,33 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
             return Math.sin(9 * a + 11 * y + 2 * Math.sin(3 * a)) * sat((0.87 - y) / 0.1);
           });
         const raggedSkirt = tear(skirt, (x, _y, z) => 0.66 + 0.055 * torn(Math.atan2(x, z + 0.04), 0.31));
+        // Broad overlapping panels hang from the belt, each with its own torn end and length.
+        const panel = (angle: number, lift: number, color: string, outline: [number, number][]) =>
+          skirtOuter
+            .round(lift)
+            .subtract(skirtOuter.round(lift - 0.009))
+            .intersect(sdf.extrude(profile.polygon(outline), 0.3).at(0, 0, 0.15).rotateY(angle))
+            .scale([1.08, 1, 0.9])
+            .at(0, 0, -0.04)
+            .displace(0.004, (x, y, z) => Math.sin(14 * Math.atan2(x, z + 0.04) + 17 * y))
+            .paint(color);
+        const worn = tone('clothing', '#4a3c2e');
+        const panels = sdf.union(
+          panel(4, 0.013, tunicDark, [[-0.052, 0.885], [0.056, 0.885], [0.068, 0.7], [0.046, 0.672], [0.038, 0.708],
+            [0.012, 0.626], [-0.008, 0.682], [-0.03, 0.655], [-0.042, 0.704], [-0.07, 0.69]]),
+          panel(-48, 0.016, worn, [[-0.048, 0.885], [0.046, 0.885], [0.058, 0.722], [0.022, 0.748], [0.004, 0.668],
+            [-0.022, 0.716], [-0.062, 0.694]]),
+          panel(52, 0.016, worn, [[-0.046, 0.885], [0.05, 0.885], [0.064, 0.74], [0.03, 0.704], [0.012, 0.744],
+            [-0.028, 0.692], [-0.058, 0.73]]),
+          panel(106, 0.011, tunicDark, [[-0.055, 0.885], [0.055, 0.885], [0.066, 0.712], [0.014, 0.66], [-0.012, 0.722],
+            [-0.064, 0.7]]),
+          panel(-108, 0.011, tunicDark, [[-0.055, 0.885], [0.055, 0.885], [0.068, 0.684], [0.028, 0.722], [-0.02, 0.652],
+            [-0.062, 0.716]]),
+          panel(180, 0.015, worn, [[-0.085, 0.885], [0.085, 0.885], [0.098, 0.694], [0.056, 0.724], [0.036, 0.652],
+            [-0.004, 0.706], [-0.04, 0.636], [-0.058, 0.7], [-0.094, 0.68]]),
+        );
         const tunic = sdf
-          .smoothUnion(0.02, jerkin, raggedSkirt)
+          .union(sdf.smoothUnion(0.02, jerkin, raggedSkirt), panels)
           .paintWhere(sdf.box([0.092, 0.34, 0.4]).at(0, 0.72, 0.1), tunicDark, 0.002)
           .paintFn((x, y, z, base) => {
             // Stitched seams down the front and across the chest patch.
@@ -668,8 +701,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         const coneOuter = sdf.revolve(profile.polygon([[0, 1.236], [0.07, 1.228], [0.108, 1.19], [0.17, 1.15], [0.182, 1.09], [0.17, 0.98], [0, 0.98]]))
           .scale([1, 1, 0.72])
           .at(0, 0, -0.026);
-        const over = sdf.smoothUnion(0.035, torso.round(0.026), coneOuter);
-        const throat = sdf.capsule([0, 1.12, -0.005], [0, 1.3, 0.1], 0.054);
+        const mantle = limb([[0, 1.11, -0.085, 0.092], [0, 1.195, -0.04, 0.078], [0, 1.245, 0.025, 0.062]], 0.05);
+        const over = sdf.smoothUnion(0.035, torso.round(0.026), coneOuter, mantle);
+        const throat = sdf.capsule([0, 1.13, 0.03], [0, 1.31, 0.13], 0.058);
         const drapeEdge = (x: number, _y: number, z: number) => {
           const a = Math.atan2(x, z + 0.02);
           // The front hangs in a point that leans to the right; the back hangs lower than the shoulders.
@@ -689,10 +723,10 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           drapeEdge,
         );
         // The rolled neck edge: one uneven twist of cloth.
-        const neckRoll = sdf.torus(0.066, 0.022).rotateX(36).at(0, 1.19, 0.05)
+        const neckRoll = sdf.torus(0.07, 0.022).rotateX(46).at(0, 1.195, 0.052)
           .displace(0.006, (x, y, z) => Math.sin(5 * Math.atan2(x, z - 0.05) + 90 * y), 1.5);
-        const hood = sdf.ellipsoid([0.112, 0.1, 0.064]).rotateX(-30).at(0, 1.125, -0.122)
-          .smoothSubtract(0.01, sdf.sphere(0.064).at(0, 1.2, -0.035))
+        const hood = sdf.ellipsoid([0.112, 0.11, 0.062]).rotateX(-38).at(0, 1.155, -0.108)
+          .smoothSubtract(0.01, sdf.sphere(0.056).at(0, 1.248, -0.015))
           .displace(0.007, (x, y, z) => Math.sin(105 * (y - 0.5 * x) + 30 * z), 1.5);
         const tail = tear(
           limb([p4(KNOT, 0.056), [-0.062, 1.05, -0.16, 0.05], p4(KNOT_TAIL, 0.03)], 0.02)
