@@ -34,14 +34,6 @@ The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest ph
 
 The two history tracks of this section are under "## Shelved Tracks".
 
-- [ ] **Track: Browser tests close their browser when they end**
-  *Link: [./tracks/browser_test_teardown_20261222/](./tracks/browser_test_teardown_20261222/)*
-  *PM request 2026-12-22. Light card. Status: planned (`[ ]`).*
-
-- [ ] **Track: A forge render does not overwrite the Vite cache of a running test suite**
-  *Link: [./tracks/forge_vite_cache_20261222/](./tracks/forge_vite_cache_20261222/)*
-  *Light card. Status: planned (`[ ]`). Until then, export `FORGE_VITE_CACHE="$HOME/.cache/forge-vite"` for forge runs.*
-
 ## Asset production
 
 ## Games
@@ -102,6 +94,14 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [ ] **Track: Riven Lands effects geometry: 33 catalog rows outside the game set**
   *Link: [./tracks/riven_fx_geometry_20261009/](./tracks/riven_fx_geometry_20261009/)*
+
+- [ ] **Track: Browser tests close their browser when they end**
+  *Link: [./tracks/browser_test_teardown_20261222/](./tracks/browser_test_teardown_20261222/)*
+  *PM request 2026-12-22. Light card. Status: planned (`[ ]`).*
+
+- [ ] **Track: A forge render does not overwrite the Vite cache of a running test suite**
+  *Link: [./tracks/forge_vite_cache_20261222/](./tracks/forge_vite_cache_20261222/)*
+  *Light card. Status: planned (`[ ]`). Until then, export `FORGE_VITE_CACHE="$HOME/.cache/forge-vite"` for forge runs.*
 
 - [ ] **Track: Chibi Quest upkeep: small asset and game improvements on a rotation**
   *Link: [./tracks/chibi_quest_upkeep_20261222/](./tracks/chibi_quest_upkeep_20261222/)*
