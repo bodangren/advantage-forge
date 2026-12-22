@@ -150,17 +150,16 @@ export default defineAsset({
     });
 
     // --------------------------------------------------------------- glow
-    // Horns-up crescent, a branched rune, and a ring-and-bar. They sit proud of the carved field.
+    // Horns-up crescent, a side-pointing triangle, and a ring-and-bar. They sit proud of the carved field.
     const crescent = sdf
       .torus(0.044, 0.017)
       .rotateX(90)
       .subtract(sdf.sphere(0.038).at(0, -0.02, 0));
-    const branched = sdf.smoothUnion(
+    const triangle = sdf.smoothUnion(
       0.012,
-      sdf.capsule([0, -0.06, 0], [0, 0.06, 0], 0.018),
-      sdf.capsule([0, 0.01, 0], [-0.04, 0.06, 0], 0.016),
-      sdf.capsule([0, 0.01, 0], [0.04, 0.06, 0], 0.016),
-      sdf.capsule([-0.032, -0.038, 0], [0.032, -0.038, 0], 0.015),
+      sdf.capsule([-0.034, -0.052, 0], [-0.034, 0.052, 0], 0.016),
+      sdf.capsule([-0.034, 0.052, 0], [0.042, 0, 0], 0.016),
+      sdf.capsule([0.042, 0, 0], [-0.034, -0.052, 0], 0.016),
     );
     const ring = sdf
       .torus(0.034, 0.015)
@@ -186,7 +185,7 @@ export default defineAsset({
 
     const glow = sdf.union(
       onFace(crescent, 1.36),
-      onFace(branched, 1.08),
+      onFace(triangle, 1.08),
       onFace(ring, 0.82),
       wisp,
     );
