@@ -602,7 +602,7 @@ describe('adversarial: the knight allowance list is exact and cannot hide a diff
   });
 });
 
-// ----------------------------------------------------------------------------- PORTING.md Route B (defect rows, it.fails)
+// ----------------------------------------------------------------------------- PORTING.md Route B (ADV4-18 is an it.fails defect row)
 
 function routeB(doc: string): string {
   const start = doc.indexOf('## Route B:');
@@ -638,7 +638,7 @@ describe('adversarial: PORTING.md Route B states the goblin kind as it is built'
     expect(Number(hit![1]), `PORTING.md Route B says ${hit![1]} and RIVEN_GOBLIN.scale is ${String(RIVEN_GOBLIN.scale)}`).toBe(RIVEN_GOBLIN.scale);
   });
 
-  it.fails('[adv][defect ADV4-F2] ADV4-19 PORTING.md Route B does not claim the goblin keeps the Chibi Quest head and body ratios', async () => {
+  it('[adv] ADV4-19 PORTING.md Route B does not claim the goblin keeps the Chibi Quest head and body ratios', async () => {
     const doc = readFileSync(PORTING, 'utf8');
     if (/keeps the Chibi Quest head and body ratios/.test(routeB(doc))) {
       const riven = await headFraction(await collected.goblin(), (await built.goblin()).root);

@@ -494,8 +494,7 @@ describe('adversarial: the fit anchors of fit.md and sockets.ts agree', () => {
   it('[adv] ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only', () => {
     const cell = headCellOf();
     expect(cell, 'largest side gap').toContain('0.008 m');
-    expect(cell, 'hidden contact points').toContain('217 points');
-    expect(cell, 'hidden contact depth').toContain('1.5 cm');
+    expect(cell, 'hidden contact of the live check').toContain('hidden contact at 40 points (up to 0.8 cm)');
     expect(cell, 'crown rule of the iron helmet').toContain('iron helmet top within 0.005 m of the crown');
   });
 

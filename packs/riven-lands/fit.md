@@ -21,10 +21,10 @@ Units are meters. The figure stands on y = 0 and faces +Z. +X is the character's
 | wrist | 0.2 | 0.76 | 0.03 |
 | grip | 0.205 | 0.7 | 0.04 |
 | hip | 0.085 | 0.78 | 0 |
-| knee | 0.088 | 0.43 | 0.01 |
-| ankle | 0.09 | 0.08 | 0 |
-| foot heel | 0.09 | 0 | -0.055 |
-| foot toe | 0.092 | 0 | 0.165 |
+| knee | 0.122 | 0.43 | 0.01 |
+| ankle | 0.156 | 0.08 | 0 |
+| foot heel | 0.156 | 0 | -0.055 |
+| foot toe | 0.158 | 0 | 0.165 |
 | bone hips | 0 | 0.8 | 0 |
 | bone chest | 0 | 1.12 | 0 |
 | bone head | 0 | 1.3 | -0.01 |
@@ -38,9 +38,29 @@ How to read the table:
 - The `crown` y equals the `head center` y plus the `head radii` y.
 - The `eyes` row holds the x of each eye (the left eye is +x) and the y. The eyes sit slightly below the head center.
 - The arm rows descend from the shoulder to the grip. The wrist hangs near the hip height, with a small forward bend at the elbow and the wrist.
-- The leg rows descend from the hip to the ankle. The thigh and the shin are each 0.35 m long (0.43 m knee, 0.08 m ankle).
+- The leg rows descend from the hip to the ankle. The thigh and the shin are each about 0.35 m long (0.43 m knee, 0.08 m ankle).
+- The stance is wide, as design C shows it. The knees and the ankles stand outside the hips.
 - The foot rows stand on y = 0. The toe lies ahead of the heel.
 - The four `bone` rows are the joints of the midline bones. The `bone head` joint lies just above the chin (1.28 m), as the Chibi Quest head bone lies at its chin.
+
+## Built head of the sculpted base
+
+The head rows of the table give the envelope for head items. The avatar base builds a smaller adult head inside that envelope. The knight keeps the round head of the table.
+
+- The chin is at y 1.34 and the crown is at y 1.60. The head is about one sixth of the height.
+- The eyes of the base are at x 0.033 and y 1.466. The `eyes` row stays the eye position of the plain kind.
+- The skull is 0.089 m wide on each side and 0.106 m deep on each side. The ears reach x 0.10.
+- The built hair hides inside x 0.11.
+- A new head item fits this built head and the built hair. The iron helmet of the fit proof still follows the envelope, so it looks large.
+
+## Built arms and feet of the sculpted base
+
+The joint rows of the table give the fit pose. The sculpted avatar base keeps each joint and builds its body in a relaxed stance near the joints. A new equipment piece covers the built body.
+
+- The built elbow is at x 0.196 and z -0.025. The `elbow` row is at x 0.185 and z 0.01.
+- The built hand stands 0.011 m outside the grip column. The grip point stays on the `grip` row.
+- The built feet stand 0.012 m outside the `ankle` row.
+- The toes turn out by 20 degrees.
 
 ## Torso revolve
 
@@ -70,7 +90,7 @@ The classes follow the fit contract of Chibi Quest in `docs/equipment-fit.md`. T
 | Socket | Classes | Display scale | Fit shape | Anchor bone | Worn scales | Measured reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | `hair` | hair: hair styles | 1 | the head ellipsoid of this table: radii 0.13, 0.16, 0.15 | head | 1 | the `head center` row: the point sits at y 1.44 |
-| `head` | head: helmets, hoods, caps, crowns, circlets (iron-helmet, knight-helm, cloth-hood, leather-cap) | 1 | The head ellipsoid has radii 0.13, 0.16, 0.15 m and a center at y 1.44 m. The iron helmet cavity has radii 0.138, 0.152, 0.156 m. The dome has radii 0.16, 0.1615, 0.17 m (wall thickness 0.022 m along X). Both centers sit at y 1.4395 m. Against the head ellipsoid of this table, the largest side gap is 0.008 m at its widest point. The built skin enters the wall at the ears and near the crown. The fit check reports a nearest distance of -1.5 cm to the built skin. It finds hidden contact at 217 points (up to 1.5 cm). Keep the iron helmet top within 0.005 m of the crown at y 1.60 m. To meet this FP-6b limit, the Riven iron helmet departs from the 0.01 m helmet clearance in `docs/equipment-fit.md`. The dome reaches y 1.601 m. Other head items need not reach the crown. | head | 1 | the `head center` row: the point sits at y 1.44 |
+| `head` | head: helmets, hoods, caps, crowns, circlets (iron-helmet, knight-helm, cloth-hood, leather-cap) | 1 | The head ellipsoid has radii 0.13, 0.16, 0.15 m and a center at y 1.44 m. The iron helmet cavity has radii 0.138, 0.152, 0.156 m. The dome has radii 0.16, 0.1615, 0.17 m (wall thickness 0.022 m along X). Both centers sit at y 1.4395 m. Against the head ellipsoid of this table, the largest side gap is 0.008 m at its widest point. The built skin enters the wall near the crown. The fit check reports a nearest distance of -0.8 cm to the built skin. It finds hidden contact at 40 points (up to 0.8 cm). Keep the iron helmet top within 0.005 m of the crown at y 1.60 m. To meet this FP-6b limit, the Riven iron helmet departs from the 0.01 m helmet clearance in `docs/equipment-fit.md`. The dome reaches y 1.601 m. Other head items need not reach the crown. | head | 1 | the `head center` row: the point sits at y 1.44 |
 | `chest` | chest: chest armor (leather-armor, chainmail, scale-armor, studded-leather, plate-armor), robes, mantles | 1.25, 1 | the torso revolve of this table: the hem sits at y 0.715 | chest | 1.25, 1 | the closing row of the torso table: the hem sits at y 0.715 |
 | `shoulders` | shoulders: shoulder armor | 1.25, 1 | the shoulder width of this table: the joint sits at x 0.165 and y 1.26 | upperarm.L | 1.25, 1 | the `shoulder` row: the point sits at y 1.26 |
 | `back` | back: capes, cloaks, mantles, backpacks, satchels, quivers | 1.25, 1 | the neck opening of the torso revolve: y 1.275 | cloak | 1.25, 1 | the first row of the torso table: the neck opening sits at y 1.275 |
