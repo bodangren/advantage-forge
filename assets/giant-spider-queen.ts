@@ -10,7 +10,7 @@ import { spiderAsset } from './parts/spider-kind.js';
  * `assets/parts/spider-kind.ts`) as the queen of the nest: a violet spider with a calm, cute face
  * (two glossy black eyes with glowing ember pupils, white cheek dots, and a small smile), two
  * round palps on the head like ears, near-black leg bands, an orange chest disc with a violet
- * trident, and a lumpy gold crown with blue gems.
+ * diamond and two dots, and a lumpy gold crown with blue gems.
  * Role: the boss of the spider family (a cave or forest lair); the crown and the violet body read
  *   at 128 px, also from above.
  * Palette (60/30/10): violet #8a5ad8 (darker underside); near-black bands and claw tips #2a2030;
@@ -23,20 +23,18 @@ const EYE_X = 0.098;
 const EYE_Y = 0.35;
 const GEM = '#2a5ad8';
 
-// The chest mark: an orange disc with a violet trident cut out of it.
-const trident = sdf.union(
-  sdf.extrude(profile.rect([0.02, 0.085], 0.004), 0.5).at(0, -0.012, 0),
-  sdf.extrude(profile.rect([0.058, 0.018], 0.006), 0.5).at(0, -0.052, 0),
-  sdf.extrude(profile.rect([0.017, 0.05], 0.006), 0.5).rotateZ(-28).at(0.03, 0.03, 0),
-  sdf.extrude(profile.rect([0.017, 0.05], 0.006), 0.5).rotateZ(28).at(-0.03, 0.03, 0),
-  sdf.extrude(profile.rect([0.017, 0.042], 0.006), 0.5).at(0, 0.04, 0),
+// The chest mark: an orange disc with a violet diamond and two dots cut out of it.
+const cutout = sdf.union(
+  sdf.extrude(profile.polygon([[0, -0.034], [0.028, 0], [0, 0.034], [-0.028, 0]]), 0.5),
+  sdf.extrude(profile.circle(0.012), 0.5).at(0, 0.054, 0),
+  sdf.extrude(profile.circle(0.012), 0.5).at(0, -0.054, 0),
 );
-const chestMark = sdf.extrude(profile.circle(0.09), 0.5).subtract(trident);
+const chestMark = sdf.extrude(profile.circle(0.09), 0.5).subtract(cutout);
 
 export default spiderAsset({
   name: 'giant-spider-queen',
   description:
-    'Chibi giant spider queen monster: a violet spider with a cute face (glossy black eyes with glowing ember pupils, a small smile), round palps like ears, a lumpy gold crown with blue gems, near-black banded legs, and an orange chest disc with a trident.',
+    'Chibi giant spider queen monster: a violet spider with a cute face (glossy black eyes with glowing ember pupils, a small smile), round palps like ears, a lumpy gold crown with blue gems, near-black banded legs, and an orange chest disc with a violet diamond mark.',
   reference: 'docs/monster-mockups/giant-spider-queen_001.jpg',
   // Color slots for individual queens (the first option is the default look).
   variants: {
