@@ -45,4 +45,5 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: gh-pages commit b7c71ebd
   - Only `models/altar.glb` was on the demo, and it changed. The other four assets are not on the demo.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
-  - A second publish of the altar model, after the later redraw, is in progress.
+  - The second publish of the altar model is done: gh-pages commit `ccd6fb02` (2026-12-23).
+  - Evidence: the live file matched the commit by sha256 `504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427`: https://bodangren.github.io/advantage-forge/models/altar.glb
