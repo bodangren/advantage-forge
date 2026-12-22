@@ -3,7 +3,7 @@
  *
  * One Vite server on port 0 per file, `hmr: false`, `watch: null`, and
  * `optimizeDeps: { include: ['phaser'] }` from the first line. Chromium with
- * `--use-angle-gl --enable-unsafe-swiftshader`. `beforeAll` has a 120 s timeout.
+ * `--use-angle=gl --enable-unsafe-swiftshader`. `beforeAll` has a 120 s timeout.
  * Each file starts its own server: no file shares a server or reads state that
  * another file leaves. Text scale rides the root font size (16 px at 100 percent,
  * 24 px at 150 percent); the renderers use the measured HUD and card heights.
@@ -29,7 +29,7 @@ export async function startServer(): Promise<ViteDevServer> {
 
 /** Launches one Chromium for this file. Call once in `beforeAll`. */
 export async function launchBrowser(): Promise<Browser> {
-  return chromium.launch({ args: ['--use-angle-gl', '--enable-unsafe-swiftshader'] });
+  return chromium.launch({ args: ['--use-angle=gl', '--enable-unsafe-swiftshader'] });
 }
 
 /** Forces seed 7: the host shifts the raw value right one bit (14 >>> 1 is 7). */

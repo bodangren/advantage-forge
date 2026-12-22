@@ -18,7 +18,7 @@ beforeAll(async () => {
     optimizeDeps: { include: ['phaser'] },
   });
   await server.listen();
-  browser = await chromium.launch({ args: ['--use-angle-gl', '--enable-unsafe-swiftshader'] });
+  browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-unsafe-swiftshader'] });
 }, 120_000);
 
 afterAll(async () => {

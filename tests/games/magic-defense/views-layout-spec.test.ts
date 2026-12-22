@@ -93,7 +93,7 @@ beforeAll(async () => {
   });
   await server.listen();
   browser = await chromium.launch({
-    args: ['--use-angle-gl', '--enable-unsafe-swiftshader'],
+    args: ['--use-angle=gl', '--enable-unsafe-swiftshader'],
   });
 }, 120_000);
 
