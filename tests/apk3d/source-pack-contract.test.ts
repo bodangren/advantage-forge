@@ -9,7 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import * as contracts from '../../src/apk3d/contracts/index.js';
 import type { ModelPack } from '../../src/apk3d/contracts/model-asset.js';
-import { assembleModelPack, editionModelIndex, modelEditionOf, type MeasuredModel } from '../../src/apk3d/contracts/model-pack.js';
+import {
+  assembleModelPack,
+  editionModelIndex,
+  modelEditionOf,
+  type MeasuredModel,
+} from '../../src/apk3d/contracts/model-pack.js';
 import { SESSION_OPTIONS_DEFAULT, type SessionOptions } from '../../src/apk3d/factory/types.js';
 import { readLaunchAvatar, starterLaunchAvatar } from '../../src/apk3d/avatar/launch.js';
 import { DEFAULT_PACK_ID, listKnownPackIds } from '../../src/pack.js';
@@ -31,7 +36,8 @@ const model = (name: string, extra: Partial<MeasuredModel> = {}): MeasuredModel 
 const fixturePack = (): ModelPack => assembleModelPack('heroes', [model('knight', { skinned: true })]);
 
 /** The manifest fixture with a Riven Lands `pack` value, parsed by the manifest schema. */
-const rivenFixture = (): ModelPack => contracts.modelPackSchema.parse({ ...fixturePack(), pack: 'riven-lands' });
+const rivenFixture = (): ModelPack =>
+  contracts.modelPackSchema.parse({ ...fixturePack(), pack: 'riven-lands' });
 
 /** The repository root, from this file at tests/apk3d/. */
 const repo = new URL('../../', import.meta.url);
@@ -83,7 +89,18 @@ describe('launch pack contract', () => {
   });
 
   it('T1-04 the reader refuses a value that is not a launch pack id, with no fallback', () => {
-    const bad: unknown[] = ['', 'Riven-Lands', 'riven_lands', 'nope', ' riven-lands', '../riven-lands', null, 5, {}, []];
+    const bad: unknown[] = [
+      '',
+      'Riven-Lands',
+      'riven_lands',
+      'nope',
+      ' riven-lands',
+      '../riven-lands',
+      null,
+      5,
+      {},
+      [],
+    ];
     for (const value of bad) {
       const read = contracts.readLaunchPack(value);
       expect('error' in read, String(value)).toBe(true);
@@ -128,7 +145,10 @@ describe('model pack manifest', () => {
 
   it('T1-08 every committed pack.json round-trips byte for byte', () => {
     const root = fileURLToPath(repo);
-    const files = [...packJsonFiles(join(root, 'demo/public/packs')), ...packJsonFiles(join(root, 'demo/public/avatar-pack'))];
+    const files = [
+      ...packJsonFiles(join(root, 'demo/public/packs')),
+      ...packJsonFiles(join(root, 'demo/public/avatar-pack')),
+    ];
     // A4: an empty or partial scan must fail, so the count and the ids are both checked.
     expect(files.length).toBeGreaterThanOrEqual(12);
     const ids = new Set<string>();
@@ -144,7 +164,9 @@ describe('model pack manifest', () => {
   });
 
   it('T1-09a a manifest with the explicit default pack parses', () => {
-    expect(contracts.modelPackSchema.parse({ ...fixturePack(), pack: 'chibi-quest' }).pack).toBe('chibi-quest');
+    expect(contracts.modelPackSchema.parse({ ...fixturePack(), pack: 'chibi-quest' }).pack).toBe(
+      'chibi-quest',
+    );
   });
 
   it('T1-09b assembly writes no pack key for the default', () => {
@@ -152,7 +174,14 @@ describe('model pack manifest', () => {
   });
 
   it('T1-10a the manifest schema has exactly the six keys', () => {
-    expect(Object.keys(contracts.modelPackSchema.shape).sort()).toEqual(['byteSize', 'files', 'id', 'pack', 'root', 'version']);
+    expect(Object.keys(contracts.modelPackSchema.shape).sort()).toEqual([
+      'byteSize',
+      'files',
+      'id',
+      'pack',
+      'root',
+      'version',
+    ]);
   });
 
   it('T1-10b a Riven manifest carries no hash field', () => {
