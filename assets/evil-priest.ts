@@ -503,13 +503,9 @@ export default defineAsset({
     const stoleBorder = sdf.union(
       ...[SX, -SX].flatMap((cx) => [stolePanel(cx, 0.2).subtract(stoleInner(cx, 0.2)), stolePanel(cx, -0.2).subtract(stoleInner(cx, -0.2))]),
     );
-    // Purple runes down the middle of each band: small crosses and ticks, painted darker.
-    const rune = (cx: number, y: number) =>
-      sdf.union(
-        sdf.box([0.006, 0.026, 0.9], 0.002).at(cx, y, 0),
-        sdf.box([0.02, 0.006, 0.9], 0.002).at(cx, y + 0.004, 0),
-      );
-    const runes = sdf.union(...[SX, -SX].flatMap((cx) => [0.37, 0.3, 0.23, 0.16, 0.115].map((y) => rune(cx * (1 + (0.4 - y) * 0.2), y))));
+    // Purple marks down the middle of each band: rows of separated dots, painted darker.
+    const dotRow = (cx: number, y: number) => sdf.union(...[-0.012, 0, 0.012].map((dx) => sdf.cylinder(0.0038, 0.9).rotateX(90).at(cx + dx, y, 0)));
+    const runes = sdf.union(...[SX, -SX].flatMap((cx) => [0.35, 0.28, 0.21, 0.145, 0.115].map((y) => dotRow(cx * (1 + (0.4 - y) * 0.2), y))));
     const stole = robeShape
       .round(0.01)
       .smoothIntersect(0.003, stolePanels)
