@@ -454,7 +454,9 @@ function sculptedTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
     [0.182, 1.12, -0.004, 0.049],
     [0.19, 1.05, 0.0, 0.043],
   ], 0.012).bone('upperarm.L').mirror('x', 0);
-  const trunk = sdf.smoothUnion(0.035, h.weighted(h.torso), bodice, shoulder).smoothUnion(0.018, sleeve)
+  // The torso solid stops inside the under layer, so it does not show through the trousers.
+  const torso = h.weighted(h.torso).intersect(sdf.halfSpace([0, -1, 0], -0.76));
+  const trunk = sdf.smoothUnion(0.035, torso, bodice, shoulder).smoothUnion(0.018, sleeve)
     .displace(0.0045, (x, y, z) => {
       const a = Math.atan2(x, z);
       const skirt = clamp01((0.925 - y) / 0.06) * Math.sin(11 * a + 9 * y);

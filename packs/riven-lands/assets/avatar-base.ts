@@ -41,7 +41,7 @@ export default rivenHumanoid({
   shoes: false,
   extra(k) {
     // Loose trousers, bloused into the boot tops.
-    const thigh = sdf.chain([[0.083, 0.765, -0.002, 0.064], [0.095, 0.65, 0, 0.072],
+    const thigh = sdf.chain([[0.075, 0.765, -0.002, 0.044], [0.075, 0.69, -0.001, 0.053], [0.083, 0.61, 0, 0.064],
       [0.094, 0.52, 0.004, 0.061], [0.092, 0.43, 0.012, 0.056]], 0.012).bone('leg.L');
     const calf = sdf.chain([[0.092, 0.43, 0.012, 0.056], [0.099, 0.375, -0.002, 0.073],
       [0.099, 0.322, 0, 0.049]], 0.014).bone('shin.L');
