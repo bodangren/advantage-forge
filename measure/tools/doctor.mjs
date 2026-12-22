@@ -127,8 +127,8 @@ function trackErrors(root) {
     if (track.metadata?.status === 'completed' && track.tasks.completed !== track.tasks.total) {
       errors.push(`${track.base}/plan.md: completed track has an unchecked task`);
     }
-    if (track.metadata?.status === 'new' && (track.tasks.completed > 0 || track.tasks.in_progress > 0)) {
-      errors.push(`${track.base}/plan.md: new track has started tasks`);
+    if (track.metadata?.status === 'new' && track.tasks.in_progress > 0) {
+      errors.push(`${track.base}/plan.md: new track has a task in progress`);
     }
     if (track.metadata?.status === 'in_progress' && track.tasks.total > 0 && track.tasks.completed === track.tasks.total) {
       errors.push(`${track.base}/plan.md: in_progress track has no unchecked task`);

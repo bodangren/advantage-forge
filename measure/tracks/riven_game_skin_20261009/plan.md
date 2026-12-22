@@ -1,6 +1,6 @@
 # Riven Lands game skin delivery
 
-Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009` and `riven_game_set_20261009`. Phase 1 and the code tasks of Phases 2 and 3 can start with the first accepted game set rows. This plan owns execution status.
+Status: parked 2026-12-22 (limit of 2; started 2026-12-22). Phase 1 accepted at 804e340a. Phase 2 starts after the game set. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009` and `riven_game_set_20261009`. Phase 1 and the code tasks of Phases 2 and 3 can start with the first accepted game set rows. This plan owns execution status.
 
 ## Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]
 

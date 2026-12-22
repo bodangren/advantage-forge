@@ -23,10 +23,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
 
-- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
+- [ ] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
-  *Status: reopened 2026-12-22. The Workbooks art lists arrived. Lesson 1 slot pictures and Math P4 Lesson 10 in progress. January demo work goes first.*
+  *Status: parked 2026-12-22 (limit of 2): 26 Lesson 1 slot pictures delivered; the vision check is next.*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
@@ -47,12 +47,13 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
   *QUEUE item 7: the Riven Lands base character.*
   *Status: Phase 4 accepted at 8f425906. Phase 5 close step in progress. Final acceptance and closeout pending.*
 
-- [ ] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
+- [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
+  *Status: Phase 1 and Phase 3 batch 1 in build since 2026-12-22; base art round 1 running.*
 
-- [~] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
+- [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
-  *Status: paused (2026-12-22, board limit of 2): no work runs on this card. Phase 1 accepted at 804e340a. Phase 2 starts after the Riven base track closes.*
+  *Status: parked 2026-12-22 (limit of 2): Phase 1 accepted at 804e340a; Phase 2 starts after the game set.*
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
   *Link: [./tracks/riven_heroes_20261009/](./tracks/riven_heroes_20261009/)*

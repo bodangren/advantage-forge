@@ -83,6 +83,27 @@ test('doctor rejects missing registry links', () => {
   }
 });
 
+test('doctor accepts a parked card with completed tasks and rejects a task in progress', () => {
+  const root = fixture();
+  try {
+    const base = join(root, 'measure/tracks/asset_quality_20260928');
+    const metadata = JSON.parse(readFileSync(join(base, 'metadata.json'), 'utf8'));
+    writeFileSync(join(base, 'metadata.json'), `${JSON.stringify({ ...metadata, status: 'new' })}\n`);
+    writeFileSync(join(root, 'measure/tracks.md'), '- [ ] **Track: Asset quality**\n  *Link: [./tracks/asset_quality_20260928/](./tracks/asset_quality_20260928/)*\n');
+    writeFileSync(join(base, 'plan.md'), '- [x] Check coverage.\n- [ ] Report coverage.\n');
+    writeFacts(root);
+    const parked = run(root, ['--structural-only']);
+    assert.equal(parked.status, 0, parked.stderr);
+    writeFileSync(join(base, 'plan.md'), '- [x] Check coverage.\n- [~] Report coverage.\n');
+    writeFacts(root);
+    const started = run(root, ['--structural-only']);
+    assert.equal(started.status, 1);
+    assert.match(started.stderr, /new track has a task in progress/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('metadata rejects an unfinished dependency for a completed track', () => {
   const root = fixture();
   try {

@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 72.
-Tracks by status: new: 19; in_progress: 51; completed: 2.
+Tracks by status: new: 20; in_progress: 50; completed: 2.
 Tracks by workstream: assets: 33; games: 36; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -20,7 +20,7 @@ Tracks by workstream: assets: 33; games: 36; foundation: 3.
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | new | assets | 0/9 | 9 | — |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
 | [avatar_equipment_gp_20261127](../tracks/avatar_equipment_gp_20261127/) | in_progress | games | 2/4 | 3 | — |
-| [book1_art_20261215](../tracks/book1_art_20261215/) | in_progress | assets | 8/11 | 12 | — |
+| [book1_art_20261215](../tracks/book1_art_20261215/) | new | assets | 8/11 | 12 | — |
 | [chibi_quest_upkeep_20261222](../tracks/chibi_quest_upkeep_20261222/) | new | assets | 0/5 | 5 | — |
 | [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | in_progress | foundation | 2/6 | 5 | 2 |
 | [game_abyssal_well_20260928](../tracks/game_abyssal_well_20260928/) | in_progress | games | 7/8 | 8 | — |
@@ -64,8 +64,8 @@ Tracks by workstream: assets: 33; games: 36; foundation: 3.
 | [riven_enemies_20261009](../tracks/riven_enemies_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_equipment_20261009](../tracks/riven_equipment_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_fx_geometry_20261009](../tracks/riven_fx_geometry_20261009/) | new | assets | 0/9 | 9 | — |
-| [riven_game_set_20261009](../tracks/riven_game_set_20261009/) | new | assets | 0/21 | 21 | — |
-| [riven_game_skin_20261009](../tracks/riven_game_skin_20261009/) | in_progress | games | 3/14 | 14 | — |
+| [riven_game_set_20261009](../tracks/riven_game_set_20261009/) | in_progress | assets | 0/22 | 21 | — |
+| [riven_game_skin_20261009](../tracks/riven_game_skin_20261009/) | new | games | 3/14 | 14 | — |
 | [riven_heroes_20261009](../tracks/riven_heroes_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_items_20261009](../tracks/riven_items_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_monsters_20261009](../tracks/riven_monsters_20261009/) | new | assets | 0/9 | 9 | — |

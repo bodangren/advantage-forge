@@ -1,6 +1,6 @@
 # Riven Lands game set
 
-Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns execution status.
+Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Builders work in the worktree `../advantage-forge-riven-set` (branch `riven-game-set`). The branch merges after the base closes. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns execution status.
 
 ## Phase 1: Contract and scope
 
@@ -10,6 +10,7 @@ Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026
 
 ## Phase 2: Characters (21 rows)
 
+- [~] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
@@ -19,7 +20,7 @@ Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026
 ## Phase 3: World assets (68 rows)
 
 - [ ] Task: Make the mmx mockups for the world rows.
-- [ ] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
+- [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
 - [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 
