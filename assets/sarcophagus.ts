@@ -11,8 +11,9 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf, type Rgb } from '../src/
  *   moss specks #3fae9a on the shaded head end, faint warm torch bounce #ff9a3c.
  * Materials: one stone body per part (roughness 0.9, grain bump). No light source here.
  * Detail list: tapered hollow box (big), two plinths (medium), bevelled stepped lid (medium),
- *   raised border moldings, two raised panels per long side, front skull crest, raised 0.015 m
- *   cross on the lid, chipped corners and one painted crack (small). Focal point: the lid cross.
+ *   raised border moldings, two raised panels per long side, front skull crest, inset 0.02 m
+ *   long diamond on the lid, chipped corners and one painted crack (small). Focal point: the lid
+ *   diamond.
  * Kit stone color matches assets/wall-corner.ts (#2a3547 / #4a5d75 / #7a8ba0).
  * Rig: none. No clips.
  */
@@ -85,7 +86,7 @@ const bandedBump =
 export default defineAsset({
   name: 'sarcophagus',
   description:
-    'Tapered stone sarcophagus on two plinths with a slid ajar lid, band lines, and a plus emblem.',
+    'Tapered stone sarcophagus on two plinths with a slid ajar lid, band lines, and a long diamond emblem.',
   detail: 0.02,
   texture: { size: 1024 },
 
@@ -177,14 +178,19 @@ export default defineAsset({
     const lidSolid = lidSlab.smoothUnion(0.025, lidPlateau);
     const lidShape = () => lidSolid;
 
-    // Raised plus (0.015 m proud of the plateau top at local y = 0.12), part of the lid body.
-    const cross = sdf
-      .union(
-        sdf.box([0.46, 0.03, 0.12], 0.008).at(0, 0.12, 0),
-        sdf.box([0.12, 0.03, 0.30], 0.008).at(0, 0.12, 0),
+    // Long diamond cut 0.02 m into the plateau top (local y = 0.12).
+    const inset = sdf
+      .extrude(
+        profile.polygon([
+          [-0.27, 0],
+          [0, -0.12],
+          [0.27, 0],
+          [0, 0.12],
+        ]),
+        0.04,
       )
-      .at(-0.08, 0, 0);
-    const emblem = cross;
+      .rotateX(-90)
+      .at(-0.08, 0.12, 0);
     // Chipped corners.
     const chips = sdf.union(
       sdf.sphere(0.04).at(0.93, 0.05, 0.14),
@@ -202,10 +208,9 @@ export default defineAsset({
     const LID_Y = BOX_Y1 - 0.003 - ((0.95 - SLIDE_X) * sinT - 0.05);
 
     const lidBody = lidShape()
-      .subtract(chips)
-      .union(cross)
+      .subtract(chips, inset)
       .paintFn(stonePaint(-0.05, 0.14, 17))
-      .paintWhere(cross.round(0.004), pale, 0.006)
+      .paintWhere(inset.round(0.004), pale, 0.006)
       .paintWhere(crack, grooveCol, 0.004)
       .rotate(0, YAW, TILT)
       .at(SLIDE_X, LID_Y, 0.012);
