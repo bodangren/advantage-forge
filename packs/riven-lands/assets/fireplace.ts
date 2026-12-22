@@ -7,36 +7,37 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf, type Rgb, type Sdf } fro
  * Footprint: the same as the Chibi Quest source (assets/fireplace.ts): 1.66 x 0.48 m,
  *   back at z = 0, faces +Z, stands on y = 0, total height 1.5 m, pivot at the ground centre.
  *   The fire keeps the source position: embers at y 0.145, z 0.29, flames top at y 0.63.
- * One idea: heavy grey stone courses around one segmental arch, a dark timber beam,
- *   and a brick firebox that glows around one small flame.
- * Shape language: three stepped stone masses, a proud voussoir ring, soft bevels everywhere.
+ * One idea: heavy separate grey stones and seven wedge stones around one arch, a dark timber
+ *   beam, and a brick firebox that glows around one small flame with a pale heart.
+ * Shape language: chipped blocks, proud wedge stones, deep joints to a dark recessed core.
  * Palette: muted stone grey with slate joints, moss low down, clay brick inside,
  *   dark timber beam, charred logs, a muted amber flame. No bright toy orange.
- * Surface: painted masonry joints, brick courses, moss patches, soot at the arch top.
+ * Surface: separate hewn stones with open joints, chisel facets, painted brick courses, moss, soot.
  * Rig/animation: none (a static light prop).
  */
 
-const STONE = rgb('#7d7a72');
-const STONE_LIGHT = mixRgb(STONE, rgb('#b5a98a'), 0.24);
+const STONE = rgb('#646866');
+const STONE_LIGHT = mixRgb(STONE, rgb('#a9a899'), 0.3);
 const STONE_DARK = mixRgb(STONE, rgb('#3c4248'), 0.55);
 const JOINT = mixRgb(rgb('#3c4248'), rgb('#262626'), 0.5);
 const MOSS = rgb('#5a6b45');
 const EARTH = rgb('#6b5540');
 const DARK_EARTH = rgb('#4a3b2c');
-const CLAY = rgb('#8a5a44');
+const CLAY = rgb('#854c36');
 const TIMBER = rgb('#7a5a3a');
 const TIMBER_DARK = rgb('#4e3826');
 const CHAR = rgb('#262626');
 const RUST = rgb('#7a4a34');
 const FIRELIGHT = rgb('#b5622e');
-const FLAME_CORE = rgb('#ffc23a');
-const FLAME_MID = rgb('#e07f22');
-const FLAME_TIP = rgb('#a83c14');
+const FLAME_PALE = rgb('#fff3b4');
+const FLAME_CORE = rgb('#ffcc3c');
+const FLAME_MID = rgb('#f08a1e');
+const FLAME_TIP = rgb('#c84a12');
 const GLOW = '#e86a1a';
 
 const W = 1.66; // outer width (base and cornice), the source footprint
 const H = 1.5; // total height (source)
-const D = 0.48; // cornice depth, the source footprint
+const D = 0.486; // cornice depth: the source footprint is 0.485 after the hewn faces
 const BODY_W = 1.6;
 const BODY_D = 0.43;
 const BASE_H = 0.21;
@@ -44,68 +45,12 @@ const TOP_Y = 1.26;
 const OPEN_W = 0.88;
 const OPEN_RX = OPEN_W / 2;
 const FLOOR_Y = 0.11;
-const SPRING_Y = 0.74;
-const ARCH_RY = 0.28;
-const RING_RX = 0.589;
-const RING_RY = 0.374;
+const SPRING_Y = 0.7;
+const ARCH_RY = 0.26;
+const RING_RX = 0.64;
+const RING_RY = 0.424;
 const BEAM_H = 0.14;
 const BEAM_Y = 1.12;
-
-type Chip = { x: number; y: number; z: number; r: number };
-
-/** Bites cut into the corners, rims and edges. Generated so paint and geometry share them. */
-const archChip = (deg: number, r: number, z: number): Chip => {
-  const th = (deg * Math.PI) / 180;
-  return { x: (OPEN_RX + 0.002) * Math.sin(th), y: SPRING_Y + (ARCH_RY + 0.002) * Math.cos(th), z, r };
-};
-const ringChip = (deg: number, r: number): Chip => {
-  const th = (deg * Math.PI) / 180;
-  return { x: RING_RX * Math.sin(th), y: SPRING_Y + RING_RY * Math.cos(th), z: 0.46, r };
-};
-const CHIPS: Chip[] = [
-  // Cornice top and bottom front edges, and its corners.
-  { x: -0.83, y: 1.46, z: 0.48, r: 0.038 },
-  { x: -0.58, y: 1.5, z: 0.47, r: 0.03 },
-  { x: -0.24, y: 1.5, z: 0.48, r: 0.042 },
-  { x: 0.14, y: 1.5, z: 0.47, r: 0.028 },
-  { x: 0.46, y: 1.5, z: 0.48, r: 0.038 },
-  { x: 0.75, y: 1.49, z: 0.47, r: 0.032 },
-  { x: 0.83, y: 1.4, z: 0.48, r: 0.036 },
-  { x: -0.6, y: 1.205, z: 0.48, r: 0.026 },
-  { x: -0.1, y: 1.205, z: 0.48, r: 0.03 },
-  { x: 0.36, y: 1.205, z: 0.48, r: 0.026 },
-  // Plinth top edge and front corners.
-  { x: -0.76, y: 0.21, z: 0.46, r: 0.034 },
-  { x: -0.55, y: 0.21, z: 0.46, r: 0.026 },
-  { x: 0.55, y: 0.21, z: 0.46, r: 0.03 },
-  { x: 0.78, y: 0.21, z: 0.45, r: 0.036 },
-  { x: -0.83, y: 0.12, z: 0.46, r: 0.034 },
-  { x: 0.83, y: 0.08, z: 0.46, r: 0.03 },
-  // Arch rim, jamb rims, and the outer edge of the voussoir ring.
-  archChip(-70, 0.026, 0.44),
-  archChip(-38, 0.03, 0.44),
-  archChip(-12, 0.024, 0.44),
-  archChip(18, 0.028, 0.44),
-  archChip(46, 0.024, 0.44),
-  archChip(74, 0.027, 0.44),
-  { x: -OPEN_RX, y: 0.24, z: 0.44, r: 0.026 },
-  { x: OPEN_RX, y: 0.4, z: 0.44, r: 0.024 },
-  { x: -OPEN_RX, y: 0.6, z: 0.44, r: 0.022 },
-  ringChip(-78, 0.02),
-  ringChip(-50, 0.022),
-  ringChip(30, 0.02),
-  ringChip(62, 0.022),
-];
-
-/** Fresh-stone brightness near a chip, so the bites read at 128 pixels. */
-const chipFresh = (x: number, y: number, z: number): number => {
-  let m = 0;
-  for (const c of CHIPS) {
-    const d = Math.hypot(x - c.x, y - c.y, z - c.z);
-    if (d < c.r + 0.014) m = Math.max(m, clamp01((c.r + 0.014 - d) / 0.014));
-  }
-  return m;
-};
 
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smoothstep = (e0: number, e1: number, v: number): number => {
@@ -113,9 +58,7 @@ const smoothstep = (e0: number, e1: number, v: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-const blockU = (x: number, z: number): number => (Math.abs(x) > 0.66 ? z : x);
-
-/** Masonry or brick grid: joints between the cells, with a per-cell tint index. */
+/** Brick grid of the firebox: joints between the cells, with a per-cell tint index. */
 function grid(u0: number, y0: number, course: number, block: number): { joint: number; col: number; row: number } {
   const u = u0 + 0.04 * noise.noise3(u0 * 6, y0 * 6, 1.3);
   const y = y0 + 0.03 * noise.noise3(u0 * 5, y0 * 5, 7.7);
@@ -128,16 +71,159 @@ function grid(u0: number, y0: number, course: number, block: number): { joint: n
   return { joint: smoothstep(0.14, 0.035, d), col, row };
 }
 
-/** Radial joint of the voussoir ring: one block every 20 degrees, a block centred at the top. */
-function ringSeg(x: number, y: number): { joint: number; seg: number; rn: number } {
-  const nx = x / OPEN_RX;
-  const ny = (y - SPRING_Y) / ARCH_RY;
-  const rn = Math.hypot(nx, ny);
-  const period = Math.PI / 9;
-  const segf = Math.atan2(nx, ny) / period + 10.5;
-  const frac = segf - Math.floor(segf);
-  const edge = Math.min(frac, 1 - frac);
-  return { joint: smoothstep(0.17, 0.05, edge), seg: Math.floor(segf), rn };
+/** Half of the open gap between two neighbouring stones. */
+const GAP = 0.015;
+
+/** Hewn faces: planes that shave the front face and knock the front corners off a stone. */
+function hew(shape: Sdf, c: readonly [number, number, number], hw: number, hh: number, seed: number): Sdf {
+  const [cx, cy, zf] = c;
+  const rnd = (i: number): number => noise.random(seed, i, 41);
+  let out = shape;
+  // Two tilted front facets that meet in a low ridge.
+  const turn = rnd(0) * Math.PI;
+  for (let i = 0; i < 2; i++) {
+    const a = turn + i * Math.PI + (rnd(i + 1) - 0.5) * 1.1;
+    const n: [number, number, number] = [Math.cos(a) * 0.2, Math.sin(a) * 0.2, 1];
+    const at = 0.1 + rnd(i + 3) * 0.3;
+    const px = cx + Math.cos(a) * hw * at;
+    const py = cy + Math.sin(a) * hh * at;
+    out = out.intersect(sdf.halfSpace(n, (n[0] * px + n[1] * py + zf) / Math.hypot(...n)));
+  }
+  // Broken corners.
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i) => {
+    const n: [number, number, number] = [sx!, sy!, 0.9];
+    const len = Math.hypot(...n);
+    const corner = (n[0] * (cx + sx! * hw) + n[1] * (cy + sy! * hh) + n[2] * zf) / len;
+    out = out.intersect(sdf.halfSpace(n, corner - (0.012 + rnd(i + 5) * 0.03)));
+  });
+  // Angular chips out of the front edges.
+  const chips = [0, 1].map((i) => {
+    const along = (rnd(i + 11) - 0.5) * 1.3;
+    const side = rnd(i + 14) < 0.5 ? -1 : 1;
+    const upright = i === 1;
+    const r = 0.03 + rnd(i + 17) * 0.018;
+    return sdf
+      .box([r * 1.7, r * 1.7, r * 1.7])
+      .rotate(35, 25 * side, 45)
+      .at(cx + hw * (upright ? side : along), cy + hh * (upright ? along : side), zf + r * 0.25);
+  });
+  return out.subtract(sdf.union(...chips));
+}
+
+/** A rectangular stone between two x and two y positions, from the wall back to its front face. */
+function stone(x0: number, x1: number, y0: number, y1: number, zf: number, seed: number, z0 = 0): Sdf {
+  const w = x1 - x0;
+  const h = y1 - y0;
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const box = sdf.box([w, h, zf - z0], 0.014).at(cx, cy, (z0 + zf) / 2);
+  return hew(box, [cx, cy, zf], w / 2, h / 2, seed);
+}
+
+const onArch = (deg: number, rx: number, ry: number): [number, number] => {
+  const th = (deg * Math.PI) / 180;
+  return [rx * Math.sin(th), SPRING_Y + ry * Math.cos(th)];
+};
+
+/** A wedge stone of the arch between two angles (degrees from the top). */
+function wedge(a0: number, a1: number, zf: number, seed: number): Sdf {
+  const am = (a0 + a1) / 2;
+  const outer = 1 - noise.random(seed, 2, 9) * 0.05;
+  const pts: [number, number][] = [
+    onArch(a0, OPEN_RX, ARCH_RY),
+    onArch(am, OPEN_RX, ARCH_RY),
+    onArch(a1, OPEN_RX, ARCH_RY),
+    onArch(a1, RING_RX * outer, RING_RY * outer),
+    onArch(am, RING_RX * outer * 1.015, RING_RY * outer * 1.015),
+    onArch(a0, RING_RX * outer, RING_RY * outer),
+  ];
+  // Pull both flanks in by the gap, so the joint is a real slot between two stones.
+  const mid = onArch(am, (OPEN_RX + RING_RX) / 2, (ARCH_RY + RING_RY) / 2);
+  const flank = (deg: number): Sdf => {
+    const a = onArch(deg, OPEN_RX, ARCH_RY);
+    const b = onArch(deg, RING_RX, RING_RY);
+    let n: [number, number, number] = [b[1] - a[1], a[0] - b[0], 0];
+    if (n[0] * (mid[0] - a[0]) + n[1] * (mid[1] - a[1]) > 0) n = [-n[0], -n[1], 0];
+    const len = Math.hypot(n[0], n[1]);
+    return sdf.halfSpace(n, (n[0] * a[0] + n[1] * a[1]) / len - GAP);
+  };
+  const slab = sdf
+    .extrude(profile.polygon(pts), zf - 0.2, 0.01)
+    .at(0, 0, (0.2 + zf) / 2)
+    .intersect(flank(a0))
+    .intersect(flank(a1));
+  const hh = (RING_RY - ARCH_RY + 0.04) / 2;
+  return hew(slab, [mid[0], mid[1], zf], 0.075, hh + 0.01, seed);
+}
+
+/** The stone hearth: separate hewn stones with open joints over a dark recessed core. */
+function masonry(): { blocks: Sdf[]; grooves: Sdf } {
+  const blocks: Sdf[] = [];
+  let seed = 0;
+  const add = (x0: number, x1: number, y0: number, y1: number, zf: number, z0 = 0): void => {
+    blocks.push(stone(x0, x1, y0, y1, zf, ++seed, z0));
+  };
+  const row = (edges: number[], y0: number, y1: number, zf: number, z0 = 0): void => {
+    for (let i = 0; i + 1 < edges.length; i++) {
+      const a = edges[i]! + (i === 0 ? 0 : GAP);
+      const b = edges[i + 1]! - (i + 2 === edges.length ? 0 : GAP);
+      add(a, b, y0, y1, zf - (i % 2) * 0.008, z0);
+    }
+  };
+  // Hearth slabs across the front; their tops make the lip of the fire floor.
+  row([-0.83, -0.53, -0.18, 0.2, 0.52, 0.83], 0, FLOOR_Y + 0.012, 0.466, 0.04);
+  // Cornice capstones.
+  row([-0.83, -0.52, -0.17, 0.2, 0.55, 0.83], TOP_Y - 0.004, H, D);
+  // Jambs: three big stones each side, their outer ends stepping in and out.
+  const y1 = 0.3;
+  const y2 = 0.51;
+  for (const side of [-1, 1]) {
+    const jamb = (outer: number, a: number, b: number, zf: number): void => {
+      add(side < 0 ? -outer : OPEN_RX, side < 0 ? -OPEN_RX : outer, a, b, zf);
+    };
+    const left = side < 0;
+    jamb(left ? 0.815 : 0.8, FLOOR_Y + 0.036, y1 - GAP, 0.452);
+    jamb(left ? 0.76 : 0.785, y1 + GAP, y2 - GAP, left ? 0.436 : 0.45);
+    jamb(left ? 0.79 : 0.765, y2 + GAP, SPRING_Y - GAP, left ? 0.452 : 0.44);
+    // Spandrels beside and above the arch, trimmed to the outer arch below.
+    const clear = sdf.extrude(profile.polygon(
+      Array.from({ length: 33 }, (_, i) => onArch(-180 + i * 11.25, RING_RX + GAP * 1.3, RING_RY + GAP * 1.3)).slice(0, 32),
+    ), 0.7).at(0, 0, 0.5);
+    const trim = (x0: number, x1: number, a: number, b: number, zf: number): void => {
+      const s = stone(side < 0 ? -x1 : x0, side < 0 ? -x0 : x1, a, b, zf, ++seed);
+      blocks.push(s.subtract(clear));
+    };
+    const step = left ? 0.92 : 0.9;
+    trim(0.46, left ? 0.775 : 0.79, SPRING_Y + GAP, step - GAP, 0.442);
+    trim(0.27, left ? 0.795 : 0.77, step + GAP, BEAM_Y - 0.002, 0.436);
+  }
+  // Seven wedge stones, the keystone at the top and a little proud.
+  const cuts = [-92, -66, -39, -13, 13, 39, 66, 92];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    blocks.push(wedge(cuts[i]!, cuts[i + 1]!, i === 3 ? 0.476 : 0.464 - (i % 2) * 0.008, ++seed));
+  }
+  // Upright joints that break the long stones on the two side faces and the back.
+  const slot = (x: number, y0: number, y1b: number, z: number): Sdf =>
+    sdf.box([0.07, y1b - y0, 0.026], 0.004).at(x, (y0 + y1b) / 2, z);
+  const back = (x: number, y0: number, y1b: number): Sdf =>
+    sdf.box([0.026, y1b - y0, 0.07], 0.004).at(x, (y0 + y1b) / 2, 0);
+  const grooves = sdf.union(
+    ...[-0.79, 0.79].flatMap((x) => [
+      slot(x, FLOOR_Y, y1, 0.2),
+      slot(x, y2, SPRING_Y, 0.23),
+      slot(x, SPRING_Y, 0.92, 0.15),
+      slot(x, TOP_Y - 0.01, H + 0.01, 0.24),
+    ]),
+    back(-0.3, FLOOR_Y, y1),
+    back(0.34, FLOOR_Y, y1),
+    back(0.02, y1, y2),
+    back(-0.34, y2, SPRING_Y),
+    back(0.3, y2, SPRING_Y),
+    back(0, SPRING_Y, 0.92),
+    back(-0.36, 0.92, BEAM_Y),
+    back(0.36, 0.92, BEAM_Y),
+  );
+  return { blocks, grooves };
 }
 
 const inOpening = (x: number, y: number, z: number): boolean => {
@@ -147,9 +233,6 @@ const inOpening = (x: number, y: number, z: number): boolean => {
   const t = (y - SPRING_Y) / ARCH_RY;
   return (x / OPEN_RX) ** 2 + t * t <= 1.03;
 };
-
-const onRingFace = (x: number, y: number, z: number, rn: number): boolean =>
-  z > 0.44 && rn > 0.94 && rn < 1.44 && y > SPRING_Y - 0.12;
 
 /** Warm bounce from the fire, in [0, 1]. */
 const fireGlow = (x: number, y: number, z: number): number =>
@@ -165,35 +248,26 @@ export default defineAsset({
 
   build(k) {
     // ------------------------------------------------------------------ stone mass
-    // Three stepped masses: plinth, body, cornice. They overlap so the union blends the steps.
-    // Edge radii stay small: the mockup has crisp, chipped edges, not soft round ones.
-    const base = sdf.box([W, BASE_H, 0.46], 0.014).at(0, BASE_H / 2, 0.23);
-    const body = sdf.box([BODY_W, 1.11, BODY_D], 0.014).at(0, 0.705, BODY_D / 2);
-    const top = sdf.box([W, H - TOP_Y, D], 0.014).at(0, (TOP_Y + H) / 2, D / 2);
-    const mass = sdf.smoothUnion(0.006, base, body, top);
-
-    // Arched opening: a rectangular lower part plus an elliptical arch. The cutters stop at
-    // z = 0.15, so a solid brick back wall stays behind the fire box.
+    const { blocks, grooves } = masonry();
     const opening = sdf.union(
-      sdf.box([OPEN_W, SPRING_Y - FLOOR_Y, 0.37], 0.01).at(0, (FLOOR_Y + SPRING_Y) / 2, 0.335),
-      sdf.ellipsoid([OPEN_RX, ARCH_RY, 0.185]).at(0, SPRING_Y, 0.335),
+      sdf.box([OPEN_W, SPRING_Y - FLOOR_Y, 0.4], 0.01).at(0, (FLOOR_Y + SPRING_Y) / 2, 0.35),
+      sdf
+        .extrude(profile.polygon(Array.from({ length: 24 }, (_, i) => onArch(i * 15, OPEN_RX, ARCH_RY))), 0.4)
+        .at(0, 0, 0.35),
     );
-    const opened = mass.smoothSubtract(0.012, opening);
-
-    // Voussoir ring around the arch: an extruded elliptical band, proud of the body face.
-    const ringPts: [number, number][] = [];
-    const RN = 16;
-    for (let i = 0; i <= RN; i++) {
-      const th = ((-95 + (190 * i) / RN) * Math.PI) / 180;
-      ringPts.push([(OPEN_RX + 0.004) * Math.sin(th), SPRING_Y + (ARCH_RY + 0.004) * Math.cos(th)]);
-    }
-    for (let i = RN; i >= 0; i--) {
-      const th = ((-95 + (190 * i) / RN) * Math.PI) / 180;
-      ringPts.push([RING_RX * Math.sin(th), SPRING_Y + RING_RY * Math.cos(th)]);
-    }
-    const ring = sdf
-      .extrude(profile.polygon(ringPts, { smooth: true, samples: 5 }), 0.1, 0.008)
-      .at(0, 0, 0.41);
+    // Dark core behind the joints, set back from every stone face.
+    const core = sdf
+      .union(
+        sdf.box([1.42, TOP_Y, 0.34], 0.01).at(0, TOP_Y / 2, 0.215),
+        sdf.box([0.9, BEAM_Y, 0.16], 0.01).at(0, BEAM_Y / 2, 0.082),
+        sdf.box([1.56, H - TOP_Y - 0.05, 0.37], 0.01).at(0, (TOP_Y + H) / 2 - 0.01, 0.225),
+        sdf.box([1.56, FLOOR_Y - 0.012, 0.36], 0.008).at(0, (FLOOR_Y - 0.012) / 2, 0.23),
+      )
+      .subtract(opening);
+    const stones = sdf
+      .union(...blocks)
+      .subtract(opening)
+      .subtract(grooves);
 
     const interiorPaint = (x: number, y: number, z: number): Rgb => {
       const glow = fireGlow(x, y, z);
@@ -216,70 +290,56 @@ export default defineAsset({
       c = mixRgb(c, DARK_EARTH, joint * (wall ? 0.85 : 0.65));
       c = mixRgb(c, FIRELIGHT, glow * (wall ? 0.3 : 0.4));
       if (!wall) c = mixRgb(c, CHAR, smoothstep(0.2, 0.44, Math.abs(x)) * 0.4);
+      c = mixRgb(c, CHAR, 0.34 * (1 - glow));
+      c = mixRgb(c, rgb('#6e2c16'), 0.32);
       return mixRgb(c, CHAR, soot);
-    };
-
-    const ringPaint = (x: number, y: number, z: number, rn: number): Rgb => {
-      const { joint, seg } = ringSeg(x, y);
-      const tone = noise.random(seg, Math.round(rn * 8), 5);
-      let c =
-        tone > 0.58 ? mixRgb(STONE, STONE_LIGHT, (tone - 0.58) * 1.8) : mixRgb(STONE, STONE_DARK, (0.58 - tone) * 1.4);
-      c = mixRgb(c, STONE_DARK, clamp01(noise.fbm(x * 4, y * 4, z * 4, 3, 12) * 1.4 - 0.3) * 0.4);
-      c = mixRgb(c, JOINT, joint * 0.9);
-      c = mixRgb(c, CHAR, smoothstep(0.82, 1.06, y) * 0.75);
-      c = mixRgb(c, STONE_LIGHT, chipFresh(x, y, z) * 0.35);
-      c = mixRgb(c, STONE_DARK, 0.1);
-      return mixRgb(c, FIRELIGHT, fireGlow(x, y, z) * 0.45);
     };
 
     const stonePaint = (x: number, y: number, z: number): Rgb => {
       if (inOpening(x, y, z)) return interiorPaint(x, y, z);
-      const rn = Math.hypot(x / OPEN_RX, (y - SPRING_Y) / ARCH_RY);
-      if (onRingFace(x, y, z, rn)) return ringPaint(x, y, z, rn);
-      // Weathered ashlar: stone-to-stone tone steps, broad mottling, splits, soot, moss.
-      const { joint, col, row } = grid(blockU(x, z), y, 0.21, 0.4);
-      const tone = noise.random(col, row, 91);
+      let best = 1;
+      let id = -1;
+      for (let i = 0; i < blocks.length; i++) {
+        const d = blocks[i]!.dist(x, y, z);
+        if (d < best) {
+          best = d;
+          id = i;
+        }
+      }
+      // One tone per stone, broad mottling inside it, moss low down.
+      const tone = noise.random(id, 3, 91);
       let c =
-        tone > 0.58
-          ? mixRgb(STONE, STONE_LIGHT, Math.min(1, (tone - 0.58) * 2))
-          : mixRgb(STONE, STONE_DARK, (0.58 - tone) * 1.5);
-      const mottle = clamp01(noise.fbm(x * 2.4, y * 2.4, z * 2.4, 3, 12) * 1.5 - 0.25);
-      c = mixRgb(c, STONE_DARK, mottle * 0.45);
-      c = mixRgb(c, EARTH, clamp01(noise.fbm(x * 1.5 + 5, y * 1.7, z * 1.5, 2, 4) * 1.4 - 0.35) * 0.3);
-      // Dark splits that read at 128 pixels.
-      const split = clamp01(1 - Math.abs(noise.fbm(x * 3.5 + 11, y * 6.5, z * 3.5, 3, 21)) * 8);
-      c = mixRgb(c, JOINT, split * 0.5);
+        tone > 0.55
+          ? mixRgb(STONE, STONE_LIGHT, (tone - 0.55) * 1.4)
+          : mixRgb(STONE, STONE_DARK, (0.55 - tone) * 0.8);
+      const mottle = clamp01(noise.fbm(x * 5, y * 5, z * 5, 3, 12) * 1.4 - 0.25);
+      c = mixRgb(c, STONE_DARK, mottle * 0.35);
       c = mixRgb(
         c,
         MOSS,
-        clamp01(noise.fbm(x * 3.4 + 7, y * 2.4, z * 3.4, 3, 3) * 1.8 - 0.9) * smoothstep(0.85, 0.1, y) * 0.55,
+        clamp01(noise.fbm(x * 3.4 + 7, y * 2.4, z * 3.4, 3, 3) * 1.8 - 0.9) * smoothstep(0.7, 0.05, y) * 0.5,
       );
-      c = mixRgb(c, JOINT, joint * 0.85);
-      // Soot band under the cornice, dirt at the ground line.
-      const soot = smoothstep(0.98, 1.1, y) * (1 - smoothstep(1.1, 1.16, y)) * clamp01(1 - Math.abs(x) / 0.75);
-      c = mixRgb(c, CHAR, soot * 0.45);
-      c = mixRgb(c, CHAR, smoothstep(0.16, 0, y) * 0.4);
-      // Fresh stone where a chip broke off.
-      c = mixRgb(c, STONE_LIGHT, chipFresh(x, y, z) * 0.35);
-      // Hold the mid-grey of the mockup under bright render light.
-      c = mixRgb(c, STONE_DARK, 0.12);
-      return mixRgb(c, FIRELIGHT, fireGlow(x, y, z) * 0.32);
+      c = mixRgb(c, CHAR, smoothstep(0.1, 0, y) * 0.3);
+      // Chisel facets: one small tone step per facet and a light arris between facets.
+      const cell = noise.worley(x * 11, y * 11, z * 11, 4);
+      const facet = (cell.id % 101) / 100 - 0.5;
+      c = mixRgb(c, facet > 0 ? STONE_LIGHT : STONE_DARK, Math.abs(facet) * 0.5);
+      c = mixRgb(c, STONE_LIGHT, smoothstep(0.1, 0, cell.f2 - cell.f1) * 0.25);
+      c = mixRgb(c, STONE_DARK, 0.3);
+      c = mixRgb(c, FIRELIGHT, fireGlow(x, y, z) * 0.3);
+      // The flush back wall behind the firebox has painted courses.
+      if (z < 0.012 && Math.abs(x) < 0.45 && y < BEAM_Y) return mixRgb(c, JOINT, grid(x, y, 0.21, 0.4).joint * 0.9);
+      // Anything off the stone surfaces is the bottom of a joint.
+      return mixRgb(c, JOINT, smoothstep(0.008, 0.02, best) * 0.92);
     };
 
-    k.body(
-      'stone',
-      sdf
-        .union(opened, ring)
-        .subtract(sdf.union(...CHIPS.map((c) => sdf.sphere(c.r).at(c.x, c.y, c.z))))
-        .displace(0.003, (x, y, z) => noise.fbm(x * 7, y * 7, z * 7, 2))
-        .paintFn(stonePaint),
-      {
+    k.body('stone', sdf.union(core, stones).paintFn(stonePaint), {
       color: STONE,
       roughness: 0.92,
       metalness: 0,
-      detail: 0.013,
+      detail: 0.01,
       maxError: 0.006,
-      maxTriangles: 4000,
+      maxTriangles: 5100,
       paintWeight: 3,
       bump: (x, y, z) => {
         if (inOpening(x, y, z)) {
@@ -288,13 +348,8 @@ export default defineAsset({
           const { joint } = grid(u, y, 0.13, 0.26);
           return -0.004 * joint + 0.0012 * noise.fbm(x * 26, y * 26, z * 26, 3, 3);
         }
-        const rn = Math.hypot(x / OPEN_RX, (y - SPRING_Y) / ARCH_RY);
-        if (onRingFace(x, y, z, rn)) {
-          const { joint } = ringSeg(x, y);
-          return -0.003 * joint + 0.0012 * noise.fbm(x * 30, y * 30, z * 30, 3, 3);
-        }
-        const { joint } = grid(blockU(x, z), y, 0.21, 0.4);
-        return -0.005 * joint + 0.0015 * noise.fbm(x * 30, y * 30, z * 30, 3, 5);
+        const { f1 } = noise.worley(x * 11, y * 11, z * 11, 4);
+        return 0.014 * f1 + 0.0015 * noise.fbm(x * 30, y * 30, z * 30, 3, 5);
       },
     });
 
@@ -320,94 +375,118 @@ export default defineAsset({
       bump: (x, y, z) => 0.002 * noise.fbm(x * 4, y * 55, z * 55, 3, 3),
     });
 
-    // ------------------------------------------------------------------ ember bed
-    const emberBed = sdf.union(
-      sdf.ellipsoid([0.31, 0.06, 0.13]).at(0, 0.145, 0.29),
-      sdf.sphere(0.045).at(-0.19, 0.16, 0.32),
-      sdf.sphere(0.04).at(0.2, 0.155, 0.27),
-      sdf.sphere(0.036).at(0, 0.15, 0.38),
+    // ------------------------------------------------------------------ coals
+    // Separate lumps with dark gaps between them, glowing on their lower sides.
+    const coalAt: readonly (readonly [number, number, number])[] = [
+      [-0.24, 0.3, 0.036],
+      [-0.17, 0.37, 0.042],
+      [-0.08, 0.31, 0.046],
+      [-0.04, 0.4, 0.034],
+      [0.06, 0.36, 0.044],
+      [0.14, 0.29, 0.042],
+      [0.18, 0.38, 0.036],
+      [0.26, 0.32, 0.032],
+    ];
+    const coals = sdf.union(
+      sdf.ellipsoid([0.27, 0.022, 0.11]).at(0, 0.112, 0.31),
+      ...coalAt.map(([x, z, r], n) => sdf.ellipsoid([r * 1.2, r * 0.8, r]).rotateY(n * 47).at(x, 0.118 + r * 0.5, z)),
     );
-    const emberPaint = (x: number, y: number, z: number): Rgb => {
-      const n = noise.fbm(x * 26, y * 26, z * 26, 3, 5);
-      let c = mixRgb(CHAR, RUST, clamp01(0.3 + n * 0.7));
-      c = mixRgb(c, CLAY, clamp01(n) * 0.3);
-      c = mixRgb(c, rgb('#c96a2a'), clamp01((n - 0.45) * 3) * 0.6);
-      return mixRgb(c, rgb('#141210'), clamp01(-n) * 0.5);
+    const coalPaint = (x: number, y: number, z: number): Rgb => {
+      const n = noise.fbm(x * 24, y * 24, z * 24, 3, 5);
+      let c = mixRgb(CHAR, rgb('#141210'), clamp01(-n));
+      c = mixRgb(c, RUST, clamp01(0.4 + n) * 0.5);
+      return mixRgb(c, rgb('#ff8a24'), clamp01((n - 0.18) * 4) * smoothstep(0.185, 0.13, y));
     };
-    k.body('embers', emberBed.paintFn(emberPaint), {
-      color: RUST,
-      roughness: 0.7,
+    k.body('embers', coals.paintFn(coalPaint), {
+      color: CHAR,
+      roughness: 0.75,
       metalness: 0,
       emissive: GLOW,
-      emissiveIntensity: 0.7,
-      detail: 0.016,
+      emissiveIntensity: 0.12,
+      detail: 0.012,
       maxError: 0.012,
-      maxTriangles: 300,
+      maxTriangles: 360,
       paintWeight: 3,
     });
 
     // ------------------------------------------------------------------ charred logs
+    // A low crossed stack: the ends rest on the floor and lean together over the coals.
     const log = (a: readonly [number, number, number], b: readonly [number, number, number], r: number): Sdf =>
       sdf.capsule([a[0], a[1], a[2]], [b[0], b[1], b[2]], r);
     const logs = sdf.union(
-      log([-0.3, 0.205, 0.32], [0.19, 0.205, 0.27], 0.058),
-      log([-0.23, 0.275, 0.36], [0.24, 0.275, 0.34], 0.05),
-      log([0.05, 0.24, 0.2], [0.11, 0.24, 0.43], 0.05),
+      log([-0.31, 0.145, 0.39], [0.08, 0.24, 0.29], 0.033),
+      log([0.31, 0.145, 0.38], [-0.07, 0.25, 0.27], 0.033),
+      log([-0.05, 0.145, 0.43], [0.02, 0.23, 0.28], 0.03),
+      log([-0.25, 0.14, 0.23], [0.1, 0.2, 0.3], 0.028),
     );
     const logPaint = (x: number, y: number, z: number): Rgb => {
       const grain = noise.fbm(x * 5 + z * 35, y * 9, z * 5 - x * 30, 3, 3);
-      let c = mixRgb(TIMBER_DARK, CHAR, clamp01(0.2 + 0.4 * (0.5 + 0.5 * grain)));
+      let c = mixRgb(TIMBER_DARK, CHAR, clamp01(0.3 + 0.5 * (0.5 + 0.5 * grain)));
       c = mixRgb(c, rgb('#1c1a18'), clamp01(-grain) * 0.45);
-      return mixRgb(c, RUST, clamp01(1 - Math.hypot(x, z - 0.3) / 0.3) * 0.35);
+      return mixRgb(c, RUST, clamp01(1 - Math.hypot(x, z - 0.3) / 0.22) * 0.4);
     };
     k.body('logs', logs.paintFn(logPaint), {
       color: TIMBER_DARK,
       roughness: 0.9,
       metalness: 0,
-      detail: 0.011,
+      detail: 0.009,
       maxError: 0.005,
-      maxTriangles: 700,
+      maxTriangles: 480,
       paintWeight: 3,
       bump: (x, y, z) => 0.002 * noise.fbm(x * 60, y * 16, z * 60, 3, 7),
     });
 
     // ------------------------------------------------------------------ flame
-    const lobe = (x: number, z: number, h: number, lean: number, r: number): Sdf =>
+    // Thin curling tongues with open gaps between them, around a pale core.
+    const tongue = (pts: readonly (readonly [number, number, number])[], z: number): Sdf =>
       sdf.chain(
-        [
-          [x, 0.17, z, r],
-          [x + lean * 0.4, 0.17 + h * 0.5, z, r * 0.75],
-          [x + lean, 0.17 + h, z, r * 0.2],
-        ],
-        0.03,
+        pts.map(([x, y, r]) => [x, y, z, r] as [number, number, number, number]),
+        0.012,
       );
-    // Thin separate tongues with gaps, so the logs and the coals stay visible.
     const flames = sdf.smoothUnion(
-      0.015,
-      sdf.ellipsoid([0.14, 0.04, 0.07]).at(0, 0.18, 0.26),
-      lobe(-0.2, 0.25, 0.3, -0.05, 0.055),
-      lobe(-0.08, 0.33, 0.46, 0.06, 0.062),
-      lobe(0.05, 0.23, 0.34, -0.05, 0.05),
-      lobe(0.17, 0.3, 0.27, 0.05, 0.052),
-      lobe(0.27, 0.26, 0.18, 0.04, 0.04),
-      lobe(-0.15, 0.21, 0.17, -0.03, 0.042),
+      0.01,
+      // Tall middle tongue with a side lick.
+      tongue([[-0.02, 0.17, 0.05], [-0.058, 0.3, 0.042], [0.0, 0.42, 0.03], [-0.028, 0.52, 0.018], [0.018, 0.624, 0.006]], 0.27),
+      tongue([[0.0, 0.39, 0.022], [0.068, 0.46, 0.016], [0.062, 0.54, 0.006]], 0.27),
+      // Outer tongues.
+      tongue([[-0.09, 0.17, 0.035], [-0.16, 0.25, 0.028], [-0.135, 0.33, 0.017], [-0.18, 0.42, 0.006]], 0.26),
+      tongue([[0.07, 0.17, 0.038], [0.14, 0.25, 0.028], [0.11, 0.33, 0.018], [0.155, 0.43, 0.006]], 0.26),
+      tongue([[-0.19, 0.16, 0.026], [-0.25, 0.22, 0.016], [-0.24, 0.3, 0.006]], 0.29),
+      tongue([[0.19, 0.16, 0.026], [0.24, 0.21, 0.016], [0.225, 0.28, 0.006]], 0.29),
     );
     const flamePaint = (x: number, y: number, z: number): Rgb => {
-      const t = clamp01((y - 0.17) / 0.42);
-      const axis = clamp01(1 - Math.abs(x) / 0.25) * clamp01(1 - t * 1.2);
-      let c = mixRgb(FLAME_CORE, FLAME_MID, smoothstep(0, 0.3, t));
-      c = mixRgb(c, FLAME_TIP, smoothstep(0.4, 1, t));
-      return mixRgb(c, FLAME_CORE, axis * 0.4);
+      const t = clamp01((y - 0.17) / 0.4);
+      let c = mixRgb(FLAME_CORE, FLAME_MID, smoothstep(0.15, 0.55, t));
+      c = mixRgb(c, FLAME_TIP, smoothstep(0.6, 1, t));
+      return mixRgb(c, FLAME_PALE, clamp01(1 - Math.hypot(x * 1.4, y - 0.2) / 0.2) * 0.8);
     };
     k.body('flames', flames.paintFn(flamePaint), {
       color: FLAME_MID,
-      roughness: 0.6,
+      roughness: 0.9,
       metalness: 0,
-      emissive: GLOW,
-      emissiveIntensity: 0.6,
-      detail: 0.008,
+      emissive: '#ff8a10',
+      emissiveIntensity: 0.55,
+      detail: 0.006,
       maxError: 0.003,
-      maxTriangles: 850,
+      maxTriangles: 720,
+      paintWeight: 3,
+    });
+    // The pale heart stands just in front of the orange tongues.
+    const heart = sdf.smoothUnion(
+      0.01,
+      tongue([[-0.015, 0.17, 0.052], [-0.045, 0.27, 0.036], [-0.002, 0.36, 0.021], [-0.022, 0.46, 0.005]], 0.308),
+      tongue([[0.05, 0.17, 0.032], [0.09, 0.26, 0.019], [0.07, 0.35, 0.004]], 0.3),
+      tongue([[-0.08, 0.17, 0.028], [-0.11, 0.24, 0.016], [-0.095, 0.31, 0.004]], 0.3),
+    );
+    k.body('flame-core', heart.paintFn((x, y) => mixRgb(FLAME_PALE, FLAME_CORE, smoothstep(0.28, 0.45, y))), {
+      color: FLAME_PALE,
+      roughness: 0.9,
+      metalness: 0,
+      emissive: '#ffe070',
+      emissiveIntensity: 0.8,
+      detail: 0.006,
+      maxError: 0.003,
+      maxTriangles: 320,
       paintWeight: 3,
     });
   },
