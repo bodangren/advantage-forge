@@ -22,33 +22,33 @@ import type { VariantPresets, VariantSlots } from '../../../../src/variants.js';
 
 const GOBLIN_COLORS = {
   skin: '#7f8752',
-  skinDark: '#596038',
-  earInner: '#8a6248',
-  blush: '#86704a',
-  eyeWhite: '#d9c58a',
+  skinDark: '#43482c',
+  earInner: '#7d5440',
+  blush: '#76603e',
+  eyeWhite: '#b58a3c',
   iris: '#5e2812',
   irisLow: '#7a4a24',
   pupil: '#1a1416',
   lid: '#1d1a22',
   brow: '#2a2422',
-  mouth: '#5f5238',
+  mouth: '#4c4029',
   tooth: '#d8ccb0',
   tunic: '#4a3b2e',
-  tunicDark: '#322c27',
+  tunicDark: '#27231f',
   scarf: '#3e3a34',
   scarfDark: '#2c2925',
-  leather: '#63432a',
+  leather: '#4e3422',
   leatherDark: '#4a321e',
-  pouch: '#7a5a34',
-  brass: '#9a6e33',
-  steel: '#8a6a40',
-  steelLight: '#b2915c',
-  wrap: '#5e4430',
-  wrapDark: '#2e2015',
-  pants: '#3a342e',
-  boot: '#4c3322',
-  cuff: '#6f5030',
-  sole: '#2e1f15',
+  pouch: '#5c4128',
+  brass: '#8a622e',
+  steel: '#7a5c3c',
+  steelLight: '#97774c',
+  wrap: '#4a3526',
+  wrapDark: '#221710',
+  pants: '#302c28',
+  boot: '#392619',
+  cuff: '#4f3824',
+  sole: '#1f150e',
   blade: '#d9d6d0',
   bladeDark: '#9d9a98',
   wood: '#8a5a36',
@@ -101,9 +101,27 @@ const TILT_Z = Math.atan2(-GRIP_DIR[0], GRIP_DIR[1]);
 const DEG_PER_RAD = 180 / Math.PI;
 const FIST_R = add(WRIST_R, norm([WRIST_R[0] - ELBOW_R[0], WRIST_R[1] - ELBOW_R[1], WRIST_R[2] - ELBOW_R[2]]), 0.055);
 const GUARD = add(FIST_R, GRIP_DIR, 0.044);
+/** The roll of the blade about its own axis, so that the flat reads from the front and the side. */
+const ROLL = 52;
 const daggerPose = (s: sdf.Shape) => s.rotateX(TILT_X * DEG_PER_RAD).rotateZ(TILT_Z * DEG_PER_RAD).at(...GUARD);
-/** The flat of the blade (its local +Z) in the rest pose. */
-const FLAT: V3 = [Math.sin(TILT_X) * Math.sin(TILT_Z), -Math.sin(TILT_X) * Math.cos(TILT_Z), Math.cos(TILT_X)];
+/** The flat of the blade (its local +Z after the roll) in the rest pose. */
+const ROLL_X = Math.sin((ROLL * Math.PI) / 180);
+const ROLL_Z = Math.cos((ROLL * Math.PI) / 180);
+const FLAT: V3 = [
+  ROLL_X * Math.cos(TILT_Z) + ROLL_Z * Math.sin(TILT_X) * Math.sin(TILT_Z),
+  ROLL_X * Math.sin(TILT_Z) - ROLL_Z * Math.sin(TILT_X) * Math.cos(TILT_Z),
+  ROLL_Z * Math.cos(TILT_X),
+];
+
+// The shapes and the points above are drawn at a working size. The build scales the whole figure by
+// `SIZE`, so that the ear tips reach the recorded height of the port.
+const SIZE = 1.051;
+const sized = (v: V3): V3 => [v[0] * SIZE, v[1] * SIZE, v[2] * SIZE];
+// The head hangs further forward than the point where the face shapes are drawn.
+const HEAD_FORWARD = 0.03;
+const HEAD_UP = -0.008;
+const headAt = (s: sdf.Shape) => s.at(0, HEAD_UP, HEAD_FORWARD);
+const headPoint = (v: V3): V3 => [v[0], v[1] + HEAD_UP, v[2] + HEAD_FORWARD];
 
 /** A goblin kind: the slots, fixed colors, the ears and the crest, the outfit, the held item, and extra bodies. */
 export interface GoblinKind {
@@ -171,15 +189,15 @@ const unit = (v: V3): V3 => [v[0] / RIVEN_SCALE, v[1] / RIVEN_SCALE, v[2] / RIVE
  * record is the single source of the rest joints (world meters).
  */
 export const RIVEN_GOBLIN = {
-  scale: RIVEN_SCALE,
-  joints: {
+  scale: RIVEN_SCALE * SIZE,
+  joints: Object.fromEntries(Object.entries({
     hips: HIPS,
     spine: SPINE,
     chest: CHEST,
     neck: NECK,
-    head: HEAD,
-    'ear.L': EAR,
-    'ear.R': mx(EAR),
+    head: headPoint(HEAD),
+    'ear.L': headPoint(EAR),
+    'ear.R': headPoint(mx(EAR)),
     knot: KNOT,
     'upperarm.L': SHOULDER,
     'forearm.L': ELBOW,
@@ -194,7 +212,7 @@ export const RIVEN_GOBLIN = {
     'leg.R': mx(HIP),
     'shin.R': mx(KNEE),
     'foot.R': mx(ANKLE),
-  } as Readonly<Record<string, V3>>,
+  }).map(([name, at]) => [name, sized(at as V3)])) as Readonly<Record<string, V3>>,
 } as const;
 
 /** The rest points and the targets of the clips, in clip meters. */
@@ -223,9 +241,9 @@ const CLIP = {
 const CLIP_HAND = { GUARD: unit(GUARD), FIST_R: unit(FIST_R) };
 
 const scaleMove = (move: readonly number[] | undefined): V3 | undefined =>
-  move ? [move[0]! * RIVEN_SCALE, move[1]! * RIVEN_SCALE, move[2]! * RIVEN_SCALE] : undefined;
+  move ? sized([move[0]! * RIVEN_SCALE, move[1]! * RIVEN_SCALE, move[2]! * RIVEN_SCALE]) : undefined;
 
-/** The Chibi Quest context with the pose moves of the clips scaled to world meters. */
+/** The asset context at the final size: each body and each pose move takes `SIZE`. */
 function toRiven(k: AssetContext): AssetContext {
   return {
     add: (name, object) => k.add(name, object),
@@ -233,7 +251,10 @@ function toRiven(k: AssetContext): AssetContext {
     skeleton: (def) => k.skeleton(def),
     tint: k.tint,
     ...(k.worn ? { worn: k.worn } : {}),
-    body: (name, shape, options) => k.body(name, shape, options),
+    body: (name, shape: Sdf, options) => {
+      const detail = options?.detail;
+      k.body(name, shape.scale(SIZE), detail === undefined ? options : { ...options, detail: detail * SIZE });
+    },
     animation(name, def) {
       const pose = (t: number, phase: number): Pose =>
         Object.fromEntries(
@@ -269,10 +290,10 @@ function goblinHead(nose: boolean): sdf.Shape {
     .smoothSubtract(0.025, temple);
 
   // A heavy brow that drops hard to the nose: the angry V.
-  const brow = hard(limb([[0.092, 1.392, 0.232, 0.014], [0.057, 1.388, 0.278, 0.0195], [0.014, 1.366, 0.29, 0.0155]], 0.01));
+  const brow = hard(limb([[0.09, 1.386, 0.232, 0.01], [0.055, 1.381, 0.277, 0.0145], [0.014, 1.365, 0.288, 0.0125]], 0.012));
   const socket = hard(sdf.ellipsoid([0.031, 0.019, 0.03]).rotateZ(14).at(0.045, 1.343, 0.299));
   const eyeball = hard(sdf.sphere(0.021).at(0.043, 1.342, 0.262));
-  const upperLid = hard(limb([[0.018, 1.339, 0.283, 0.0058], [0.038, 1.352, 0.288, 0.0068], [0.071, 1.358, 0.272, 0.0055]], 0.003));
+  const upperLid = hard(limb([[0.018, 1.341, 0.283, 0.0052], [0.038, 1.3555, 0.288, 0.006], [0.071, 1.361, 0.272, 0.005]], 0.003));
   const lowerLid = hard(limb([[0.019, 1.336, 0.282, 0.0038], [0.044, 1.3295, 0.285, 0.0045], [0.069, 1.346, 0.272, 0.0036]], 0.003));
   const forehead = sdf.union(
     ...[1.405, 1.428].map((y) =>
@@ -283,9 +304,10 @@ function goblinHead(nose: boolean): sdf.Shape {
   // A long hooked nose that hangs past the mouth line.
   const noseShape = sdf.smoothUnion(
     0.012,
-    limb([[0, 1.362, 0.277, 0.0135], [0, 1.33, 0.322, 0.0155], [0, 1.3, 0.355, 0.019], [0, 1.272, 0.362, 0.022],
-      [0, 1.252, 0.35, 0.012]], 0.012),
-    hard(sdf.sphere(0.0145).at(0.019, 1.278, 0.315)),
+    limb([[0, 1.362, 0.277, 0.012], [0, 1.33, 0.315, 0.0128], [0, 1.302, 0.34, 0.0155], [0, 1.279, 0.345, 0.0175],
+      [0, 1.262, 0.336, 0.0085]], 0.012),
+    limb([[0, 1.31, 0.285, 0.016], [0, 1.284, 0.33, 0.015]], 0.012),
+    hard(limb([[0.013, 1.281, 0.332, 0.0105], [0.012, 1.288, 0.292, 0.01]], 0.008)),
   );
   const folds = hard(limb([[0.034, 1.286, 0.302, 0.0048], [0.05, 1.255, 0.296, 0.0052], [0.056, 1.222, 0.268, 0.0035]], 0.004));
   const mouth = limb([[-0.052, 1.207, 0.262, 0.0042], [-0.026, 1.226, 0.296, 0.0048], [0, 1.229, 0.302, 0.0046],
@@ -320,7 +342,7 @@ function goblinEar(inner: string, nicks: boolean, scale: number): sdf.Shape {
       sdf.extrude(profile.polygon([[0, 0.014], [0.012, -0.02], [-0.012, -0.02]]), 0.1).rotateZ(24).at(x, y, 0);
     ear = ear.subtract(sdf.union(nick(0.165, -0.022), nick(0.122, -0.036)));
   }
-  return ear.scale(scale).rotateZ(41).rotateY(20).at(...EAR);
+  return ear.scale(scale * 0.84).rotateZ(27).rotateY(24).at(...EAR);
 }
 
 // ------------------------------------------------------------------ arms and hands
@@ -414,9 +436,9 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         chest: { parent: 'spine', at: J.chest! },
         neck: { parent: 'chest', at: J.neck! },
         head: { parent: 'neck', at: J.head! },
-        'ear.L': { parent: 'head', at: J['ear.L']!, tail: EAR_TAIL },
-        'ear.R': { parent: 'head', at: J['ear.R']!, tail: mx(EAR_TAIL) },
-        knot: { parent: 'chest', at: J.knot!, tail: KNOT_TAIL },
+        'ear.L': { parent: 'head', at: J['ear.L']!, tail: sized(headPoint(EAR_TAIL)) },
+        'ear.R': { parent: 'head', at: J['ear.R']!, tail: sized(headPoint(mx(EAR_TAIL))) },
+        knot: { parent: 'chest', at: J.knot!, tail: sized(KNOT_TAIL) },
         'upperarm.L': { parent: 'chest', at: J['upperarm.L']! },
         'forearm.L': { parent: 'upperarm.L', at: J['forearm.L']! },
         'hand.L': { parent: 'forearm.L', at: J['hand.L']! },
@@ -425,28 +447,28 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         'hand.R': { parent: 'forearm.R', at: J['hand.R']! },
         dagger: { parent: 'hand.R', at: J.dagger! },
         'leg.L': { parent: 'hips', at: J['leg.L']! },
-        'shin.L': { parent: 'leg.L', at: J['shin.L']!, split: 0.025 },
+        'shin.L': { parent: 'leg.L', at: J['shin.L']!, split: 0.025 * SIZE },
         'foot.L': { parent: 'shin.L', at: J['foot.L']! },
         'leg.R': { parent: 'hips', at: J['leg.R']! },
-        'shin.R': { parent: 'leg.R', at: J['shin.R']!, split: 0.025 },
+        'shin.R': { parent: 'leg.R', at: J['shin.R']!, split: 0.025 * SIZE },
         'foot.R': { parent: 'shin.R', at: J['foot.R']! },
       });
 
       // ------------------------------------------------------------------ skin: head, neck, trunk, arms
-      const headShape = goblinHead(kind.face !== false);
+      const headShape = headAt(goblinHead(kind.face !== false));
       const head = headShape.bone('head');
       const faceZ = (x: number, y: number) => sdf.raycast(head, [x, y, 1], [0, 0, -1])![2];
 
       // A long forward neck with two cords, over lean shoulders and a hunched back.
       const neck = sdf.smoothUnion(
         0.016,
-        limb([[0, 1.115, 0.005, 0.052], [0, 1.175, 0.075, 0.041], [0, 1.25, 0.145, 0.043]], 0.02),
-        hard(sdf.capsule([0.052, 1.262, 0.16], [0.012, 1.135, 0.075], 0.0135)),
+        limb([[0, 1.11, -0.012, 0.072], [0, 1.168, 0.075, 0.055], [0, 1.238, 0.165, 0.054]], 0.028),
+        hard(sdf.capsule([0.05, 1.25, 0.182], [0.014, 1.135, 0.078], 0.016)),
       ).bone('neck');
       const chestSkin = sdf.smoothUnion(
         0.035,
         sdf.ellipsoid([0.098, 0.1, 0.07]).at(0, 1.045, -0.022),
-        sdf.ellipsoid([0.105, 0.075, 0.062]).at(0, 1.105, -0.06), // the hunch
+        sdf.ellipsoid([0.108, 0.085, 0.072]).at(0, 1.115, -0.075), // the hunch
         hard(limb([[0.025, 1.158, 0.012, 0.03], [0.09, 1.148, -0.008, 0.033], [0.162, 1.12, 0.0, 0.03]], 0.02)),
         hard(sdf.capsule([0.012, 1.128, 0.052], [0.11, 1.135, 0.02], 0.014)), // collarbones
       ).bone('chest');
@@ -468,8 +490,8 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const headNeck = head.smoothUnion(0.022, neck);
       const trunk = headNeck.smoothUnion(0.028, chestSkin);
       const earScale = kind.earScale ?? 1;
-      const earL = goblinEar(TS.earInner, kind.nicks !== false, earScale).bone('ear.L');
-      const earR = hard(goblinEar(TS.earInner, false, earScale)).intersect(sdf.halfSpace([1, 0, 0], 0)).bone('ear.R');
+      const earL = headAt(goblinEar(TS.earInner, kind.nicks !== false, earScale)).bone('ear.L');
+      const earR = headAt(hard(goblinEar(TS.earInner, false, earScale)).intersect(sdf.halfSpace([1, 0, 0], 0))).bone('ear.R');
       const eared = kind.ears === false ? trunk : trunk.smoothUnion(0.012, earL, earR);
       const tuft = kind.tuft === true
         ? eared.smoothUnion(0.012, limb([[0, 1.465, 0.2, 0.03], [0, 1.495, 0.165, 0.022], [0, 1.5, 0.12, 0.008]], 0.02).bone('head'))
@@ -477,32 +499,33 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       const bare = tuft.union(armL, armR, bands);
 
       // Paint: shade in the hollows, a mottled hide, then the face.
-      const shade = sdf.union(
+      const shade = headAt(sdf.union(
         hard(sdf.ellipsoid([0.033, 0.022, 0.04]).rotateZ(14).at(0.045, 1.343, 0.285)),
         hard(sdf.ellipsoid([0.02, 0.028, 0.03]).at(0.075, 1.262, 0.265)),
-      );
-      const eye = hard(sdf.ellipsoid([0.0215, 0.0098, 0.07]).rotateZ(16).at(0.044, 1.343, 0.3));
-      const iris = hard(sdf.sphere(0.0105).at(0.04, 1.343, 0.281)).intersect(eye);
+      ));
+      const eye = headAt(hard(sdf.ellipsoid([0.022, 0.0118, 0.07]).rotateZ(16).at(0.044, 1.343, 0.3)));
+      const iris = headAt(hard(sdf.sphere(0.0138).at(0.04, 1.343, 0.283)).intersect(eye));
       const irisLow = iris.intersect(sdf.halfSpace([0, 1, 0], 1.3395));
-      const pupil = hard(sdf.sphere(0.0046).at(0.0395, 1.343, 0.283)).intersect(eye);
-      const shine = hard(sdf.sphere(0.0034).at(0.0445, 1.347, 0.282));
-      const lidLine = hard(limb([[0.018, 1.337, 0.288, 0.0032], [0.038, 1.349, 0.293, 0.0038], [0.072, 1.356, 0.276, 0.0032]], 0.002));
-      const browShade = hard(limb([[0.09, 1.392, 0.246, 0.009], [0.056, 1.381, 0.296, 0.01], [0.016, 1.361, 0.306, 0.009]], 0.006));
-      const lips = limb([[-0.052, 1.207, 0.264, 0.006], [-0.026, 1.222, 0.297, 0.009], [0, 1.222, 0.302, 0.009],
-        [0.026, 1.222, 0.297, 0.009], [0.052, 1.207, 0.264, 0.006]], 0.004);
-      const slit = limb([[-0.052, 1.207, 0.263, 0.0036], [-0.026, 1.226, 0.297, 0.004], [0, 1.229, 0.303, 0.004],
-        [0.026, 1.226, 0.297, 0.004], [0.052, 1.207, 0.263, 0.0036]], 0.003);
-      const nostrils = hard(sdf.sphere(0.0062).at(0.0135, 1.263, 0.339));
+      const pupil = headAt(hard(sdf.sphere(0.0056).at(0.0395, 1.343, 0.285)).intersect(eye));
+      const shine = headAt(hard(sdf.sphere(0.0026).at(0.0445, 1.347, 0.283)));
+      const lidLine = headAt(hard(limb([[0.018, 1.338, 0.288, 0.0028], [0.038, 1.3515, 0.293, 0.0033], [0.072, 1.358, 0.276, 0.0028]], 0.002)));
+      const browShade = headAt(hard(limb([[0.084, 1.376, 0.25, 0.0058], [0.052, 1.3695, 0.29, 0.0064], [0.018, 1.357, 0.3, 0.0055]], 0.005)));
+      const lips = headAt(limb([[-0.052, 1.207, 0.264, 0.006], [-0.026, 1.222, 0.297, 0.009], [0, 1.222, 0.302, 0.009],
+        [0.026, 1.222, 0.297, 0.009], [0.052, 1.207, 0.264, 0.006]], 0.004));
+      const slit = headAt(limb([[-0.052, 1.207, 0.263, 0.0036], [-0.026, 1.226, 0.297, 0.004], [0, 1.229, 0.303, 0.004],
+        [0.026, 1.226, 0.297, 0.004], [0.052, 1.207, 0.263, 0.0036]], 0.003));
+      const nostrils = headAt(hard(sdf.sphere(0.0052).at(0.01, 1.267, 0.332)));
       const painted = bare
         .paintWhere(blotches(16, 0.16), TS.skinDark, 0.012)
         .paintWhere(blotches(55, 0.32), TS.skinDark, 0.004)
         .paintWhere(bands.round(0.002), tunicDark, 0.001);
       const skin = kind.face === false ? painted : painted
         .paintWhere(shade, TS.skinDark, 0.02)
-        .paintWhere(hard(sdf.sphere(0.016).at(0, 1.268, 0.36)), TS.blush, 0.03)
+        .paintWhere(headAt(sdf.sphere(0.016).at(0, 1.272, 0.352)), TS.blush, 0.03)
         .paintWhere(lips, TS.mouth, 0.004)
         .paintWhere(slit, C.lid, 0.001)
-        .paintWhere(browShade, C.brow, 0.006)
+        .paintWhere(browShade, TS.skinDark, 0.006)
+        .paintWhere(browShade.round(-0.003), C.brow, 0.004)
         .paintWhere(eye, C.eyeWhite)
         .paintWhere(iris, TS.iris)
         .paintWhere(irisLow, TS.irisLow, 0.004)
@@ -513,7 +536,7 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
       k.body('skin', skin, { color: TS.skin, roughness: 0.62, textureDensity: 2, detail: 0.0038 });
 
       // Two small lower fangs stand up over the lip.
-      const fangs = hard(sdf.cone([0.027, 1.213, faceZ(0.027, 1.216) - 0.003], [0.029, 1.238, faceZ(0.029, 1.236) + 0.003], 0.0062, 0.0016));
+      const fangs = hard(sdf.cone([0.025, 1.217, faceZ(0.025, 1.22) - 0.002], [0.026, 1.232, faceZ(0.026, 1.233) + 0.001], 0.0036, 0.001));
       if (kind.face !== false) k.body('teeth', fangs.bone('head'), { color: C.tooth, roughness: 0.35, detail: 0.0022 });
 
       // ------------------------------------------------------------------ the trunk under the clothes
@@ -522,13 +545,13 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           [
             [0, 0.815, -0.045, 0.088],
             [0, 0.9, -0.052, 0.08],
-            [0, 0.99, -0.042, 0.104],
-            [0, 1.07, -0.04, 0.118],
-            [0, 1.12, -0.028, 0.082],
+            [0, 0.99, -0.05, 0.104],
+            [0, 1.075, -0.062, 0.122],
+            [0, 1.135, -0.048, 0.086],
           ],
           0.03,
         )
-        .scale([1.12, 1, 0.86]);
+        .scale([1.19, 1, 0.9]);
 
       const shape: GoblinShape = {
         head,
@@ -581,16 +604,17 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         const collar = fold(
           sdf.smoothUnion(
             0.012,
-            sdf.torus(0.068, 0.027).rotateX(34).at(0, 1.162, 0.035),
-            sdf.torus(0.098, 0.024).rotateX(27).at(0, 1.13, 0.01),
+            sdf.torus(0.07, 0.03).rotateX(36).at(0, 1.172, 0.058),
+            sdf.torus(0.052, 0.024).rotateX(48).at(0, 1.196, 0.1),
+            sdf.torus(0.098, 0.028).rotateX(29).at(0, 1.138, 0.02),
           ),
-          0.0045,
+          0.0032,
         );
         const drape = torso
           .round(0.024)
           .subtract(torso.round(0.004))
-          .intersect(sdf.extrude(profile.polygon([[-0.14, 1.2], [0.14, 1.2], [0.055, 1.085], [-0.012, 1.0], [-0.07, 1.1]]), 0.5).at(0, 0, 0.15));
-        const hood = fold(sdf.ellipsoid([0.108, 0.078, 0.07]).rotateX(-20).at(0, 1.135, -0.105), 0.005)
+          .intersect(sdf.extrude(profile.polygon([[-0.15, 1.2], [0.15, 1.2], [0.075, 1.075], [-0.012, 0.975], [-0.085, 1.09]]), 0.5).at(0, 0, 0.15));
+        const hood = fold(sdf.ellipsoid([0.124, 0.115, 0.084]).rotateX(-34).at(0, 1.128, -0.128), 0.003)
           .smoothSubtract(0.01, sdf.sphere(0.062).at(0, 1.2, -0.035));
         const tail = fold(limb([p4(KNOT, 0.05), [-0.065, 1.055, -0.165, 0.036], p4(KNOT_TAIL, 0.008)], 0.02), 0.004)
           .scale([1, 1, 0.6])
@@ -600,12 +624,13 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
 
         // ------------------------------------------------------------------ leather: belt, cross strap, hip flaps
         const beltY = 0.9;
-        const trunkBelt = sdf.cylinder(0.1, 0.05, 0.008).subtract(sdf.cylinder(0.084, 0.09)).scale([1.14, 1, 0.92]);
+        const trunkBelt = sdf.cylinder(0.108, 0.046, 0.008).subtract(sdf.cylinder(0.088, 0.09)).scale([1.14, 1, 0.94]);
         const belt = trunkBelt.rotateZ(-4).at(0, beltY, -0.045);
         const strap = torso
           .round(0.019)
           .subtract(torso.round(0.004))
-          .smoothIntersect(0.004, sdf.box([0.8, 0.03, 0.8], 0.004).rotateZ(42).at(0, 1.02, 0));
+          .smoothIntersect(0.004, sdf.box([0.8, 0.044, 0.8], 0.004).rotateZ(42).at(0, 1.02, 0))
+          .paint('#7a5232');
         // Two stiff leather flaps hang from the belt over the thighs.
         const flap = (x: number, tilt: number, len: number) =>
           sdf
@@ -636,14 +661,15 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         // ------------------------------------------------------------------ shoulder guard (left only)
         const lame = (s: number) =>
           sdf
-            .ellipsoid([0.088 * s, 0.062 * s, 0.086 * s])
-            .subtract(sdf.ellipsoid([0.076 * s, 0.05 * s, 0.076 * s]))
+            .ellipsoid([0.096 * s, 0.044 * s, 0.098 * s])
+            .subtract(sdf.ellipsoid([0.085 * s, 0.032 * s, 0.088 * s]))
             .intersect(sdf.halfSpace([0, -1, 0], 0.006 * s));
         const pauldronPose = (s: sdf.Shape) => s.rotateZ(-34).at(SHOULDER[0] + 0.012, SHOULDER[1] + 0.022, SHOULDER[2]);
-        const lower = (s: sdf.Shape) => s.rotateZ(-13).at(0.028, -0.026, 0);
+        const lower = (s: sdf.Shape) => s.rotateZ(-16).at(0.032, -0.032, 0);
         const pauldron = pauldronPose(sdf.union(lame(1), lower(lame(0.95)))).bone('upperarm.L');
-        k.body('pauldron', pauldron, { color: C.steel, roughness: 0.42, metalness: 0.8, detail: 0.004 });
-        const edge = (s: number) => sdf.torus(0.084 * s, 0.0062 * s).scale([1.02, 1, 1]).at(0, -0.004 * s, 0);
+        const wear = blotches(28, 0.12);
+        k.body('pauldron', pauldron.paintWhere(wear, '#4a3824', 0.008), { color: C.steel, roughness: 0.55, metalness: 0.65, detail: 0.004 });
+        const edge = (s: number) => sdf.torus(0.093 * s, 0.0055 * s).scale([1.01, 1, 1.03]).at(0, -0.004 * s, 0);
         const pauldronRim = pauldronPose(sdf.union(edge(1), lower(edge(0.95)))).bone('upperarm.L');
         k.body('pauldron-rim', pauldronRim, { color: C.steelLight, roughness: 0.38, metalness: 0.8, detail: 0.0035 });
         const rivetAt = sdf.surfacePoint(pauldron, [0.32, 1.19, 0.08], 0);
@@ -683,14 +709,14 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
         const low: V3 = lerp(knee, ANKLE, 0.8);
         const leg = sdf.smoothUnion(
           0.016,
-          limb([p4(HIP, 0.064), p4(add(mid, [0.004, 0, 0.004], 1), 0.062), p4(knee, 0.046)], 0.012),
-          limb([p4(knee, 0.046), p4(add(calf, [0, 0, -0.012], 1), 0.052), p4(low, 0.037)], 0.014),
-          sdf.ellipsoid([0.043, 0.05, 0.04]).at(knee[0], knee[1], knee[2] + 0.012),
+          limb([p4(HIP, 0.07), p4(add(mid, [0.006, 0, 0.004], 1), 0.072), p4(knee, 0.051)], 0.012),
+          limb([p4(knee, 0.051), p4(add(calf, [0, 0, -0.012], 1), 0.058), p4(low, 0.04)], 0.014),
+          sdf.ellipsoid([0.048, 0.055, 0.044]).at(knee[0], knee[1], knee[2] + 0.012),
         );
         // Three turns of leather strap under each knee.
         const along = (t: number) => lerp(knee, ANKLE, t);
         const binding = sdf.union(
-          ...[[0.14, 0.052], [0.23, 0.0545], [0.32, 0.055]].map(([t, r]) =>
+          ...[[0.14, 0.058], [0.23, 0.0605], [0.32, 0.061]].map(([t, r]) =>
             sdf.cone(along(t! - 0.036), along(t! + 0.036), r!, r!)),
         );
         const hipsPants = sdf.ellipsoid([0.104, 0.068, 0.08]).at(0, HIPS[1] - 0.005, -0.04).bone('hips');
@@ -765,13 +791,13 @@ export function goblinAsset(kind: GoblinKind): AssetDefinition {
           .intersect(bevel(-1, -1))
           .round(0.0012)
           .paintWhere(sdf.halfSpace([1, 0, 0], 0), C.bladeDark);
-        k.body('blade', daggerPose(bladeLocal), { color: C.blade, roughness: 0.32, metalness: 0.65, detail: 0.0026, bone: 'dagger' });
+        k.body('blade', daggerPose(bladeLocal.rotateY(ROLL)), { color: C.blade, roughness: 0.32, metalness: 0.65, detail: 0.0026, bone: 'dagger' });
         const hiltLocal = sdf.union(
           sdf.box([0.082, 0.016, 0.024], 0.006).at(0, 0.001, 0).paint(C.brass), // cross guard
           sdf.capsule([0, -0.1, 0], [0, 0, 0], 0.0115), // grip, mostly inside the fist
           sdf.sphere(0.017).at(0, -0.11, 0).paint(C.brass), // pommel
         );
-        k.body('hilt', daggerPose(hiltLocal), { color: C.wood, roughness: 0.6, detail: 0.0035, bone: 'dagger' });
+        k.body('hilt', daggerPose(hiltLocal.rotateY(ROLL)), { color: C.wood, roughness: 0.6, detail: 0.0035, bone: 'dagger' });
       }
       kind.extra?.(k, shape);
 

@@ -19,9 +19,9 @@ export default goblinAsset({
   // Color slots for individual goblins (the first option is the default look).
   variants: {
     eyes: { amber: '#5e2812', yellow: '#8f7010', red: '#7a0e0a' },
-    skin: { olive: '#7f8752', moss: '#6b7c34', grey: '#8a9676' },
-    clothing: { brown: '#4a3b2e', slate: '#3b4046', crimson: '#5a2624' },
-    scarf: { ember: '#3e3a34', purple: '#4a3350', teal: '#2f4f4c' },
+    skin: { olive: '#666c40', moss: '#55652c', grey: '#737d62' },
+    clothing: { brown: '#39302a', slate: '#33383e', crimson: '#4c2220' },
+    scarf: { ember: '#2e2b28', purple: '#3c2a42', teal: '#27413f' },
   },
   presets: {
     bog: { eyes: 'yellow', skin: 'moss', clothing: 'brown', scarf: 'teal' },
