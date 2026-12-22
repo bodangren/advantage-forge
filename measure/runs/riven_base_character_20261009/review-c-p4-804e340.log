@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+run_id: 14592
+role: opencode
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+baseline_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+commits: e09b723026d3f240795b02c54f65f3381ed22158..804e340ae1fef56acdbc6e5d707c1f913165ab2e
+tests_run: typecheck passed with only pre-existing errors; role-gate passed (exit code 0)
+files: docs/apk3d-cartridge.md, docs/pack-layout.md, src/apk3d/contracts/index.ts, src/apk3d/contracts/model-asset.ts, src/apk3d/contracts/source-pack.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts, tests/riven-phase4-adversarial-r3.test.ts
+plan_updates: none
+known_failures: none
+handoff: none
+END_MEASURE_AGENT_RESULT

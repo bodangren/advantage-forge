@@ -1,0 +1,9 @@
+{
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Optional pack field added to modelPackSchema; existing manifests without pack parse correctly; typecheck passes"},
+    {"axis": "test_meaning", "score": 5, "evidence": "New source-pack-contract.test.ts and riven-phase4-adversarial-r3.test.ts added; each claim has failing-first test coverage"},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Changes exactly match Phase 4 plan: launch pack support for non-default packs, no unrelated modifications"},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Typecheck results, role-gate exit code 0, and full diff all publicly recorded as evidence"}
+  ]
+}

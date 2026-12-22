@@ -517,6 +517,78 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
+- [~] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv)
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/` lists `math-p3-b1-L01.tsv` (2 slots),
+    `math-p4-b1-L01.tsv` (2), `science-p3-b1-L01.tsv` (3), `science-p4-b1-L01.tsv` (3) and
+    `zhongwen-b1-L01.tsv` (13). 23 slots, each 1200x1200 px at 300 dpi.
+  - These are the picture slots of the rebuilt pages. The built pages have empty frames until
+    the files exist.
+  - Style and prompt rules as Tasks 2 to 6. Math and Zhongwen use the Tally Town and Shophouse
+    Lane references. Science is a photorealistic daylight photograph in a Thai setting. Each
+    person gets a skin clause, hair and clothes. No count, text or hanzi. Each prompt ends with
+    the card closing sentence.
+  - Reuse first: a delivered Lesson 1 picture that clearly shows the slot subject, with a square
+    crop that keeps it, is resized to the slot name and recorded as "reused from <file>" (USD 0).
+  - Picture path: `scripts/book1-art-gen.mjs` with `meta/muse-image`, two tries for each slot
+    (`-try1`, `-try2`), a `--cap` and a `costs.tsv` per book.
+  - Cap: USD 1.50 for this task and Task 10a together (the cap of this run). The card caps per
+    book stay in force.
+  - Done-when: one file per slot exists in `~/Desktop/handoff/book1-redesign/art/<book>/` at
+    1200x1200 px and 300 dpi, each file is in the book manifest, and each file has a check-table
+    row with the independent vision check pending.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native size, reuse or tries,
+    spend in USD and the ledger total, look result.
+  - Result (2026-12-22; independent vision check pending):
+    - Input: 23 slots in 5 TSV files (math-p3 2, math-p4 L01 2, science-p3 3, science-p4 3,
+      zhongwen 13). No list holds the generic word `object`. The status table of cap-note.md
+      (2026-12-21) is stale: the Math lists were rewritten on 2026-12-22.
+    - TSV faults for Workbooks: the Math P3 warm-up asks for numbers on a price board and a
+      bus number; the Math P4 problem asks for a written report; the Math P4 L10 warm-up asks
+      for price cards; the Math P4 L10 learn asks for numbered steps; the Science P3 and P4
+      pic-3 rows ask for writing in tables and a notebook; the Zhongwen list has no row for
+      two number-word cards. Each prompt was rewritten under the card rules.
+    - Generated: 17 slots, 2 tries each, 34 Muse calls, USD 0.34. The tries stay under
+      `out/book1-art/<book>/slots/` as `<slot>-try1.png` and `<slot>-try2.png`.
+    - Reused (USD 0): zhongwen card-03 from `icons/zhongwen-b1-l1-icon-05.png`, card-05 from
+      `icon-08`, card-06 from `icon-06`, card-08 from `icon-10`, card-09 from `icon-09`, card-10
+      from `icon-03`.
+    - Delivered: 23 files, 1200x1200 px at 300 dpi, in
+      `~/Desktop/handoff/book1-redesign/art/<book>/` under the TSV file names. Each file is in
+      the book `manifest.tsv` (bytes and SHA-256) and has a `check-table.md` row with the
+      vision check pending: math-p3 `math-p3-b1-L01-m01-pic-warm-up.png`,
+      `math-p3-b1-L01-m01-pic-problem.png`; math-p4 `math-p4-b1-L01-m01-pic-warm-up.png`,
+      `math-p4-b1-L01-m01-pic-problem.png`; science-p3 `science-p3-b1-L01-pic-1.png` to
+      `-3.png`; science-p4 `science-p4-b1-L01-pic-1.png` to `-3.png`; zhongwen-b1
+      `zhongwen-b1-L01-pic1.png` to `pic3.png` and `zhongwen-b1-L01-card-01.png` to
+      `-10.png`.
+    - Native size: generated pictures 1600x1600 px, downscaled to 1200x1200 (0.75x, lanczos3).
+      Reused icons 512x512 px, upscaled 2.34x (lanczos3) on white. No other upscale.
+    - Ledger: slots ledgers `out/book1-art/<book>/slots/costs.tsv`. Book totals: math-p3 0.10,
+      math-p4 0.14, science-p3 0.16, science-p4 0.18, zhongwen-b1 0.46. Task 14 spend USD 0.34.
+    - Look: subagent look of both tries. The chosen try is in the check table. The independent
+      vision check is next.
+    - Status: built, not yet vision-checked.
+  - Look check: a vision route, independent of the picture model and the builder. It comes next
+    and is not part of this task.
+
+- [~] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv)
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-b1-L10.tsv` (3 slots,
+    1200x1200 px at 300 dpi).
+  - Style and prompt rules as Task 5. Use the Tally Town references.
+  - Same picture path, reuse rule, cap and done-when as Task 14. The files go to
+    `~/Desktop/handoff/book1-redesign/art/math-p4/`.
+  - Result (2026-12-22; independent vision check pending):
+    - Input: 3 slots. Generated: 3 slots, 2 tries each, 6 Muse calls, USD 0.06.
+    - Delivered: `math-p4-b1-L10-m10-pic-warm-up.png`, `math-p4-b1-L10-m10-pic-learn.png`,
+      `math-p4-b1-L10-m10-pic-problem.png`, 1200x1200 px at 300 dpi, in
+      `~/Desktop/handoff/book1-redesign/art/math-p4/`. All are in the manifest and the check
+      table (vision check pending).
+    - Native size 1600x1600 px, downscaled to 1200x1200. Ledger
+      `out/book1-art/math-p4/slots/costs.tsv`; Math P4 book total USD 0.14.
+    - Status: built, not yet vision-checked.
+  - Look check: a vision route, independent of the picture model and the builder. It comes next
+    and is not part of this task.
+
 ## Phase 4: Hand-off and spend report
 
 - [x] Task 12a: The Lesson 1 hand-off and the interim spend report. (f70242b9)
@@ -563,10 +635,10 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Open points
 
-- (a) The art-requests TSV files do not exist yet. They come from Workbooks under
+- (a) The Lessons 2 to 14 art-requests TSV files do not exist yet. They come from Workbooks under
   `~/Desktop/handoff/book1-redesign/art-requests/`. Each Lessons 2 to 14 task starts when its TSV
   files exist. The PM confirmed on 2026-12-18 that Workbooks supplies the TSVs after its
-  acceptance.
+  acceptance. The Lesson 1 lists arrived on 2026-12-22 and are worked in Tasks 14 and 10a.
 - (b) Look checks wait for a vision route from `ra-quota pick vision-review`. No step that must
   look at a picture runs on DeepSeek.
 - (c) Muse and the other image models are metered OpenRouter calls. Daniel approved USD 40 for all

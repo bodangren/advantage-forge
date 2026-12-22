@@ -21,6 +21,14 @@ Status: in progress (started 2026-12-22). Start gate: the Primary Advantage cuto
 - [x] Task: Record the first game: Labyrinth. (5a2d6a4b)
   Default of 2026-12-22. The owner has not confirmed it. Daniel can change it before Phase 3 Task 2.
 
+  Phase 1 acceptance evidence:
+  - Phase 1 acceptance, run 14562, route `opencode-go/glm-5.3#high`, status pass at 804e340ae1fef56acdbc6e5d707c1f913165ab2e. The role gate exited 0.
+  - Result: `measure/runs/riven_game_skin_20261009/phase-acceptance-804e340.json`.
+  - Follow-up lines (nonblocking, from the result file):
+    - N1 [Minor] review-a carried: measure/tracks/riven_game_skin_20261009/plan.md:18 says 'Red rows: T1-01 to T1-16' while the Red file tests/apk3d/source-pack-contract.test.ts and the Red commit 0aaaa270 hold rows T1-01 to T1-17; T1-17 is the documented F21 addition (test-strategy.md:100-102). Wording only; fix in a later records pass.
+    - N2 [Minor] review-a carried: docs/apk3d-cartridge.md:498-500 keeps a mid-sentence paragraph split ('It is\nthe `AssetPackManifest` shape with a new `kind`.') left by the path-rule insertion. Cosmetic; fix in a later docs pass.
+    - N3 [Minor] acceptance: prettier --check warns on tests/apk3d/source-pack-contract.test.ts (formatting only). The four changed src files and contracts/index.ts are prettier-clean, and the phase criteria (test-strategy.md section 5) name no prettier gate. Fix the formatting in a later pass before the pre-push check.
+
 ## Phase 2: Generators and packs
 
 - [ ] Task: Teach the model pack generator the pack: build the eleven runtime packs from `packs/riven-lands/` sources; the budget test runs per pack.

@@ -1,0 +1,4 @@
+Provisional delta re-review (run 14585, opencode/nemotron-3.5-lightning-free).
+Audited HEAD 804e340ae1fef56acdbc6e5d707c1f913165ab2e (equals role_base_sha).
+Delta e09b7230..804e340a: 6 source/docs files + 2 new tests. No base Phase 4 contract/claim broken by inspection.
+Tests pending.

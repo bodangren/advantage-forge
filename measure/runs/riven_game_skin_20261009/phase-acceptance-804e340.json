@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_game_skin_20261009",
+  "phase": "Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]",
+  "run_id": 14562,
+  "phase_base_sha": "b31ae0694bbfc4f2f03a751977ae0ec6114344a6",
+  "role_base_sha": "804e340ae1fef56acdbc6e5d707c1f913165ab2e",
+  "audited_head_sha": "804e340ae1fef56acdbc6e5d707c1f913165ab2e",
+  "status": "pass",
+  "summary": "Pass. Phase 1 'Contract' of riven_game_skin_20261009 is complete at HEAD 804e340a. The prerequisite check passed at this HEAD: review-a measure/runs/riven_game_skin_20261009/review-a-7dd9438.json is ancestor-ok; review-b, review-c, adversarial, and UX are not applicable for Phase 1 by test-strategy.md section 6. All three phase tasks are [x] with commit-sha evidence: the model path rule docs and the first-game record (5a2d6a4b), the Red test file tests/apk3d/source-pack-contract.test.ts (0aaaa270, unchanged since), and the Green implementation (9d9a2b19, exactly the four source files strategy 3.6 allows: source-pack.ts new, contracts/index.ts, contracts/model-asset.ts, factory/types.ts). The contract matches spec FR-4 and the plan symbols: LAUNCH_PACK_IDS ['chibi-quest','riven-lands'], launchPackSchema, DEFAULT_LAUNCH_PACK 'chibi-quest', launchPackOf, readLaunchPack (unknown value refused with /^pack:/ error, no fallback); modelPackSchema gains pack: launchPackSchema.optional() with .strict() and the byte-sum refine kept and no hash field; SessionOptions gains pack?: LaunchPack while SESSION_OPTIONS_DEFAULT gains no key; launchAvatarSchema untouched; factory/types.ts imports LaunchPack from '../contracts/source-pack.js' and not the barrel (T1-17). Every plan claim reproduced fresh in this run: the path rule check holds all 11 rows by direct text (path_rule_failed=0), the strategy 3.5 GREEN command exits 0 with 12 files and 447/447 tests, tsc gives 53 errors (the documented TD-35 baseline; the orchestrator typecheck confirms none in src/, packs/, or a file of this track), and the Red log records exit 1 with 14 failed / 7 passed, each failed row for its own reason. Mutations M1 to M6 are recorded killed with exactly the required rows in the committed Green log and were verified by Review A. The full suite at HEAD passes without tests/preset-colour.test.ts: the only other failing file, tests/storytime-book-pictures.test.ts, failed on a transient /tmp disk-quota error (write error -122) and passed 142/142 on the orchestrator rerun; no failure comes from this phase's files. No fake-gate masking, no artifact-only proof, no stale red test, no plan/commit mismatch, no missing caller update, and no overstatement in the registry.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-a carried: measure/tracks/riven_game_skin_20261009/plan.md:18 says 'Red rows: T1-01 to T1-16' while the Red file tests/apk3d/source-pack-contract.test.ts and the Red commit 0aaaa270 hold rows T1-01 to T1-17; T1-17 is the documented F21 addition (test-strategy.md:100-102). Wording only; fix in a later records pass.",
+    "N2 [Minor] review-a carried: docs/apk3d-cartridge.md:498-500 keeps a mid-sentence paragraph split ('It is\\nthe `AssetPackManifest` shape with a new `kind`.') left by the path-rule insertion. Cosmetic; fix in a later docs pass.",
+    "N3 [Minor] acceptance: prettier --check warns on tests/apk3d/source-pack-contract.test.ts (formatting only). The four changed src files and contracts/index.ts are prettier-clean, and the phase criteria (test-strategy.md section 5) name no prettier gate. Fix the formatting in a later pass before the pre-push check."
+  ],
+  "evidence": [
+    "Prerequisite binding: the brief holds the orchestrator's measure_prereq.py output 'PREREQ PASS' run at 804e340a; its head value 804e340ae1fef56acdbc6e5d707c1f913165ab2e equals git rev-parse HEAD at audit start, and review-a measure/runs/riven_game_skin_20261009/review-a-7dd9438.json (role_base_sha and audited_head_sha 7dd9438193bacc471b322103a9d607a1a89ec89c) is ancestor-ok. Test-strategy.md section 6 marks review-b, review-c, adversarial, and UX not applicable for Phase 1, so no other prerequisite result is required.",
+    "Phase tasks: measure/tracks/riven_game_skin_20261009/plan.md:5-22, all three Phase 1 tasks are [x] with their commit shas (5a2d6a4b, 9d9a2b19, 5a2d6a4b) and evidence lines (path_rule_failed=0; RED exit 1, 14 failed / 7 passed; GREEN exit 0, 447/447, tsc 53/15/0, mutations M1 to M6 killed).",
+    "Phase diff: git log b31ae069..804e340 lists the track's own commits 5a2d6a4b (docs path rule and first game), 0aaaa270 (Red test), 70d57a18 (Red evidence), 9d9a2b19 (Green implementation), 91cc086e, 7dd94381, bc8f105d (measure records), plus 7394a923, 242dc67a, 804e340a which touch only measure/ paths of riven_base_character_20261009 (record commits, allowed by the prereq rule). git diff --name-only b31ae069..804e340 -- src lists exactly the four allowed files; demo/public, src/apk3d/contracts/avatar.ts, src/pack.ts, and tests/preset-colour.test.ts are all outside the diff.",
+    "Path rule claim (A5, A11): direct text check of docs/pack-layout.md:433-439 and docs/apk3d-cartridge.md:514-517 — each doc holds exactly one 'Model path rule' paragraph (grep found one per doc) naming packs/<pack>/<id>/<version>, packs/<id>/<version>, both pack ids, and the 'pack key only for a non-default pack' limit; grep -c gives 0 for 'models/<pack>/<name>.glb' and 'loader.get(model(' in pack-layout.md and 0 for 'demo/public/packs/<pack>/pack.json' in apk3d-cartridge.md. That is all 11 rows of the strategy section 2 check: path_rule_failed=0. docs/apk3d-cartridge.md:491 shows the optional pack key with 'no default' inside the section 7.1 modelPackSchema block (A11).",
+    "Contract implementation: src/apk3d/contracts/source-pack.ts:5-26 imports only zod, exports the five plan symbols with exactly 'chibi-quest' | 'riven-lands' and default 'chibi-quest'; readLaunchPack returns { error } with /^pack:/ text for a refused value and never falls back. model-asset.ts adds pack: launchPackSchema.optional() before .strict() and the kept byte-sum refine. factory/types.ts:32 imports type LaunchPack from '../contracts/source-pack.js' (no barrel import) and :77-78 adds pack?: LaunchPack; SESSION_OPTIONS_DEFAULT at factory/types.ts:160 is { helper: false, hero: 'knight', looks: {} } with no pack key.",
+    "No premature wiring: grep for launchPackOf, readLaunchPack, LAUNCH_PACK_IDS, DEFAULT_LAUNCH_PACK across src returns hits only in src/apk3d/contracts/source-pack.ts — no caller exists, exactly as strategy 3.6 requires (the host refusal D5 and the launchPackOf gap are recorded for Phase 3 Task 1 at test-strategy.md:170 and :235).",
+    "Red proof: tests/apk3d/source-pack-contract.test.ts has the single commit 0aaaa270 and git diff --stat 0aaaa270..HEAD for the file is empty. measure/runs/riven_game_skin_20261009/red-p1-t1-0aaaa270.log:4 records 14 failed | 7 passed (21), with each failed row failing for its own reason (missing symbol, strict-schema unrecognized_keys, missing file), matching the plan line 'RED exit 1, 14 failed / 7 passed'.",
+    "Green proof, fresh: bash ../advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/apk3d/source-pack-contract.test.ts ... tests/pack.test.ts' (the strategy 3.5 GREEN command, 12 files) at HEAD 804e340: Test Files 12 passed (12), Tests 447 passed (447), exit 0. This reproduces the plan claim 'GREEN exit 0 (447/447)'.",
+    "Typecheck claim, fresh: bash ../advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/typescript/bin/tsc --noEmit | grep -c 'error TS'\" gives 53, the documented TD-35 baseline of 53 errors in 15 files (plan claim tsc 53/15/0). The orchestrator's pnpm typecheck at HEAD exits 2 with every error in older assets and tests of other cards and none in src/, packs/, or a file of this track, so tsc_owned_errors=0 holds.",
+    "Mutation proof: measure/runs/riven_game_skin_20261009/jr-green-p1-t1-9d9a2b19.log:8-14 records each of M1 to M6 applied alone, killed with exactly the rows the strategy 3.4 table requires (M1: T1-06,T1-08,T1-09b; M2: T1-07a; M3: T1-04; M4: T1-07b; M5: T1-12; M6: T1-11b), mutations_survived=0, and git diff --exit-code -- src clean after restore. Review A re-read this log; this gate-only role does not re-edit source.",
+    "Full suite (A5 wording): the orchestrator's full run at HEAD 804e340 gave 373 files passed / 2 failed, 5904 tests passed / 88 failed. The 1 preset-colour.test.ts failure is the known pin of another card, excluded by name in the phase gate (test-strategy.md section 5). The 87 storytime-book-pictures.test.ts failures were write error -122 (/tmp disk quota on a tmpfs); the orchestrator's rerun of that file at HEAD passed 142 of 142, so no test failure comes from this phase's changes. /tmp now shows 4.5G free (df -h).",
+    "Anti-patterns: A3 — every gate count in this audit is labeled (path_rule_failed=, tsc_errors=, the vitest Tests line; the test file asserts no bare digit count). A4 — T1-08 requires at least 12 pack.json files, all 11 MODEL_PACK_IDS, and an avatar-pack file, so an empty scan fails; it passed against the live tree. A6 — measure/tracks.md:55 says 'Phase 1 is built and reviewed; its acceptance runs'; no 'resolved' or 'all tests pass' claim exists for this track, and no record claims a game runs in the Riven skin. A7 — T1-06 matches the key text \"pack\": (not the bare word, because root holds packs/), and T1-04/T1-12 use anchored /^pack:/ and /^avatar:/ patterns. A9 — grep 'measure/' in tests/apk3d/source-pack-contract.test.ts gives 0 hits. A10 — the Green log line 15 records measure/generate.sh exit 0, generate.mjs --check exit 0, and doctor.sh exit 0.",
+    "Working tree: the uncommitted files the brief names (measure/tracks.md, measure/generated/status.md, book1_art and chibi_quest_upkeep plans, docs/book1-art/*-slots.json, scripts/cover-headroom-*.mjs, bench and .vitest scratch) belong to other work and are outside the audited commits; this audit changed only its two result artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 804e340ae1fef56acdbc6e5d707c1f913165ab2e (equals role_base_sha and audited_head_sha)",
+    "git log --oneline b31ae069..804e340 -> ten commits; the track's own seven plus three measure/-only record commits of riven_base_character_20261009",
+    "git diff --name-only b31ae069..804e340 -- src -> src/apk3d/contracts/index.ts, src/apk3d/contracts/model-asset.ts, src/apk3d/contracts/source-pack.ts, src/apk3d/factory/types.ts",
+    "git log -- tests/apk3d/source-pack-contract.test.ts -> single commit 0aaaa270; git diff --stat 0aaaa270..HEAD for the file -> empty",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/apk3d/source-pack-contract.test.ts tests/apk3d/model-pack.test.ts tests/apk3d/budget.test.ts tests/apk3d/pack-loader.test.ts tests/apk3d/pack-bindings.test.ts tests/apk3d/sprite-parity.test.ts tests/apk3d/avatar-launch.test.ts tests/apk3d/monorepo-handoff.test.ts tests/apk3d/contracts.test.ts tests/apk3d/imports.test.ts tests/apk3d/factory.test.ts tests/pack.test.ts' -> Test Files 12 passed (12), Tests 447 passed (447)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/typescript/bin/tsc --noEmit | grep -c 'error TS'\" -> 53",
+    "grep -n 'Model path rule' docs/pack-layout.md docs/apk3d-cartridge.md -> one paragraph each (pack-layout.md:433, apk3d-cartridge.md:514)",
+    "grep -c 'models/<pack>/<name>.glb' docs/pack-layout.md; grep -c 'loader.get(model(' docs/pack-layout.md; grep -c 'demo/public/packs/<pack>/pack.json' docs/apk3d-cartridge.md -> 0, 0, 0",
+    "grep -rn 'launchPackOf\\|readLaunchPack\\|LAUNCH_PACK_IDS\\|DEFAULT_LAUNCH_PACK' src -> only src/apk3d/contracts/source-pack.ts",
+    "grep -c 'measure/' tests/apk3d/source-pack-contract.test.ts -> 0",
+    "node node_modules/prettier/bin/prettier.cjs --check tests/apk3d/source-pack-contract.test.ts src/apk3d/contracts/source-pack.ts src/apk3d/contracts/model-asset.ts src/apk3d/contracts/index.ts src/apk3d/factory/types.ts -> warn only on the test file",
+    "df -h /tmp -> 4.5G avail (the -122 quota condition is gone); orchestrator rerun: vitest run tests/storytime-book-pictures.test.ts -> 142/142 passed"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_skin_20261009/phase-acceptance-804e340.json",
+    "measure/runs/riven_game_skin_20261009/phase-acceptance-804e340.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/glm-5.3#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "src/apk3d/contracts/source-pack.ts:7-25 and the model-asset.ts/factory/types.ts diffs match spec FR-4 and the plan symbols exactly, and the fresh GREEN run at HEAD passes all 447 tests including the refusal row T1-04 and the byte-for-byte manifest row T1-08."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "red-p1-t1-0aaaa270.log:4 shows 14 rows failing for their own reasons before Green, and jr-green-p1-t1-9d9a2b19.log:8-14 records mutations M1 to M6 killed with exactly the rows strategy 3.4 requires."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only b31ae069..804e340 -- src lists exactly the four files strategy 3.6 allows, and demo/public, avatar.ts, src/pack.ts, and preset-colour.test.ts are all outside the diff."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan claim was reproduced fresh in this run: path rule rows by direct text, GREEN 447/447 at HEAD, tsc count 53, and the storytime rerun 142/142 from the orchestrator."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Review A's pass verdict is correct: I re-ran the GREEN command (447/447) and the tsc count (53) it could not rerun, confirmed both its minor findings N1 (plan.md:18 'T1-16' vs the file's T1-17) and N2 (apk3d-cartridge.md:498-500 split sentence), and found no missed blocker."
+    }
+  ]
+}

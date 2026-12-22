@@ -1,0 +1,63 @@
+# Phase acceptance: riven_game_skin_20261009, Phase 1: Contract
+# phase_base_sha b31ae0694bbfc4f2f03a751977ae0ec6114344a6
+# role_base_sha / audited head 804e340ae1fef56acdbc6e5d707c1f913165ab2e
+# run_id 14562, Route: opencode-go/glm-5.3#high
+
+Verdict: PASS. Phase 1 'Contract' is complete at HEAD 804e340a. All three tasks are [x]
+with sha evidence. The contract matches spec FR-4 and the plan. Every plan claim was
+reproduced fresh in this run. Three minor nonblocking findings (N1, N2 carried from
+Review A; N3 prettier formatting of the Red test file). No blocking finding.
+
+Audit basis:
+- Prereq: PREREQ PASS at HEAD 804e340a; review-a-7dd9438.json is ancestor-ok; review-b,
+  review-c, adversarial, UX not applicable for Phase 1 (test-strategy.md section 6).
+- Phase diff b31ae069..804e340: the track's own commits 5a2d6a4b (path rule docs and the
+  first-game record), 0aaaa270 (Red test, unchanged since), 70d57a18, 9d9a2b19 (Green,
+  four src files only), 91cc086e, 7dd94381, bc8f105d (records); plus three measure/-only
+  record commits of riven_base_character_20261009 (allowed).
+- Implementation: source-pack.ts (new, imports only zod, five plan symbols, default
+  'chibi-quest', readLaunchPack refuses unknown values with /^pack:/ and no fallback),
+  model-asset.ts (pack: launchPackSchema.optional(), .strict() and byte-sum refine kept,
+  no hash field), contracts/index.ts (export), factory/types.ts (pack?: LaunchPack,
+  SESSION_OPTIONS_DEFAULT unchanged, no barrel import per T1-17).
+- No src caller of the new symbols exists yet, exactly as strategy 3.6 requires; the
+  launchPackOf gap and the D5 host refusal are recorded for Phase 3 Task 1.
+
+Fresh verification (this run):
+- GREEN command of strategy 3.5 via heavy-run.sh at HEAD 804e340: exit 0,
+  Test Files 12 passed (12), Tests 447 passed (447). Matches the plan claim.
+- tsc: 53 errors (labeled count), the TD-35 baseline 53/15; the orchestrator typecheck
+  confirms no error in src/, packs/, or a file of this track, so 53/15/0 holds.
+- Path rule: all 11 rows of strategy section 2 verified by direct text (one 'Model path
+  rule' paragraph per doc naming both paths and both packs, 'pack' key limited to a
+  non-default pack; old folder rule, old call shape, and unversioned manifest path all
+  gone, grep counts 0). path_rule_failed=0.
+- Red log: exit 1, 14 failed / 7 passed, each failed row for its own reason. Matches plan.
+- Mutations M1 to M6: killed with exactly the required rows, recorded in the committed
+  Green log and verified by Review A (this gate-only role does not re-edit source).
+- Full suite at HEAD: 5904 passed; the only failures are the excluded preset-colour pin
+  of another card and tests/storytime-book-pictures.test.ts, which failed on a transient
+  /tmp disk-quota error (-122) and passed 142/142 on the orchestrator rerun. /tmp now
+  holds 4.5G free. No failure comes from this phase's files.
+
+Anti-pattern checks: A3 labeled counts only; A4 T1-08 needs 12 files, 11 pack ids, and
+an avatar-pack file (not vacuous); A5 every plan claim matches a fresh or recorded
+result and the full-suite claim names the excluded file; A6 the registry says only
+'built and reviewed; its acceptance runs'; A7 T1-06 matches the key text "pack": and
+the refusal rows use anchored patterns; A9 no measure/ path in the test; A10 generate
+and doctor recorded exit 0 in the Green log; A11 the section 7.1 schema block shows the
+optional pack key with 'no default'.
+
+MEASURE_AGENT_RESULT
+run_id: 14562
+role: measure-phase-acceptance
+status: pass
+track: riven_game_skin_20261009
+phase: Phase 1: Contract [phase_base_sha: b31ae0694bbfc4f2f03a751977ae0ec6114344a6]
+commits: audit only; no commits (b31ae069..804e340 accepted: 5a2d6a4b, 0aaaa270, 70d57a18, 9d9a2b19, 91cc086e, 7dd94381, bc8f105d, plus measure/-only record commits 7394a923, 242dc67a, 804e340a)
+tests_run: heavy-run.sh GREEN (strategy 3.5) -> exit 0, 12 files, 447/447; heavy-run.sh tsc --noEmit -> 53 errors (TD-35 baseline, none owned); strategy section 2 path rule rows -> all 11 hold, path_rule_failed=0; Red log 14 failed / 7 passed matches plan; mutations M1-M6 killed per the committed Green log; orchestrator full suite -> 5904 passed, failures only the excluded preset-colour pin and a transient /tmp quota error (storytime rerun 142/142)
+files: measure/runs/riven_game_skin_20261009/phase-acceptance-804e340.json, measure/runs/riven_game_skin_20261009/phase-acceptance-804e340.log
+plan_updates: none (audit-only role; N1/N2/N3 left for a later records or docs pass)
+known_failures: tsc baseline 53 errors in 15 files (TD-35) unchanged and unowned; prettier warns on tests/apk3d/source-pack-contract.test.ts (N3); launchPackOf run-time refusal gap deferred to Phase 3 Task 1 as recorded
+handoff: Phase 1 accepted at 804e340. The orchestrator records the acceptance, then Phase 2 (Generators and packs) after the Riven base track closes; F9, F10, and F16 must be resolved before the Phase 2 Red.
+END_MEASURE_AGENT_RESULT

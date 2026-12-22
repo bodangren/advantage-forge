@@ -23,6 +23,11 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
 
+- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
+  *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
+  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
+  *Status: reopened 2026-12-22. The Workbooks art lists arrived. Lesson 1 slot pictures and Math P4 Lesson 10 in progress. January demo work goes first.*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
@@ -45,9 +50,9 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [ ] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
 
-- [~] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
+- [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
-  *Status: Phase 1 started 2026-12-22. Task 1 in progress: pack in the launch context contract and the model-pack manifest.*
+  *Status: planned (2026-12-22, board limit of 2). Phase 1 accepted at 804e340a. Phase 2 starts when the Riven base track closes.*
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
   *Link: [./tracks/riven_heroes_20261009/](./tracks/riven_heroes_20261009/)*
@@ -89,14 +94,14 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [ ] **Track: Riven Lands effects geometry: 33 catalog rows outside the game set**
   *Link: [./tracks/riven_fx_geometry_20261009/](./tracks/riven_fx_geometry_20261009/)*
 
+- [ ] **Track: Chibi Quest upkeep: small asset and game improvements on a rotation**
+  *Link: [./tracks/chibi_quest_upkeep_20261222/](./tracks/chibi_quest_upkeep_20261222/)*
+  *PM to Forge 2026-12-22 (Daniel, 2026-12-22). Light card: a daily top-40 asset pass and a weekly game-audit pass, score-led and capped. After the Book 1 pictures and the open Riven acceptances.*
+  *Status: planned (`[ ]`). Never before the Book 1 pictures or the Riven acceptance. The game phase never before the asset list (Task 1).*
+
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
-
-- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
-  *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
-  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
-  *Status: waiting: workbooks TSV files and the vision route (Lesson 1 of the five books is delivered; reopen when the art-requests TSV files exist and ra-quota gives a vision route).*
 
 - [~] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*

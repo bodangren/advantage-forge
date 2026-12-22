@@ -1,0 +1,16 @@
+{
+  "track_id": "chibi_quest_upkeep_20261222",
+  "type": "chore",
+  "status": "new",
+  "lane": "light",
+  "created_at": "2026-12-22T00:00:00Z",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "description": "Chibi Quest upkeep: small asset and game improvements on a rotation. A daily top-40 asset pass and a weekly game-audit pass, both score-led and capped.",
+  "estimated_tasks": 5,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-22 from two PM messages (Daniel, 2026-12-22). This is a long-term upkeep card, not a rebuild. It runs no spec review, no review role, no gate and no final acceptance role. The card never goes before the Book 1 pictures or the Riven acceptance. The game phase never goes before the asset list (Task 1). Assets: one asset each day from a score-ordered top-40 list; one maker run, one before/after picture at game size, one blind judge; keep the new one only when it wins; at most 3 model runs per asset; no game changes (same name, colours, proportions, rig and clip names); one batch each week. Games: one scripted 3-minute browser audit per open game, scored 1 to 5 on a fixed rubric, then one smallest-fix-per-week from the bottom (two per week from 2027-01-22); limit 10 runs per game; a full rebuild needs its own card and the PM's yes. No paid picture generation. Package release goes to Monorepo through the PM.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [],
+  "dependencies": []
+}
