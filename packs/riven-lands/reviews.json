@@ -314,13 +314,73 @@
   "round-table": {
     "overall": 7.6,
     "group": "Riven game set",
-    "verdict": "pending re-check",
-    "summary": "The board seams, routed ring, and dark pedestal read in the sprite. The three bracket feet are wider and reach farther than the source toes. The review of commit 162e2048 failed FR-7 on the ground footprint. Commit 612b2b75 trims the three soles. The new build awaits a re-check.",
+    "verdict": "pass",
+    "summary": "The board seams, routed ring, and dark pedestal read in the sprite. Commit 612b2b75 trims the three soles, and the re-check passes the ground footprint.",
     "issues": [
       "The mockup has four feet, but keeping the source's three feet is correct. The Riven brackets make the base heavier beneath the same tabletop."
     ],
-    "next": "Re-check the ground footprint of the new build.",
+    "next": "Close this review round.",
     "reviewer": "openai/gpt-6.2-sol#high",
-    "reviewedAt": "2026-12-22T15:26:26.000Z"
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "workbench": {
+    "overall": 7.6,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The dark legs and iron vise distinguish the bench from a table. The outline and tools read in the sprite.",
+    "issues": [
+      "The bench has one vise and the source tools. These are correct. The broad, soft wear marks are less distinct than the cuts in the mockup."
+    ],
+    "next": "Taper the long top-front gouge and keep a narrow light edge on the exposed wood.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "bone-pile": {
+    "overall": 7.1,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Recessed eye sockets and aged bone colors improve the source. Rounded long-bone ends still merge into lumps in several rear sprite views.",
+    "issues": [
+      "The mockup has a tall rock mound. Keeping the source's low pile without those rocks is correct."
+    ],
+    "next": "Deepen the grooves on the inner faces of the two lowest bone ends without changing their outer contact points.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "treasure-chest": {
+    "overall": 8.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The domed lid, cut plank joints, dark straps, and brass lock read clearly. Wear on the iron shows as broad mottling more than distinct edge wear.",
+    "issues": [
+      "The source outline and strap layout take priority. The mockup's narrow bright edge wear gives the iron a sharper finish."
+    ],
+    "next": "Reduce the broad iron mottling and keep the pale wear on short edges beside the rivets.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "campfire-out": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The rock ring and split logs read as a cold campfire. Broad, pale ash still looks like a single stone in the sprite.",
+    "issues": [
+      "The build keeps the source's low ash heap and raised logs. Adding the mockup's center rock would change the source height and silhouette."
+    ],
+    "next": "Break up the pale ash color with two irregular charcoal patches between the logs.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "candle-cluster": {
+    "overall": 7.8,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The orange flame tips and bright centers remain distinct from the wax. The painted continuation of the front slab notch is softer than the notch itself.",
+    "issues": [
+      "The chipped base shape and the leaning candle preserve the source. The mockup has a deeper break through the slab edge."
+    ],
+    "next": "Cut a shallow tapered channel from the front notch into the visible painted crack.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T17:08:56.000Z"
   }
 }
