@@ -4,12 +4,12 @@ import { profile, sdf, type Part } from '../../src/index.js';
  * Cleric holy book (part of `assets/cleric.ts`; standalone `assets/cleric-book.ts`).
  *
  * A big dark leather book with cream page edges, gold corner caps, a gold spine band, and two
- * gold cover bands, and a glowing gold cross on the front cover (`clericBookCross`, a second part
- * on its own bone, because a clip scales it up out of the book).
+ * gold cover bands, and a glowing gold diamond on the front cover (`clericBookEmblem`, a second
+ * part on its own bone, because a clip scales it up out of the book).
  * Class: hand-held (held like a shield). Local frame: the origin is the center of the closed book,
  * upright: 0.20 m wide (X, the spine toward -X), 0.26 m tall (Y), 0.078 m thick (Z, the front
  * cover toward +Z).
- * Bodies: book, book-gold (bone `hand.L`); holy-cross (bone `relic`), in the same local frame.
+ * Bodies: book, book-gold (bone `hand.L`); holy-emblem (bone `relic`), in the same local frame.
  * Tint slots: none.
  */
 
@@ -46,16 +46,20 @@ export function clericBook(): Part {
   };
 }
 
-/** The glowing cross on the front cover, in the book's local frame. */
-export function clericBookCross(): Part {
-  const crossP = (w: number, h: number, t: number) =>
-    sdf.union(sdf.extrude(profile.rect([t, h], t * 0.3), 0.4), sdf.extrude(profile.rect([w, t], t * 0.3), 0.4).at(0, h * 0.18, 0));
+/** The glowing diamond on the front cover, in the book's local frame. */
+export function clericBookEmblem(): Part {
+  const diamond = profile.polygon([
+    [0, 0.07],
+    [0.048, 0],
+    [0, -0.07],
+    [-0.048, 0],
+  ]);
   return {
-    name: 'cleric-book-cross',
+    name: 'cleric-book-emblem',
     bodies: [
       {
-        name: 'holy-cross',
-        shape: crossP(0.09, 0.14, 0.026).scale([1, 1, 0.024]).at(0.005, 0.0, 0.04),
+        name: 'holy-emblem',
+        shape: sdf.extrude(diamond, 0.0096, 0.002).at(0.005, 0.0, 0.04),
         options: { color: C.gold, roughness: 0.3, metalness: 0.6, emissive: C.holy, emissiveIntensity: 0.45 },
         bone: 'relic',
       },

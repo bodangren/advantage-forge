@@ -1,5 +1,5 @@
 import { addPart, defineAsset, motion, noise, profile, rgb, Sdf, sdf } from '../src/index.js';
-import { clericBook, clericBookCross } from './parts/cleric-book.js';
+import { clericBook, clericBookEmblem } from './parts/cleric-book.js';
 import { clericHammer, MOUNT } from './parts/cleric-hammer.js';
 
 /**
@@ -21,7 +21,7 @@ import { clericHammer, MOUNT } from './parts/cleric-hammer.js';
  *   cross are the second contrast; the dark book cover and hammer head frame the sides.
  * Bodies: skin, hair (mane, top braid, brows, beard), rings, tunic, tabard, collar, rerebraces,
  *   pauldrons, bracers, gloves, leather, gold, pants, boots, hammer-head, hammer-haft,
- *   hammer-gold, book, book-gold, holy-cross.
+ *   hammer-gold, book, book-gold, holy-emblem.
  * Rig: the rogue's chibi skeleton with wider shoulders, plus `beard` (braids) and `relic` (the
  *   glowing cross on the book, scaled up for the blessing). The hammer is rigid on the right
  *   hand, the book on the left hand. Clips: idle, walk, run, attack (an overhead hammer smash),
@@ -554,8 +554,8 @@ export default defineAsset({
     // ------------------------------------------------------------------ the holy book (left hand)
     const bookPose = (s: sdf.Shape) => s.rotateY(BOOK_TURN.y).rotateZ(BOOK_TURN.z).at(...BOOK_AT);
     addPart(k, clericBook(), { pose: bookPose });
-    // The cross on the cover glows a little; the blessing scales it up out of the book.
-    addPart(k, clericBookCross(), { pose: bookPose });
+    // The emblem on the cover glows a little; the blessing scales it up out of the book.
+    addPart(k, clericBookEmblem(), { pose: bookPose });
 
     // ------------------------------------------------------------------ animation
     const { wave, bump, legDrop, keys, reach, orient } = motion;
