@@ -7,14 +7,14 @@ import { goblinAsset } from './parts/goblin-kind.js';
  * ears, a tuft of hair, and a dagger.
  *
  * The rig and the clips match the Chibi Quest goblin warrior: the same 21 bones, the same 7 clips,
- * and the same slots and presets. The joints come from `RIVEN_GOBLIN.joints`, at the Riven scale.
- * The goblin stands about 1.55 m tall. The Chibi Quest source `assets/goblin-warrior.ts` stays
- * unchanged. The adult proportions follow the turnaround: long legs, long arms that reach the
- * knee, a head about one sixth of the height, and a forward lean.
+ * and the same slots and presets. The joints come from `RIVEN_GOBLIN.joints`.
+ * The goblin stands about 1.55 m to the ear tips. The Chibi Quest source `assets/goblin-warrior.ts`
+ * stays unchanged. The adult crouch follows the turnaround: a hunched back, a low forward head, bent
+ * knees, wide feet, and long arms. The left shoulder keeps the guard of the Chibi Quest source.
  */
 export default goblinAsset({
   name: 'goblin-warrior',
-  description: 'Riven Lands goblin warrior with huge leaf ears, a tuft of hair, a scarf, and a dagger.',
+  description: 'Riven Lands goblin warrior: a hunched, wiry adult with long ears, a hooked nose, a dark cowl, and a dagger.',
   reference: 'reference-designs/riven-goblin-warrior-20260925/riven-goblin-warrior-turnaround.png',
   // Color slots for individual goblins (the first option is the default look).
   variants: {
