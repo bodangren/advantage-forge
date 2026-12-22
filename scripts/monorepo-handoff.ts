@@ -396,7 +396,7 @@ function tracksOf(shas: readonly string[]): string[] {
 }
 
 function syncLog(mono: string, branch: string): string {
-  return git(mono, ['log', '-n', '2000', '--format=%h%x09%s', branch]);
+  return git(mono, ['log', '-n', '2000', '--grep=sync from Forge', '--format=%h%x09%s', branch]);
 }
 
 // ---------------------------------------------------------------- modes
