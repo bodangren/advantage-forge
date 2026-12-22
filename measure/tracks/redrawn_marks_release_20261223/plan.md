@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The first redraw of marks and its Forge packs are done. The next redraw of marks is in progress. The demo publish is done. The monorepo sync is open. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
+Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is in progress. The first demo publish is done. The monorepo copy is open. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -20,11 +20,21 @@ Track: `redrawn_marks_release_20261223`.
   - PM fact (2026-12-23): the altar files of handoff `ed8f045c` are live on the website since the night of 2026-12-23.
     Evidence: Monorepo commit `362206700` on `master`. The PM compared the live files with the commit.
   - A later redraw of two altar marks will replace those files with the marks handoff due 26 December.
-- [~] Task: Redraw of marks, items and backdrops and the sarcophagus lid.
+  - Handoff `ed8f045c` is replaced by `out/monorepo-sync/handoff-marks-cb32fdcc.md`. The next task but one records its copy.
+- [x] Task: Redraw of marks, items and backdrops and the sarcophagus lid.
   - Due: a file-copy handoff by 26 December 18:00, with the same file names and sizes and neutral commit text.
   - Due with the handoff: one side-by-side picture at student size.
-- [ ] Task: Redraw of the cleric model and sprites.
+  - Done on the Forge side.
+  - Evidence: commits 8d29489b, 7e11474f, 535b53e3, 2f27f4d6, 77a2762b, 95e9e875, cb32fdcc, 1ce83697
+  - Evidence: handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` (57 files). It replaces `handoff-ed8f045c`.
+  - Evidence: picture `measure/runs/riven_game_set_20261009/marks-before-after.png` (local file).
+  - Versions: skin 1.2.2, sunken-vault 1.0.3, 2D pack 1.6.4.
+- [b] Task: Copy handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` into Primary and the website. — deferred:monorepo
+  - Wait: for the release of 28 December (PM). Owner: the monorepo project.
+  - Not applied or tested in the monorepo yet.
+- [~] Task: Redraw of the cleric model and sprites.
   - Due: a handoff by 10 January.
+  - Started 2026-12-23.
 - [ ] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
   - Scope: audit findings N1 to N5 in `measure/runs/riven_game_set_20261009/marks-audit.json`.
 - PM decisions (2026-12-23) on the audit findings:
@@ -35,3 +45,4 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: gh-pages commit b7c71ebd
   - Only `models/altar.glb` was on the demo, and it changed. The other four assets are not on the demo.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
+  - A second publish of the altar model, after the later redraw, is in progress.
