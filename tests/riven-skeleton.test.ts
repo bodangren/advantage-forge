@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import avatarBase from '../assets/avatar-base.js';
 import { HERO, humanoidAsset } from '../assets/parts/humanoid-kind.js';
-import type { HumanoidProportions } from '../assets/parts/humanoid-kind.js';
+import type { HumanoidKind, HumanoidProportions } from '../assets/parts/humanoid-kind.js';
 import { collectBodies } from '../src/asset.js';
 import type { AssetDefinition, Collected } from '../src/asset.js';
 import { SOCKETS } from '../src/equip.js';
@@ -12,11 +12,28 @@ import { sdf } from '../src/index.js';
 import type { AnimationDef, BoneDef, SkeletonDef } from '../src/rig.js';
 import { readFitTable } from './helpers/riven-fit-table.js';
 import type { FitTable } from './helpers/riven-fit-table.js';
+import knightDef from '../packs/riven-lands/assets/knight.js';
 
 // Phase 2 Task 1, Red 1: the skeleton, the joints, and the color slots of the Riven base.
 // Real rows (tag [real]) read the two pack sources. They fail with "missing source" until Green
 // writes them. Fixture rows (tag [fixture]) prove the checkers on the Chibi Quest base and on
 // fit.md, so they pass at Red. Each real row loads its sources inside its own `it`.
+
+// S4 reads the proportions that each pack kind passes to the shared factory. The wrapper passes
+// every call through unchanged.
+const passed = vi.hoisted((): unknown[] => []);
+vi.mock('../assets/parts/humanoid-kind.js', async (original) => {
+  const real = await original<typeof import('../assets/parts/humanoid-kind.js')>();
+  return {
+    ...real,
+    humanoidAsset: (options: HumanoidKind) => {
+      passed.push(options.proportions);
+      return real.humanoidAsset(options);
+    },
+  };
+});
+
+type RivenOptions = HumanoidKind & { readonly body?: 'sculpted' };
 
 const ROOT = resolve(import.meta.dirname, '..');
 const KIND_PATH = 'packs/riven-lands/assets/parts/humanoid-kind.ts';
@@ -318,10 +335,22 @@ describe('riven skeleton: sources', () => {
     const kind = await loadKind();
     const text = readFileSync(resolve(ROOT, KIND_PATH), 'utf8');
     expect(text).toMatch(/from\s+['"]\.\.\/\.\.\/\.\.\/\.\.\/assets\/parts\/humanoid-kind\.js['"]/);
-    expect(text).toMatch(/\bproportions\s*:\s*RIVEN\b/);
     expect(text, 'the pack kind does not copy the shared factory').not.toMatch(/export\s+function\s+humanoidAsset\b/);
     expect(typeof kind.rivenHumanoid, 'rivenHumanoid is a function').toBe('function');
     expect(Object.keys(kind.RIVEN).sort(), 'RIVEN is a full HumanoidProportions table').toEqual(Object.keys(HERO).sort());
+
+    const options = { name: 'probe', description: 'probe', reference: REFERENCE_PATH, variants: knightDef.variants! };
+    const pack = kind.rivenHumanoid as (options: RivenOptions) => AssetDefinition;
+    const before = passed.length;
+    pack(options);
+    pack({ ...options, body: 'sculpted' });
+    expect(passed.length - before, 'both kinds call the shared factory').toBe(2);
+    const [plain, sculpted] = passed.slice(before) as [HumanoidProportions, HumanoidProportions];
+    expect(plain, 'the plain kind builds from RIVEN').toBe(kind.RIVEN);
+    // The sculpted body shrinks only the shared cone arms and fists, which sit inside its own limbs.
+    const changed = (Object.keys(kind.RIVEN) as (keyof HumanoidProportions)[]).filter((key) => sculpted[key] !== kind.RIVEN[key]);
+    expect(changed.sort(), 'the sculpted kind reads every other field from RIVEN').toEqual(['fist', 'limb']);
+    expect([sculpted.limb.thigh, sculpted.limb.shin], 'the sculpted legs stay those of RIVEN').toEqual([kind.RIVEN.limb.thigh, kind.RIVEN.limb.shin]);
   });
 });
 
@@ -415,11 +444,15 @@ describe('riven skeleton: color slots and the face', () => {
     expect(slotErrors(asVariants(def), chibi)).toEqual([]);
   });
 
-  it('[real] V2 the build does not throw for the blush stencil at x = 0.135 m, and the skin body covers it', LONG, async () => {
+  it('[real] V2 the build does not throw for the blush stencil at x = 0.135 m, and the shared head covers it', LONG, async () => {
     // assets/parts/humanoid-kind.ts paints the blush at x = 0.135 m. Its faceZ throws on a null
-    // raycast, so the Riven cheek (face.cheekAt, face.cheekR) must cover that x at face.blushY.
+    // raycast against the shared head, so the Riven cheek (face.cheekAt, face.cheekR) must cover
+    // that x at face.blushY. The sculpted base passes the same head and face to the shared factory
+    // (S4) and then replaces that head with its narrower one, so the knight, which keeps the shared
+    // head, shows the surface.
     const kind = await loadKind();
-    const collected = await collectRiven();
+    expect((await collectRiven()).pending.map((body) => body.name), 'the sculpted base builds').toContain('skin');
+    const collected = await collectBodies(knightDef);
     const skin = collected.pending.find((body) => body.name === 'skin');
     expect(skin, 'the skin body is built').toBeDefined();
     const hit = sdf.raycast(skin!.shape, [0.135, kind.RIVEN.face.blushY, 1], [0, 0, -1]);
