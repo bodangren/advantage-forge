@@ -142,7 +142,8 @@ const topPaint = (x: number, y: number, z: number) => {
 const column = sdf.revolve(
   profile.polygon([
     [0, 0],
-    [0.13, 0],
+    [0.121, 0],
+    [0.13, 0.016],
     [0.13, 0.056],
     [0.088, 0.072],
     [0.084, 0.155],
@@ -169,20 +170,42 @@ const apron = sdf.cylinder(0.45, 0.034, 0.006).at(0, 0.517, 0);
 const plate = (points: [number, number][], width: number) =>
   sdf.extrude(profile.polygon(points), width, 0.005).rotateY(-90);
 
-const sole = plate(
-  [
-    [0.05, 0],
-    [0.2, 0],
-    [0.215, 0.012],
-    [0.27, 0.012],
-    [0.285, 0],
-    [0.322, 0],
-    [0.322, 0.034],
-    [0.288, 0.06],
-    [0.05, 0.06],
-  ],
-  0.128,
-);
+// The ground contact copies the source toes: pads out to 305 mm, 55 mm to each side, and an
+// arch where the source feet do not touch the floor.
+const solePlan = sdf
+  .extrude(
+    profile.polygon([
+      [-0.055, -0.05],
+      [0.055, -0.05],
+      [0.0545, -0.265],
+      [0.039, -0.285],
+      [0.009, -0.305],
+      [-0.009, -0.305],
+      [-0.039, -0.285],
+      [-0.0545, -0.265],
+    ]),
+    0.2,
+    0.001,
+  )
+  .rotateX(-90);
+const sole = sdf
+  .extrude(
+    profile.polygon([
+      [0.05, 0],
+      [0.112, 0],
+      [0.126, 0.016],
+      [0.166, 0.016],
+      [0.18, 0],
+      [0.305, 0],
+      [0.305, 0.032],
+      [0.27, 0.06],
+      [0.05, 0.06],
+    ]),
+    0.128,
+    0.001,
+  )
+  .rotateY(-90)
+  .intersect(solePlan);
 const bracket = plate(
   [
     [0.05, 0.05],
@@ -205,8 +228,8 @@ const foot = sdf.union(sole, bracket, roll(0.248, 0.096), roll(0.206, 0.17));
 // Splits and a knocked toe on one foot (+Z before the turn).
 const footSplits = sdf.union(
   sdf.box([0.034, 0.14, 0.01], 0.001).rotateX(-16).at(0.045, 0.27, 0.12),
-  sdf.box([0.01, 0.024, 0.11]).rotateY(6).at(0.014, 0.062, 0.3),
-  sdf.box([0.038, 0.038, 0.038]).rotateY(45).rotateZ(35).at(0.068, 0.056, 0.322),
+  sdf.box([0.01, 0.024, 0.11]).rotateY(6).at(0.012, 0.062, 0.285),
+  sdf.box([0.034, 0.034, 0.034]).rotateY(45).rotateZ(35).at(0.056, 0.058, 0.292),
 );
 
 const turned = [0, 120, 240];
