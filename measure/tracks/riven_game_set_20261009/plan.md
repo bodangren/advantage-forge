@@ -77,12 +77,12 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
   - Result: batches 6 and 7 are reviewed (`measure/runs/riven_game_set_20261009/review-batch6.json` and `review-batch7.json`). 24 of 68 assets passed.
-  - Result: `altar` is fixed (`af1afdfa`) and waits for a new check.
+  - Result: `altar` is fixed (`af1afdfa`) and passed the batch 8 review.
   - Result: `hanging-cage` is built and waits for review.
   - Result: 3 assets are on follow-up.
   - Result: the branch is merged to `master` as `e0d1fcbf`. The merge holds the branch through `1e317a70` only.
   - Result of batch 8 (`measure/runs/riven_game_set_20261009/review-batch8.json`): `hanging-cage` and `altar` pass. 26 of 68 assets passed.
-  - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is in progress.
+  - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is done and the joint re-checks passed in batch 9.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.

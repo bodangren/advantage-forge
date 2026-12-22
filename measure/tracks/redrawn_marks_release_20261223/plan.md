@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is in progress. The first demo publish is done. The monorepo copy is open. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
+Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo copies are open. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -32,14 +32,22 @@ Track: `redrawn_marks_release_20261223`.
 - [b] Task: Copy handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` into Primary and the website. — deferred:monorepo
   - Wait: for the release of 28 December (PM). Owner: the monorepo project.
   - Not applied or tested in the monorepo yet.
-- [~] Task: Redraw of the cleric model and sprites.
+- [x] Task: Redraw of the cleric model and sprites.
   - Due: a handoff by 10 January.
   - Started 2026-12-23.
+  - Done on the Forge side.
+  - Evidence: commits caf1a7cd, 08170708
+  - Evidence: handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` (100 files), applied after `handoff-marks-cb32fdcc.md`.
+  - Versions: heroes 1.0.2, primary-chibi-2d 1.6.5.
 - [ ] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
   - Scope: audit findings N1 to N5 in `measure/runs/riven_game_set_20261009/marks-audit.json`.
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
+- [b] Task: Copy handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` into the monorepo. — deferred:monorepo
+  - Wait: PM date 10 January. Owner: the monorepo project.
+- [b] Task: New landing screenshots in Primary after both handoffs are applied. — deferred:monorepo
+  - Wait: after `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md` are applied. Owner: the monorepo project.
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd

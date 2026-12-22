@@ -21,7 +21,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [~] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: in progress. Redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is in progress (by 10 January). The monorepo copy (deferred:monorepo) and a second demo publish are open.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: in progress. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo copies (deferred:monorepo, PM date 10 January) and new landing screenshots in Primary stay open.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
