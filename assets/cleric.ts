@@ -16,16 +16,16 @@ import { clericHammer, MOUNT } from './parts/cleric-hammer.js';
  * Shape language: square and sturdy (barrel body, octagonal hammer head, book, boots), softened by
  *   the round mane, beard, nose, and cheeks.
  * Palette (60/30/10): royal blue #3d63a8 and cream #ece2c8 cloth; ginger #c8622a hair; gold
- *   #e0b040 crosses and trims as the accent; satin steel #a9b0ba armor; brown leather #7a4a2c.
+ *   #e0b040 emblems and trims as the accent; satin steel #a9b0ba armor; brown leather #7a4a2c.
  * Value plan: the bright ginger mane frames the face (focal point); the cream tabard and gold
- *   cross are the second contrast; the dark book cover and hammer head frame the sides.
+ *   diamond are the second contrast; the dark book cover and hammer head frame the sides.
  * Bodies: skin, hair (mane, top braid, brows, beard), rings, tunic, tabard, collar, rerebraces,
  *   pauldrons, bracers, gloves, leather, gold, pants, boots, hammer-head, hammer-haft,
  *   hammer-gold, book, book-gold, holy-emblem.
  * Rig: the rogue's chibi skeleton with wider shoulders, plus `beard` (braids) and `relic` (the
- *   glowing cross on the book, scaled up for the blessing). The hammer is rigid on the right
+ *   glowing diamond on the book, scaled up for the blessing). The hammer is rigid on the right
  *   hand, the book on the left hand. Clips: idle, walk, run, attack (an overhead hammer smash),
- *   attack2 (a blessing: the book rises and its cross flares), hit, death, victory.
+ *   attack2 (a blessing: the book rises and its diamond flares), hit, death, victory.
  */
 
 const C = {
@@ -141,7 +141,7 @@ const RELIC_AT = add(BOOK_AT, bookDir([0.005, 0, 0.044]));
 
 export default defineAsset({
   name: 'cleric',
-  description: 'Chibi dwarf cleric hero with a braided ginger mane and beard, a cross-marked warhammer, and a holy book.',
+  description: 'Chibi dwarf cleric hero with a braided ginger mane and beard, a gold-marked warhammer, and a holy book.',
   detail: 0.005,
   reference: 'docs/hero-mockups/cleric_001.png',
   // Color slots for individual clerics (the first option is the default look). Hair covers the
@@ -414,7 +414,7 @@ export default defineAsset({
     k.body('tunic', tunic.bone('spine'), { color: T.cloth, roughness: 0.8 });
 
     // The tabard: cream panels down the front and the back, over the tunic and hanging below it,
-    // each with a blue shield and a gold cross near the hem, edged in gold.
+    // each with a blue shield and a gold diamond near the hem, edged in gold.
     const shieldP = profile.polygon(
       [
         [-0.042, 0.04],
@@ -425,8 +425,12 @@ export default defineAsset({
       ],
       { smooth: true, samples: 3 },
     );
-    const crossP = (w: number, h: number, t: number) =>
-      sdf.union(sdf.extrude(profile.rect([t, h], t * 0.3), 0.4), sdf.extrude(profile.rect([w, t], t * 0.3), 0.4).at(0, h * 0.18, 0));
+    const diamondP = profile.polygon([
+      [0, 0.036],
+      [0.025, 0],
+      [0, -0.036],
+      [-0.025, 0],
+    ]);
     const drapeShell = (z: number) => {
       const d = sdf.cone([0, 0.46, z], [0, 0.066, z], 0.172, 0.2);
       return d.round(0.008).subtract(d.round(-0.008));
@@ -437,7 +441,7 @@ export default defineAsset({
         .smoothIntersect(0.004, panel)
         .paintWhere(panel.round(-0.012).subtract(panel.round(-0.022)).union(panel.subtract(panel.round(-0.008))), C.gold, 0.002)
         .paintWhere(sdf.extrude(shieldP, 0.4).at(0, emblemY, z), T.cloth, 0.002)
-        .paintWhere(crossP(0.05, 0.07, 0.014).at(0, emblemY - 0.002, z), C.gold, 0.002);
+        .paintWhere(sdf.extrude(diamondP, 0.4).at(0, emblemY - 0.002, z), C.gold, 0.002);
     };
     const tabard = sdf.union(tabardPanel(0.18, 0.2, 0.13), tabardPanel(0.2, -0.2, 0.22));
     k.body('tabard', tabard.bone('spine'), { color: C.cream, roughness: 0.8 });
@@ -614,7 +618,7 @@ export default defineAsset({
     k.animation('run', stride(0.6, 0.15, 0.045, 0.4, 44, 10, 0.03));
 
     // Posing by targets: the wrist follows keys in the chest's rest frame (reach), and the hand
-    // turns so the haft points along its own keys (orient). HAMMER.up is the normal of the cross
+    // turns so the haft points along its own keys (orient). HAMMER.up is the normal of the emblem
     // face; in a swing it turns sideways, so the striking end of the head leads.
     const ARM_R = { root: mx(SHOULDER), mid: ELBOW_R, end: WRIST_R };
     const ARM_L = { root: SHOULDER, mid: ELBOW_L, end: WRIST_L };
@@ -710,7 +714,7 @@ export default defineAsset({
 
     // attack2: a blessing. The dwarf plants the hammer, turns his left side forward, and holds
     // the holy book out at shoulder height beside him (clear of the beard), the cover toward the
-    // target; the cross on the cover flares out of the book, big and bright, pulses, and settles.
+    // target; the diamond on the cover flares out of the book, big and bright, pulses, and settles.
     k.animation('attack2', {
       duration: 1.5,
       loop: false,
@@ -781,7 +785,7 @@ export default defineAsset({
         const fling = ease(0.2, 0.62, p);
         // The hammer tips forward out of his grip and comes down along his right side. It lands
         // flat: the haft points to his feet and slopes down a little from the fist, and the
-        // head on one side with a cross face up. The keys are in the chest's rest frame; lying
+        // head on one side with an emblem face up. The keys are in the chest's rest frame; lying
         // down, that frame is turned 84 degrees back, so chest +Z is world up.
         const hammerArm = hammerPose(
           keys(p, [[0, WRIST_R], [0.3, [-0.29, 0.34, 0.1]], [0.66, [-0.305, 0.34, -0.11]]] as const),
