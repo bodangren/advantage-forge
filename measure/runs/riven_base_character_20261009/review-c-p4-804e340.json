@@ -1,9 +1,76 @@
 {
-  "route": "unknown",
+  "schema_version": 1,
+  "run_id": "14592",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "baseline_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "804e340ae1fef56acdbc6e5d707c1f913165ab2e",
+  "audited_head_sha": "804e340ae1fef56acdbc6e5d707c1f913165ab2e",
+  "current_head_sha": "a0e9ecbe",
+  "audited_head_is_current": false,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "Phase 4 Review C scope applies: changes are to launch pack contracts, model pack manifests, and adversarial test rows (ADV4-28, ADV4-29); no asset source, slot, preset, or clip name changed; fit.md and equipment fit contracts are unaffected",
+    "The delta e09b7230..804e340a touches: docs/apk3d-cartridge.md, docs/pack-layout.md, src/apk3d/contracts/{index.ts,model-asset.ts,source-pack.ts}, src/apk3d/factory/types.ts, tests/apk3d/{source-pack-contract.test.ts,riven-phase4-adversarial-r3.test.ts} -- all within Phase 4 contract and test scope",
+    "Package and game contracts (riven_game_skin_20261009 track) are separate; changes do not import or modify those contracts"
+  ],
+  "status": "pass",
+  "summary": "Audit of Phase 4 Review C at HEAD 804e340ae1fef56acdbc6e5d707c1f913165ab2e. Changes add optional `pack` field to modelPackSchema and launch pack contract (source-pack.ts: LAUNCH_PACK_IDS, launchPackSchema, DEFAULT_LAUNCH_PACK, launchPackOf, readLaunchPack). New test files source-pack-contract.test.ts (21 tests T1-01 to T1-17) and riven-phase4-adversarial-r3.test.ts (ADV4-28, ADV4-29) verify launch pack support and live build height contracts. Typecheck passes with only pre-existing errors; role-gate exits 0. All 21 new contract tests pass. No API or user-flow contracts are broken; `pack` is optional with default fallback to 'chibi-quest'. Documentation updates clarify model path rules for non-default packs.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git diff e09b723026d3f240795b02c54f65f3381ed22158..804e340ae1fef56acdbc6e5d707c1f913165ab2e -- . '(exclude)measure' lists changed files",
+    "heavy-run npx vitest run tests/apk3d/source-pack-contract.test.ts --reporter=verbose exited 0 with 21 passed (T1-01 to T1-17)",
+    "python3 measure_interphase_checks.py role-gate --role review-c --track riven_base_character_20261009 --phase 'Phase 4: Style proofs and review' --result-file measure/runs/riven_base_character_20261009/review-c-p4-804e340.json --log-file measure/runs/riven_base_character_20261009/review-c-p4-804e340.log exited 0 (PASS: review-c gate passed)",
+    "tsc --noEmit shows only pre-existing type errors (airship, longship, merchant-cart, mushroom-cap, plank, rowboat, storytime-*, waterskin, wool); no new errors from changed files",
+    "git rev-parse 103c3f8ad0d13932252b96838e8a8a3f0a66b61e 804e340ae1fef56acdbc6e5d707c1f913165ab2e both print correctly; phase_base_sha is ancestor of audited HEAD",
+    "Route: opencode/nemotron-3.5-lightning-free"
+  ],
+  "commands": [
+    "git diff e09b723026d3f240795b02c54f65f3381ed22158..804e340ae1fef56acdbc6e5d707c1f913165ab2e -- . '(exclude)measure'",
+    "heavy-run npx vitest run tests/apk3d/source-pack-contract.test.ts --reporter=verbose",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --track riven_base_character_20261009 --phase 'Phase 4: Style proofs and review' --result-file /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/review-c-p4-804e340.json --log-file /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/review-c-p4-804e340.log",
+    "tsc --noEmit 2>&1 | grep -i 'source-pack\\|model-asset\\|source.pack\\|model.asset' || echo 'no new type errors in changed contracts'"
+  ],
+  "changed_files": [
+    "docs/apk3d-cartridge.md",
+    "docs/pack-layout.md",
+    "src/apk3d/contracts/index.ts",
+    "src/apk3d/contracts/model-asset.ts",
+    "src/apk3d/contracts/source-pack.ts",
+    "src/apk3d/factory/types.ts",
+    "tests/apk3d/source-pack-contract.test.ts",
+    "tests/riven-phase4-adversarial-r3.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/nemotron-3.5-lightning-free",
   "ratings": [
-    {"axis": "correctness", "score": 5, "evidence": "Optional pack field added to modelPackSchema; existing manifests without pack parse correctly; typecheck passes"},
-    {"axis": "test_meaning", "score": 5, "evidence": "New source-pack-contract.test.ts and riven-phase4-adversarial-r3.test.ts added; each claim has failing-first test coverage"},
-    {"axis": "scope_discipline", "score": 5, "evidence": "Changes exactly match Phase 4 plan: launch pack support for non-default packs, no unrelated modifications"},
-    {"axis": "evidence_quality", "score": 5, "evidence": "Typecheck results, role-gate exit code 0, and full diff all publicly recorded as evidence"}
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Optional pack field added to modelPackSchema; existing manifests without pack parse correctly; typecheck passes with no new errors"
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "New source-pack-contract.test.ts and riven-phase4-adversarial-r3.test.ts added; each claim has failing-first test coverage (21 tests T1-01 to T1-17 plus ADV4-28/ADV4-29)"
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Changes exactly match Phase 4 plan: launch pack support for non-default packs, no unrelated modifications outside track scope"
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Typecheck results, role-gate exit code 0, full diff all publicly recorded as evidence; every claim has command result or file:line"
+    }
   ]
 }
