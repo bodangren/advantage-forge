@@ -1,0 +1,169 @@
+{
+  "run_id": "14975",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "opencode/subq-savant-1.4-free",
+  "phase_base_sha": "8dfa3db5",
+  "role_base_sha": "19b81c06",
+  "audited_head_sha": "19b81c06971e08d928cbe4d78fb6281b0d310c01",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "barrel",
+      "verdict": "pass",
+      "score": 7.5,
+      "pass": true,
+      "seen": [
+        "The silhouette reads as a barrel at 128 pixels: four dark iron hoops, bulged staves, and a light plank lid. The sprite preview shows this clearly.",
+        "The palette is muted earth brown and dark iron, as the art direction asks. The barrel no longer looks like the bright orange original.",
+        "The wood is darker and flatter than the mockup. The mockup has a warm mid-brown with strong light and dark per plank. The render has one chocolate tone with thin dark seams.",
+        "The iron hoops are narrower and glossier than the mockup iron. The mockup hoops are wide and matte, with large rivets. The render rivets are small bright beads.",
+        "The wear is sparse: a few knotholes and light grain. The mockup has chipped stave tops and scuffed, uneven planks.",
+        "The top rim is rounded. The mockup has a flat, wide iron rim around the lid."
+      ],
+      "footprint": {
+        "result": "small difference",
+        "original_size_m": [0.681, 0.917, 0.681],
+        "render_size_m": [0.654, 0.954, 0.654],
+        "note": "The footprint is 0.027 m (4 percent) narrower. The height is 0.037 m (4 percent) taller. The pivot stays on the ground."
+      },
+      "largest_difference_from_mockup": "The wood treatment: the render is one dark, low-contrast brown with thin seams, while the mockup is a warm mid-brown with strong per-plank value changes and chipped, worn edges.",
+      "one_fix": "In packs/riven-lands/assets/barrel.ts, give each stave its own tone and width from noise, add chipped edge wear to the stave tops and bottoms, and make the hoops matte with larger rivets.",
+      "secondary_fix": "Flatten the top rim to the mockup's wide iron band around a flat lid."
+    },
+    {
+      "id": "bread",
+      "verdict": "fail",
+      "score": 6.5,
+      "pass": false,
+      "seen": [
+        "The loaf reads as bread on a board at 128 pixels. The five pale score marks carry the read.",
+        "The palette is a muted orange-brown, in family with the mockup.",
+        "The crust is smooth and uniform. The mockup crust is blistered and mottled, with toasted ridges and darker patches.",
+        "The score marks are clean, sharp-edged slots, evenly spaced. The mockup scores are torn open and irregular, and the crumb bulges out soft and cream colored. The render crumb is flat white with a hard edge.",
+        "The loaf outline is a blunt oval. The mockup is a tapered baguette with pointed ends and a fuller middle.",
+        "The board is plain pale tan. The mockup board has visible grain, a chamfered edge, and a darker handle."
+      ],
+      "footprint": {
+        "result": "width match, height short",
+        "original_size_m": [0.4, 0.17, 0.25],
+        "render_size_m": [0.4, 0.141, 0.232],
+        "note": "The width matches exactly. The height is 0.029 m (17 percent) less than the original, and the depth is 0.018 m less."
+      },
+      "largest_difference_from_mockup": "The baking surface: the render has a smooth crust with clean cut scores, and the mockup has a blistered crust with torn-open scores and soft crumb.",
+      "one_fix": "In packs/riven-lands/assets/bread.ts, displace the crust with small fbm noise, paint mottled toast tones, and cut the scores deeper with irregular edges and a soft cream crumb.",
+      "secondary_fix": "Taper the loaf ends, and add grain and a chamfer to the board."
+    },
+    {
+      "id": "crate",
+      "verdict": "pass",
+      "score": 7.5,
+      "pass": true,
+      "seen": [
+        "The structure matches the mockup: an open slat box with four corner posts and three slats per side. It reads at 128 pixels.",
+        "The muted dark brown fits the palette, and the crate is far from the light tan original.",
+        "The wood is lighter and more even than the mockup. The mockup is almost black-brown with strong raised grain and heavy cracks.",
+        "The corner posts are rounded and soft, with small knot holes. The mockup posts are hewn square with flat faces, chipped corners, and end grain.",
+        "The slats carry long fine painted cracks. The mockup slats are split and warped with wide gaps."
+      ],
+      "footprint": {
+        "result": "match",
+        "original_size_m": [0.54, 0.41, 0.444],
+        "render_size_m": [0.54, 0.41, 0.44],
+        "note": "The width and the height match exactly. The depth is 0.004 m less."
+      },
+      "largest_difference_from_mockup": "The wood surface: the mockup is dark, heavily weathered wood with raised grain and chipped hewn posts, and the render is a smoother, lighter brown with rounded posts.",
+      "one_fix": "In packs/riven-lands/assets/crate.ts, darken the wood, square the post faces, and add chipped corners and deeper splits.",
+      "secondary_fix": "Deepen the grain on the slats with bump."
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] bread is below the 7.0 art bar (acceptance criterion: an independent reviewer rates each batch, and world assets need 7.0): the smooth crust and the clean cut scores do not match the mockup. packs/riven-lands/assets/bread.ts, the loaf body and the score cuts."
+  ],
+  "nonblocking_findings": [
+    "F2 barrel: the footprint is 0.027 m (4 percent) narrower and the height is 0.037 m (4 percent) taller than the original (out/barrel/stats.json and out/riven-lands/barrel/stats.json).",
+    "F3 bread: the height is 0.141 m against 0.170 m in the original (17 percent less).",
+    "F4 barrel and bread dip below the ground plane: min y is -0.001 m for the barrel and -0.003 m for the bread (stats.json).",
+    "F5 barrel: the iron hoops are glossy and narrow against the mockup's wide matte iron.",
+    "F6 crate: the corner posts are rounded against the mockup's hewn square posts.",
+    "F7 bread: the board has no visible grain."
+  ],
+  "repeated_faults_across_two_or_more": [
+    {
+      "fault": "Weak wear on smooth surfaces (reported on the apple).",
+      "seen": {
+        "barrel": "Yes. The staves are uniform, and the hoops are clean.",
+        "bread": "Yes. The crust is smooth, with no blister and no flour.",
+        "crate": "Yes. The slats are smoother and lighter than the mockup's split wood."
+      }
+    },
+    {
+      "fault": "Thin raised detail breaks into lumps (reported on the apple).",
+      "seen": {
+        "barrel": "No. The rivets are round and clean.",
+        "bread": "No. The scores are clean cuts.",
+        "crate": "No. The knots read as holes, not lumps."
+      }
+    },
+    {
+      "fault": "The original toy outline is kept (reported on the apple).",
+      "seen": {
+        "barrel": "Yes, partly. The domed crown and the bulged profile follow the original more than the mockup's straighter sides and flat lid rim.",
+        "bread": "Yes, partly. The blunt oval loaf keeps the original's smooth bun outline, not the mockup's tapered baguette.",
+        "crate": "No. The closed braced box changed into the mockup's open slat crate."
+      }
+    },
+    {
+      "fault": "Soft rounded edges where the mockup has chipped, crisp edges.",
+      "seen": {
+        "barrel": "Yes. The hoops and the stave tops are rounded.",
+        "bread": "Yes. The board edges are soft.",
+        "crate": "Yes. The posts are rounded."
+      }
+    }
+  ],
+  "likely_shared_faults": [
+    "The wear layer is too weak and too fine. The mockups show broad value changes and chipped edges first, and small marks second. The renders show mostly small marks on even surfaces.",
+    "Thin raised detail that is thinner than the mesh cell breaks into lumps. I did not see it in these three, but it stays a risk for grain ridges, rope, and nail heads on the next props. Paint it, use bump, or make it at least 2 to 3 cells high.",
+    "A port can keep the original outline. Compare the silhouette with the mockup before the paint work."
+  ],
+  "limits": [
+    "The brief did not give phase_base_sha. I derived it as 8dfa3db5, the parent of the first asset commit (4e53f208). audited_head_sha equals HEAD: 19b81c06.",
+    "The out/ renders are untracked build output, so I cannot tie each picture to a source sha. The three sources are unmodified in the worktree.",
+    "The plan.md Phase 3 review task is still [ ] at line 24. I did not edit the plan: this role writes no plan or registry file.",
+    "Only static props were judged. No animations or 2D actor frames apply.",
+    "No test or render ran, as the brief instructed."
+  ],
+  "evidence": [
+    "Viewed the turnaround render, the mockup, and the original render for barrel, bread, and crate (9 images), and the 3 sprite previews at 128 pixels.",
+    "Sizes come from out/riven-lands/<id>/stats.json and out/<id>/stats.json.",
+    "HEAD and the batch commits come from git log in the worktree ../advantage-forge-riven-set."
+  ],
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "Two of three rows match their mockup; out/riven-lands/bread/render.png differs in crust and scores from mockups/bread.jpg."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Not applicable to an art review: the brief excluded tests, so 3 is a neutral value."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The three sources hold only their own props, but out/riven-lands/barrel/stats.json shows a 4 percent narrower footprint than the original."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Renders, views, sprites, and stats.json exist for all three, but the renders are untracked with no sha provenance."
+    }
+  ]
+}

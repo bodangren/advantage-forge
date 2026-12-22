@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "run_id": "15026",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "art-review",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 2",
+  "phase_base_sha": null,
+  "art_round_base_sha": "6a508c9304db101592d1fe6bad6bd030aa73bcab",
+  "role_base_sha": "ee98daaf6e79fec29451903c9594b099a4840e04",
+  "audited_head_sha": "ee98daaf6e79fec29451903c9594b099a4840e04",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "Both figures improve on the earlier cards, but neither passes its reference. The avatar reads younger and stiffer than design C. The goblin lacks the reference's crouch.",
+  "retry_recommendation": "retry_implementation",
+  "blocking_findings": [
+    "F1 [Blocker] Avatar stance: The feet are close and parallel, and the shoulders and arms still read as stiff. This breaks the reference match for the default player avatar (game set plan.md:13).",
+    "F2 [Blocker] Avatar face: The pale skin, smooth cheek volume, and soft jaw make the avatar read younger than design C. This breaks the adult face requirement (base character spec.md:59,71).",
+    "F4 [Blocker] Goblin stance: The head reaches forward, but the chest stays high and the front stance remains even. This breaks the requirement for a wiry, hunched adult (base character spec.md:90).",
+    "F5 [Blocker] Goblin face: Bright amber eyes, small tusks, and a rounded jaw replace the reference's deep-set glare and thin scowl. This breaks the turnaround match for the goblin enemy (game set plan.md:13; base character spec.md:90)."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] Avatar cloth: The layered tunic reads, but its hem repeats soft scallops and the cuffs look like rings. The reference has directional folds and an irregular hem; this gap does not independently block avatar selection (game set plan.md:13).",
+    "F6 [Major] Goblin clothing: The torn panels, wraps, and boots still have regular shapes and smooth surfaces. They identify the correct gear types, so this gap does not independently block enemy recognition (game set spec.md:26–29).",
+    "F7 [Major] Knight evidence: The worktree image shows a flatter face and less distinct sleeve mail than the accepted G5 card. It predates the first art-round commit and does not prove a regression on HEAD (base character plan.md:768,776,814)."
+  ],
+  "evidence": [
+    "Opened the comparison, the two full references, all three worktree turnarounds, and the three earlier G5 cards with the read tool.",
+    "git rev-parse HEAD ee98daaf resolved both names to ee98daaf6e79fec29451903c9594b099a4840e04.",
+    "The handoff did not supply a formal phase base. The recorded art round base is the parent of the first art round commit, 19b81c06.",
+    "The round changed the shared humanoid kind. The knight imports that kind at packs/riven-lands/assets/knight.ts:2 and calls it at line 14.",
+    "The knight PNG modification time is 15:43:14 +0700. The first round commit time is 15:46:31 +0700 on 2026-12-22.",
+    "The visual review does not verify actual student preference, sprites, rig behavior, or equipment fit.",
+    "Build-graph checkpoint: no-report-warranted. There was no existing graph database and the role did not write one."
+  ],
+  "commands": [
+    "git rev-parse HEAD ee98daaf",
+    "git rev-parse 19b81c06^",
+    "git diff --name-only 19b81c06^..ee98daaf",
+    "git grep -n -e rivenHumanoid -e rivenFace -- packs/riven-lands/assets/knight.ts packs/riven-lands/assets/avatar-base.ts",
+    "git log -5 --format='%h %ai %s'",
+    "stat -c '%y %n' out/riven-lands/knight/render.png out/riven-lands/avatar-base/render.png out/riven-lands/goblin-warrior/render.png"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "scope": "Art review only. No formal phase diff audit, test, browser, server, or render.",
+  "image_sha256": {
+    "comparison": "5d0f3bc2d87c4f93b11b3095dca5b537c8f13f4308433327e41a85ec22c8368c",
+    "avatar_reference": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97",
+    "goblin_reference": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f",
+    "avatar_render": "b2fff3d0a4b2ef30b77e03b82a800fa73c7516361f81ebd98e7ffa8e8f240bbb",
+    "goblin_render": "e8d89507f91f76dd7bc1763794ea29d7dfaa1cee891c7f8f889de58ce5226f57",
+    "knight_render": "f72f868ae6e17f4f562333bb35a79d281cd086c224cf1a18af91fb921fb0ce12",
+    "knight_accepted_card": "63b8c136d912c0446ee67f3797f3f39cfd41a64376ffffd8051b037cff299c35"
+  },
+  "assets": [
+    {
+      "id": "avatar-base",
+      "score": 6.0,
+      "pass": false,
+      "verdict": "fail",
+      "owner_points": {
+        "raised square shoulders": "partly fixed",
+        "stiff tube arms": "partly fixed",
+        "flat mask face": "partly fixed"
+      },
+      "owner_point_evidence": {
+        "raised square shoulders": "The shoulder corners round off, and the neck reads better. The back silhouette still has a high, nearly flat shoulder line.",
+        "stiff tube arms": "The forearms taper, and the hands have separate fingers. The arms still hang close to the sides with little bend at the elbows.",
+        "flat mask face": "The nose and lips project in profile. The eye sockets, cheekbones, and jaw still lack the structure that gives design C an adult expression."
+      },
+      "largest_differences": [
+        "F1: The feet are close and parallel, and the elbows sit close to the ribs. The reference stands wider and leaves space at the relaxed hands.",
+        "F2: The skin reads pale peach rather than warm brown. Broad cheeks and a cap-like hairline soften the expression. The braid has bead-like segments.",
+        "F3: The tunic lacks diagonal folds at the belt and irregular folds at the cuffs. The two hems look evenly scalloped."
+      ],
+      "one_fix": "Match design C's front stance: widen the planted feet and leave a visible gap between each relaxed hand and the hip.",
+      "notes": "The fingers read in the side view, but the front hands look narrow and closed. The reference has loose hems, not the goblin's torn edges."
+    },
+    {
+      "id": "goblin-warrior",
+      "score": 6.5,
+      "pass": false,
+      "verdict": "fail",
+      "owner_points": {
+        "upright toy pose": "partly fixed",
+        "round boots": "partly fixed",
+        "no hunch": "partly fixed"
+      },
+      "owner_point_evidence": {
+        "upright toy pose": "The knees bend and the hands differ. The front view still looks too even, with the chest lifted and the weight centered.",
+        "round boots": "The boots now have soles and toe seams. Their bulbous toes and thick round cuffs still read as toy shapes.",
+        "no hunch": "The side view shows a clear forward head and raised upper back. The neck juts forward more than the shoulders, so the spine lacks a continuous curve."
+      },
+      "largest_differences": [
+        "F4: The head and neck reach forward, but the chest stays high. The reference rounds the shoulders into the lean and carries it through the bent knees.",
+        "F5: The bald head matches. The skin is greener than the reference's gray olive, and the bright eyes and small tusks soften the scowl.",
+        "F6: The scarf forms thick rolls, the cloth is smooth, and the tears repeat. The reference has uneven tears, diagonal folds, and flatter boot toes."
+      ],
+      "one_fix": "Round the upper back and bring the shoulder line forward with the chest. Keep the feet planted and let the chest follow the knee bend.",
+      "notes": "The open hand has separate fingers and the other hand holds the dagger. The open fingers look thin and straight beside the reference's curled fingers."
+    }
+  ],
+  "knight": {
+    "render_opened": true,
+    "regression": "The face and sleeve mail look worse in the supplied image. The plume, shield, and cape retain their silhouette.",
+    "head_regression_confirmed": false,
+    "follow_up": "At the next art round, compare a same-settings knight render from that HEAD with the accepted G5 card."
+  }
+}

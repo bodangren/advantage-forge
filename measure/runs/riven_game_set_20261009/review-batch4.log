@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+run_id: 15058
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3
+tests_run: None. Inspected existing pictures and GLB bounds.
+files: measure/runs/riven_game_set_20261009/review-batch4.json; measure/runs/riven_game_set_20261009/review-batch4.log
+known_failures: Brazier lacks handles and brace. Cauldron changes the hearth footprint. Counter lacks the foot rail. Fireplace moves the mantel shelf.
+handoff: Orchestrator: record the chandelier art pass. Green: rework the counter. Record the other three failed props as follow-ups without another art round.
+END_MEASURE_AGENT_RESULT

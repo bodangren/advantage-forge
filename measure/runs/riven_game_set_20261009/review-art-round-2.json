@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "15099",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "art-review",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 2",
+  "phase_base_sha": null,
+  "art_round_base_sha": "e48f6e9ecb289119808234e94e9d1bcf6f1ad511",
+  "role_base_sha": "41739a358df45497578d2847231dd74f961a239a",
+  "audited_head_sha": "41739a358df45497578d2847231dd74f961a239a",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.5,
+  "images_viewed": true,
+  "summary": "Both figures improve, but neither passes the reference gate. The avatar lacks Design C's confident face and relaxed stance. The goblin lacks the turnaround's angular glare and continuous hunch.",
+  "retry_recommendation": "retry_implementation",
+  "blocking_findings": [
+    "F1 [Blocker] Avatar stance: The feet separate more, but the front view still shows a narrow stance and straight arms. This breaks the reference match for the default player avatar (game-set plan.md:13).",
+    "F2 [Blocker] Avatar face: The skin tone is closer, but the brows and cheek planes are too soft for Design C's confident adult face. This breaks style cue 3 (base-character spec.md:59,71).",
+    "F4 [Blocker] Goblin stance: The knees bend more and the back rounds, but the neck still projects separately from the shoulder line. This breaks the wiry, hunched adult requirement (base-character spec.md:90).",
+    "F5 [Blocker] Goblin face: The tusks no longer show, but the round cheek and nose and high-contrast amber eyes weaken the reference's scowl. This breaks the goblin turnaround match (base-character spec.md:90)."
+  ],
+  "nonblocking_findings": [
+    "F3 Avatar cloth: The tunic has diagonal folds, but the cuffs and hems still repeat. The underclothes remain recognizable (base-character spec.md:59).",
+    "F6 Goblin gear: The boot toes are flatter, but the skirt tabs and wraps still repeat. The key gear remains recognizable in the supplied views (game-set spec.md:26–29).",
+    "F7 Knight evidence: The wider stance does not make the knight look worse. The stills do not show a break in the accepted hero silhouette (game-set spec.md:47). The old G5 walk and sprites cannot prove parity for the new stills (base-character spec.md:55–57)."
+  ],
+  "evidence": [
+    "I opened both comparisons, both full references, all three supplied turnarounds, and the accepted G5 knight card.",
+    "The supplied role base resolves to HEAD in the riven-game-set worktree. The handoff gives no formal Phase 2 base. The art round base is the parent of 325c17c0.",
+    "The round 2 comparison is the primary evidence. The avatar turnaround file predates 325c17c0. The goblin and knight turnaround files predate 41739a35. Their dates do not prove which source revisions built the images.",
+    "The main checkout plan records the active art task at line 13 and the 7.5 bar at line 17. The worktree plan does not contain that art task. This review uses the routed task in the main checkout.",
+    "Game-set citations refer to measure/tracks/riven_game_set_20261009/. Base-character citations refer to measure/tracks/riven_base_character_20261009/.",
+    "The base-character test strategy separates vision reviews G2 to G5 from the Red and Green gates (test-strategy.md:9). No usable graph database was present.",
+    "This review does not measure student choice, game-size readability, equipment fit, or clip behavior."
+  ],
+  "commands": [
+    "git rev-parse HEAD 41739a35",
+    "git show --format=fuller --stat 325c17c0 41739a35",
+    "git rev-parse 325c17c0^",
+    "git diff --name-status 325c17c0^..41739a35",
+    "stat -c '%y %n' out/riven-lands/{avatar-base,goblin-warrior,knight}/render.png ../advantage-forge/measure/runs/riven_game_set_20261009/art-round-2.png",
+    "sha256sum ../advantage-forge/measure/runs/riven_game_set_20261009/art-round-{1,2}.png ../advantage-forge/reference-designs/riven-base-mockups-20261216/c-sheet-try1.png ../advantage-forge/reference-designs/riven-goblin-warrior-20260925/riven-goblin-warrior-turnaround.png out/riven-lands/{avatar-base,goblin-warrior,knight}/render.png ../advantage-forge/out/riven-lands/g5-cards-r3/knight.png"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "scope": "Art review of supplied images only. No formal phase audit, test, browser, server, or render.",
+  "image_sha256": {
+    "comparison": "e2e190246ce75a7b50969f5dad96fb75eb2fae02fbda05e6099bc9c486dcdf67",
+    "round_1_comparison": "d0587983503daf402271fda3215e05ce185853b01dc4aac5484301513b0c3a41",
+    "avatar_reference": "cce14ef31742925ea10118950445936ef427ec18c2eb7fd27bfe140c7764eb97",
+    "goblin_reference": "be36340bd9baaeb20a30f9709630dfeeae0dd8a36e32f01ffd39038d0150d66f",
+    "avatar_render": "4d014f062e2a018c1d41e637028c4e94f23dab1018f572347a39a0b8175bdcb3",
+    "goblin_render": "df0128e9e9bf529a528213fcea0e24d1a797fdd3a204591762b13c651253b76d",
+    "knight_render": "94b3cd5abe36f4c743e3875bee3db7b2b40fb22a8be5e30795294c07eb7e3a1c",
+    "knight_accepted_card": "63b8c136d912c0446ee67f3797f3f39cfd41a64376ffffd8051b037cff299c35"
+  },
+  "assets": [
+    {
+      "id": "avatar-base",
+      "score": 7.0,
+      "pass": false,
+      "verdict": "fail",
+      "round_1_findings": {
+        "F1": "Partly fixed. The feet separate more. The toes still point nearly forward, and the elbows and hands stay close to the hips.",
+        "F2": "Partly fixed. The skin is warmer, the jaw tapers, and the hair has a center part. The face still lacks high cheekbones and arched brows.",
+        "F3": "Partly fixed. Diagonal folds reach the belt. The light cuffs still look like bands, and both hems still repeat soft waves."
+      },
+      "owner_points": {
+        "raised square shoulders": "Mostly fixed. The shoulder outline slopes, but the upper arms still drop almost straight down.",
+        "stiff tube arms": "Partly fixed. The arms taper and the hands have more shape, but the front pose still looks rigid.",
+        "flat mask face": "Partly fixed. The side view shows nose and lip projection. The front view still lacks strong cheek and brow planes."
+      },
+      "notes": "The warmer skin, center part, and narrow braid make the avatar less childlike. The braid still hangs nearly to the belt. Design C's hair ends higher and has a looser shape. The braid length alone does not block use as the default avatar.",
+      "largest_differences": [
+        {
+          "finding": "F2",
+          "difference": "Design C has high cheekbones and dark arched brows. The render's smooth cheeks and faint brows give it a neutral expression.",
+          "fix": "Rebuild the face with higher cheek planes, shallower lower cheeks, and a dark brow arch that frames each eye.",
+          "mesh_feasibility": "Fixable with shaped cheek volumes and painted brows. Fine skin detail is not required."
+        },
+        {
+          "finding": "F1",
+          "difference": "Design C plants its feet wider for its height and leaves more space beside the hands. The render keeps both forearms almost vertical.",
+          "fix": "Set a relaxed stance with slightly turned-out feet, loose elbows, and visible space between both hands and the hips.",
+          "mesh_feasibility": "Fixable with the rig in the display pose. Keep the equipment sockets and fit pose unchanged."
+        },
+        {
+          "finding": "F3",
+          "difference": "The bright sleeve bands and repeated hem waves read as trim. Design C has cloth that bunches at the elbows and hangs unevenly.",
+          "fix": "Replace the repeated cuff and hem profiles with irregular cloth folds that follow the elbows and belt.",
+          "mesh_feasibility": "Fixable with shaped fold profiles. Fine weave is not required."
+        }
+      ]
+    },
+    {
+      "id": "goblin-warrior",
+      "score": 7.0,
+      "pass": false,
+      "verdict": "fail",
+      "round_1_findings": {
+        "F4": "Partly fixed. The upper back rounds and the knees bend more in profile. The front stance still looks even.",
+        "F5": "Partly fixed. The eyes are less bright, the skin is less saturated, and the tusks no longer show. The face still reads round.",
+        "F6": "Partly fixed. The scarf drapes more and the boots have a flatter profile. The wraps and torn panels still repeat."
+      },
+      "owner_points": {
+        "upright toy pose": "Partly fixed. The three-quarter knees show a crouch. The front elbows and knees still sit closer together than in the reference.",
+        "round boots": "Mostly fixed. The soles sit flatter and the toes project farther. The ankles still have bulky cuffs.",
+        "no hunch": "Partly fixed. The upper back now rounds. The neck still juts out from that curve in profile."
+      },
+      "notes": "The back view shows an unbroken scarf and a narrower back than the reference. The shoulder plate also sits on the opposite side in the front view. Neither gap alone prevents recognition as the goblin warrior.",
+      "largest_differences": [
+        {
+          "finding": "F5",
+          "difference": "The reference has deep sockets, a narrow hooked nose, and a thin scowl. The render's brighter eyes, bulbous nose, and round jaw soften the threat.",
+          "fix": "Shape a narrow hooked nose and a thin scowl beneath deeper eye sockets, so the brow shadows the amber eyes.",
+          "mesh_feasibility": "Fixable with local cuts and smaller blends. Pore-level detail is not required."
+        },
+        {
+          "finding": "F4",
+          "difference": "The head reaches forward of the shoulders on a distinct neck. The reference joins the neck and rounded shoulders into one crouched outline.",
+          "fix": "Roll the shoulders forward under the head and bring the neck base into the upper-back curve.",
+          "mesh_feasibility": "Fixable with posture and torso volumes. Keep the planted feet and skeleton names."
+        },
+        {
+          "finding": "F6",
+          "difference": "The skirt tabs hang as narrow strips and the knee wraps form regular bands. The reference has broad overlapping panels and broken wrap edges.",
+          "fix": "Replace the narrow tabs with broad overlapping panels that have distinct tear shapes and lengths.",
+          "mesh_feasibility": "Fixable with extruded profiles. Fine fibers belong in baked texture and are not required."
+        }
+      ]
+    }
+  ],
+  "knight": {
+    "render_opened": true,
+    "regression": "No material regression in the supplied stills. The wider stance looks more planted. The plume, cape, shield, and sleeve mail still read.",
+    "head_regression_confirmed": false,
+    "round_1_F7": "The current front and three-quarter views do not confirm a worse face or sleeve mail relative to the accepted G5 card.",
+    "follow_up": "Keep the accepted knight as the control. Verify walk and sprite parity before declaring the new knight output equivalent."
+  }
+}

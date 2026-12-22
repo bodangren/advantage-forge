@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+run_id: 14973
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3
+tests_run: none (art review; the brief excluded tests and renders)
+files: measure/runs/riven_game_set_20261009/review-batch1c.json, measure/runs/riven_game_set_20261009/review-batch1c.log
+plan_updates: none
+known_failures: apple scored 6.5 against the 7.0 bar (round, wide-base silhouette; broken leaf midrib). The reading at 128 pixels is not verified because no sprite exists.
+handoff: Green reshapes BODY_PROFILE to the mockup taper and paints the leaf midrib, then renders again for a new art review.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,3488 @@
+{
+  "date": "2026-12-22",
+  "spec": {
+    "gameRows": 89,
+    "families": [
+      {
+        "family": "heroes",
+        "count": 7,
+        "rows": 7
+      },
+      {
+        "family": "enemies",
+        "count": 5,
+        "rows": 5
+      },
+      {
+        "family": "npcs",
+        "count": 4,
+        "rows": 4
+      },
+      {
+        "family": "monsters",
+        "count": 5,
+        "rows": 5
+      },
+      {
+        "family": "props",
+        "count": 27,
+        "rows": 27
+      },
+      {
+        "family": "architecture",
+        "count": 25,
+        "rows": 25
+      },
+      {
+        "family": "nature",
+        "count": 15,
+        "rows": 15
+      },
+      {
+        "family": "equipment",
+        "count": 1,
+        "rows": 1
+      }
+    ],
+    "loadedModels": 86,
+    "heroes2dOnly": 3,
+    "avatarReady": 142,
+    "avatarSlots": {
+      "head": 25,
+      "mainhand": 72,
+      "offhand": 26,
+      "chest": 5,
+      "hair": 4,
+      "hands": 3,
+      "back": 3,
+      "feet": 2,
+      "waist": 1,
+      "shoulders": 1
+    }
+  },
+  "games": {
+    "count": 30,
+    "distinctModels": 99,
+    "perGame": [
+      {
+        "id": "abyssal-well",
+        "models": 15
+      },
+      {
+        "id": "alchemists-synthesis",
+        "models": 22
+      },
+      {
+        "id": "archers-revenge",
+        "models": 35
+      },
+      {
+        "id": "astral-mage",
+        "models": 12
+      },
+      {
+        "id": "castle-defense",
+        "models": 35
+      },
+      {
+        "id": "devourer-slime",
+        "models": 12
+      },
+      {
+        "id": "dragon-flight",
+        "models": 23
+      },
+      {
+        "id": "dragon-rider",
+        "models": 9
+      },
+      {
+        "id": "dungeon-liberator",
+        "models": 21
+      },
+      {
+        "id": "enchanted-library",
+        "models": 11
+      },
+      {
+        "id": "griffin-riders-escape",
+        "models": 15
+      },
+      {
+        "id": "griffin-sky-joust",
+        "models": 9
+      },
+      {
+        "id": "gryphon-patrol",
+        "models": 17
+      },
+      {
+        "id": "haunted-library",
+        "models": 14
+      },
+      {
+        "id": "hero-vs-zombie",
+        "models": 16
+      },
+      {
+        "id": "labyrinth",
+        "models": 11
+      },
+      {
+        "id": "magic-defense",
+        "models": 6
+      },
+      {
+        "id": "monster-encounters",
+        "models": 35
+      },
+      {
+        "id": "paladins-twin-soul",
+        "models": 14
+      },
+      {
+        "id": "potion-rush",
+        "models": 33
+      },
+      {
+        "id": "realm-carver",
+        "models": 16
+      },
+      {
+        "id": "rpg-battle",
+        "models": 35
+      },
+      {
+        "id": "rune-forge-chamber",
+        "models": 15
+      },
+      {
+        "id": "rune-match",
+        "models": 35
+      },
+      {
+        "id": "shadow-gate-dungeon",
+        "models": 17
+      },
+      {
+        "id": "sorcerer-ziggurat",
+        "models": 10
+      },
+      {
+        "id": "spellweavers-run",
+        "models": 15
+      },
+      {
+        "id": "storm-castle-tower",
+        "models": 11
+      },
+      {
+        "id": "typing-duel",
+        "models": 11
+      },
+      {
+        "id": "village-guardian",
+        "models": 23
+      }
+    ]
+  },
+  "pack2d": {
+    "files": 435,
+    "actors": 32,
+    "presetActors": [
+      "adventurer",
+      "cleric",
+      "ghost",
+      "knight",
+      "paladin",
+      "ranger",
+      "wizard"
+    ],
+    "presets": {
+      "adventurer": [
+        "pathfinder",
+        "pilgrim",
+        "wanderer"
+      ],
+      "cleric": [
+        "bishop",
+        "pilgrim",
+        "templar"
+      ],
+      "ghost": [
+        "phantom",
+        "shade",
+        "wisp"
+      ],
+      "knight": [
+        "champion",
+        "royal",
+        "warden"
+      ],
+      "paladin": [
+        "crusader",
+        "dawn",
+        "warden"
+      ],
+      "ranger": [
+        "dusk",
+        "wanderer",
+        "warden"
+      ],
+      "wizard": [
+        "frost",
+        "mystic",
+        "sage"
+      ]
+    }
+  },
+  "avatar": {
+    "totalRows": 172,
+    "ready": 165,
+    "other": {
+      "excluded": 7
+    },
+    "bySlot": {
+      "head": [
+        "cloth-hood",
+        "leather-cap",
+        "circlet",
+        "horned-helmet",
+        "iron-helmet",
+        "steel-helmet",
+        "crown",
+        "rogue-hood",
+        "wizard-hat",
+        "witch-hat",
+        "bard-hat",
+        "duelist-hat",
+        "treasure-hunter-hat",
+        "explorer-hat",
+        "druid-cap",
+        "shaman-cap",
+        "swashbuckler-bandana",
+        "knight-helm",
+        "guardian-helm",
+        "gladiator-helmet",
+        "shield-maiden-helm",
+        "dragoon-helm",
+        "fighter-cap",
+        "spear-warden-crest",
+        "spear-warden-helm"
+      ],
+      "chest": [
+        "leather-armor",
+        "studded-leather",
+        "chainmail",
+        "scale-armor",
+        "plate-armor"
+      ],
+      "shoulders": [
+        "shoulder-armor"
+      ],
+      "back": [
+        "cape",
+        "cloak",
+        "mantle"
+      ],
+      "hands": [
+        "bracers",
+        "gloves",
+        "gauntlets"
+      ],
+      "waist": [
+        "belt"
+      ],
+      "feet": [
+        "boots",
+        "greaves"
+      ],
+      "offhand": [
+        "buckler",
+        "lantern-handheld",
+        "round-shield",
+        "kite-shield",
+        "orb",
+        "spellbook",
+        "tome",
+        "grimoire",
+        "tower-shield",
+        "fighter-buckler",
+        "gladiator-shield",
+        "shield-maiden-shield",
+        "captain-shield",
+        "adventurer-lantern",
+        "treasure-hunter-torch",
+        "adventurer-map",
+        "explorer-map",
+        "enchanter-scroll",
+        "shaman-feather",
+        "witch-potion",
+        "skeleton-knight-shield",
+        "paladin-shield",
+        "mage-spellbook",
+        "cleric-book",
+        "warlock-book",
+        "guardian-shield"
+      ],
+      "mainhand": [
+        "axe",
+        "club",
+        "dagger",
+        "hand-axe",
+        "javelin",
+        "mace",
+        "quarterstaff",
+        "short-sword",
+        "shortbow",
+        "sickle",
+        "sling",
+        "spear",
+        "throwing-axe",
+        "throwing-knife",
+        "wand",
+        "whip",
+        "battle-axe",
+        "crossbow",
+        "crystal-focus",
+        "falchion",
+        "flail",
+        "katana",
+        "long-sword",
+        "longbow",
+        "morningstar",
+        "rapier",
+        "ritual-dagger",
+        "rune-stone",
+        "scimitar",
+        "staff",
+        "trident",
+        "warhammer",
+        "glaive",
+        "great-axe",
+        "greatsword",
+        "halberd",
+        "heavy-crossbow",
+        "magic-scepter",
+        "maul",
+        "pike",
+        "scythe",
+        "adventurer-sword",
+        "gladiator-sword",
+        "rogue-dagger",
+        "swashbuckler-dagger",
+        "shield-maiden-axe",
+        "spear-warden-javelin",
+        "mage-wand",
+        "apprentice-wand",
+        "graveyard-staff",
+        "echo-staff",
+        "witch-broom",
+        "treasure-hunter-whip",
+        "fighter-sword",
+        "captain-sword",
+        "samurai-katana",
+        "duelist-rapier",
+        "swashbuckler-sabre",
+        "barbarian-axe",
+        "guardian-hammer",
+        "paladin-hammer",
+        "wizard-staff",
+        "druid-staff",
+        "shaman-staff",
+        "enchanter-staff",
+        "archer-bow",
+        "ranger-bow",
+        "warrior-sword",
+        "cleric-hammer",
+        "spear-warden-spear",
+        "dragoon-lance",
+        "clockwork-soldier-halberd"
+      ],
+      "accessory": [
+        "backpack",
+        "belt-pouch",
+        "satchel",
+        "scabbard",
+        "amulet",
+        "bracelet",
+        "brooch",
+        "necklace",
+        "pendant",
+        "apprentice-glasses"
+      ],
+      "tool": [
+        "compass",
+        "drum",
+        "fishing-pole",
+        "flute",
+        "horn",
+        "lockpick",
+        "map",
+        "mining-pick",
+        "quiver",
+        "scroll",
+        "spyglass",
+        "lute",
+        "bard-lute"
+      ],
+      "hair": [
+        "avatar-hair-swept",
+        "avatar-hair-short",
+        "avatar-hair-long",
+        "avatar-hair-ponytail"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "adventurer",
+      "family": "heroes",
+      "source": "assets/adventurer.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: adventurer-lantern, adventurer-map, adventurer-sword)",
+      "palette": [
+        "bone",
+        "dark-timber",
+        "rust",
+        "stone-grey",
+        "charcoal",
+        "clay"
+      ],
+      "triangles": 62848,
+      "loadedBy": [],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "cleric",
+      "family": "heroes",
+      "source": "assets/cleric.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: cleric-book, cleric-hammer)",
+      "palette": [
+        "bone",
+        "rust",
+        "dark-timber",
+        "slate-blue",
+        "charcoal",
+        "muted-gold"
+      ],
+      "triangles": 85058,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "dragon-flight",
+        "dragon-rider",
+        "dungeon-liberator",
+        "enchanted-library",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "haunted-library",
+        "hero-vs-zombie",
+        "labyrinth",
+        "monster-encounters",
+        "potion-rush",
+        "realm-carver",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat",
+        "spellweavers-run",
+        "storm-castle-tower",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "druid",
+      "family": "heroes",
+      "source": "assets/druid.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: druid-cap, druid-staff)",
+      "palette": [
+        "bone",
+        "clay",
+        "moss-green",
+        "dark-bronze",
+        "dark-timber",
+        "rust"
+      ],
+      "triangles": 76174,
+      "loadedBy": [
+        "dungeon-liberator",
+        "potion-rush",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "knight",
+      "family": "heroes",
+      "source": "assets/knight.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: knight-helm)",
+      "palette": [
+        "bone",
+        "charcoal",
+        "clay",
+        "muted-gold",
+        "rust",
+        "dark-slate"
+      ],
+      "triangles": 69744,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "dragon-flight",
+        "dragon-rider",
+        "dungeon-liberator",
+        "enchanted-library",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "haunted-library",
+        "hero-vs-zombie",
+        "labyrinth",
+        "monster-encounters",
+        "potion-rush",
+        "realm-carver",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat",
+        "spellweavers-run",
+        "storm-castle-tower",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "paladin",
+      "family": "heroes",
+      "source": "assets/paladin.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: paladin-hammer, paladin-shield)",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "charcoal",
+        "dark-bronze",
+        "stone-grey",
+        "clay"
+      ],
+      "triangles": 54530,
+      "loadedBy": [],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "ranger",
+      "family": "heroes",
+      "source": "assets/ranger.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: ranger-bow)",
+      "palette": [
+        "bone",
+        "charcoal",
+        "deep-forest",
+        "muted-gold",
+        "rust",
+        "dark-timber"
+      ],
+      "triangles": 55702,
+      "loadedBy": [],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "wizard",
+      "family": "heroes",
+      "source": "assets/wizard.ts",
+      "sourceExists": true,
+      "kind": "own shapes (parts: wizard-hat, wizard-staff)",
+      "palette": [
+        "bone",
+        "dark-bronze",
+        "dark-timber",
+        "charcoal",
+        "clay",
+        "dark-cloth"
+      ],
+      "triangles": 64318,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "dragon-flight",
+        "dragon-rider",
+        "dungeon-liberator",
+        "enchanted-library",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "haunted-library",
+        "hero-vs-zombie",
+        "labyrinth",
+        "monster-encounters",
+        "potion-rush",
+        "realm-carver",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat",
+        "spellweavers-run",
+        "storm-castle-tower",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "heroes"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "bandit",
+      "family": "enemies",
+      "source": "assets/bandit.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "bone",
+        "dark-timber",
+        "dark-slate",
+        "rust",
+        "muted-gold"
+      ],
+      "triangles": 38572,
+      "loadedBy": [
+        "devourer-slime",
+        "realm-carver",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "goblin-warrior",
+      "family": "enemies",
+      "source": "assets/goblin-warrior.ts",
+      "sourceExists": true,
+      "kind": "goblin-kind",
+      "palette": [
+        "bronze",
+        "clay",
+        "muted-gold",
+        "stone-grey",
+        "bone",
+        "burgundy"
+      ],
+      "triangles": 30374,
+      "loadedBy": [
+        "abyssal-well",
+        "labyrinth",
+        "potion-rush",
+        "realm-carver",
+        "typing-duel",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "orc-warrior",
+      "family": "enemies",
+      "source": "assets/orc-warrior.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "dark-bronze",
+        "bone",
+        "clay",
+        "dark-timber",
+        "muted-gold"
+      ],
+      "triangles": 74816,
+      "loadedBy": [
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "skeleton",
+      "family": "enemies",
+      "source": "assets/skeleton.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "clay",
+        "rust",
+        "dark-slate",
+        "dark-timber"
+      ],
+      "triangles": 49384,
+      "loadedBy": [
+        "abyssal-well",
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "haunted-library",
+        "monster-encounters",
+        "potion-rush",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "typing-duel"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "zombie",
+      "family": "enemies",
+      "source": "assets/zombie.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "stone-grey",
+        "charcoal",
+        "dried-grass",
+        "pale-linen"
+      ],
+      "triangles": 32460,
+      "loadedBy": [
+        "hero-vs-zombie"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "farmer",
+      "family": "npcs",
+      "source": "assets/farmer.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "muted-gold",
+        "rust",
+        "clay",
+        "dark-timber"
+      ],
+      "triangles": 36568,
+      "loadedBy": [
+        "dungeon-liberator",
+        "potion-rush",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "npcs"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "guard",
+      "family": "npcs",
+      "source": "assets/guard.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "dark-timber",
+        "slate-blue",
+        "stone-grey",
+        "iron"
+      ],
+      "triangles": 43898,
+      "loadedBy": [
+        "devourer-slime",
+        "dungeon-liberator",
+        "potion-rush",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "npcs"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "innkeeper",
+      "family": "npcs",
+      "source": "assets/innkeeper.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "clay",
+        "charcoal",
+        "muted-gold",
+        "pale-linen",
+        "rust"
+      ],
+      "triangles": 42444,
+      "loadedBy": [
+        "dungeon-liberator",
+        "potion-rush",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "npcs"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "villager",
+      "family": "npcs",
+      "source": "assets/villager.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "charcoal",
+        "rust",
+        "dark-timber",
+        "dried-grass"
+      ],
+      "triangles": 44540,
+      "loadedBy": [
+        "dungeon-liberator",
+        "potion-rush",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "npcs"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "dragon-fire",
+      "family": "monsters",
+      "source": "assets/dragon-fire.ts",
+      "sourceExists": true,
+      "kind": "dragon-kind",
+      "palette": [
+        "muted-gold",
+        "bone",
+        "clay",
+        "dark-cloth",
+        "rust"
+      ],
+      "triangles": 39470,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dragon-flight",
+        "dragon-rider",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "monsters"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "giant-bat",
+      "family": "monsters",
+      "source": "assets/giant-bat.ts",
+      "sourceExists": true,
+      "kind": "bat-kind",
+      "palette": [
+        "muted-gold",
+        "bone",
+        "iron",
+        "burgundy",
+        "clay",
+        "dark-bronze"
+      ],
+      "triangles": 52352,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "haunted-library",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "monsters"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "griffin",
+      "family": "monsters",
+      "source": "assets/griffin.ts",
+      "sourceExists": true,
+      "kind": "griffin-kind",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "dark-bronze",
+        "pale-linen",
+        "rust",
+        "slate-blue"
+      ],
+      "triangles": 47860,
+      "loadedBy": [
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol"
+      ],
+      "catalogFamilies": [
+        "monsters"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "mimic",
+      "family": "monsters",
+      "source": "assets/mimic.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "charcoal",
+        "dark-timber",
+        "rust",
+        "dark-slate"
+      ],
+      "triangles": 40470,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "monsters"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "slime",
+      "family": "monsters",
+      "source": "assets/slime.ts",
+      "sourceExists": true,
+      "kind": "slime-kind",
+      "palette": [
+        "bone",
+        "moss-green",
+        "dark-slate",
+        "iron",
+        "muted-gold",
+        "rust"
+      ],
+      "triangles": 15431,
+      "loadedBy": [
+        "abyssal-well",
+        "devourer-slime",
+        "realm-carver",
+        "typing-duel"
+      ],
+      "catalogFamilies": [
+        "monsters"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "apple",
+      "family": "props",
+      "source": "assets/apple.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "clay",
+        "dark-bronze",
+        "moss-green",
+        "bone",
+        "muted-gold",
+        "pale-linen"
+      ],
+      "triangles": 3104,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "barrel",
+      "family": "props",
+      "source": "assets/barrel.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bronze",
+        "muted-gold",
+        "rust",
+        "charcoal",
+        "dark-slate"
+      ],
+      "triangles": 14796,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "potion-rush",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "bottle",
+      "family": "props",
+      "source": "assets/bottle.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "burgundy",
+        "rust",
+        "dark-bronze",
+        "charcoal",
+        "clay"
+      ],
+      "triangles": 1998,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "brazier",
+      "family": "props",
+      "source": "assets/brazier.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bronze",
+        "muted-gold",
+        "bone",
+        "dark-slate",
+        "charcoal",
+        "clay"
+      ],
+      "triangles": 6700,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "bread",
+      "family": "props",
+      "source": "assets/bread.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bronze",
+        "bone",
+        "muted-gold",
+        "rust"
+      ],
+      "triangles": 3620,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "cauldron",
+      "family": "props",
+      "source": "assets/cauldron.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "charcoal",
+        "stone-grey",
+        "bone",
+        "slate-blue",
+        "clay"
+      ],
+      "triangles": 3820,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "potion-rush",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "chains",
+      "family": "props",
+      "source": "assets/chains.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "dark-cloth",
+        "dark-slate",
+        "slate-blue",
+        "charcoal",
+        "deep-water"
+      ],
+      "triangles": 8484,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "chandelier",
+      "family": "props",
+      "source": "assets/chandelier.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "slate-blue",
+        "timber"
+      ],
+      "triangles": 5786,
+      "loadedBy": [
+        "enchanted-library",
+        "haunted-library",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "counter",
+      "family": "props",
+      "source": "assets/counter.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "dark-bronze",
+        "dark-timber",
+        "bone",
+        "bronze",
+        "rust"
+      ],
+      "triangles": 3934,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "crate",
+      "family": "props",
+      "source": "assets/crate.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "rust",
+        "dark-slate",
+        "dark-timber",
+        "bone",
+        "slate-blue"
+      ],
+      "triangles": 5086,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "potion-rush",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "fireplace",
+      "family": "props",
+      "source": "assets/fireplace.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "bronze",
+        "dark-bronze",
+        "muted-gold",
+        "dark-cloth"
+      ],
+      "triangles": 6300,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "hay-bale",
+      "family": "props",
+      "source": "assets/hay-bale.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "bronze",
+        "muted-gold"
+      ],
+      "triangles": 1864,
+      "loadedBy": [
+        "dragon-flight",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "pumpkin",
+      "family": "props",
+      "source": "assets/pumpkin.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "muted-gold",
+        "bone",
+        "deep-forest",
+        "bronze",
+        "rust"
+      ],
+      "triangles": 7046,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "round-table",
+      "family": "props",
+      "source": "assets/round-table.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "clay",
+        "muted-gold",
+        "bone",
+        "dark-timber"
+      ],
+      "triangles": 5500,
+      "loadedBy": [
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "sack",
+      "family": "props",
+      "source": "assets/sack.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dark-bronze",
+        "muted-gold",
+        "pale-linen",
+        "bronze",
+        "dark-timber"
+      ],
+      "triangles": 4286,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "sarcophagus",
+      "family": "props",
+      "source": "assets/sarcophagus.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "slate-blue",
+        "stone-grey",
+        "charcoal",
+        "dark-slate",
+        "muted-gold",
+        "deep-water"
+      ],
+      "triangles": 7614,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "hero-vs-zombie",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "shelf",
+      "family": "props",
+      "source": "assets/shelf.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-bronze",
+        "dark-timber",
+        "muted-gold",
+        "bone"
+      ],
+      "triangles": 1092,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "stool",
+      "family": "props",
+      "source": "assets/stool.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "clay",
+        "muted-gold",
+        "bone",
+        "dark-timber"
+      ],
+      "triangles": 3600,
+      "loadedBy": [
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "treasure-chest",
+      "family": "props",
+      "source": "assets/treasure-chest.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "timber",
+        "bronze",
+        "dark-slate",
+        "dark-timber",
+        "muted-gold"
+      ],
+      "triangles": 31530,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "workbench",
+      "family": "props",
+      "source": "assets/workbench.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "clay",
+        "muted-gold",
+        "slate-blue",
+        "dark-slate",
+        "bronze"
+      ],
+      "triangles": 4700,
+      "loadedBy": [
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "bone-pile",
+      "family": "props",
+      "source": "assets/bone-pile.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "bronze",
+        "charcoal"
+      ],
+      "triangles": 2430,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "hero-vs-zombie",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "campfire-out",
+      "family": "props",
+      "source": "assets/campfire-out.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "stone-grey",
+        "dark-cloth",
+        "slate-blue",
+        "charcoal",
+        "iron"
+      ],
+      "triangles": 2700,
+      "loadedBy": [
+        "hero-vs-zombie"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "candle-cluster",
+      "family": "props",
+      "source": "assets/candle-cluster.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "slate-blue",
+        "stone-grey",
+        "charcoal",
+        "dark-slate"
+      ],
+      "triangles": 2582,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "enchanted-library",
+        "haunted-library",
+        "hero-vs-zombie",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "potion-rush",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "gold-pile",
+      "family": "props",
+      "source": "assets/gold-pile.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "bronze",
+        "stone-grey",
+        "rust"
+      ],
+      "triangles": 3600,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "hanging-cage",
+      "family": "props",
+      "source": "assets/hanging-cage.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-slate",
+        "charcoal",
+        "clay",
+        "stone-grey",
+        "dark-timber"
+      ],
+      "triangles": 3400,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "rubble",
+      "family": "props",
+      "source": "assets/rubble.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "deep-water",
+        "pale-linen"
+      ],
+      "triangles": 2894,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "torch-sconce",
+      "family": "props",
+      "source": "assets/torch-sconce.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-slate",
+        "stone-grey",
+        "bronze",
+        "charcoal",
+        "clay",
+        "muted-gold"
+      ],
+      "triangles": 2600,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "haunted-library",
+        "labyrinth",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "altar",
+      "family": "architecture",
+      "source": "assets/altar.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "charcoal",
+        "muted-gold",
+        "clay",
+        "dark-slate",
+        "slate-blue"
+      ],
+      "triangles": 4170,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [
+        "architecture",
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "arch",
+      "family": "architecture",
+      "source": "assets/arch.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "bone",
+        "charcoal",
+        "deep-water"
+      ],
+      "triangles": 2296,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dragon-flight",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "spellweavers-run",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "barn",
+      "family": "architecture",
+      "source": "assets/barn.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "burgundy",
+        "charcoal",
+        "clay",
+        "muted-gold",
+        "rust"
+      ],
+      "triangles": 17480,
+      "loadedBy": [
+        "dragon-flight",
+        "gryphon-patrol",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "cottage",
+      "family": "architecture",
+      "source": "assets/cottage.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "bronze",
+        "clay",
+        "dark-slate",
+        "dark-timber"
+      ],
+      "triangles": 10734,
+      "loadedBy": [
+        "dragon-flight",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "dirt-ground",
+      "family": "architecture",
+      "source": "assets/dirt-ground.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "stone-grey",
+        "dark-bronze",
+        "dark-timber",
+        "bone",
+        "clay"
+      ],
+      "triangles": 348,
+      "loadedBy": [
+        "abyssal-well",
+        "astral-mage",
+        "hero-vs-zombie"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "door",
+      "family": "architecture",
+      "source": "assets/door.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "charcoal",
+        "clay",
+        "dark-cloth",
+        "dark-slate"
+      ],
+      "triangles": 4854,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "haunted-library",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "farm-field",
+      "family": "architecture",
+      "source": "assets/farm-field.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-bronze",
+        "dark-timber",
+        "muted-gold",
+        "timber",
+        "bone",
+        "bronze"
+      ],
+      "triangles": 11036,
+      "loadedBy": [
+        "dragon-flight",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "fence",
+      "family": "architecture",
+      "source": "assets/fence.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "timber",
+        "bone",
+        "charcoal"
+      ],
+      "triangles": 5072,
+      "loadedBy": [
+        "dragon-flight",
+        "hero-vs-zombie",
+        "realm-carver",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "forest-ground",
+      "family": "architecture",
+      "source": "assets/forest-ground.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "clay",
+        "moss-green",
+        "dark-bronze",
+        "charcoal",
+        "dark-timber"
+      ],
+      "triangles": 1890,
+      "loadedBy": [
+        "dragon-flight",
+        "realm-carver",
+        "spellweavers-run",
+        "typing-duel"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "gate",
+      "family": "architecture",
+      "source": "assets/gate.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "charcoal",
+        "dark-timber",
+        "muted-gold",
+        "slate-blue",
+        "deep-water"
+      ],
+      "triangles": 5400,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dragon-flight",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "spellweavers-run",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "grass-ground",
+      "family": "architecture",
+      "source": "assets/grass-ground.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dried-grass",
+        "bone",
+        "dark-timber",
+        "moss-green",
+        "pale-linen",
+        "rust"
+      ],
+      "triangles": 28,
+      "loadedBy": [
+        "dragon-flight",
+        "magic-defense",
+        "realm-carver",
+        "spellweavers-run",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "pillar",
+      "family": "architecture",
+      "source": "assets/pillar.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "bone",
+        "deep-forest",
+        "deep-water"
+      ],
+      "triangles": 1934,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "plaster-wall",
+      "family": "architecture",
+      "source": "assets/plaster-wall.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dark-bronze",
+        "dark-timber",
+        "rust"
+      ],
+      "triangles": 5508,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "enchanted-library",
+        "haunted-library",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "river-straight",
+      "family": "architecture",
+      "source": "assets/river-straight.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dried-grass",
+        "earth-brown",
+        "moss-green",
+        "bronze",
+        "dark-timber"
+      ],
+      "triangles": 2574,
+      "loadedBy": [
+        "dragon-flight"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "stairs",
+      "family": "architecture",
+      "source": "assets/stairs.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "bone",
+        "charcoal",
+        "deep-water"
+      ],
+      "triangles": 2984,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "wall-corner",
+      "family": "architecture",
+      "source": "assets/wall-corner.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "deep-water"
+      ],
+      "triangles": 2598,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "well",
+      "family": "architecture",
+      "source": "assets/well.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "bone",
+        "bronze",
+        "clay",
+        "dark-timber",
+        "rust"
+      ],
+      "triangles": 19366,
+      "loadedBy": [
+        "abyssal-well",
+        "dragon-flight",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "wood-floor",
+      "family": "architecture",
+      "source": "assets/wood-floor.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-timber",
+        "muted-gold",
+        "bone",
+        "clay",
+        "charcoal",
+        "dark-bronze"
+      ],
+      "triangles": 5522,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "enchanted-library",
+        "haunted-library",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "cell-bars",
+      "family": "architecture",
+      "source": "assets/cell-bars.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "dark-slate",
+        "slate-blue",
+        "stone-grey",
+        "clay",
+        "bone",
+        "charcoal"
+      ],
+      "triangles": 4800,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "floor",
+      "family": "architecture",
+      "source": "assets/floor.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "dark-slate",
+        "charcoal",
+        "pale-linen"
+      ],
+      "triangles": 5646,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "floor-cracked",
+      "family": "architecture",
+      "source": "assets/floor-cracked.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "stone-grey",
+        "slate-blue",
+        "deep-water",
+        "dark-slate",
+        "dark-cloth"
+      ],
+      "triangles": 1114,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "plaster-wall-door",
+      "family": "architecture",
+      "source": "assets/plaster-wall-door.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dark-bronze",
+        "clay",
+        "dark-timber",
+        "muted-gold",
+        "slate-blue"
+      ],
+      "triangles": 6344,
+      "loadedBy": [
+        "potion-rush"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "plaster-wall-window",
+      "family": "architecture",
+      "source": "assets/plaster-wall-window.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "dark-bronze",
+        "dark-slate",
+        "dark-timber",
+        "rust"
+      ],
+      "triangles": 2766,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "enchanted-library",
+        "haunted-library",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "wall",
+      "family": "architecture",
+      "source": "assets/wall.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "slate-blue",
+        "bone",
+        "dark-cloth",
+        "dark-slate",
+        "deep-forest"
+      ],
+      "triangles": 2626,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "dungeon-liberator",
+        "labyrinth",
+        "monster-encounters",
+        "paladins-twin-soul",
+        "rpg-battle",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "walkway",
+      "family": "architecture",
+      "source": "assets/walkway.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "charcoal",
+        "dark-timber",
+        "dark-bronze",
+        "deep-forest",
+        "rust",
+        "bronze"
+      ],
+      "triangles": 1982,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "boulder",
+      "family": "nature",
+      "source": "assets/boulder.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dried-grass",
+        "iron",
+        "stone-grey",
+        "dark-cloth",
+        "moss-green"
+      ],
+      "triangles": 7350,
+      "loadedBy": [
+        "abyssal-well",
+        "astral-mage",
+        "devourer-slime",
+        "dragon-flight",
+        "dragon-rider",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "hero-vs-zombie",
+        "realm-carver",
+        "spellweavers-run",
+        "storm-castle-tower"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "bush",
+      "family": "nature",
+      "source": "assets/bush.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "deep-forest",
+        "bone",
+        "muted-gold",
+        "stone-grey"
+      ],
+      "triangles": 25618,
+      "loadedBy": [
+        "devourer-slime",
+        "dragon-flight",
+        "dragon-rider",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "hero-vs-zombie",
+        "realm-carver",
+        "spellweavers-run",
+        "typing-duel",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "crystal-cluster",
+      "family": "nature",
+      "source": "assets/crystal-cluster.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "bone",
+        "dark-slate",
+        "deep-water",
+        "slate-blue"
+      ],
+      "triangles": 1966,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "monster-encounters",
+        "potion-rush",
+        "rpg-battle",
+        "rune-forge-chamber",
+        "rune-match",
+        "shadow-gate-dungeon",
+        "sorcerer-ziggurat"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "dead-tree",
+      "family": "nature",
+      "source": "assets/dead-tree.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "clay",
+        "muted-gold",
+        "bone",
+        "dark-bronze",
+        "dark-cloth"
+      ],
+      "triangles": 2346,
+      "loadedBy": [
+        "abyssal-well",
+        "astral-mage",
+        "hero-vs-zombie"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "fern",
+      "family": "nature",
+      "source": "assets/fern.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "muted-gold",
+        "dark-cloth",
+        "deep-forest"
+      ],
+      "triangles": 9964,
+      "loadedBy": [
+        "devourer-slime",
+        "dragon-flight",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "spellweavers-run",
+        "typing-duel"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "mushroom",
+      "family": "nature",
+      "source": "assets/mushroom.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "moss-green",
+        "muted-gold",
+        "clay",
+        "deep-forest",
+        "bronze"
+      ],
+      "triangles": 2456,
+      "loadedBy": [
+        "alchemists-synthesis",
+        "potion-rush"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "oak-tree",
+      "family": "nature",
+      "source": "assets/oak-tree.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "deep-forest",
+        "moss-green",
+        "muted-gold",
+        "rust",
+        "bronze",
+        "bone"
+      ],
+      "triangles": 13656,
+      "loadedBy": [
+        "devourer-slime",
+        "dragon-flight",
+        "dragon-rider",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "realm-carver",
+        "spellweavers-run",
+        "typing-duel",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "pine-tree",
+      "family": "nature",
+      "source": "assets/pine-tree.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "rust",
+        "bone",
+        "bronze",
+        "deep-forest",
+        "charcoal"
+      ],
+      "triangles": 33660,
+      "loadedBy": [
+        "astral-mage",
+        "devourer-slime",
+        "dragon-flight",
+        "dragon-rider",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "realm-carver",
+        "spellweavers-run",
+        "typing-duel",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "rock-cluster",
+      "family": "nature",
+      "source": "assets/rock-cluster.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "bone",
+        "muted-gold",
+        "dark-bronze",
+        "deep-forest",
+        "iron"
+      ],
+      "triangles": 5594,
+      "loadedBy": [
+        "abyssal-well",
+        "astral-mage",
+        "devourer-slime",
+        "dragon-flight",
+        "dragon-rider",
+        "griffin-riders-escape",
+        "griffin-sky-joust",
+        "gryphon-patrol",
+        "hero-vs-zombie",
+        "realm-carver",
+        "spellweavers-run",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "tall-grass",
+      "family": "nature",
+      "source": "assets/tall-grass.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "bone",
+        "muted-gold",
+        "dark-cloth"
+      ],
+      "triangles": 2292,
+      "loadedBy": [
+        "hero-vs-zombie",
+        "typing-duel"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "wildflowers",
+      "family": "nature",
+      "source": "assets/wildflowers.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "clay",
+        "deep-forest",
+        "moss-green",
+        "dried-grass"
+      ],
+      "triangles": 28780,
+      "loadedBy": [
+        "devourer-slime",
+        "dragon-flight",
+        "griffin-riders-escape",
+        "gryphon-patrol",
+        "realm-carver",
+        "spellweavers-run",
+        "village-guardian"
+      ],
+      "catalogFamilies": [
+        "nature"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    },
+    {
+      "id": "ancient-oak",
+      "family": "nature",
+      "source": "assets/ancient-oak.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "moss-green",
+        "bone",
+        "clay",
+        "stone-grey",
+        "dark-bronze",
+        "deep-forest"
+      ],
+      "triangles": 12200,
+      "loadedBy": [
+        "dragon-flight",
+        "gryphon-patrol",
+        "spellweavers-run",
+        "village-guardian"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "moss-tuft",
+      "family": "nature",
+      "source": "assets/moss-tuft.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "stone-grey",
+        "bone",
+        "dark-cloth",
+        "deep-water"
+      ],
+      "triangles": 1800,
+      "loadedBy": [
+        "archers-revenge",
+        "castle-defense",
+        "monster-encounters",
+        "rpg-battle",
+        "rune-match"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "mushroom-cluster",
+      "family": "nature",
+      "source": "assets/mushroom-cluster.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "slate-blue",
+        "stone-grey",
+        "deep-forest",
+        "pale-linen",
+        "bone",
+        "dark-slate"
+      ],
+      "triangles": 2850,
+      "loadedBy": [
+        "abyssal-well",
+        "archers-revenge",
+        "astral-mage",
+        "castle-defense",
+        "devourer-slime",
+        "monster-encounters",
+        "realm-carver",
+        "rpg-battle",
+        "rune-match",
+        "typing-duel"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "tree-stump",
+      "family": "nature",
+      "source": "assets/tree-stump.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "bronze",
+        "clay",
+        "dark-bronze",
+        "moss-green",
+        "dried-grass"
+      ],
+      "triangles": 3978,
+      "loadedBy": [
+        "devourer-slime"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "lantern",
+      "family": "equipment",
+      "source": "assets/lantern.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "muted-gold",
+        "dark-slate"
+      ],
+      "triangles": 6702,
+      "loadedBy": [
+        "abyssal-well",
+        "alchemists-synthesis",
+        "astral-mage",
+        "enchanted-library",
+        "haunted-library",
+        "hero-vs-zombie",
+        "potion-rush",
+        "rune-forge-chamber"
+      ],
+      "catalogFamilies": [
+        "equipment",
+        "props"
+      ],
+      "rivenReference": "docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)"
+    }
+  ],
+  "extras": [
+    {
+      "id": "avatar-base",
+      "family": "uncatalogued",
+      "source": "assets/avatar-base.ts",
+      "sourceExists": true,
+      "kind": "humanoid-kind",
+      "palette": [
+        "bone",
+        "stone-grey",
+        "clay",
+        "dark-bronze",
+        "dark-timber",
+        "rust"
+      ],
+      "triangles": 23352,
+      "loadedBy": [
+        "magic-defense",
+        "paladins-twin-soul",
+        "typing-duel"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "bolt",
+      "family": "equipment",
+      "source": "assets/bolt.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "muted-gold",
+        "bone",
+        "rust",
+        "timber"
+      ],
+      "triangles": 2704,
+      "loadedBy": [
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [
+        "equipment"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "bookcase",
+      "family": "props",
+      "source": "assets/bookcase.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "clay",
+        "dark-bronze",
+        "muted-gold",
+        "slate-blue",
+        "bone",
+        "dark-timber"
+      ],
+      "triangles": 139036,
+      "loadedBy": [
+        "enchanted-library",
+        "haunted-library"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "fireball",
+      "family": "fx-geometry",
+      "source": "assets/fireball.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "clay",
+        "muted-gold",
+        "bone",
+        "rust"
+      ],
+      "triangles": 9956,
+      "loadedBy": [
+        "magic-defense"
+      ],
+      "catalogFamilies": [
+        "fx-geometry"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "ghost",
+      "family": "enemies",
+      "source": "assets/ghost.ts",
+      "sourceExists": true,
+      "kind": "spirit-kind",
+      "palette": [
+        "bone",
+        "charcoal",
+        "timber"
+      ],
+      "triangles": 13450,
+      "loadedBy": [
+        "enchanted-library",
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "hill-slope",
+      "family": "architecture",
+      "source": "assets/hill-slope.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "dark-timber",
+        "moss-green",
+        "pale-linen",
+        "dark-bronze",
+        "iron"
+      ],
+      "triangles": 3114,
+      "loadedBy": [
+        "magic-defense"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "rampart",
+      "family": "architecture",
+      "source": "assets/rampart.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "clay",
+        "stone-grey",
+        "dark-bronze",
+        "muted-gold",
+        "charcoal"
+      ],
+      "triangles": 3604,
+      "loadedBy": [
+        "magic-defense"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "skeleton-mage",
+      "family": "enemies",
+      "source": "assets/skeleton-mage.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "muted-gold",
+        "stone-grey",
+        "dark-slate",
+        "dark-timber"
+      ],
+      "triangles": 43728,
+      "loadedBy": [
+        "magic-defense"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "soul",
+      "family": "uncatalogued",
+      "source": "assets/soul.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "timber",
+        "dark-earth"
+      ],
+      "triangles": null,
+      "loadedBy": [
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [],
+      "rivenReference": null
+    },
+    {
+      "id": "specter",
+      "family": "enemies",
+      "source": "assets/specter.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "slate-blue",
+        "charcoal",
+        "dark-cloth",
+        "deep-water",
+        "stone-grey"
+      ],
+      "triangles": 45884,
+      "loadedBy": [
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "stained-glass-window",
+      "family": "architecture",
+      "source": "assets/stained-glass-window.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "slate-blue",
+        "clay",
+        "dark-cloth",
+        "moss-green",
+        "muted-gold"
+      ],
+      "triangles": 15804,
+      "loadedBy": [
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [
+        "architecture"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "vial",
+      "family": "props",
+      "source": "assets/vial.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "clay",
+        "moss-green",
+        "muted-gold",
+        "deep-forest"
+      ],
+      "triangles": 1334,
+      "loadedBy": [
+        "alchemists-synthesis"
+      ],
+      "catalogFamilies": [
+        "props"
+      ],
+      "rivenReference": null
+    },
+    {
+      "id": "wraith",
+      "family": "enemies",
+      "source": "assets/wraith.ts",
+      "sourceExists": true,
+      "kind": "own shapes",
+      "palette": [
+        "bone",
+        "charcoal",
+        "iron",
+        "dark-bronze",
+        "stone-grey"
+      ],
+      "triangles": 36746,
+      "loadedBy": [
+        "paladins-twin-soul"
+      ],
+      "catalogFamilies": [
+        "enemies"
+      ],
+      "rivenReference": null
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "rows": [
+        {
+          "id": "apple",
+          "family": "props"
+        },
+        {
+          "id": "barrel",
+          "family": "props"
+        },
+        {
+          "id": "bottle",
+          "family": "props"
+        },
+        {
+          "id": "brazier",
+          "family": "props"
+        },
+        {
+          "id": "bread",
+          "family": "props"
+        },
+        {
+          "id": "cauldron",
+          "family": "props"
+        },
+        {
+          "id": "chains",
+          "family": "props"
+        },
+        {
+          "id": "chandelier",
+          "family": "props"
+        },
+        {
+          "id": "counter",
+          "family": "props"
+        },
+        {
+          "id": "crate",
+          "family": "props"
+        },
+        {
+          "id": "fireplace",
+          "family": "props"
+        },
+        {
+          "id": "hay-bale",
+          "family": "props"
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "rows": [
+        {
+          "id": "pumpkin",
+          "family": "props"
+        },
+        {
+          "id": "round-table",
+          "family": "props"
+        },
+        {
+          "id": "sack",
+          "family": "props"
+        },
+        {
+          "id": "sarcophagus",
+          "family": "props"
+        },
+        {
+          "id": "shelf",
+          "family": "props"
+        },
+        {
+          "id": "stool",
+          "family": "props"
+        },
+        {
+          "id": "treasure-chest",
+          "family": "props"
+        },
+        {
+          "id": "workbench",
+          "family": "props"
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "rows": [
+        {
+          "id": "bone-pile",
+          "family": "props"
+        },
+        {
+          "id": "campfire-out",
+          "family": "props"
+        },
+        {
+          "id": "candle-cluster",
+          "family": "props"
+        },
+        {
+          "id": "gold-pile",
+          "family": "props"
+        },
+        {
+          "id": "hanging-cage",
+          "family": "props"
+        },
+        {
+          "id": "rubble",
+          "family": "props"
+        },
+        {
+          "id": "torch-sconce",
+          "family": "props"
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "rows": [
+        {
+          "id": "altar",
+          "family": "architecture"
+        },
+        {
+          "id": "arch",
+          "family": "architecture"
+        },
+        {
+          "id": "barn",
+          "family": "architecture"
+        },
+        {
+          "id": "cottage",
+          "family": "architecture"
+        },
+        {
+          "id": "dirt-ground",
+          "family": "architecture"
+        },
+        {
+          "id": "door",
+          "family": "architecture"
+        },
+        {
+          "id": "farm-field",
+          "family": "architecture"
+        },
+        {
+          "id": "fence",
+          "family": "architecture"
+        },
+        {
+          "id": "forest-ground",
+          "family": "architecture"
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "rows": [
+        {
+          "id": "gate",
+          "family": "architecture"
+        },
+        {
+          "id": "grass-ground",
+          "family": "architecture"
+        },
+        {
+          "id": "pillar",
+          "family": "architecture"
+        },
+        {
+          "id": "plaster-wall",
+          "family": "architecture"
+        },
+        {
+          "id": "river-straight",
+          "family": "architecture"
+        },
+        {
+          "id": "stairs",
+          "family": "architecture"
+        },
+        {
+          "id": "wall-corner",
+          "family": "architecture"
+        },
+        {
+          "id": "well",
+          "family": "architecture"
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "rows": [
+        {
+          "id": "wood-floor",
+          "family": "architecture"
+        },
+        {
+          "id": "cell-bars",
+          "family": "architecture"
+        },
+        {
+          "id": "floor",
+          "family": "architecture"
+        },
+        {
+          "id": "floor-cracked",
+          "family": "architecture"
+        },
+        {
+          "id": "plaster-wall-door",
+          "family": "architecture"
+        },
+        {
+          "id": "plaster-wall-window",
+          "family": "architecture"
+        },
+        {
+          "id": "walkway",
+          "family": "architecture"
+        },
+        {
+          "id": "wall",
+          "family": "architecture"
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "rows": [
+        {
+          "id": "boulder",
+          "family": "nature"
+        },
+        {
+          "id": "bush",
+          "family": "nature"
+        },
+        {
+          "id": "crystal-cluster",
+          "family": "nature"
+        },
+        {
+          "id": "dead-tree",
+          "family": "nature"
+        },
+        {
+          "id": "fern",
+          "family": "nature"
+        },
+        {
+          "id": "mushroom",
+          "family": "nature"
+        },
+        {
+          "id": "oak-tree",
+          "family": "nature"
+        },
+        {
+          "id": "pine-tree",
+          "family": "nature"
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "rows": [
+        {
+          "id": "rock-cluster",
+          "family": "nature"
+        },
+        {
+          "id": "tall-grass",
+          "family": "nature"
+        },
+        {
+          "id": "wildflowers",
+          "family": "nature"
+        },
+        {
+          "id": "ancient-oak",
+          "family": "nature"
+        },
+        {
+          "id": "moss-tuft",
+          "family": "nature"
+        },
+        {
+          "id": "mushroom-cluster",
+          "family": "nature"
+        },
+        {
+          "id": "tree-stump",
+          "family": "nature"
+        },
+        {
+          "id": "lantern",
+          "family": "equipment"
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "item": "game rows",
+      "spec": 89,
+      "actual": "99 loaded (+13)",
+      "detail": "the spec lists 86 loaded models and 3 heroes for the 2D pack only. The manifests load 99 distinct models. 13 loaded models are not in the spec: avatar-base, bolt, bookcase, fireball, ghost, hill-slope, rampart, skeleton-mage, soul, specter, stained-glass-window, vial, wraith. The 3 heroes are not loaded, as the spec says.",
+      "file": "src/games/*/manifest.ts"
+    },
+    {
+      "item": "game manifests",
+      "spec": 28,
+      "actual": 30,
+      "detail": "30 game manifests declare MODELS_3D. The spec says 28 games.",
+      "file": "src/games/*/manifest.ts"
+    },
+    {
+      "item": "avatar pieces",
+      "spec": 142,
+      "actual": 165,
+      "detail": "the spec slot table sums to 142 and names 10 slots. The catalog has 165 ready rows. Rows in slots outside the spec table: accessory 10, tool 13.",
+      "file": "docs/avatar-catalog.tsv"
+    },
+    {
+      "item": "2D pack",
+      "spec": "no count in the spec",
+      "actual": "435 files, 32 actors, 21 presets on 7 actors",
+      "detail": "the spec names presets only. The pack holds 435 files over 32 actor names and 7 preset actors.",
+      "file": "demo/public/assets/apk/primary-chibi-2d/v1/pack.json"
+    }
+  ]
+}

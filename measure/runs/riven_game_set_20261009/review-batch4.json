@@ -1,0 +1,135 @@
+{
+  "run_id": "15058",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "e48f6e9ecb289119808234e94e9d1bcf6f1ad511",
+  "audited_head_sha": "e48f6e9ecb289119808234e94e9d1bcf6f1ad511",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "brazier",
+      "score": 7.3,
+      "verdict": "fail",
+      "pass": false,
+      "seen": ["Three narrow flames rise above angular coals. Four flat iron straps curl at the feet."],
+      "largest_difference_from_mockup": "The tall center flame is continuous and brighter than the coals. The mockup breaks the upper flame into wisps and sparks.",
+      "one_fix": "Restore the two bowl handles and the lower ring brace within the original bounds.",
+      "earlier_faults": "The separate flames expose the coals. Flat straps, open foot curls, and rim dents fix the earlier rod and finish faults. The depth overrun fell from 98 mm to 5 mm. The original handles and ring brace are still absent.",
+      "design_choice": "The four feet suit the mockup, and the new depth is close to the original. The fourth foot is not the reason for the failure.",
+      "footprint": {
+        "original_size_m": [0.584, 0.860, 0.463],
+        "render_size_m": [0.589, 0.855, 0.468],
+        "result": "near match",
+        "note": "The original handle and brace layout does not match."
+      }
+    },
+    {
+      "id": "cauldron",
+      "score": 7.2,
+      "verdict": "fail",
+      "pass": false,
+      "seen": ["A deep black pot with two loop handles sits just above split logs and a ring of gray stones.", "The teal brew, rim, and stirrer remain distinct in the eight-direction sprite preview."],
+      "largest_difference_from_mockup": "The stirrer projects much farther above the rim and ends in a rounded knob instead of a carved wood tip.",
+      "one_fix": "Set the chipped hearth stones into the original square pad and restore its outer edges.",
+      "earlier_faults": "The deeper belly now sits close to the logs. The logs are distinct from the embers. The iron has pits and the stones have chips. The stirrer is straighter but still heavy. Height and floor contact recovered. Width and depth did not.",
+      "footprint": {
+        "original_size_m": [0.810, 0.916, 0.729],
+        "render_size_m": [0.774, 0.916, 0.714],
+        "result": "fail",
+        "note": "The ring replaces the square hearth pad. The full model is 35 mm narrower and 15 mm shallower."
+      }
+    },
+    {
+      "id": "chandelier",
+      "score": 7.5,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Six tall ivory candles sit on curled arms below a black suspension eye."],
+      "largest_difference_from_mockup": "The curled arms hang in large loops below the ring, while the mockup has lighter, open hooks and a longer center finial.",
+      "one_fix": "Open the lower arm loops without moving the six holders or the suspension point.",
+      "earlier_faults": "The taller candles and the thinner band fix the wheel silhouette. The pale flame cores fix the solid orange look. The width and depth drift fell to about 2 mm and 1 mm.",
+      "design_choice": "The GLB flame tips are 56 mm higher. The six candles retain their radial positions, and the top hanger stays within 2 mm of its original height. The taller wax improves the silhouette. This does not verify an in-game mount.",
+      "footprint": {
+        "original_size_m": [0.612, 0.617, 0.581],
+        "render_size_m": [0.610, 0.615, 0.582],
+        "result": "near match",
+        "note": "The original open eye becomes a ball and link assembly. The top contact height stays close."
+      }
+    },
+    {
+      "id": "counter",
+      "score": 6.9,
+      "verdict": "fail",
+      "pass": false,
+      "seen": ["A light plank top overhangs dark vertical boards and four shaped corner posts.", "The top and base read separately in the sprite preview. The foot rail is absent."],
+      "largest_difference_from_mockup": "Broad, soft black marks replace the mockup's sharp, irregular splits in the wood.",
+      "one_fix": "Restore the separate front foot rail at its original position in muted iron.",
+      "earlier_faults": "First review.",
+      "footprint": {
+        "original_size_m": [2.000, 0.750, 0.603],
+        "render_size_m": [2.002, 0.751, 0.602],
+        "result": "fail",
+        "note": "The top height is close. The front limit pulls back 22 mm, and the rear extends 21 mm. The ground-level plinth does not replace the raised rail."
+      }
+    },
+    {
+      "id": "fireplace",
+      "score": 7.4,
+      "verdict": "fail",
+      "pass": false,
+      "seen": ["Chipped wedge stones frame an orange fire beneath a brown timber mantel."],
+      "largest_difference_from_mockup": "The firebox lining looks flat and its joints look painted. The mockup shows deep joints and irregular stone relief.",
+      "one_fix": "Restore the shelf top at y = 1.12 m with a narrower chimney above it.",
+      "earlier_faults": "Separate wedge stones, chips, and deep front joints fix the pale mass. The flame tips now vary and the center is pale. The upper course still spans the mantel.",
+      "footprint": {
+        "original_size_m": [1.660, 1.500, 0.485],
+        "render_size_m": [1.660, 1.500, 0.486],
+        "result": "outside bounds match closely; mantel fails",
+        "note": "The mantel top rose from 1.12 m to 1.26 m. The full-width upper course removes the original shelf at both ends."
+      }
+    }
+  ],
+  "repeated_faults_across_two_or_more": [
+    "Soft painted marks stand in for cuts or joints on the counter and inside the fireplace.",
+    "The brazier and fireplace still use smooth flame ribbons with little variation in thickness.",
+    "The brazier and counter omit useful fittings that the mockups omit. The cauldron and fireplace also change the original base or shelf profile."
+  ],
+  "blocking_findings": [
+    "F1 [Green] Shape acceptance: the brazier omits both bowl handles and the ring brace. The brief requires the original parts when the mockup drops them.",
+    "F2 [Green] Acceptance criterion FR-7: the cauldron replaces the square hearth with a ring and loses 35 mm of width and 15 mm of depth.",
+    "F3 [Green] Art and shape acceptance: the counter scores 6.9. It omits the raised foot rail, and the front limit moves back 22 mm.",
+    "F4 [Green] Acceptance criterion FR-7: the fireplace raises the mantel shelf 140 mm and removes the usable surface at its ends."
+  ],
+  "nonblocking_findings": [
+    "The chandelier's low, nearly closed scrolls are heavier than the mockup hooks: packs/riven-lands/assets/chandelier.ts:128–145."
+  ],
+  "limits": [
+    "Batch 3 records the phase base. Git confirms it is the parent of 4e53f208 and an ancestor of the reviewed commit.",
+    "The supplied role base resolves to the observed worktree HEAD. The brief supplied no independent head. The five reviewed sources have no worktree changes.",
+    "The image hashes identify the pictures. Git HEAD does not prove the source of an untracked render.",
+    "The existing GLBs have no node transforms. Bounds and visible contact surfaces do not prove all in-game interaction points.",
+    "The cauldron and counter have sprite previews. The other three props have no preview in their output folders. Their 128 px readability is not certified.",
+    "No test, render, browser, or server ran. The track has no test-strategy.md. Phase 3 final build evidence remains open at plan.md:25.",
+    "Graph mode is off and neither checkout has graph.db. No graph changes were made. Build-graph checkpoint: no-report-warranted."
+  ],
+  "evidence": [
+    "Opened five Riven renders, five mockups, five original renders, and two sprite previews with Read.",
+    "The exact phase diff adds all five prop sources. No orchestration script, contract test, or registry changed in that range.",
+    "The ten existing GLBs give the POSITION bounds. The associated stats.json files confirm width, height, and depth to their reported precision.",
+    "spec.md:19–29 gives the art direction. spec.md:58 defines FR-7. plan.md:24 gives the 7.0 review bar. The plan makes no completed test claim.",
+    "assets/brazier.ts:9 and :85 show the original handles and brace. assets/counter.ts:129 defines the original foot rail.",
+    "assets/fireplace.ts:77–89 and :127 show the original shelf and chimney step. packs/riven-lands/assets/fireplace.ts:44–53 and :356–357 set the higher mantel.",
+    "Riven render SHA-256, brazier: 1af44b6c726a9c6e2671ec163b64e3d48f1a1bec1252102ddf819213e9d72568.",
+    "Riven render SHA-256, cauldron: 416bf1a1aa94ed238cf9493821e04b6e2d0834eb58cbf9ea46127376f743fb2e.",
+    "Riven render SHA-256, chandelier: 4e25bc0f57d9bf21bedd8d50ea5bc80ef5bc1bea474a6e5ca4161de0f8792ccc.",
+    "Riven render SHA-256, counter: d0187b062e1d8de97c17a6a6b8ac6dbf9aab2537d91f5cc88655431183490aae.",
+    "Riven render SHA-256, fireplace: 5b96841f315091365016bafb7439e0730a54de0800abac24267164571c2320d9."
+  ],
+  "retry_recommendation": "retry_implementation"
+}

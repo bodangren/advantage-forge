@@ -1,0 +1,100 @@
+{
+  "run_id": "15030",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": null,
+  "role_base_sha": "bad4402f",
+  "audited_head_sha": "bad4402f344a4ccae47a5fbd4a15fa6d61146831",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "cauldron",
+      "score": 6.9,
+      "verdict": "fail",
+      "pass": false,
+      "seen": [
+        "The black pot, loop handles, turquoise brew, and stone ring give the render a clear silhouette and match the main parts of the mockup.",
+        "The mockup has a deep iron pot on short feet, with a slim wooden stirrer. The render has a shallow pot, long exposed legs, and a thick, bent stirrer.",
+        "The circular hearth and loop handles distinguish the render from the original square hearth and handleless pot.",
+        "The iron has broad, smooth highlights. The mockup shows grain on the iron and sharp chips in the stone."
+      ],
+      "largest_difference_from_mockup": "The pot sits high on exposed legs instead of forming the deep, squat mass that sits close to the fire in the mockup.",
+      "one_fix": "Lower the pot belly to reduce the gap above the logs. Keep the rim location and restore the original outer bounds.",
+      "footprint": {
+        "original_size_m": [0.810, 0.916, 0.729],
+        "render_size_m": [0.775, 0.929, 0.714],
+        "result": "near match, not exact",
+        "note": "The render is 35 mm narrower, 15 mm shallower, and 13 mm taller. The lowest mesh point is 12 mm below y = 0."
+      }
+    },
+    {
+      "id": "brazier",
+      "score": 6.4,
+      "verdict": "fail",
+      "pass": false,
+      "seen": [
+        "The dark bowl and curled feet keep the prop recognizable. The new silhouette drops the original cross brace and handles.",
+        "The render has a tall, solid orange flame that hides most of the fuel. The mockup shows exposed angular coals, narrow flames, and sparse sparks.",
+        "The render legs read as three round rods with tight curls. The mockup shows four flattened metal straps with open curls and a hammered rim."
+      ],
+      "largest_difference_from_mockup": "The solid flame dominates the render. The mockup makes the glowing coal bed the focal point.",
+      "one_fix": "Replace the solid flame with separated narrow tongues above visible broken coals. Keep one thin tip at the original height.",
+      "footprint": {
+        "original_size_m": [0.584, 0.860, 0.463],
+        "render_size_m": [0.589, 0.847, 0.561],
+        "result": "fail",
+        "note": "The render is 98 mm deeper, about 21 percent. The negative Z limit moves from −0.2363 m to −0.3355 m."
+      }
+    },
+    {
+      "id": "chains",
+      "score": 6.6,
+      "verdict": "fail",
+      "pass": false,
+      "seen": [
+        "The twin rings, alternating links, and two end loops read from the front. The two chains overlap from the side.",
+        "The rings sit against a soft, shallow beam. In the mockup they stand above a thick backing with deep splits, and the right shackle has visible pins.",
+        "The original side and three-quarter views show a deep wall stub and a separate floor pile. Neither appears in the mockup or the render."
+      ],
+      "largest_difference_from_mockup": "The backing reads as a shallow, soft beam. The mockup has chunky sections with deep splits and broken edges.",
+      "one_fix": "Restore the original wall and floor-pile envelope. Keep the twin rings and use the mockup's broken edges for the backing.",
+      "footprint": {
+        "original_size_m": [0.839, 0.698, 0.728],
+        "render_size_m": [0.837, 0.675, 0.260],
+        "result": "fail",
+        "note": "The GLB depth falls from 0.7282 m to 0.2605 m, a loss of about 64 percent. The original is closer to 0.73 m than 0.71 m."
+      }
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] Cauldron misses the 7.0 art criterion. The render shows a shallow pot high above its fire, unlike the squat mockup.",
+    "F2 [Green] Brazier misses the 7.0 art criterion. The solid flame hides the coals. The depth also breaks FR-7: 0.561 m versus 0.463 m.",
+    "F3 [Green] Chains misses the 7.0 art criterion and breaks FR-7. It drops the wall stub and floor pile, reducing depth from 0.728 m to 0.260 m."
+  ],
+  "nonblocking_findings": [],
+  "repeated_faults_across_two_or_more": [
+    "Weak wear on broad surfaces: the cauldron body, brazier rim, and chain rings lack the visible grain, hammer marks, or pits of their mockups.",
+    "Soft edge breaks: the cauldron hearth, brazier rim, and chain backing lack the sharp chips or dents that define the mockups.",
+    "Solid orange fire hides fuel detail in both hearths. The mockups leave more of the logs or coals visible."
+  ],
+  "limits": [
+    "The brief supplied no phase base or separate audit head. The recorded head is the observed worktree HEAD, not proof of render provenance.",
+    "The six GLBs have no node transforms. This does not verify the pivot in a game scene or the interaction points.",
+    "This review does not certify the 128 px sprites.",
+    "No test or render ran. This is an art review, not a code audit."
+  ],
+  "evidence": [
+    "Read all three turnarounds, all three mockups, and all three original turnarounds.",
+    "The six stats.json files record width, height, and depth in that order. The GLB POSITION bounds confirm the reported differences.",
+    "The track spec lists FR-7 at line 58. Phase 3 sets the 7.0 bar at plan.md:24.",
+    "Cauldron SHA-256 (Riven render, mockup, original render): 7a570404d59730371f4c9564ee1ba4c9ae57e6b0f8d097f7c7ec74ed44a916a5, 873251b025816d77acb9f3fe081ce547b6d140a49ec777776d35a15c3c0cc782, f8826acd1869b89dc0e066ef6ecf8974f686e6ee0a8dc156134223cce62caa5d.",
+    "Brazier SHA-256 (Riven render, mockup, original render): 91585085b4b8959a5edb31750be0e7f5f400f71aa34da9b9dd0c66afc077f24a, 0a33cace44de4e84610344b84731f2fdf48a8c3ed4a7a804e704150ca1ec60cf, 02a5806d528f96ac82fa265fb28c8a0b227fedcaf6fdc8459e101d9280989841.",
+    "Chains SHA-256 (Riven render, mockup, original render): e25e94e47ab068e1422cf1f521642c4a2485fd72219afb9c17f6e2ae5e515ff3, 4982e7930f39a863286576af4cb6ba9757b8a60a275237a563cba5cf132ecbce, a030b67104eb1eff6b33222420c56728248557c49bb3efc8f4f31b3124da3070."
+  ],
+  "retry_recommendation": "retry_implementation"
+}

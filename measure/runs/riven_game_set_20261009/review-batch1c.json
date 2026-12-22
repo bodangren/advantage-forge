@@ -1,0 +1,69 @@
+{
+  "run_id": "14973",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "claude-agent/opus#medium",
+  "phase_base_sha": null,
+  "role_base_sha": "19b81c06",
+  "audited_head_sha": "19b81c06971e08d928cbe4d78fb6281b0d310c01",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "apple",
+      "verdict": "fail",
+      "score": 6.5,
+      "pass": false,
+      "seen": [
+        "The muted brick red, the dark base, the dark green leaf and the brown stem fit the palette. The apple no longer looks like the bright original.",
+        "The body is an almost round barrel with a wide base. The mockup has broad high shoulders and a clear taper to a narrow base. The render looks partly like a tomato.",
+        "The leaf midrib is a broken row of lumps in the front and three-quarter views. The mockup has one thin, continuous vein.",
+        "The stem is a thick, smooth peg with a round end. The mockup stem is thinner and has a flared, cut end. The pale cut end in the source does not read.",
+        "The stem bowl is shallow from the front. The mockup shows a deep bowl with folds that run into it.",
+        "The wear is a few small dark marks and one faint brown patch. The mockup has broad, dark mottling. The skin between the marks is smooth and looks like plastic."
+      ],
+      "footprint": {
+        "result": "match, with a small height difference",
+        "original_size_m": [0.123, 0.132, 0.123],
+        "render_size_m": [0.124, 0.138, 0.125],
+        "note": "The height is 0.006 m (about 4.5 percent) more than the original. The width and the depth are within 0.002 m. The pivot is on the ground."
+      },
+      "largest_difference_from_mockup": "The body silhouette: the render is a round barrel with a wide base, and the mockup is a high-shouldered apple that tapers to a narrow base.",
+      "one_fix": "Reshape BODY_PROFILE in packs/riven-lands/assets/apple.ts: move the widest point from y 0.052 to about y 0.068, and narrow the radius below y 0.033. Keep the maximum radius of 0.062.",
+      "secondary_fix": "Remove the raised midrib from the leaf and paint it as a continuous light stroke, as the side veins are painted."
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] apple does not meet the 7.0 art bar (acceptance criterion): the round, wide-base silhouette does not match the tapered mockup. packs/riven-lands/assets/apple.ts BODY_PROFILE.",
+    "F2 [Green] apple does not meet the 7.0 art bar (acceptance criterion): the leaf midrib renders as broken lumps. packs/riven-lands/assets/apple.ts midrib chain."
+  ],
+  "nonblocking_findings": [
+    "F3 The stem is too thick and its cut end does not read.",
+    "F4 The wear is too small and too sparse to read at a distance.",
+    "F5 The height is 0.006 m more than the original."
+  ],
+  "likely_shared_faults": [
+    "Raised detail that is thinner than the mesh cell breaks into lumps. The midrib stands about 0.001 m above the leaf and the leaf cell is 0.0012 m. This cause is inferred from the source and was not tested. Check veins, ropes, grain ridges, nail heads and thin trims on the other props. Paint them, use bump, or make them at least 2 to 3 cells high.",
+    "Weak wear: small, sparse noise marks on a smooth surface keep the toy look. Use broad value changes first, then small marks.",
+    "A port that keeps the original profile keeps the Chibi Quest silhouette. Compare the outline with the mockup before the paint work."
+  ],
+  "limits": [
+    "No 128 pixel sprite existed in the output, so the reading at 128 pixels is not verified.",
+    "No view shows the underside, so the calyx was not judged.",
+    "No test or render ran, as the brief instructed."
+  ],
+  "evidence": [
+    "Viewed out/riven-lands/apple/render.png and views/front.png, mockups/apple.jpg, and the original out/apple/render.png.",
+    "Sizes come from the two stats.json files."
+  ],
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "render.png shows the correct palette and footprint, but the silhouette and the leaf midrib differ from mockups/apple.jpg."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Not applicable to an art review: the brief excluded tests, so 3 is a neutral value."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "packs/riven-lands/assets/apple.ts holds only the apple body, stem and leaf."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "render.png and stats.json exist, but out/riven-lands/apple has no sprites directory for the 128 pixel check."}
+  ]
+}

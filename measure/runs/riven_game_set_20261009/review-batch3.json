@@ -1,0 +1,138 @@
+{
+  "run_id": "15044",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "77ce256b",
+  "audited_head_sha": "f67bca12b4cde4ac6f55f35c4d399e65b4db62ab",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "apple",
+      "score": 7.4,
+      "verdict": "pass",
+      "pass": true,
+      "seen": [
+        "A pale cut stem tip sits next to one continuous vein on the olive leaf.",
+        "The stem and leaf silhouette identify the apple in all eight sprite directions."
+      ],
+      "largest_difference_from_mockup": "The large brown patches read as bruises. The mockup has a clearer red skin with softer color changes.",
+      "one_fix": "Soften the edges and value contrast of the largest brown patches.",
+      "earlier_faults": "The body now tapers below the shoulders. The vein is continuous, and the stem no longer reads as a round peg. Broad wear and height are fixed. The stem bowl is distinct in the sprites but still shallower in the turnaround than in the mockup.",
+      "footprint": {
+        "original_size_m": [0.123, 0.132, 0.123],
+        "render_size_m": [0.124, 0.132, 0.126],
+        "result": "near match",
+        "note": "The reported height matches. The render is 1 mm wider and 3 mm deeper."
+      }
+    },
+    {
+      "id": "bread",
+      "score": 7.6,
+      "verdict": "pass",
+      "pass": true,
+      "seen": [
+        "Five pale diagonal openings cut into a blistered orange crust. The board has a side handle with a visible hole.",
+        "The loaf and the board stay distinct in the sprite preview. Pale crumb gives the clearest contrast from the front."
+      ],
+      "largest_difference_from_mockup": "The cut edges lift into sharp ridges. The mockup has lower torn lips and more intact crust between the cuts.",
+      "one_fix": "Lower the score lips and keep the textured cream crumb visible.",
+      "earlier_faults": "The crust now has blisters and toast tones. The scores show irregular edges and cream crumb. The board has grain and a beveled edge. The ends taper more, but the loaf is still fuller than the mockup. Width, height, and depth match the original at the reported precision.",
+      "footprint": {
+        "original_size_m": [0.4, 0.17, 0.25],
+        "render_size_m": [0.4, 0.17, 0.25],
+        "result": "match at reported precision",
+        "note": "The front, side, and back keep the original loaf and board arrangement."
+      }
+    },
+    {
+      "id": "fireplace",
+      "score": 6.5,
+      "verdict": "fail",
+      "pass": false,
+      "seen": [
+        "Pointed orange flames rise from a flat orange bed behind dark round logs.",
+        "A brown timber mantel separates the arch from the upper stone row. The original also has a timber mantel, so keep it."
+      ],
+      "largest_difference_from_mockup": "The front reads as one pale mass with soft joints. The mockup has distinct chipped blocks and deep joints around the arch and hearth.",
+      "one_fix": "Form distinct wedge stones around the arch, with chipped edges and clear joints. Keep the original timber mantel and outer bounds.",
+      "footprint": {
+        "original_size_m": [1.66, 1.5, 0.485],
+        "render_size_m": [1.663, 1.503, 0.484],
+        "result": "near match",
+        "note": "The footprint is close, but the original upper chimney sets back from the mantel ends. The new upper row runs almost the full width."
+      }
+    },
+    {
+      "id": "chandelier",
+      "score": 6.8,
+      "verdict": "fail",
+      "pass": false,
+      "seen": [
+        "A long black link and a round eye sit above a brown center stem. Six short candles surround the dark ring.",
+        "The dark ring and six candles retain the original layout. The mockup has longer wax shapes and a thinner ring with deeper curves in the arms."
+      ],
+      "largest_difference_from_mockup": "The heavy ring and short candles read as a wheel with stubs. The mockup puts tall candles on slender hooked arms above a lighter ring.",
+      "one_fix": "Raise the wax profiles above the ring while keeping the original six holders and the original outer bounds.",
+      "footprint": {
+        "original_size_m": [0.612, 0.617, 0.581],
+        "render_size_m": [0.63, 0.618, 0.56],
+        "result": "drift",
+        "note": "The render is 18 mm wider and 21 mm shallower. The top of the hanger is about 1.4 mm below the original."
+      }
+    },
+    {
+      "id": "chains",
+      "score": 7.2,
+      "verdict": "pass",
+      "pass": true,
+      "seen": [
+        "A loose pile sits to the left of the wall stub. The right hanging chain ends in a shackle with a pin.",
+        "The original and the render both show the stone stub and separate floor pile. The mockup shows neither."
+      ],
+      "largest_difference_from_mockup": "The chains look almost black against the stone, with rough rust patches. The mockup has clearer highlights on each link.",
+      "one_fix": "Add a narrow rubbed iron highlight to each link and confine the rust to the recesses.",
+      "earlier_faults": "The wall stub and the separate floor pile are back. The timber has deep splits, the mount rings stand above it, and the right shackle shows its pin. The large depth loss is fixed.",
+      "footprint": {
+        "original_size_m": [0.839, 0.698, 0.728],
+        "render_size_m": [0.837, 0.703, 0.731],
+        "result": "near match",
+        "note": "Depth recovers from 0.260 m to 0.731 m. The upper edge is still 21 mm higher relative to the origin."
+      }
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] Acceptance criterion: fireplace is below 7.0. The soft stone joints and uniform flame tips do not match the grounded mockup.",
+    "F2 [Green] Acceptance criterion: chandelier is below 7.0. The short candles and heavy ring lose the mockup silhouette. The footprint also differs from FR-7."
+  ],
+  "nonblocking_findings": [],
+  "repeated_faults_across_two_or_more": [
+    "Broad mottling overwhelms the material on the apple skin and the chains' iron. Keep the largest tone changes subtle.",
+    "The fireplace and chandelier both use smooth, solid orange flame shapes. The mockups show narrower flames with a lighter core."
+  ],
+  "limits": [
+    "These are art verdicts on existing pictures, not acceptance of the final build.",
+    "The brief supplied only the role base, which matched HEAD at intake. The phase base is the parent of the first Phase 3 asset commit, 4e53f208.",
+    "HEAD advanced to f67bca12 during the review. The intervening commit changes only brazier.ts. None of the five reviewed sources had worktree edits.",
+    "The render hashes identify the pictures reviewed. The worktree HEAD does not prove which source built an untracked render.",
+    "The ten GLBs have no node transforms. This does not verify the in-game pivot or interaction points.",
+    "Apple and bread have eight 128 px sprites each. Chains, fireplace, and chandelier have no sprite preview in these outputs.",
+    "No tests or renders ran. Phase 3 build evidence remains a separate task at plan.md:25."
+  ],
+  "evidence": [
+    "Opened five Riven turnarounds, five mockups, five original turnarounds, and two sprite previews. Each picture matches its asset name.",
+    "The ten stats.json files report width, height, and depth in that order. The corresponding GLB POSITION bounds confirm the differences.",
+    "spec.md:19–29 gives the art direction. spec.md:58 gives the shape contract. plan.md:24 sets the 7.0 review bar.",
+    "Apple Riven render SHA-256: 4701f591159873d6c2f0e9f47be34211d6d379d2a7228a68230d460f83dbd83c.",
+    "Bread Riven render SHA-256: a43a85f917ce0534c10aed2dae8e20476fb6dfdd0cdf8cc20b7296a43fe29063.",
+    "Fireplace Riven render SHA-256: 34e5370046f567808fa6f091338a947ebf6650dbf46b73d4c3a6902e30b88399.",
+    "Chandelier Riven render SHA-256: 2caee9f4421e5704a0a0e44477e6d34caed7f49bf3a45575540146cbbdb15aa3.",
+    "Chains Riven render SHA-256: dbe9df8102487d2bf084845f2eba9f86c885010d565c7102753459991d33ec48."
+  ],
+  "retry_recommendation": "retry_implementation"
+}

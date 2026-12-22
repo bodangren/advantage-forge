@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 15026
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 2
+commits: none
+tests_run: none; art review of supplied images
+files: measure/runs/riven_game_set_20261009/review-art-round-1.json, measure/runs/riven_game_set_20261009/review-art-round-1.log
+plan_updates: none
+known_failures: Avatar 6/10 and goblin warrior 6.5/10 fail the reference match. The older knight render does not prove a regression on HEAD.
+handoff: Green revises both figures before dependent character and avatar piece work. Check the knight again in the next art round.
+END_MEASURE_AGENT_RESULT

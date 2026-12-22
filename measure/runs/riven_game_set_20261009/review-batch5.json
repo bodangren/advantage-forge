@@ -1,0 +1,241 @@
+{
+  "run_id": "15181",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "162e204821418cd31545da9535436cf2e4e4558a",
+  "audited_head_sha": "162e204821418cd31545da9535436cf2e4e4558a",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "bottle",
+      "commit": "0e57ec6c",
+      "score": 7.2,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Glossy burgundy glass, a pale torn label, and the exposed cork identify the bottle. Rounded wax drips make the neck look bulbous."],
+      "largest_difference_from_mockup": "The mockup has a taller, tighter wax wrap. The exposed cork and front stamp come from the source and are not faults.",
+      "one_fix": "Replace the row of rounded wax lobes with two flatter drips against the neck.",
+      "footprint": {
+        "original_size_m": [0.076, 0.222, 0.078],
+        "render_size_m": [0.073, 0.222, 0.075],
+        "result": "near match",
+        "note": "The GLB keeps the base origin and cork height. The label narrows the outer profile by 3 mm. The added wax stays inside the body width, and no placement loss is evident."
+      },
+      "triangles": {"textured": 2302, "budget": 1998, "maximum_integer": 2397, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "0fdf25221cbaf3d57ff32400a48254139a49ae9efc3f751db7bdf3bc9e713c37"
+    },
+    {
+      "id": "counter",
+      "commit": "89102832",
+      "round": 2,
+      "final_round": true,
+      "score": 7.6,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["The pale top and dark base remain distinct. The raised rail reads in the sprite, and the splits now open into the wood."],
+      "earlier_faults": "The separate foot rail, three brackets, and front reach return. The top and board splits use cuts rather than paint alone.",
+      "largest_difference_from_mockup": "Several cuts are wider and more regular than the narrow checks in the mockup. The foot rail comes from the source and is not a fault.",
+      "one_fix": "For polish only, taper the widest face cuts to a narrower mouth. Close this review round.",
+      "footprint": {
+        "original_size_m": [2.000, 0.750, 0.603],
+        "render_size_m": [2.000, 0.751, 0.602],
+        "result": "near match",
+        "note": "The base origin, y = 0.75 service surface, and rail bar at y = 0.16 and z = 0.31 stay in place. The brackets extend into the revised cabinet, not into the user's foot space."
+      },
+      "triangles": {"textured": 4718, "budget": 3934, "maximum_integer": 4720, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Pass. The worktop, front rail, and cabinet read in the applicable views.",
+      "render_sha256": "cff9c8e0594e2c1c90feccfe84d746585510f078f397f15f0e1695aa877ad3e2",
+      "sprite_preview_sha256": "5830b52ebf7c57482d93baaba57a7722fbafdba1f9c5386b58b87883e8c95d36"
+    },
+    {
+      "id": "sarcophagus",
+      "commit": "7022e1fa",
+      "score": 7.9,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["The offset lid, skull, and two plinth feet read as a tomb. Chips and cut cross motifs make the stone distinct from the soft source finish."],
+      "largest_difference_from_mockup": "The lid and rim have more regular joints than the mockup's long slabs. The source skull, plinth feet, and smaller lid opening are not faults.",
+      "one_fix": "Reduce contrast in the deepest repeated rim joints so the dark lid opening stays dominant.",
+      "footprint": {
+        "original_size_m": [2.071, 0.813, 0.760],
+        "render_size_m": [2.071, 0.814, 0.760],
+        "result": "near match",
+        "note": "The plinth bounds and base origin match. The lid keeps the source slide, yaw, tilt, and seating height. Cross motifs and moss do not extend the bounds."
+      },
+      "triangles": {"textured": 8998, "budget": 7614, "maximum_integer": 9136, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "04cbf57cb038f76d946a5d9bfc4b5e4fa331f26bd226c1c68a9926b1357093fc"
+    },
+    {
+      "id": "sack",
+      "commit": "3d0bf08b",
+      "score": 7.7,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["A gathered neck, woven cloth, frayed patches, and a visible knot distinguish the materials. The rope flares into broad lumps near the knot."],
+      "largest_difference_from_mockup": "The sack stays upright rather than lying on its side. This keeps the source placement and is not a fault.",
+      "one_fix": "Taper the added rope tail and reduce the smooth blend at the knot.",
+      "footprint": {
+        "original_size_m": [0.355, 0.437, 0.320],
+        "render_size_m": [0.355, 0.439, 0.320],
+        "result": "near match",
+        "note": "The base origin, standing body, and tie at y = 0.335 stay in place. The second rope tail and patches remain within the sack bounds."
+      },
+      "triangles": {"textured": 5100, "budget": 4286, "maximum_integer": 5143, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "dc5afe0570eafb38ccdfbb576bfdfd99ffd3e79553c65c72194eb5fd0a2fd932"
+    },
+    {
+      "id": "shelf",
+      "commit": "68c61af2",
+      "score": 7.3,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Three boards and the plinth identify the shelf. Two added back rails create two more horizontal bands in the front view."],
+      "largest_difference_from_mockup": "The Riven shelf has three boards and a closed plinth. These come from the source. The cuts are deeper and less varied than the mockup's wood grain.",
+      "one_fix": "Darken the added back rails to separate them from the three shelf lips.",
+      "footprint": {
+        "original_size_m": [1.380, 1.504, 0.340],
+        "render_size_m": [1.379, 1.501, 0.338],
+        "result": "near match",
+        "note": "The ground-back origin and the three shelf levels, depths, and lips remain. The new rails project 20 mm from the rear in two bands, not at the shelf planes. No overlap is evident at the alchemy lab bottle placements."
+      },
+      "triangles": {"textured": 1300, "budget": 1092, "maximum_integer": 1310, "pass": true},
+      "render_status": "The side views clip the bases. The three-quarter views also reach the lower frame edge. The front and back views show the full asset.",
+      "crop_fix": "Increase the camera margin for the side and three-quarter views at export.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "3eaa1e1896449e9579a6935a6a89ffb64f3e979ed53c702d26306fb1074420fd"
+    },
+    {
+      "id": "stool",
+      "commit": "f901fd00",
+      "score": 7.4,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Three legs and a low stretcher support a round seat. Actual cuts open at the rim. The broad circular groove looks more like an inlay than a drying check."],
+      "largest_difference_from_mockup": "The Riven seat groove is wider and more regular. The taller stance, three legs, and stretcher retain the source and are not faults.",
+      "one_fix": "Cut the circular groove as shorter, narrower sections with unequal ends.",
+      "footprint": {
+        "original_size_m": [0.380, 0.449, 0.382],
+        "render_size_m": [0.379, 0.449, 0.383],
+        "result": "near match",
+        "note": "The center of the seat, seat height, base origin, and stretcher height stay in place. The added foot bands remain within the feet and seat projection."
+      },
+      "triangles": {"textured": 3620, "budget": 3600, "maximum_integer": 4320, "pass": true},
+      "render_status": "Both turnarounds show the full asset. The Riven turnaround adds a top view.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "340a86ce819364d3a2045e3fb7b257305a1b32cbc609ae7c3864ac29bc48e8dc"
+    },
+    {
+      "id": "hay-bale",
+      "commit": "986aa789",
+      "score": 7.1,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Two dark ties hold a block of dry straw. Long cut seams compete with the ties and can make the bale look like a wooden crate."],
+      "largest_difference_from_mockup": "The mockup has irregular tufts around the edges. The square source form and the upper wisps are not faults.",
+      "one_fix": "Make the full-height flake cuts shallower and end them at different heights.",
+      "footprint": {
+        "original_size_m": [0.913, 0.867, 0.628],
+        "render_size_m": [0.908, 0.865, 0.630],
+        "result": "near match",
+        "note": "The centered stack shape, tie positions, and flat top near y = 0.70 remain. The wisp height differs by 2 mm, with no new protrusion that obstructs use."
+      },
+      "triangles": {"textured": 2140, "budget": 1864, "maximum_integer": 2236, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Pass. The ties and end-grain pattern identify the bundle in the angled views. The vertical cuts compete with the ties in the straight views.",
+      "render_sha256": "425bb91e3ba275fbd795f0bd88963be4fd59c911eb8d80708d956197c4645b16",
+      "sprite_preview_sha256": "83c960a48ab6d6dc2e7999f88b02ab14fc470acea3571bbc11dee38765c0d9f8"
+    },
+    {
+      "id": "pumpkin",
+      "commit": "1b98fed6",
+      "score": 8.0,
+      "verdict": "pass",
+      "pass": true,
+      "seen": ["Broad orange lobes, a hooked green stem, and a small leaf make a clear silhouette. The leaf edge is stiff and nearly flat."],
+      "largest_difference_from_mockup": "The rind is more mottled and the leaf is stiffer. The squat profile keeps the source proportions and is not a fault.",
+      "one_fix": "Curl the leaf tip down slightly while keeping it above the lobe and inside the fruit width.",
+      "footprint": {
+        "original_size_m": [0.446, 0.358, 0.446],
+        "render_size_m": [0.449, 0.358, 0.449],
+        "result": "near match",
+        "note": "The body accounts for the 3 mm width and depth growth. The leaf stays inside the body in X and Z and below the top of the stem. It does not change the footprint or interfere with placement."
+      },
+      "triangles": {"textured": 7748, "budget": 7046, "maximum_integer": 8455, "pass": true},
+      "render_status": "Both turnarounds show the full asset. The Riven turnaround adds a top view.",
+      "sprites_128": "Missing. No 128 px verdict.",
+      "render_sha256": "9a3ad1ec66dc2a9ed17c6dd75fe78748a284f4f2679ac94f4c2f1e07e9be6128"
+    },
+    {
+      "id": "round-table",
+      "commit": "162e2048",
+      "score": 7.6,
+      "verdict": "fail",
+      "pass": false,
+      "seen": ["The board seams, routed ring, and dark pedestal read in the sprite. The three bracket feet are wider and reach farther than the source toes."],
+      "largest_difference_from_mockup": "The mockup has four feet, but keeping the source's three feet is correct. The Riven brackets make the base heavier beneath the same tabletop.",
+      "one_fix": "Narrow and retract the three soles into the source ground envelope without changing the tabletop or pivot.",
+      "footprint": {
+        "original_size_m": [1.050, 0.600, 1.050],
+        "render_size_m": [1.050, 0.600, 1.050],
+        "original_ground_band_xz_mm": [538.7, 484.7],
+        "render_ground_band_xz_mm": [615.7, 536.3],
+        "ground_band_max_y_m": 0.005,
+        "result": "fail",
+        "note": "The tabletop projection, y = 0.60 placement surface, and ground pivot match. The feet widen the ground band by 77 mm in X and 52 mm in Z. This reduces clearance under the table."
+      },
+      "triangles": {"textured": 6298, "budget": 5500, "maximum_integer": 6600, "pass": true},
+      "render_status": "Both turnarounds show the full asset.",
+      "sprites_128": "Pass for silhouette. The round top and pedestal read in eight directions.",
+      "render_sha256": "4df20e4ac36361c4c299ae35911716cc540d6d3c32f30862e029baa8d15319b3",
+      "sprite_preview_sha256": "21192bd3a2788a73ca77316f73c5adf6a52c8c686e120dc94ce26e0234b3c314"
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] Acceptance criterion FR-7, round-table: the ground footprint is 77 mm wider and 52 mm deeper. It reduces clearance below the unchanged tabletop. Narrow and retract the soles in packs/riven-lands/assets/round-table.ts:172–185 to the ground envelope in assets/round-table.ts:107–119."
+  ],
+  "nonblocking_findings": [
+    "Bottle material finish: equally spaced wax lobes look bulbous; they do not obstruct the cork or change placement. Flatten the drips at packs/riven-lands/assets/bottle.ts:183–207.",
+    "Counter finish: several cuts look wide and regular. Reduce the width at packs/riven-lands/assets/counter.ts:108–146 if the asset receives unrelated polish. The rail and service surface work; do not open a third art round.",
+    "Sarcophagus stone hierarchy: repeated dark joints compete with the lid opening. Reduce contrast at packs/riven-lands/assets/sarcophagus.ts:255–267. The lid gap and tomb silhouette still read.",
+    "Sack rope finish: the rope is bulky at the knot. Taper the added tail at packs/riven-lands/assets/sack.ts:311–320. The tie and base remain clear.",
+    "Shelf board readability: the two back rails compete with the shelf lips. Darken the rail finish at packs/riven-lands/assets/shelf.ts:284–287. No placement loss is evident.",
+    "Shelf image framing: both shelf render.png side panels clip the base. Increase camera margin at the normal final export in plan.md:25. Front and back still show floor contact.",
+    "Stool wood finish: the circular groove looks machined. Narrow and interrupt the cut at packs/riven-lands/assets/stool.ts:89–90. The seat height and footprint remain.",
+    "Hay-bale material readability: the long cuts compete with the two ties in the straight sprite views. Shorten the cuts at packs/riven-lands/assets/hay-bale.ts:191–197. The ties and outline still identify the bale.",
+    "Pumpkin leaf finish: the leaf is stiff. Curl its tip at packs/riven-lands/assets/pumpkin.ts:375–383. It does not interfere with placement."
+  ],
+  "limits": [
+    "Eight assets pass art review. This does not close Phase 3. FR-4 sprite evidence is missing for bottle, sarcophagus, sack, shelf, stool, and pumpkin.",
+    "No test, render, browser, or server ran. The track has no test-strategy.md. Neither copy of the Phase 3 plan claims that final exports or tests passed.",
+    "The brief supplies the role base and final asset commit. Batch 4 records the phase base. Git confirms that base is the first Phase 3 asset's parent.",
+    "GLB positions show the ground pivot and physical contact surfaces. No live game or collision check ran.",
+    "The SHA-256 values identify existing pictures. Git does not certify that an untracked picture came from a particular build.",
+    "Graph mode is not enabled, and neither checkout has graph.db. No graph scan ran. Build-graph checkpoint: no-report-warranted."
+  ],
+  "evidence": [
+    "Git HEAD matches 162e204821418cd31545da9535436cf2e4e4558a. The nine scoped source files have no worktree changes.",
+    "The exact phase diff contains the nine asset sources and mockups. It also contains separate character work. The only test diff changes a skin color fixture.",
+    "The exact phase diff changes no orchestration script, registry, or framework contract test. Git diff --check passed.",
+    "Read opened all nine source renders, nine Riven renders, nine mockups, and the three available Riven sprite previews.",
+    "All nine mockup files in the run folder match their copies in the audited worktree.",
+    "Both sets of stats.json identify textured builds. The indexed triangles in all 18 GLBs match their stats. All nine Riven counts meet game-set-draft.md:67–82.",
+    "No mesh node in the 18 GLBs has a transform. The asset entries record the size and visible placement evidence for FR-7.",
+    "The first counter review at review-batch4.json:65–79 identifies the missing raised rail and shifted front limit. GLB bounds and the counter sprite confirm the restoration.",
+    "The round-table result measures POSITION vertices at y <= 0.005 m. This excludes the apron and measures the physical change that overall dimensions hide.",
+    "The Phase 3 plan at plan.md:20–25 sets a 7.0 art bar and leaves final export evidence open. The spec at spec.md:55 and :58 defines final sprite delivery and placement parity."
+  ],
+  "retry_recommendation": "retry_implementation"
+}

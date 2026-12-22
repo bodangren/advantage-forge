@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 15099
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 2
+commits: none
+tests_run: none; supplied images reviewed
+files: measure/runs/riven_game_set_20261009/review-art-round-2.json, measure/runs/riven_game_set_20261009/review-art-round-2.log
+plan_updates: none
+known_failures: Avatar 7/10, fail. Goblin 7/10, fail. No material knight regression in the supplied stills.
+handoff: Green: Fix the avatar face and stance and the goblin face and hunch before the character and avatar-piece work.
+END_MEASURE_AGENT_RESULT
