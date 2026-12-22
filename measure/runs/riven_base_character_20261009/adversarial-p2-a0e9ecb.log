@@ -1,0 +1,62 @@
+# Adversarial delta pass — Phase 2: Build the base (run 14677, head a0e9ecb)
+
+Delta reviewed: git diff 9dfd7827..a0e9ecbe on the Phase 2 surface
+(packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts,
+tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, tests/riven-clips.test.ts,
+tests/riven-variants.test.ts, tests/riven-adversarial.test.ts,
+scripts/preset-colour-check.mjs, tests/preset-colour.test.ts).
+
+## What changed
+
+- humanoid-kind.ts: the G5 reworks d3def4a6 and b0bbb633 rewrote rivenFace, rivenTunic,
+  and rivenHair and changed unpinned design fields (chinSize, chinAt, limb widths, fist
+  fields, clips.stride 2.2 to 3.2). The pinned lines (joints, torso profile, head
+  radii, face cheek fields, heelZ/toeZ) are context in the diff, not changes.
+- avatar-base.ts: pants and shoes moved from kind parameters into extra(k) bodies with
+  new shapes and colors; slots, options, and presets untouched.
+- tests/riven-adversarial.test.ts: ADV-P31 to ADV-P35 added (commit 81957b26), the
+  committed form of the prior round's gap closure for the low-anchor checker rule.
+- scripts/preset-colour-check.mjs: unchanged.
+
+## Can a change break a Phase 2 contract or claim?
+
+No. The frozen Red files re-verify every pinned measure against the new build:
+40 skeleton rows (joints vs fit.md, RIVEN keys, torso profile, blush surface),
+13 proportions rows (ranges, crown, floor), 32 clips rows (ground check, durations,
+retune table), 67 variants rows (slots, options, saturation, presets), and the checker
+rows. All pass at HEAD.
+
+## Tests and probes
+
+- heavy-run.sh -c 'vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts
+  tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-adversarial.test.ts
+  --maxWorkers=1' -> exit 0, 5 files, 219 tests passed (adversarial-p2-a0e9ecb-tests.log).
+- heavy-run.sh -c 'vitest run tests/preset-colour.test.ts --maxWorkers=1' -> exit 1,
+  14 passed, 1 failed; the failure is the known baseline pin row of card
+  tests_preset_colour_pin_20261216 (adversarial-p2-a0e9ecb-presetcolour.log).
+- Scratch mutant (copy of HEAD): scripts/preset-colour-check.mjs LIMIT 8 -> 16;
+  vitest run tests/riven-adversarial.test.ts -t ADV-P33 -> exit 1, 1 failed.
+  ADV-P31 to ADV-P35 are not vacuous.
+- Build-time claim re-measured at HEAD: ./forge render avatar-base --pack riven-lands
+  --fast exits 0, stats.json milliseconds 2869 (limit 10000), triangles 38500,
+  no warning line (adversarial-p2-a0e9ecb-render.log).
+
+## Verdict
+
+Pass. No new test added: the frozen Red files plus ADV-P31 to ADV-P35 cover the whole
+delta risk surface, and the build-time claim holds at HEAD.
+
+MEASURE_AGENT_RESULT
+run_id: 14677
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+baseline_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+commits: none (no commit; result files left uncommitted for the orchestrator)
+tests_run: vitest 5 riven files (219 passed); preset-colour (14 passed, 1 known baseline pin row); scratch mutant LIMIT 8->16 kills ADV-P33; forge render avatar-base --fast (2869 ms)
+files: measure/runs/riven_base_character_20261009/adversarial-p2-a0e9ecb.json, .log, -tests.log, -presetcolour.log, -render.log
+plan_updates: none
+known_failures: tests/preset-colour.test.ts pin row (card tests_preset_colour_pin_20261216), baseline of every prior round
+handoff: Phase 2 delta adversarial passes at a0e9ecb; the phase acceptance runs next.
+END_MEASURE_AGENT_RESULT

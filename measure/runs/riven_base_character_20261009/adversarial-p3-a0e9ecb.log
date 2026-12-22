@@ -1,0 +1,64 @@
+# Adversarial delta pass — Phase 3: Fit contract and porting recipe (run 14677, head a0e9ecb)
+
+Delta reviewed: git diff 01602352..a0e9ecbe on the Phase 3 surface
+(src/equip.ts, src/asset.ts, src/pipeline.ts, src/equip-check.ts, src/cli/forge.ts,
+src/workers.ts, src/mesh-worker.ts, packs/riven-lands/sockets.ts,
+packs/riven-lands/fit.md, packs/riven-lands/PORTING.md,
+packs/riven-lands/assets/leather-armor.ts, packs/riven-lands/assets/iron-helmet.ts,
+tests/equip-pack.test.ts, tests/equip.test.ts, tests/riven-fit-anchors.test.ts,
+tests/riven-fit-proof.test.ts, tests/riven-port-parity.test.ts,
+tests/riven-phase3-adversarial.test.ts, tests/fixtures/equip-chibi-pin.json,
+tests/fixtures/equip-pack/).
+
+## What changed
+
+- fit.md head cell: hidden contact count 223 -> 217 points (commit 08835059),
+  a re-pin to the live check after the G5 base reworks. ADV3-22c took the new number.
+- PORTING.md: knight and goblin route paragraphs added; the sockets transfer row
+  reason reworded; the 'Checks after a port' paragraph now states the portParity
+  call shape and the allowance keys (closes review nits F2 of rounds at c018edc).
+- tests/riven-phase3-adversarial.test.ts: ADV3-22d, ADV3-22e, ADV3-22f added
+  (commit b9a32148), the committed remediation of the prior adversarial round.
+- The seven src files, sockets.ts, iron-helmet.ts, leather-armor.ts, and the frozen
+  equip tests: unchanged since 01602352. The src changes in the wider range belong to
+  the game-skin track (src/apk3d/*) and sit outside this phase's contract.
+
+## Can a change break a Phase 3 contract or claim?
+
+No. The anchors and proof tests re-verify the joints, the torso profile, the head
+radii, the socket points, and the live helmet fit against the current build (the base
+kind changed under them in b0bbb633 and d3def4a6), and all pass. The PORTING.md prose
+additions keep the grammar rows green. The fit.md count is bound to the live check.
+
+## Tests and probes
+
+- heavy-run.sh -c 'vitest run tests/equip-pack.test.ts tests/equip.test.ts
+  tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts
+  tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts
+  tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1' -> exit 0, 7 files,
+  536 passed, 6 expected fail (adversarial-p3-a0e9ecb-tests.log).
+- Scratch mutant (copy of HEAD): iron-helmet.ts DOME ry 0.1615 -> 0.156;
+  vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22d -> exit 1, 1 failed.
+- Scratch mutant (copy of HEAD): fit.md '217 points' -> '223 points';
+  vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22e -> exit 1, 1 failed.
+  The new rows are not vacuous.
+
+## Verdict
+
+Pass. No new test added: the committed ADV3-22d/22e/22f remediation covers the delta
+risk surface, and the mutant probes confirm it bites.
+
+MEASURE_AGENT_RESULT
+run_id: 14677
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+baseline_sha: 016023520c6494ca0535dd57714739637f14671a
+commits: none (no commit; result files left uncommitted for the orchestrator)
+tests_run: vitest 7 phase files (536 passed, 6 expected fail); scratch mutants DOME ry and fit.md 217->223 kill ADV3-22d and ADV3-22e
+files: measure/runs/riven_base_character_20261009/adversarial-p3-a0e9ecb.json, .log, -tests.log
+plan_updates: none
+known_failures: 6 expected-fail rows pin known TD-83 defects, unchanged
+handoff: Phase 3 delta adversarial passes at a0e9ecb; the phase acceptance runs next.
+END_MEASURE_AGENT_RESULT

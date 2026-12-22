@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": "14675",
+  "baseline_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "audited_head_is_current": true,
+  "prereq_head": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "prior_acceptance_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-p4-804e340.json at 804e340ae1fef56acdbc6e5d707c1f913165ab2e: ancestor-ok; record commit 56d06eb6 and test-only commit a0e9ecbe follow it",
+    "review-c-p4-804e340.json at 804e340ae1fef56acdbc6e5d707c1f913165ab2e: ancestor-ok; record commit 56d06eb6 and test-only commit a0e9ecbe follow it"
+  ],
+  "status": "pass",
+  "summary": "Phase 4 still passes at a0e9ecbe. The seven-file delta adds only the launch-pack contract of another track. No Riven asset, composer file, frozen test, or regression file changed. The targeted renewal run exits 0 with 631 passed and 2 expected fail. Generate check exits 0. Structural doctor exits 1 on an unrelated game-skin registry mismatch. G5 remains failed as recorded, with follow-ups after three rounds.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: TD-83 ADV3-F1 stays open. tests/helpers/port-parity.ts does not compare equip.hold, and ADV3-29 is an expected-fail row. Evidence: plan.md:793 and tests/riven-phase3-adversarial.test.ts:724. No Riven Phase 4 source declares equip.hold; KN-G1 guards that limit. Owner: Red and the spec owner before the first shield or weapon port.",
+    "F2 [Nit] phase-acceptance: ADV4-F2 stays open. packs/riven-lands/PORTING.md:15 says RIVEN_GOBLIN.scale is 1.55 and claims chibi head and body ratios. The source exports 1.45 at packs/riven-lands/assets/parts/goblin-kind.ts:190,228-230. ADV4-18 and ADV4-19 stay expected-fail at tests/riven-phase4-adversarial.test.ts:634,641. Owner: Green or the record owner.",
+    "F3 [Nit] phase-acceptance: test-strategy.md:1238 still instructs the side task to keep the stale token 223 points. The live pin is 217 points at tests/riven-phase3-adversarial.test.ts:497 and fit.md:73. Owner: the strategy record owner.",
+    "F4 [Nit] phase-acceptance: the section 7.5 G5 family check reads per-row dictionaries as scalars at test-strategy.md:1052-1054. It reports g5_family_violations=0 despite the real claude overlaps. Evidence: g5-round3-c55de58.json:11-12 and plan.md:714,723,798. The plan records the blind spot and the real overlaps.",
+    "F5 [Nit] phase-acceptance: OBS-2 remains a G5-R6 freshness deviation. g5-round3-c55de58.json:15 binds the knight rating to 1cf75189. Commit 63a6a21f later changed packs/riven-lands/assets/knight.ts:55. The freshness diff names that file. PM decision in the acceptance brief: record a Phase 5 Task 1 follow-up and run no fourth round.",
+    "F6 [Nit] phase-acceptance: an independent judge remains owed for avatar-base and goblin-warrior. The claude judge shares the builder family for those rows. Evidence: g5-round3-c55de58.json:11-12 and plan.md:795-800. The follow-up requires a family other than claude and the builders.",
+    "F7 [Nit] phase-acceptance: bash measure/doctor.sh --structural-only exits 1. measure/tracks.md:53 marks riven_game_skin_20261009 [ ], but its metadata.json:4 says in_progress. This other-track mismatch does not change Phase 4. Owner: the riven_game_skin record owner."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned a0e9ecbe13e0768f8bccbe5150b024565f593b64, equal to audited_head_sha, role_base_sha, and the PREREQ PASS head.",
+    "PREREQ PASS from the orchestrator binds review-a-p4-804e340.json and review-c-p4-804e340.json as ancestor-ok. adversarial-p4-a0e9ecb.json binds exactly to a0e9ecbe. Review B and UX are not applicable.",
+    "Allowed commits after the review bindings: 56d06eb6 touches only Measure records. a0e9ecbe touches only tests/apk3d/source-pack-contract.test.ts.",
+    "Prior acceptance phase-acceptance-8f42590.json passed all four Phase 4 tasks at 8f425906. This renewal checks only the later delta and fresh evidence.",
+    "git diff 8f425906..HEAD -- . ':(exclude)measure' changes seven files: two APK documents, four launch-pack contract or factory files, and tests/apk3d/source-pack-contract.test.ts.",
+    "The delta has no path under packs/riven-lands or src/apk3d/avatar. It changes no Riven base test, equip test, frozen parity helper, chibi source, or fit document.",
+    "The contract delta adds an optional pack field and a new source-pack module. Existing manifests keep their shape when pack is absent. The new T1-08 test checks at least 12 manifests and every model id before its round-trip loop.",
+    "Targeted Vitest through heavy-run.sh exited 0: 12 files passed; 631 tests passed and 2 expected fail. ADV4-18 and ADV4-19 remain the expected failures. The set includes all 11 prior targeted files and source-pack-contract.test.ts.",
+    "Fresh adversarial evidence at a0e9ecbe reports the launch-pack contract passing 21 of 21, both ADV4 rerun-3 rows passing, and typecheck at 53 baseline errors with zero new lines.",
+    "Orchestrator full-suite evidence at a0e9ecbe: 373 files and 5976 tests passed, with one failure. ADV-P4-12 timed out under load. tests/host/thai-adversarial.test.ts passes alone with 15 passed and 1 expected fail. The 30-second full-suite rerun belongs to the orchestrator and was not repeated here.",
+    "node measure/tools/generate.mjs --check exited 0. bash measure/doctor.sh --structural-only exited 1 only for the riven_game_skin_20261009 registry and metadata mismatch.",
+    "A5 holds. plan.md:715-724 records the G5 check exit 1 and the below-bar rows. plan.md:743-747 limits its full-suite pass claim to 8f425906. No current text claims that G5 passed.",
+    "A3, A4, and A7 hold for the new contract test. It uses explicit counts and ids, rejects an empty manifest scan, and has no banned-term filter. A6 needs no new registry audit because the product delta makes no resolved claim.",
+    "Role gate exited 0 at HEAD a0e9ecbe13e0768f8bccbe5150b024565f593b64. The checker printed 'PASS: phase-acceptance gate passed'."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat 8f425906..HEAD -- . ':(exclude)measure'",
+    "git diff --name-status 8f425906..HEAD -- . ':(exclude)measure'",
+    "git diff 8f425906..HEAD -- . ':(exclude)measure'",
+    "git diff --name-only 8f425906..HEAD -- packs/riven-lands src/apk3d/avatar and the frozen Riven, equip, parity, and chibi paths",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 2400 node node_modules/vitest/vitest.mjs run tests/riven-knight.test.ts tests/riven-goblin.test.ts tests/apk3d/avatar-compose-riven.test.ts tests/riven-phase4-adversarial.test.ts tests/riven-phase4-adversarial-r2.test.ts tests/riven-phase4-adversarial-r3.test.ts tests/riven-port-parity.test.ts tests/riven-fit-proof.test.ts tests/riven-fit-anchors.test.ts tests/equip.test.ts tests/equip-pack.test.ts tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --testTimeout=30000 --reporter=default'",
+    "node measure/tools/generate.mjs --check",
+    "bash measure/doctor.sh --structural-only",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase 'Phase 4: Style proofs and review' --baseline a0e9ecbe13e0768f8bccbe5150b024565f593b64 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 12-file renewal run passes and the delta leaves every Phase 4 surface unchanged; G5 and PORTING.md:15 retain recorded gaps."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The renewal run proves 631 rows at HEAD, and source-pack-contract.test.ts T1-08 rejects an empty scan before checking real manifests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 8f425906..HEAD outside measure lists only the seven launch-pack contract files of the other track."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The verdict has exact diff output, targeted test counts, fresh reviewer evidence, generate output, and the separate doctor mismatch."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "opencode/nemotron-3.5-lightning-free", "agreed": true, "score": 4, "evidence": "review-a-p4-804e340.json gives the correct additive-diff verdict; my seven-file diff and 631-test run confirm it."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/nemotron-3.5-lightning-free", "agreed": true, "score": 4, "evidence": "review-c-p4-804e340.json correctly finds no broken API contract; its 21-test result and my contract rerun agree."},
+    {"reviewer_role": "adversarial", "reviewer_route": "opencode-go/glm-5.3#high", "agreed": true, "score": 5, "evidence": "adversarial-p4-a0e9ecb.json proves reach, frozen composer scope, live heights, manifest round-trips, and zero new type errors; my rerun confirms the test claims."}
+  ],
+  "handoff": "Phase 4 renewal is accepted at a0e9ecbe, run 14675. The orchestrator can continue the recorded closeout. Keep the G5 follow-ups and six prior nonblocking findings. Route the game-skin registry mismatch to that track's record owner. The orchestrator owns the pending 30-second full-suite rerun."
+}

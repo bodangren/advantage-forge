@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": 14615,
+  "delta_pass": true,
+  "delta_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "baseline_sha": "e09b723026d3f240795b02c54f65f3381ed22158",
+  "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "audited_head_is_current": true,
+  "test_commit_sha": null,
+  "status": "pass",
+  "summary": "Delta pass at audited HEAD a0e9ecbe (Phase 4 base 103c3f8a, delta base e09b7230). The delta since my last pass holds two parts: my own rerun-3 test commit (tests/riven-phase4-adversarial-r3.test.ts, rows ADV4-28 and ADV4-29) and the launch-pack contract of the game skin track (docs/apk3d-cartridge.md, docs/pack-layout.md, src/apk3d/contracts/source-pack.ts new, model-asset.ts, contracts/index.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts). No part breaks a base Phase 4 contract or claim. Reach proof: no base Phase 4 test file (riven-knight, riven-goblin, riven-fit-proof, riven-fit-anchors, riven-port-parity, riven-phase4-adversarial r1/r2/r3, avatar-compose-riven, equip-pack) imports src/apk3d/contracts or src/apk3d/factory/types; src/asset.ts, src/equip.ts, and src/pack.ts hold no apk3d import; src/apk3d/avatar/compose.ts imports only three and its own modules, so the frozen composer surface of Task 4 stays untouched (git diff 103c3f8..HEAD -- src/apk3d/avatar is empty). Live runs at HEAD: the rerun-3 rows pass (2 of 2, 22.5 s: shield worn height 0.47 m and the fit.md shield cell text; base 1.612, knight 1.931, goblin 1.545 within 5 mm), the launch-pack contract test passes (21 of 21, including the byte-for-byte round-trip of every committed pack.json under the widened modelPackSchema, so the optional pack key does not change any existing manifest), and tsc stays at the 53-error baseline with zero new lines against adv-p4-14355-tsc.log. Doc claims of the delta hold: demo/public/packs/heroes/1.0.1 exists, demo/public/packs/riven-lands does not exist, PhysicalAssetKind still has no 'model', and no game manifest names a launch pack. No new test added: the delta ships its own contract rows and the base Phase 4 surfaces are unreachable from the delta except through tsc, which is clean. A pass with no new test is valid per the brief. Known minors unchanged: ADV4-F2 (PORTING.md:15 goblin scale 1.55 vs live 1.45, pinned by the ADV4-18/19 expected-fail rows), the test-strategy.md:1238 stale '223 points' token, TD-83 items, the preset-colour baseline of another track, and the OBS-2 G5-R6 knight freshness note for the closeout.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Known open minor (not new, unchanged by this delta): ADV4-F2, packs/riven-lands/PORTING.md:15 still states RIVEN_GOBLIN.scale 1.55 against the live goblin-kind value 1.45. ADV4-18 and ADV4-19 remain the expected-fail rows that pin it; the delta touched no packs/riven-lands file."
+  ],
+  "adversarial_mutations": {
+    "total": 0,
+    "behavior_mutants": 0,
+    "sensitivity_probes": 0,
+    "killed_by_new_rows": 0,
+    "survived_new_rows": 0,
+    "sensitivity_ids": [],
+    "records": null,
+    "notes": "No new rows were written this run, so no mutation was owed. The rerun-3 rows were mutation-proven by run 14355 (4 of 4 killed, adv-p4-14355-mutations.json) and rerun green here at HEAD a0e9ecbe. The launch-pack contract rows are the game skin track's own Red files and stay that track's gate."
+  },
+  "evidence": [
+    "Provenance: git rev-parse HEAD gave a0e9ecbe13e0768f8bccbe5150b024565f593b64 at the start, equal to the expected a0e9ecbe and to the audited head; no commit was added by this run. git diff --stat e09b7230..HEAD -- . ':(exclude)measure' lists exactly the eight delta files of the brief.",
+    "Delta reach proof: grep -rln 'apk3d/contracts|apk3d/factory/types' over tests/riven-knight.test.ts, tests/riven-goblin.test.ts, tests/riven-fit-proof.test.ts, tests/riven-fit-anchors.test.ts, tests/riven-port-parity.test.ts, tests/equip-pack.test.ts, and the three riven-phase4-adversarial files prints nothing; grep 'apk3d' in src/asset.ts, src/equip.ts, src/pack.ts prints nothing; src/apk3d/avatar/compose.ts imports only three and ./hair.js, ./tint.js.",
+    "Frozen composer surface: git diff 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..HEAD --name-only -- src/apk3d/avatar prints nothing (Task 4 composer_frozen still holds at HEAD).",
+    "Rerun-3 rows at HEAD: heavy-run 'timeout -k 30 2400 node node_modules/vitest/vitest.mjs run tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 --reporter=default' => Tests 2 passed (2), 22.49 s: ADV4-28 (chibi tower shield worn height 0.47 m plus the fit.md shield cell text '0.47 m becomes 0.752 m' and 'half height is 0.376 m') and ADV4-29 (base 1.612 m, knight 1.931 m, goblin 1.545 m, each within 5 mm).",
+    "Launch-pack contract at HEAD: heavy-run 'timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --reporter=default' => Test Files 1 passed (1), Tests 21 passed (21), 776 ms. Row T1-08 round-trips every committed pack.json under demo/public/packs and demo/public/avatar-pack byte for byte through the widened modelPackSchema, so the optional pack key does not disturb any existing manifest; T1-14 holds LAUNCH_PACK_IDS equal to listKnownPackIds(); T1-11b holds no pack key in SESSION_OPTIONS_DEFAULT.",
+    "Typecheck at HEAD: heavy-run 'node node_modules/typescript/bin/tsc --noEmit' => exit 2, 53 error TS lines, and LC_ALL=C comm -13 against the sorted adv-p4-14355-tsc.log baseline prints nothing (tsc_new_lines=0). Log kept at /tmp/opencode/adv-p4-delta-tsc.log.",
+    "Doc claims of the delta: demo/public/packs/heroes/ contains 1.0.1 (the 'exists today' claim holds); ls demo/public/packs/riven-lands fails ('that tree does not exist yet' holds); src/apk3d/contracts/apk.ts:287-293 PhysicalAssetKind is image|spritesheet|wang-tileset|nine-slice|parallax|audio, no 'model' (the apk3d-cartridge.md claim holds); grep '\"pack\"' over demo/public games and top-level json prints nothing ('No game manifest names a launch pack' holds).",
+    "No exact-shape test broke: the only Object.keys pin on the changed schemas is the delta's own T1-10a, which lists the six keys including pack and passed; grep found no other test pinning modelPackSchema.shape or SESSION_OPTIONS_DEFAULT outside the new file.",
+    "No export collision: the new barrel export source-pack.js adds symbols no other file used before (grep over src/ and tests/ outside the delta files prints nothing), and tsc shows zero new lines, so the barrel stays collision-free.",
+    "Untouched working tree: this run changed only the two measure/runs files; the modified scripts/cover-headroom-*.mjs and the untracked docs/book1-art and review-a-duel files of other cards were not staged, edited, or committed."
+  ],
+  "commands": [
+    "git rev-parse HEAD => a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+    "git diff --stat e09b7230..HEAD -- . ':(exclude)measure' => 8 files: docs/apk3d-cartridge.md, docs/pack-layout.md, src/apk3d/contracts/{index,model-asset,source-pack}.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts, tests/riven-phase4-adversarial-r3.test.ts",
+    "heavy-run.sh -c 'timeout -k 30 2400 node node_modules/vitest/vitest.mjs run tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 --reporter=default' => exit 0, 2 passed (2)",
+    "heavy-run.sh -c 'timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --reporter=default' => exit 0, 21 passed (21)",
+    "heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit' => exit 2, 53 errors, comm -13 vs adv-p4-14355-tsc.log => 0 new lines",
+    "grep -rln 'apk3d/contracts|apk3d/factory/types' over the base Phase 4 test files => no matches",
+    "git diff 103c3f8ad0d13932252b96838e8a8a3f0a66b61e..HEAD --name-only -- src/apk3d/avatar => empty"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/adversarial-p4-a0e9ecb.json",
+    "measure/runs/riven_base_character_20261009/adversarial-p4-a0e9ecb.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/glm-5.3#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every delta claim checked holds at HEAD: the rerun-3 rows pass (shield 0.47 m, heights 1.612/1.931/1.545), the contract test passes 21 of 21, and each doc fact verified (demo/public/packs/heroes/1.0.1 exists, no riven-lands tree, apk.ts:287 has no 'model')."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The base Phase 4 measures stay bound by tests/riven-phase4-adversarial-r3.test.ts, mutation-proven 4 of 4 in run 14355 and green again here; the launch-pack rows include real value assertions (T1-04 refuses ten bad values, T1-08 round-trips committed manifests byte for byte)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "This run added no code and no test; it changed only the two measure/runs result files and left the uncommitted cover-headroom scripts and book1-art files of other cards untouched."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim names a command result: the reach grep over every base Phase 4 test file, the empty src/apk3d/avatar diff, three heavy-run results, and the tsc comm -13 with 0 new lines against adv-p4-14355-tsc.log."
+    }
+  ],
+  "handoff": "Delta pass at audited HEAD a0e9ecbe (Phase 4 base 103c3f8a, delta base e09b7230, run 14615). The delta since my last pass holds two parts: my rerun-3 test commit and the launch-pack contract of the game skin track. Neither breaks a base Phase 4 contract or claim: no base Phase 4 test file imports the changed modules, the frozen src/apk3d/avatar surface is untouched, the rerun-3 rows pass at HEAD (2 of 2: shield 0.47 m; base 1.612, knight 1.931, goblin 1.545), the launch-pack contract test passes 21 of 21 with the committed pack.json manifests round-tripping byte for byte, and tsc stays at the 53-error baseline with zero new lines. No new test was added and none was owed; a pass with no new test is valid per the brief. No user question is needed from this role. Known minors unchanged for the closeout: ADV4-F2 (PORTING.md:15 goblin scale), test-strategy.md:1238 stale token, TD-83 items, the preset-colour baseline of another track, and the OBS-2 G5-R6 knight freshness note."
+}

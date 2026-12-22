@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "role": "adversarial-testing",
+ "track": "riven_base_character_20261009",
+ "phase": "Phase 1: Contract",
+ "run_id": 14677,
+ "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+ "role_base_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+ "baseline_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+ "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "audited_head_is_current": true,
+ "test_commit_sha": null,
+ "status": "pass",
+ "summary": "Delta pass at a0e9ecb. The Phase 1 surface (packs/riven-lands/fit.md, tests/riven-fit-table.test.ts, tests/helpers/riven-fit-table.ts) changed since 9dfd7827 only by the appended '## Display scale and anchors' section (Phase 3 Task 2) and one head-cell sentence (223 to 217 points, commit 08835059). The P1 contract surface, the '## The base (1x)' table and the '## Torso revolve' table, is byte-identical; the parser and its helper are frozen and unchanged. tests/riven-fit-table.test.ts and tests/riven-fit-table.adversarial.test.ts pass 146 of 146 at HEAD. The added section cannot break the P1 parser because the parser reads its two tables by exact heading and its one real-file case passes. The section numbers are pinned by the Phase 3 anchors tests (60 real rows of tests/riven-fit-anchors.test.ts, all green) and by ADV3-22c, ADV3-22d, and ADV3-22e, which bind the head cell to iron-helmet.ts and to the live checkEquip result; a fit.md count drift (217 to 223) dies on ADV3-22e in a scratch mutant run. No new test is needed: no delta line can break a Phase 1 contract or claim.",
+ "blocking_findings": [],
+ "nonblocking_findings": [],
+ "evidence": [
+  "git diff 9dfd7827..a0e9ecbe -- packs/riven-lands/fit.md shows only the appended anchors section and the 223 to 217 point edit; the two P1 tables are untouched",
+  "tests/riven-fit-table.test.ts + tests/riven-fit-table.adversarial.test.ts: 2 files passed, 146 tests passed (adversarial-p1-a0e9ecb-tests.log)",
+  "mutant probe in a scratch copy: fit.md '217 points' -> '223 points' fails ADV3-22e (exit 1, 1 failed)",
+  "tests/riven-fit-anchors.test.ts green at HEAD inside the Phase 3 run (7 files, 536 passed, 6 expected fail)"
+ ],
+ "commands": [
+  "git diff 9dfd7827..a0e9ecbe -- packs/riven-lands/fit.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts",
+  "heavy-run.sh -c 'vitest run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1' -> exit 0, 146 passed",
+  "scratch mutant m2: sed fit.md 217->223 points; vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22e -> exit 1"
+ ],
+ "changed_files": [],
+ "retry_recommendation": "none",
+ "confidence": "high",
+ "route": "kimi-code-plan-cn/kimi-for-coding",
+ "ratings": [
+  {
+   "axis": "correctness",
+   "score": 5,
+   "evidence": "packs/riven-lands/fit.md: the P1 tables are byte-identical in the delta and 146 rows pass at HEAD"
+  },
+  {
+   "axis": "test_meaning",
+   "score": 5,
+   "evidence": "the added anchors section is pinned by 60 real anchors rows and by ADV3-22c/22d/22e; the 217->223 mutant dies on ADV3-22e"
+  },
+  {
+   "axis": "scope_discipline",
+   "score": 5,
+   "evidence": "the delta on the Phase 1 surface is one appended doc section and one measured sentence"
+  },
+  {
+   "axis": "evidence_quality",
+   "score": 5,
+   "evidence": "every claim above names a command result or a file diff"
+  }
+ ],
+ "handoff": "Phase 1 delta adversarial passes at a0e9ecb. No new test, no commit. Next: the phase acceptance runs on this HEAD."
+}

@@ -1,0 +1,9 @@
+avatar-base: 38,500 triangles, 0.497 x 1.611 x 0.392 m, built in 3624 ms
+  skin                      9591 tris  (1761 ms)
+  undershirt                9127 tris  (1435 ms)
+  hair                      5490 tris  (592 ms)
+  pants                     7108 tris  (586 ms)
+  shoes                     7184 tris  (403 ms)
+texture  none (vertex colors)
+glb      out/riven-lands/avatar-base/avatar-base.glb  (1573 KB)
+render   out/riven-lands/avatar-base/render.png  (543 ms)

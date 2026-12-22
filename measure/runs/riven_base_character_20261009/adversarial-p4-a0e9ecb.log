@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 14615
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+commits: none added; audited HEAD a0e9ecbe13e0768f8bccbe5150b024565f593b64 (delta base e09b7230, phase base 103c3f8a)
+tests_run: heavy-run vitest tests/riven-phase4-adversarial-r3.test.ts --maxWorkers=1 => exit 0, 2 passed (2), 22.49 s (ADV4-28 shield 0.47 m and fit.md cell text; ADV4-29 base 1.612, knight 1.931, goblin 1.545 m, within 5 mm); heavy-run vitest tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 => exit 0, 21 passed (21), including T1-08 byte-for-byte round-trip of every committed pack.json under the widened modelPackSchema; heavy-run tsc --noEmit => exit 2, 53 errors, comm -13 vs adv-p4-14355-tsc.log => 0 new lines; reach proof: grep of src/apk3d/contracts and src/apk3d/factory/types over every base Phase 4 test file => no matches, and git diff 103c3f8..HEAD -- src/apk3d/avatar => empty
+files: measure/runs/riven_base_character_20261009/adversarial-p4-a0e9ecb.json; measure/runs/riven_base_character_20261009/adversarial-p4-a0e9ecb.log
+plan_updates: none; no task in plan.md changed (no code or test file was added, so no marker moved)
+known_failures: ADV4-F2 (PORTING.md:15 goblin scale 1.55 vs live 1.45, pinned by the ADV4-18/19 expected-fail rows); test-strategy.md:1238 stale '223 points' token; TD-83 items; preset-colour baseline of another track; OBS-2 G5-R6 knight freshness note — all unchanged by this delta
+handoff: Delta pass at HEAD a0e9ecbe (run 14615). The delta since e09b7230 holds two parts: my rerun-3 test commit (tests/riven-phase4-adversarial-r3.test.ts) and the launch-pack contract of the game skin track (src/apk3d/contracts/source-pack.ts, model-asset.ts, contracts/index.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts, docs/apk3d-cartridge.md, docs/pack-layout.md). Neither part breaks a base Phase 4 contract or claim: no base Phase 4 test file imports the changed modules, src/asset.ts, src/equip.ts and src/pack.ts carry no apk3d import, the frozen src/apk3d/avatar composer surface is untouched, the rerun-3 rows pass at HEAD, the launch-pack contract passes 21 of 21 with committed manifests round-tripping byte for byte, and tsc keeps the 53-error baseline with zero new lines. The delta doc claims hold (demo/public/packs/heroes/1.0.1 exists, no riven-lands tree yet, PhysicalAssetKind has no 'model', no game manifest names a launch pack). No new test was owed; a pass with no new test is valid per the brief. The next step is the orchestrator's phase gate; no user question is needed.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 1: Contract",
+  "run_id": "14687",
+  "baseline_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "role_base_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "audited_head_is_current": true,
+  "prereq_head": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "prior_acceptance_sha": "ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-p1-7dd9438.json at 7dd9438193bacc471b322103a9d607a1a89ec89c: ancestor-ok"
+  ],
+  "status": "pass",
+  "summary": "Phase 1 still passes at a0e9ecbe. Both tasks remain complete. The renewal delta leaves the base table, torso table, parser, frozen tests, and mockups unchanged. The targeted run passes 146 tests. Generate check exits 0. Doctor reports only the known foreign registry mismatch.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned a0e9ecbe13e0768f8bccbe5150b024565f593b64, equal to audited_head_sha, role_base_sha, and the PREREQ PASS head.",
+    "The brief binds review-a-p1-7dd9438.json as ancestor-ok at 7dd9438193bacc471b322103a9d607a1a89ec89c. adversarial-p1-a0e9ecb.json binds exactly to a0e9ecbe. Review B, Review C, and UX are not applicable.",
+    "Allowed commits after Review A are bc8f105d, 7394a923, 242dc67a, 804e340a, and 56d06eb6 for Measure records, plus test-only a0e9ecbe. The test-only commit changes tests/apk3d/source-pack-contract.test.ts only.",
+    "Prior acceptance phase-acceptance-ab54e7a.json passed both Phase 1 tasks at ab54e7af. This renewal checks only the later delta and fresh evidence.",
+    "The ab54e7af-to-a0e9ecbe Phase 1 surface diff lists plan.md, test-strategy.md, and fit.md. The fit.md numstat is 24 insertions and 0 deletions.",
+    "The fit.md delta appends the Phase 3 display-scale and anchor section. The Phase 1 tables at fit.md:13-62 remain unchanged. The mockups, parser, and two Phase 1 test files have no diff.",
+    "Fresh Review A reports the same additive fit.md delta and a 327-test passing group. It also confirms the frozen hashes and the closed missing-row gap.",
+    "Fresh adversarial testing at a0e9ecbe reports 146 passing Phase 1 tests. Its scratch mutation changes 217 to 223 points and fails ADV3-22e.",
+    "Acceptance ran both Phase 1 test files through heavy-run.sh. Vitest exited 0 with 2 files passed and 146 tests passed.",
+    "The parser and original test hashes equal plan.md:35. Neither file changed since Red commit 452a1c83. The adversarial test file did not change since a99df563.",
+    "A5 holds. The 106-of-106 claims at plan.md:38 and plan.md:43 match the fresh run. The 146-test claim at plan.md:463 also matches. No current Phase 1 text claims a false clean suite.",
+    "The supplied full-suite evidence has one foreign Thai load timeout. That file passes alone. The orchestrator owns the active 30-second rerun. This acceptance did not repeat the full suite.",
+    "node measure/tools/generate.mjs --check exited 0 with four current facts. bash measure/doctor.sh --structural-only exited 1 only for riven_game_skin_20261009.",
+    "The fit.md A11 scan printed no drift candidate. The focus and plan-path greps printed no match.",
+    "A3, A4, A6, and A7 need no new framework audit. The renewal delta changes no Measure framework contract, filter, or relevant registry claim.",
+    "Gate G1 stays pending with Daniel under plan.md:18 and spec.md:53,61. The default design remains a working input. This pending gate does not block Phase 1 acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff..a0e9ecbe13e0768f8bccbe5150b024565f593b64 -- packs/riven-lands/fit.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts tests/riven-fit-table.adversarial.test.ts docs/riven-base-mockups.md reference-designs/riven-base-mockups-20261216 measure/tracks/riven_base_character_20261009",
+    "git diff --numstat ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff..a0e9ecbe13e0768f8bccbe5150b024565f593b64 -- packs/riven-lands/fit.md",
+    "git diff --name-status 7dd9438193bacc471b322103a9d607a1a89ec89c..a0e9ecbe13e0768f8bccbe5150b024565f593b64; git show --format= --name-only a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1 --reporter=default'",
+    "sha256sum tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts tests/riven-fit-table.adversarial.test.ts; frozen-file diffs against 452a1c83 and a99df563",
+    "node measure/tools/generate.mjs --check",
+    "bash measure/doctor.sh --structural-only",
+    "fit.md A11 scan from test-strategy.md section 4.4; focus and plan-path greps on the Phase 1 tests and helper",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase 'Phase 1: Contract' --baseline a0e9ecbe13e0768f8bccbe5150b024565f593b64 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The Phase 1 tables and parser are unchanged, and the fresh 146-test run proves every current table contract."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The original Red failed all 15 real rows, and the fresh run includes the 40 adversarial rows that closed the missing-row gap."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The renewal delta adds only the planned Phase 3 anchor section and Measure records; every Phase 1 product and test surface stays unchanged."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Exact diffs, frozen hashes, fresh reviewer records, command exit codes, and the 146-test result support each acceptance claim."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "review-a-p1-7dd9438.json gives the correct additive-delta verdict; my diff, frozen hashes, and 146-test rerun confirm it."},
+    {"reviewer_role": "adversarial", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "adversarial-p1-a0e9ecb.json correctly finds no new Phase 1 risk; my exact diff and 146-test rerun confirm its verdict."}
+  ],
+  "handoff": "Phase 1 renewal is accepted at a0e9ecbe, run 14687. The orchestrator can continue closeout. Gate G1 stays pending with Daniel. The orchestrator owns the full-suite rerun and the foreign registry mismatch."
+}

@@ -1,0 +1,10 @@
+heavy-run: load hold — load 19.24 over 18
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  2 passed (2)
+      Tests  146 passed (146)
+   Start at  10:17:03
+   Duration  908ms (tests 60%, transform 31%, import 7%, worker 2%)
+

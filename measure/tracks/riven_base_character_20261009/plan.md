@@ -43,6 +43,9 @@ Rules for every phase:
   - Review A remediation (2026-12-17, run_id 11747, `jr-green-remediation-c3bfd04.log`): the torso top rows moved below the chin (y 1.275 to 1.25) and the hem reads 0.065 m (fit commit `4e4c1393`). The z scale 0.78 is stated. `tests/riven-fit-table.test.ts` passes 106 of 106 after the change.
   - `node measure/tools/generate.mjs --check` reports: Measure facts are current (4 files).
   - Gate G1 (the design pick) stays pending with Daniel. A reversal re-opens this task.
+  Phase 1 acceptance renewal:
+  - Phase 1 acceptance renewal, run 14687, route `kimi-code-plan-cn/k3.1-pro#high`, status pass at a0e9ecbe13e0768f8bccbe5150b024565f593b64.
+  - Result: `measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.json`.
 
 ## Phase 2: Build the base
 
@@ -746,6 +749,10 @@ Rules for every phase:
   - Two remediation rounds ran: round 1 commits 63a6a21f (knight iris through the eyes tint slot, ADV4-F1) and a02f77ba (log); round 2 commits 08835059 (fit.md head row count 217 and the ADV3-22c pin) and e09b7230 (log). Audit evidence commit 8f425906.
   - G5: base 6.5, knight 7.5, goblin 5.0. G5 is not passed: 1 row at the bar, 2 below, follow-ups recorded.
 
+  Phase 4 acceptance renewal:
+  - Phase 4 acceptance renewal, run 14675, route `kimi-code-plan-cn/k3.1-pro#high`, status pass at a0e9ecbe13e0768f8bccbe5150b024565f593b64.
+  - Result: `measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.json`.
+
 ## Phase 5: Close
 
 - [x] Task: Record the measures, the ratings, the evidence paths, and the follow-up list in this plan and in `packs/riven-lands/reviews.json`. Update the Riven Lands roadmap. Measures, ratings, evidence and follow-up list `4cf08366`; the follow-up list is items (a) to (g).
@@ -814,4 +821,5 @@ Rules for every phase:
 - [ ] Task: Run the final acceptance and the closeout. (deferred: this is the closeout step itself; the closeout marks it done with its commit sha)
 Delta re-reviews on 2026-12-22 at 7dd94381: Review A (run 14472) passed Phases 1, 2, 3 and 5; Review C (run 14474) passed Phases 2 and 3.
 Delta re-reviews of Phase 4 on 2026-12-22 at 804e340a: Review A (run 14585) and Review C (run 14592) passed.
+Adversarial reruns at a0e9ecbe: run 14677 (Phases 1 to 3) and run 14615 (Phase 4) passed; all four adversarial role gates exit 0. The full suite minus tests/preset-colour.test.ts passed at a0e9ecbe in the Phase 4 gate. The Phase 1 to 3 gates ran the tests/riven files only. Phases 2 and 3 acceptance waits for Review B.
 Removed duel branches and their last commits: duel/d-13889-a a19b435462ece6f98b596bb3ca6cff5dc9f49c65; duel/d-13889-b 65a55f9e09fe3f5cd8e6d3d72901337f3471ce44; duel/d-13891-a 541559dd07b888c6cfb78a3fc0799e255c67d0a7; duel/d-13891-b c0f265c3d7eed2c54553bf3f36f66e44865996ba; duel/d-13918-a 0f21bbe309f0e34d2e070ae42cade33dc04d4dc8; duel/d-13918-b 541559dd07b888c6cfb78a3fc0799e255c67d0a7; duel/d-13926-a f3fcf6a11564bcb8f2bdfbb2420c3c6f9a522506; duel/d-13926-b e4940d314286dd43ed6763835716a7c2316815b2; duel/d-13957-a 63903278f22e70d6a5df78d1777e1cc2e269e35d; duel/d-13959-a 047b61a0544213553141293b4cd8cca9c66991d0; duel/d-13959-b 675f548882461c5df2a903f342fa46ffeba04eab; duel/d-13957-b 0a7e347dfbb8d6586509953f0843f436e09a860b

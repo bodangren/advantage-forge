@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "role": "adversarial-testing",
+ "track": "riven_base_character_20261009",
+ "phase": "Phase 2: Build the base",
+ "run_id": 14677,
+ "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+ "role_base_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+ "baseline_sha": "9dfd7827107b2324afe47435ae056e0a73d8afc8",
+ "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "audited_head_is_current": true,
+ "test_commit_sha": null,
+ "status": "pass",
+ "summary": "Delta pass at a0e9ecb. The Phase 2 surface changed since 9dfd7827 in four parts. (1) packs/riven-lands/assets/parts/humanoid-kind.ts: the G5 reworks d3def4a6 and b0bbb633 rewrote rivenFace, rivenTunic, and rivenHair and changed unpinned design fields (chinSize, chinAt, limb widths, fist fields, clips.stride 2.2 to 3.2). Every pinned surface stays: the joints, the torso revolve profile, the head radii, the RIVEN key set, the four slots and their 21 options and 4 presets, the clip names and loop flags, the blush surface point, and the chibi byte-identical results. (2) packs/riven-lands/assets/avatar-base.ts: pants and shoes moved from kind parameters into extra(k) bodies with new shapes and colors; slots and defaults untouched. (3) tests/riven-adversarial.test.ts gained ADV-P31 to ADV-P35, the committed form of the prior round's gap closure. (4) scripts/preset-colour-check.mjs is unchanged. All 219 rows of the five riven test files pass at HEAD; the only preset-colour failure is the known baseline pin row of card tests_preset_colour_pin_20261216 (14 of 15 pass). Non-vacuity: a LIMIT 8 to 16 mutant of the checker dies on ADV-P33 in a scratch run. The build-time claim re-measures at 2869 ms, inside the 10000 ms limit, with no warning line. No new test is needed: the frozen Red files plus ADV-P31 to ADV-P35 cover the whole delta risk surface.",
+ "blocking_findings": [],
+ "nonblocking_findings": [],
+ "evidence": [
+  "git diff 9dfd7827..a0e9ecbe -- packs/riven-lands/assets/parts/humanoid-kind.ts: RIVEN joints, torso profile, and head radii lines are context, not changes; changed lines are chinSize, chinAt, limb, fist, clips.stride, and the face/tunic/hair builders",
+  "tests/riven-skeleton/proportions/clips/variants/adversarial: 5 files passed, 219 tests passed at HEAD (adversarial-p2-a0e9ecb-tests.log)",
+  "tests/preset-colour.test.ts: 14 passed, 1 failed; the failure is the known pin row (card tests_preset_colour_pin_20261216), red in every prior round (adversarial-p2-a0e9ecb-presetcolour.log)",
+  "scratch mutant m3: scripts/preset-colour-check.mjs LIMIT 8 -> 16 fails ADV-P33 (exit 1)",
+  "./forge render avatar-base --pack riven-lands --fast exits 0, stats.json milliseconds 2869, triangles 38500, no warning line (adversarial-p2-a0e9ecb-render.log)"
+ ],
+ "commands": [
+  "git diff 9dfd7827..a0e9ecbe -- packs/riven-lands/assets/parts/humanoid-kind.ts packs/riven-lands/assets/avatar-base.ts tests/riven-adversarial.test.ts scripts/preset-colour-check.mjs",
+  "heavy-run.sh -c 'vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-adversarial.test.ts --maxWorkers=1' -> exit 0, 219 passed",
+  "heavy-run.sh -c 'vitest run tests/preset-colour.test.ts --maxWorkers=1' -> exit 1, only the known pin row",
+  "scratch mutant m3: sed LIMIT 8->16; vitest run tests/riven-adversarial.test.ts -t ADV-P33 -> exit 1",
+  "heavy-run.sh -c './forge render avatar-base --pack riven-lands --fast' -> exit 0, 2869 ms"
+ ],
+ "changed_files": [],
+ "retry_recommendation": "none",
+ "confidence": "high",
+ "route": "kimi-code-plan-cn/kimi-for-coding",
+ "ratings": [
+  {
+   "axis": "correctness",
+   "score": 5,
+   "evidence": "every pinned measure survives the two reworks: 219 rows pass, including the 40 skeleton rows and the 32 clips ground rows"
+  },
+  {
+   "axis": "test_meaning",
+   "score": 5,
+   "evidence": "ADV-P31 to ADV-P35 pass at HEAD and the LIMIT 8->16 mutant dies on ADV-P33"
+  },
+  {
+   "axis": "scope_discipline",
+   "score": 4,
+   "evidence": "the delta also holds Phase 3 and 4 files; on the Phase 2 surface the reworks are gate-driven, and the pants and shoes colors changed without a test pin"
+  },
+  {
+   "axis": "evidence_quality",
+   "score": 5,
+   "evidence": "every claim names a command result, a diff, or a measured build"
+  }
+ ],
+ "handoff": "Phase 2 delta adversarial passes at a0e9ecb. No new test, no commit. Next: the phase acceptance runs on this HEAD."
+}

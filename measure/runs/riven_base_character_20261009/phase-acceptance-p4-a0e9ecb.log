@@ -1,0 +1,36 @@
+Phase acceptance log: riven_base_character_20261009, Phase 4: Style proofs and review, HEAD a0e9ecbe13e0768f8bccbe5150b024565f593b64. run_id 14675. Route kimi-code-plan-cn/k3.1-pro#high.
+
+Final renewal acceptance record. The role gate exited 0 at the audited HEAD.
+- HEAD equals audited_head_sha, role_base_sha, and the PREREQ PASS head.
+- Review A and Review C have ancestor-ok bindings at 804e340a. Record commit 56d06eb6 and test-only commit a0e9ecbe follow them.
+- Adversarial testing binds exactly to a0e9ecbe. Review B and UX are not applicable.
+- The prior acceptance passed all four Phase 4 tasks at 8f425906.
+- The later non-measure delta has seven launch-pack contract files. It changes no Riven asset, composer, frozen test, equip test, chibi source, or fit document.
+- Targeted Vitest exits 0: 12 files, 631 passed, and 2 expected fail. ADV4-18 and ADV4-19 remain expected fail.
+- The fresh adversarial run reports 21 contract tests passed, two rerun-3 rows passed, and zero new typecheck lines over the 53-error baseline.
+- The orchestrator full suite has one foreign Thai timeout under load. That file passes alone. The orchestrator owns the 30-second rerun.
+- Generate check exits 0. Structural doctor exits 1 on the game-skin registry mismatch at measure/tracks.md:53 and metadata.json:4.
+- G5 did not pass. Base is 6.5, knight is 7.5, and goblin is 5.0 after three rounds. The Phase 5 follow-ups remain.
+- The six prior nonblocking findings remain. F7 records the unrelated game-skin registry mismatch.
+
+MEASURE_AGENT_RESULT
+run_id: 14675
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 4: Style proofs and review
+audited_head_sha: a0e9ecbe13e0768f8bccbe5150b024565f593b64
+phase_base_sha: 103c3f8ad0d13932252b96838e8a8a3f0a66b61e
+role_base_sha: a0e9ecbe13e0768f8bccbe5150b024565f593b64
+retry_recommendation: none
+commits: none
+tests_run: targeted Vitest exit 0 (12 files, 631 passed, 2 expected fail); generate check exit 0; structural doctor exit 1 on the foreign game-skin registry mismatch; fresh adversarial typecheck has 53 baseline errors and 0 new lines; role gate exit 0
+files: measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.json, measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.log
+plan_updates: none (gate-only role)
+known_failures: G5 did not pass (base 6.5, knight 7.5, goblin 5.0; follow-ups recorded); ADV4-18 and ADV4-19 remain expected fail; the orchestrator full suite has one foreign Thai load timeout and a pending 30-second rerun; tsc has 53 baseline errors with 0 new; structural doctor has the foreign game-skin registry mismatch
+blocking_findings: 0
+nonblocking_findings: 7 (TD-83 ADV3-F1 Major; ADV4-F2, stale strategy token, G5 family check, OBS-2, independent judge, and foreign registry mismatch Nits)
+test_only_commits_allowed: head a0e9ecbe13e0768f8bccbe5150b024565f593b64; review-a and review-c at 804e340ae1fef56acdbc6e5d707c1f913165ab2e are ancestor-ok through record commit 56d06eb6 and test-only commit a0e9ecbe; adversarial testing is exact at a0e9ecbe
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-p4-a0e9ecb.json
+handoff: Phase 4 renewal is accepted at a0e9ecbe, run 14675. The orchestrator can continue closeout. Keep the G5 follow-ups and prior nonblocking findings. Route the registry mismatch to the game-skin record owner. The orchestrator owns the full-suite rerun.
+END_MEASURE_AGENT_RESULT

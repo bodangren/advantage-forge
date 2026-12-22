@@ -1,0 +1,49 @@
+# Adversarial delta pass — Phase 1: Contract (run 14677, head a0e9ecb)
+
+Delta reviewed: git diff 9dfd7827..a0e9ecbe on the Phase 1 surface
+(packs/riven-lands/fit.md, tests/riven-fit-table.test.ts, tests/helpers/riven-fit-table.ts).
+
+## What changed
+
+- fit.md gained the '## Display scale and anchors' section (Phase 3 Task 2) after the
+  '## Torso revolve' table.
+- One head-cell sentence moved 223 to 217 points (commit 08835059, a re-pin to the live
+  fit check after the G5 base reworks).
+- The two Phase 1 tables ('## The base (1x)' and '## Torso revolve') are byte-identical.
+- The parser and the Red test file are unchanged in the delta.
+
+## Can a change break a Phase 1 contract or claim?
+
+No. The Phase 1 contract is the two tables and their ranges. The delta does not touch
+them. The parser reads its tables by exact heading, so the appended section cannot
+confuse it. The added section's numbers are pinned by the Phase 3 anchors tests
+(60 real rows, green at HEAD) and by ADV3-22c / ADV3-22d / ADV3-22e, which bind the
+head cell to iron-helmet.ts and to the live checkEquip result.
+
+## Tests and probes
+
+- heavy-run.sh -c 'vitest run tests/riven-fit-table.test.ts
+  tests/riven-fit-table.adversarial.test.ts --maxWorkers=1' -> exit 0, 2 files,
+  146 tests passed (adversarial-p1-a0e9ecb-tests.log).
+- Scratch mutant (copy of HEAD): fit.md '217 points' -> '223 points';
+  vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22e -> exit 1,
+  1 failed. The head-cell text cannot drift from the live check.
+
+## Verdict
+
+Pass. No new test added: no delta line can break a Phase 1 contract or claim.
+
+MEASURE_AGENT_RESULT
+run_id: 14677
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+baseline_sha: 9dfd7827107b2324afe47435ae056e0a73d8afc8
+commits: none (no commit; result files left uncommitted for the orchestrator)
+tests_run: vitest tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts (146 passed); scratch mutant fit.md 217->223 kills ADV3-22e
+files: measure/runs/riven_base_character_20261009/adversarial-p1-a0e9ecb.json, .log, -tests.log
+plan_updates: none
+known_failures: none for this phase
+handoff: Phase 1 delta adversarial passes at a0e9ecb; the phase acceptance runs next.
+END_MEASURE_AGENT_RESULT

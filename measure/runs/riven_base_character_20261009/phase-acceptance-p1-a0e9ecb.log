@@ -1,0 +1,35 @@
+Phase acceptance log: riven_base_character_20261009, Phase 1: Contract, HEAD a0e9ecbe13e0768f8bccbe5150b024565f593b64. run_id 14687. Route kimi-code-plan-cn/k3.1-pro#high.
+
+Final renewal acceptance record.
+- HEAD equals audited_head_sha, role_base_sha, and the PREREQ PASS head.
+- Review A is ancestor-ok at 7dd94381. Adversarial testing is exact at a0e9ecbe.
+- Five record commits and test-only a0e9ecbe follow the Review A binding.
+- The prior acceptance passed both Phase 1 tasks at ab54e7af.
+- The later fit.md delta has 24 insertions and 0 deletions. It adds only the Phase 3 anchor section.
+- The Phase 1 tables, parser, frozen tests, adversarial tests, and mockups remain unchanged.
+- Targeted Vitest exits 0 with 2 files and 146 tests passed.
+- Generate check exits 0. Structural doctor exits 1 on the foreign game-skin registry mismatch.
+- A5 holds for the 106-test and 146-test plan claims.
+- Gate G1 stays pending with Daniel. The orchestrator owns the full-suite rerun.
+
+MEASURE_AGENT_RESULT
+run_id: 14687
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+audited_head_sha: a0e9ecbe13e0768f8bccbe5150b024565f593b64
+phase_base_sha: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+role_base_sha: a0e9ecbe13e0768f8bccbe5150b024565f593b64
+retry_recommendation: none
+commits: none
+tests_run: targeted Vitest exit 0 (2 files, 146 passed); generate check exit 0; structural doctor exit 1 on the foreign game-skin registry mismatch
+files: measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.json, measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.log
+plan_updates: none (gate-only role)
+known_failures: the orchestrator full suite has one foreign Thai load timeout and a pending 30-second rerun; structural doctor has the foreign game-skin registry mismatch; gate G1 stays pending with Daniel
+blocking_findings: 0
+nonblocking_findings: 0
+test_only_commits_allowed: head a0e9ecbe13e0768f8bccbe5150b024565f593b64; review-a-p1-7dd9438.json at 7dd9438193bacc471b322103a9d607a1a89ec89c is ancestor-ok through five Measure record commits and test-only a0e9ecbe; adversarial testing is exact at a0e9ecbe
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-p1-a0e9ecb.json
+handoff: Phase 1 renewal is accepted at a0e9ecbe, run 14687. The orchestrator can continue closeout. Gate G1 stays pending with Daniel. The orchestrator owns the full-suite rerun and foreign registry mismatch.
+END_MEASURE_AGENT_RESULT

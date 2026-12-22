@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "role": "adversarial-testing",
+ "track": "riven_base_character_20261009",
+ "phase": "Phase 3: Fit contract and porting recipe",
+ "run_id": 14677,
+ "phase_base_sha": "465a94d09c75ae8fadf1474c490f3bddcea58703",
+ "role_base_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "baseline_sha": "016023520c6494ca0535dd57714739637f14671a",
+ "audited_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "current_head_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+ "audited_head_is_current": true,
+ "test_commit_sha": null,
+ "status": "pass",
+ "summary": "Delta pass at a0e9ecb. The Phase 3 surface changed since 01602352 in three parts, and none breaks a Phase 3 contract or claim. (1) packs/riven-lands/fit.md head cell: the hidden contact count moved 223 to 217 (commit 08835059), a re-pin to the live check after the G5 base reworks; ADV3-22c took the new number and ADV3-22e binds the cell text to the live checkEquip of the current skin (536 passed, 6 expected fail at HEAD). (2) packs/riven-lands/PORTING.md gained the knight and goblin route paragraphs and two wording fixes (the sockets transfer row and the portParity call shape, the latter closing review nits); all 82 port-parity rows pass, so the grammar rows hold. (3) tests/riven-phase3-adversarial.test.ts gained ADV3-22d, ADV3-22e, and ADV3-22f, the committed remediation of my prior round; scratch mutants confirm they are not vacuous: an iron-helmet DOME ry 0.1615 to 0.156 change dies on ADV3-22d, and a fit.md 217 to 223 drift dies on ADV3-22e. The seven src files, packs/riven-lands/sockets.ts, and the frozen equip tests are unchanged since 01602352; the only src changes in the range belong to the game-skin track (src/apk3d/*) and sit outside this phase's contract. The base kind reworks (b0bbb633, d3def4a6) changed the built base that the anchors and proof tests measure; those tests re-verify the joints, the torso profile, the head radii, and the live helmet fit against the new build and all pass. No new test is needed.",
+ "blocking_findings": [],
+ "nonblocking_findings": [],
+ "evidence": [
+  "git diff 01602352..a0e9ecbe --stat on the P3 surface: fit.md 1 line, PORTING.md 8 lines, tests/riven-phase3-adversarial.test.ts new rows; no src/equip.ts, src/asset.ts, src/pipeline.ts, src/equip-check.ts, src/cli/forge.ts, src/workers.ts, src/mesh-worker.ts, or packs/riven-lands/sockets.ts change",
+  "tests/equip-pack, equip, riven-fit-anchors, riven-fit-proof, riven-port-parity, riven-phase3-adversarial, no-unpolyfilled-builtins: 7 files passed, 536 passed, 6 expected fail at HEAD (adversarial-p3-a0e9ecb-tests.log)",
+  "scratch mutant m1: iron-helmet.ts DOME ry 0.1615 -> 0.156 fails ADV3-22d (exit 1)",
+  "scratch mutant m2: fit.md 217 -> 223 points fails ADV3-22e (exit 1)",
+  "PORTING.md delta is prose inside the route paragraphs plus the sockets reason and the portParity call shape; the PP-D grammar rows pass at HEAD"
+ ],
+ "commands": [
+  "git diff --name-only 01602352..a0e9ecbe -- . ':(exclude)measure'",
+  "git diff 01602352..a0e9ecbe -- packs/riven-lands/fit.md packs/riven-lands/PORTING.md tests/riven-phase3-adversarial.test.ts",
+  "heavy-run.sh -c 'vitest run tests/equip-pack.test.ts tests/equip.test.ts tests/riven-fit-anchors.test.ts tests/riven-fit-proof.test.ts tests/riven-port-parity.test.ts tests/riven-phase3-adversarial.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --maxWorkers=1' -> exit 0, 536 passed, 6 expected fail",
+  "scratch mutant m1: sed DOME ry; vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22d -> exit 1",
+  "scratch mutant m2: sed fit.md 217->223; vitest run tests/riven-phase3-adversarial.test.ts -t ADV3-22e -> exit 1"
+ ],
+ "changed_files": [],
+ "retry_recommendation": "none",
+ "confidence": "high",
+ "route": "kimi-code-plan-cn/kimi-for-coding",
+ "ratings": [
+  {
+   "axis": "correctness",
+   "score": 5,
+   "evidence": "the seven src files and sockets.ts are frozen since 01602352; the fit.md text matches the live check through ADV3-22e"
+  },
+  {
+   "axis": "test_meaning",
+   "score": 5,
+   "evidence": "ADV3-22d and ADV3-22e pass at HEAD and kill the DOME ry and the 217->223 mutants"
+  },
+  {
+   "axis": "scope_discipline",
+   "score": 5,
+   "evidence": "the delta is doc pins, test rows, and out-of-scope game-skin src files"
+  },
+  {
+   "axis": "evidence_quality",
+   "score": 5,
+   "evidence": "every claim names a command result, a diff stat, or a mutant probe"
+  }
+ ],
+ "handoff": "Phase 3 delta adversarial passes at a0e9ecb. No new test, no commit. Next: the phase acceptance runs on this HEAD."
+}
