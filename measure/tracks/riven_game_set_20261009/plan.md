@@ -58,7 +58,11 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
   - The avatar face (7.0) and the goblin warrior (7.4) stay on the follow-up list.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
-- [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
+- [~] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
+  - PM decision (2026-12-23): the 21 characters start on the same gate as equipment. The gate is a pass for the body, the stance, and the fit.
+  - PM decision (2026-12-23): one human and one creature start first. They are the villager and the goblin warrior face.
+  - PM decision (2026-12-23): send the PM the picture next to the reference.
+  - PM decision (2026-12-23): the other characters start only when the faces of these two reach the bar.
 - [ ] Task: Independent review of the characters (bar 7.5); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` and `./forge check <name> --pack riven-lands` for each accepted row; record the evidence.
 
@@ -68,6 +72,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
   - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` is unfinished. The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
+  - Note: commit `6f8deed1` (branch `duel/d-15394-b`) is the other record of the batch 9 step. It was not merged.
   - Open: `cottage` is unfinished. Its stone base fails the textured build.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
