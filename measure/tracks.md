@@ -26,7 +26,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 - [ ] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
-  *Status: parked 2026-12-22 (limit of 2): 26 Lesson 1 slot pictures delivered; the vision check is next.*
+  *Status: parked 2026-12-22 (limit of 2): waits for Workbooks' final art lists after the picture placement step. The Lesson 1 slot pictures are built; their sizes can change.*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
