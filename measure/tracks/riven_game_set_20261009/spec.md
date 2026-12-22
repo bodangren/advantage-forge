@@ -61,6 +61,7 @@ proportions and the surface treatment change (`docs/pack-layout.md`, `docs/hamle
 ## Acceptance criteria
 
 - An independent reviewer agent rates each batch from review cards (`scripts/review-cards.py`, `scripts/record-reviews.py`). The builder never rates its own work (owner, 2026-10-05). A row that stays below the bar after three reviews goes on the follow-up list. Bars: characters 7.5, world assets and avatar pieces 7.0, the sunken vault 7.5.
+- Exception to the three-review rule (PM decision, 2026-12-23): the art round has a round 4, the last round for the body; the [plan](./plan.md) states the gate.
 - Ratings and notes go in `packs/riven-lands/reviews.json`.
 - Builds have no `warning:` lines; each source passes the per-asset type check; textured builds run one at a time (the machine holds 7.1 GiB).
 - Each builder agent builds one asset in one narrow step, with a triangle budget.

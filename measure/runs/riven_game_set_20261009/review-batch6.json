@@ -1,0 +1,179 @@
+{
+  "run_id": "15235",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "4a9de1b42cafa993789640121127f5d20a8274bb",
+  "audited_head_sha": "4a9de1b42cafa993789640121127f5d20a8274bb",
+  "status": "pass",
+  "verdict": "pass",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "workbench",
+      "commit": "fb1b68b4",
+      "score": 7.6,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The dark legs and iron vise distinguish the bench from a table. The outline and tools read in the sprite.",
+      "largest_difference_from_mockup": "The bench has one vise and the source tools. These are correct. The broad, soft wear marks are less distinct than the cuts in the mockup.",
+      "one_fix": "Taper the long top-front gouge and keep a narrow light edge on the exposed wood.",
+      "footprint": {
+        "original_size_m": [1.2375, 0.9890, 0.5998],
+        "render_size_m": [1.2390, 0.9900, 0.6000],
+        "result": "pass",
+        "note": "The origin, y = 0.85 m worktop, and front-right vise remain. The shoes change the ground-band width and depth by about 5 to 7 mm. The port does not change the worktop position relative to the blade."
+      },
+      "triangles": {"textured": 5300, "budget": 4700, "maximum_integer": 5640, "pass": true},
+      "sprites_128": "Pass. The vise, worktop, shelf, and frame read across eight directions.",
+      "render_sha256": "4926f8f5193b1c43a06fb6c8b38dab2db5be9e7fce2af4deeb74b19041889af1",
+      "sprite_preview_sha256": "ca93e53f00ffcbac2687f9341a91142ec56a48e3eb3c9fad6fb97fb32b81ebbb",
+      "glb_sha256": "3bee8f7ee75441fa21abce17987f04e6835d71b4482d7273287c7493df1f3572"
+    },
+    {
+      "id": "bone-pile",
+      "commit": "f7703e9b",
+      "score": 7.1,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "Recessed eye sockets and aged bone colors improve the source. Rounded long-bone ends still merge into lumps in several rear sprite views.",
+      "largest_difference_from_mockup": "The mockup has a tall rock mound. Keeping the source's low pile without those rocks is correct.",
+      "one_fix": "Deepen the grooves on the inner faces of the two lowest bone ends without changing their outer contact points.",
+      "footprint": {
+        "original_size_m": [0.5482, 0.3532, 0.3976],
+        "render_size_m": [0.5456, 0.3534, 0.3989],
+        "result": "pass",
+        "note": "The brief reports local shifts of up to 26 mm at the rounded ends. The lowest GLB vertex moves about 4 mm in plan. The origin, outer placement, and height remain. The local shifts do not harm use as a static floor prop."
+      },
+      "triangles": {"textured": 2796, "budget": 2430, "maximum_integer": 2916, "pass": true},
+      "sprites_128": "Pass. The skulls and curved bones identify the pile. Several rounded ends merge in the rear views.",
+      "render_sha256": "12dfebc68794518b8adda89c973f0d37c6d24fcd4d17e15c7607f3d24054c3bc",
+      "sprite_preview_sha256": "2083bc495fef855a4a4759dfd62d7019ef02c6a551846e12c763d64ef7ff7359",
+      "glb_sha256": "6982cbfe91abb0f9ea084abaf60ddff5bfa4a444544da1bbe2c9cf1aa4d1f83d"
+    },
+    {
+      "id": "treasure-chest",
+      "commit": "0df1ca75",
+      "score": 8.0,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The domed lid, cut plank joints, dark straps, and brass lock read clearly. Wear on the iron shows as broad mottling more than distinct edge wear.",
+      "largest_difference_from_mockup": "The source outline and strap layout take priority. The mockup's narrow bright edge wear gives the iron a sharper finish.",
+      "one_fix": "Reduce the broad iron mottling and keep the pale wear on short edges beside the rivets.",
+      "footprint": {
+        "original_size_m": [0.7380, 0.4835, 0.5010],
+        "render_size_m": [0.7380, 0.4836, 0.5010],
+        "result": "pass",
+        "note": "The ground shape, front lock, root origin, and lid pivot at [0, 0.30, -0.23] stay in place. The open keyframes and rattle rotations match. The largest rattle translation difference is 0.36 mm. The render shows the closed state."
+      },
+      "triangles": {"textured": 34478, "budget": 31530, "maximum_integer": 37836, "pass": true},
+      "sprites_128": "Pass. The lid and iron bands identify the chest. The lock reads when it faces the camera.",
+      "render_sha256": "069d9ed7b021436a3eed952dd8cc709123b7b64aa72324aa613a881a3be9b4ef",
+      "sprite_preview_sha256": "5c45949f2973f484f3dbbd5643fbfe99d7ae65a40d64abd4bdc2ae4f9e72b0bb",
+      "glb_sha256": "b958ef0f28d44d9b752aa9f7289aff1b0808799af8c09bbdc0c479cfbdf99cdb"
+    },
+    {
+      "id": "campfire-out",
+      "commit": "449cf20a",
+      "score": 7.4,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The rock ring and split logs read as a cold campfire. Broad, pale ash still looks like a single stone in the sprite.",
+      "largest_difference_from_mockup": "The build keeps the source's low ash heap and raised logs. Adding the mockup's center rock would change the source height and silhouette.",
+      "one_fix": "Break up the pale ash color with two irregular charcoal patches between the logs.",
+      "footprint": {
+        "original_size_m": [0.6289, 0.1433, 0.6234],
+        "render_size_m": [0.6287, 0.1440, 0.6241],
+        "result": "pass",
+        "note": "The outer ring, ground origin, and highest log remain. The flatter stones widen the 5 mm ground band by 21 mm in X and 35 mm in Z. They stay inside the source's outer projection to within 2 mm per edge. The churchyard places the asset as scenery. No placement or interaction loss is evident."
+      },
+      "triangles": {"textured": 2896, "budget": 2700, "maximum_integer": 3240, "pass": true},
+      "sprites_128": "Pass. Split logs and a stone ring read in eight directions. No flame or ember glow suggests an active fire.",
+      "render_sha256": "56c118b43278a769e6c87698d8fc6335d173607f5bc23a074bb711391231680f",
+      "sprite_preview_sha256": "13ed9ea74a728c446cb7d00604d8b7fe2c17ac0125e3ebfd178354e00682b0d7",
+      "glb_sha256": "bfe37f88b371ac1def816df994d972b9bb8f974c4137ff211e3e9d3d4a708abf"
+    },
+    {
+      "id": "candle-cluster",
+      "commit": "4a9de1b4",
+      "score": 7.8,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The orange flame tips and bright centers remain distinct from the wax. The painted continuation of the front slab notch is softer than the notch itself.",
+      "largest_difference_from_mockup": "The chipped base shape and the leaning candle preserve the source. The mockup has a deeper break through the slab edge.",
+      "one_fix": "Cut a shallow tapered channel from the front notch into the visible painted crack.",
+      "footprint": {
+        "original_size_m": [0.2644, 0.2712, 0.2233],
+        "render_size_m": [0.2648, 0.2732, 0.2231],
+        "result": "pass",
+        "note": "The slab origin and height and the candle positions stay in the source placement. The flame peak is 2 mm higher. Emissive intensity falls from 2 to 0.4, but the flames still read as lit in the sprite and the turnaround. The shared battle stage selects point lights by asset name and placement, not by material emission."
+      },
+      "triangles": {"textured": 3090, "budget": 2582, "maximum_integer": 3098, "pass": true},
+      "sprites_128": "Pass. Visible flames read as lit from every direction, including views with overlap.",
+      "render_sha256": "a8a4a7041ad29150451644c7ead1ef5874bd36de26f8743b33494f148dd63ef9",
+      "sprite_preview_sha256": "bce28f0617a554149d08336f6533ed24f7203bb0d445ef22f83b9e3bfb939121",
+      "glb_sha256": "e5ec08ae7943d32e8c2c7be9eb50e802166059b50c9b8c5cfc464e7ccdce23b3"
+    },
+    {
+      "id": "round-table",
+      "commit": "612b2b75",
+      "score": 7.6,
+      "score_source": "review-batch5.json:184; no new art score",
+      "verdict": "pass",
+      "pass": true,
+      "recheck": "Only the widened-ground-footprint finding from review-batch5.",
+      "one_fix": null,
+      "footprint": {
+        "original_ground_band_xz_mm": [538.7, 484.7],
+        "prior_riven_ground_band_xz_mm": [615.7, 536.3],
+        "render_ground_band_xz_mm": [535.1, 484.1],
+        "ground_band_max_y_m": 0.005,
+        "result": "pass",
+        "note": "The fixed feet are 3.6 mm narrower and 0.6 mm shallower than the source at the same floor band. The prior clearance loss is gone. The origin and y = 0.60 m tabletop remain."
+      },
+      "triangles": {"textured": 6296, "budget": 5500, "maximum_integer": 6600, "pass": true},
+      "sprites_128": "The revised preview shows the retracted feet. The previous readability verdict stands.",
+      "render_sha256": "c2a422530dea748cbfa1edc9469c2925d57239de4d6f479faeb15c3a35adc8a3",
+      "sprite_preview_sha256": "7d398e4aee4a06c2847d33f7ff934497f06615ca5c71e35f576511f22bb0d9ca",
+      "glb_sha256": "a7bf94ee84382133d76c41a25db04496a442e6ba66c352bd308ee439ee85625c"
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Workbench finish, packs/riven-lands/assets/workbench.ts:174–180: The top-front wear reads soft. Taper the long gouge and give the exposed edge a narrow highlight. No loss of worktop placement or recognition.",
+    "Bone-pile shape, packs/riven-lands/assets/bone-pile.ts:66–80: The round ends merge in the rear sprites. Deepen the two lowest inner joint grooves. The pile still reads as bones.",
+    "Bone-pile finish, packs/riven-lands/assets/bone-pile.ts:155–166: The crown mark reads as a painted split. Cut a shallow taper into the visible start of the line. The skull remains clear.",
+    "Treasure-chest finish, packs/riven-lands/assets/treasure-chest.ts:139–147: Broad mottling softens the iron. Restrict the pale wear to short rim sections beside rivets. The lock and straps still read.",
+    "Campfire-out finish, packs/riven-lands/assets/campfire-out.ts:296–323: The pale ash can look like a solid rock. Add two broad, irregular charcoal patches between the logs. The ring and logs still read as an extinguished fire.",
+    "Campfire-out floor contact, packs/riven-lands/assets/campfire-out.ts:197–200: The stone bases use more of the same ring projection. Bevel the lower outside faces if tighter source contact is needed. The churchyard has no interaction at the stone feet.",
+    "Candle-cluster finish, packs/riven-lands/assets/candle-cluster.ts:309–333: The front notch has depth, but its continuation is paint. Extend the notch with one shallow tapered cut. The slab remains readable."
+  ],
+  "evidence": [
+    "The worktree HEAD matches 4a9de1b42cafa993789640121127f5d20a8274bb. Batch 5 records the phase base, and Git confirms it as the parent of the first Phase 3 asset commit.",
+    "The exact phase diff contains the six review targets, earlier world assets, and separate base-character work. The only test diff changes a character color fixture. The phase does not change a Measure orchestration script, framework contract test, or framework registry.",
+    "git diff --check for the exact phase range passed. The separate round-table comparison reads 162e2048..612b2b75 for its routed FR-7 finding.",
+    "The Read tool opened 24 images: six Riven renders, six Riven sprite previews, six source renders, and six mockups. All mockups match their worktree copies byte for byte.",
+    "The 12 textured GLB triangle counts match their respective stats.json files. The six Riven counts meet the caps in game-set-draft.md:78 and :83–87.",
+    "Each Riven sprite directory has eight 128 by 128 PNGs. The art review used the corresponding preview.",
+    "F1 withdrawn: the corrected round-table GLB no longer exceeds the Chibi Quest floor band at y <= 0.005 m. This repeats the measurement in review-batch5.json:193–197.",
+    "src/games/hero-vs-zombie/view/churchyard.ts:27–40 and :61–64 place the bone pile, campfire, and candles as scene objects. src/games/shared/battle/stage3d.ts:18, :33–42, and :169–175 show the source of vault lighting.",
+    "The main-checkout plan at lines 36–45 states 14 passes, three follow-ups, and one pending re-check. The audited worktree's packs/riven-lands/reviews.json matches those counts and statuses. The final export task is still open.",
+    "src/games/rune-forge-chamber/view/forge.ts:98–103 scales either bench to 1.25 and places the blade from layout.ts:15. Neither skin changes the resulting worktop height."
+  ],
+  "limits": [
+    "No test, render, browser, or server ran. The track has no test-strategy.md. No Phase 3 plan line claims that the tests or final exports passed.",
+    "The review measures the existing GLBs and checks the game placement code. It does not verify runtime visuals or collisions. The hashes identify the reviewed files; Git does not certify when an ignored output was built.",
+    "No initialized graph database exists in either checkout. Caller inspection used source references. The graph probe left an empty graph.db in the worktree. This role cannot remove it.",
+    "The re-check closes only the round-table ground-clearance finding. This batch does not close Phase 3."
+  ],
+  "retry_recommendation": "none",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 5 mm GLB ground band confirms the round-table clearance fix, but the audit does not exercise live placement."},
+    {"axis": "test_meaning", "score": 4, "evidence": "GLB measurements and eight 128 px views per asset support spec.md:55 and :58 without a live game check."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The six named asset commits add or fix only their assigned assets and mockups."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The review records hashes for each Riven render, sprite preview, and GLB, but the build commands did not run in this review."}
+  ]
+}

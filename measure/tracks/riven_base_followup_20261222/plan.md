@@ -23,11 +23,12 @@ The card `riven_game_set_20261009` or the card named on the line works these row
 
 ## Phase 1: Follow-ups
 
-- [ ] Task: Record Daniel's decision on gate G1 (the design pick).
-  - State: pending. The working input is design C try 1 (`reference-designs/riven-base-mockups-20261216/c-sheet-try1.png`). Work continues on this input.
+- [x] Task: Record the decision on gate G1 (the design pick).
+  - Result: PM decision (2026-12-23): design C, try 1 (`reference-designs/riven-base-mockups-20261216/c-sheet-try1.png`). The decision is reversible.
+  - The PM shows Daniel the finished figure. Work does not wait for Daniel.
   - Reversal: if Daniel names another design, re-open the design task. Update the G2 cues, the `reference` of the base source, and the G2 and G5 evidence together.
-- [ ] Task: (e) Record Daniel's answer on the five knight exceptions of FR-8 ([spec](../../archive/riven_base_character_20261009/spec.md)).
-  - State: not answered. The built knight uses the proposed exceptions. Work continues on this default.
+- [x] Task: (e) Record the answer on the five knight exceptions of FR-8 ([spec](../../archive/riven_base_character_20261009/spec.md)).
+  - Result: PM decision (2026-12-23): the PM accepts the five knight exceptions. The built knight uses them.
 - [ ] Task: (c) Polish the knight. The last G5 rating is 7.5, at the bar.
   - Reviewer issues: wide rounded cheek guards with gold rims, a larger face, an open side view, grey mail, and cape and plume delay.
 - [ ] Task: (h) Rate the knight with the new iris in the next knight review round.

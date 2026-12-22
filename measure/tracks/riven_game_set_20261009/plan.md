@@ -10,14 +10,24 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 ## Phase 2: Characters (21 rows)
 
-- [ ] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
+- [~] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
   - Carried from the closeout of `riven_base_character_20261009`: rows (a), (b), and (g) of its [follow-up list](../../archive/riven_base_character_20261009/plan.md). Base 6.5 and goblin warrior 5.0 are below the bar of 7.5. The independent judge is not from the claude family and not from a builder family.
   - Result: the art round did not pass. It had three independent reviews, and both figures are below the bar of 7.5. The `spec.md` stop rule ends the reviews.
   - Avatar base scores for rounds 1, 2, and 3: 6.0, 7.0, 7.2.
   - Goblin warrior scores for rounds 1, 2, and 3: 6.5, 7.0, 7.3.
   - Round 3 commits on branch `riven-game-set`: `9304d1ae` and `8e3d1dbb`.
   - Evidence: `measure/runs/riven_game_set_20261009/review-art-round-{1,2,3}.json`.
-  - Hold: the character tasks and the avatar-piece tasks stay on hold until the PM answers. The hold covers no world asset.
+  - PM decision (2026-12-23): round 4 is allowed. Round 4 is the last round for the body. No round 5 occurs without the PM.
+  - PM decision (2026-12-23), order of work:
+    1. Body proportions: a shorter neck, a wider and larger head, relaxed shoulders and arms.
+    2. Freeze the neck, the head size, and the shoulders. Then fit the leather shoulder caps and the helmet.
+    3. Face.
+    4. Goblin brows, lower face, and ear openings.
+  - PM decision (2026-12-23), gate: one independent review occurs at the end.
+    - Equipment production starts when the body, the stance, and the fit of the caps and the helmet pass. This also applies if a face is under 7.5.
+    - If the body does not pass, stop. Send the PM the picture with the best proposal.
+  - PM decision (2026-12-23), student view: add one picture of the avatar at 128 px and one at its size in the game.
+  - Hold: the avatar-piece tasks stay on hold until the gate above passes. The hold covers no world asset.
   - Follow-up (open findings of review 3):
     - F2 (blocker), avatar face: the eyes look like shiny inserts, and the small, pinched mouth weakens the expression.
     - F1 (blocker), avatar stance: the upright shoulders and nearly parallel arms still look like a rigid display pose.
@@ -37,10 +47,9 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 
 - [ ] Task: Make the mmx mockups for the world rows.
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
-  - Progress on 2026-12-22: 14 of 68 world assets passed review.
+  - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
-  - `round-table` awaits its re-check.
-  - Evidence: `packs/riven-lands/reviews.json` on branch `riven-game-set`.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
 - [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 

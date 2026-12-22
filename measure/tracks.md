@@ -44,7 +44,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: Phase 1 and Phase 3 batch 1 in build since 2026-12-22; base art round 1 running.*
+  *Status: build since 2026-12-22. World assets: 20 of 68 passed review, 3 on follow-up. Base art round 4 is allowed (PM decision, 2026-12-23).*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
@@ -52,7 +52,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [ ] **Track: Riven Lands base character follow-ups: gate G1, the knight polish, and the open debt**
   *Link: [./tracks/riven_base_followup_20261222/](./tracks/riven_base_followup_20261222/)*
-  *Light card: the open rows of the archived base track. The base (6.5) and the goblin warrior (5.0) are below the bar; the game set art round owns their rework. Gate G1 (Daniel's design pick) is pending; a reversal re-opens the design task.*
+  *Light card: the open rows of the archived base track. The base (6.5) and the goblin warrior (5.0) are below the bar; the game set art round owns their rework. Gate G1 (the design pick): design C, try 1 (PM decision, 2026-12-23); a reversal re-opens the design task.*
   *Status: planned (`[ ]`). Close TD-83 ADV3-F1 before the first shield or weapon port of the game set.*
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
