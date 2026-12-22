@@ -1,6 +1,6 @@
 {
  "id": "primary-chibi-2d",
- "version": "1.6.3",
+ "version": "1.6.4",
  "root": "/assets/apk/primary-chibi-2d/v1",
  "files": {
   "adventurer.attack": {
@@ -5044,8 +5044,8 @@
    "height": 439,
    "format": "png",
    "alpha": false,
-   "byteSize": 83841,
-   "sha256": "621a5f3265db8ea89787694a59dd7389c0cd026e0330b55b4aa00bfefd5d1610",
+   "byteSize": 83045,
+   "sha256": "bdce6dd2a333b39c56105d0bc7c8ccbc811c5e15425d72b60dbe76ca48a44211",
    "provenance": {
     "source": "advantage-forge/src/games/paladins-twin-soul/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
@@ -27035,8 +27035,8 @@
    "height": 128,
    "format": "png",
    "alpha": true,
-   "byteSize": 5266,
-   "sha256": "bb942646dc24e7bae0f2c46c51f6792604c1f02a66b02178c47e1001b8174f4f",
+   "byteSize": 5334,
+   "sha256": "2dead37019b2664adbd5b56fb89137cbe152b24eb55485aefc53110300c22b3b",
    "grid": {
     "frameWidth": 128,
     "frameHeight": 128,

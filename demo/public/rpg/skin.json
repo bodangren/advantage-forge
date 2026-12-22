@@ -1,6 +1,6 @@
 {
  "id": "primary-rpg-skin",
- "version": "1.2.1",
+ "version": "1.2.2",
  "avatar": {
   "version": "1.1.0",
   "forgeCommit": "97f4093a"
@@ -277,7 +277,7 @@
     "height": 1080
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 120672
+   "byteSize": 120518
   },
   "backdrops/shrine-p.webp": {
    "kind": "backdrop",
@@ -290,7 +290,7 @@
     "height": 1920
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 86094
+   "byteSize": 85994
   },
   "backdrops/treasure-vault-d.webp": {
    "kind": "backdrop",
