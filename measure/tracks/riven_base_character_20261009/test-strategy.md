@@ -58,8 +58,8 @@ A phase without a row keeps the defaults of the checker. Reviews A, B, and C are
 | Phase | Review A | Review B | Review C | Adversarial | UX |
 | --- | --- | --- | --- | --- | --- |
 | Phase 1 | Yes | Not applicable (section 4.7) | Not applicable (section 4.7) | Yes (section 4.5) | Not applicable (TD-43) |
-| Phase 2 | Yes | Yes (the review ran and passed at `1bd2763d`) | Yes (API only) | Yes | Not applicable (TD-43) |
-| Phase 3 | Yes | Yes (a pack id leads to an import of `packs/<id>/sockets.ts`) | Yes (the `SocketTable` API, the CLI texts, and `PORTING.md`) | Yes (mutations M1 to M36) | Not applicable (TD-43; the phase has no browser surface) |
+| Phase 2 | Yes | Not applicable (PM 2026-12-22: no sign-in, user data, network call or outside input in the changed files; the review passed at `1bd2763d`) | Yes (API only) | Yes | Not applicable (TD-43) |
+| Phase 3 | Yes | Not applicable (PM 2026-12-22: no sign-in, user data, network call or outside input in the changed files; the review passed at `01602352`; a separate Review B covers only `src/apk3d/contracts/source-pack.ts` and the `model-asset.ts` lines) | Yes (the `SocketTable` API, the CLI texts, and `PORTING.md`) | Yes (mutations M1 to M36) | Not applicable (TD-43; the phase has no browser surface) |
 | Phase 4 | Yes | Not applicable (section 7.10; no `src/` change and no new input path) | Yes (limited; the `PORTING.md` additions and the exports `goblinAsset` and `RIVEN_GOBLIN`) | Yes (mutations M37 to M60) | Not applicable (TD-43; gate G5 judges the look) |
 | Phase 5 | Yes | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) | Not applicable (section 8) |
 
