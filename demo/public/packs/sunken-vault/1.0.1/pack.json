@@ -1,14 +1,14 @@
 {
  "id": "sunken-vault",
- "version": "1.0.0",
- "root": "packs/sunken-vault/1.0.0",
+ "version": "1.0.1",
+ "root": "packs/sunken-vault/1.0.1",
  "files": {
   "altar": {
    "id": "altar",
    "path": "altar.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 132888,
+   "byteSize": 135352,
    "triangles": 1498,
    "textureSize": 512,
    "skinned": false,
@@ -17,7 +17,7 @@
    "provenance": {
     "source": "advantage-forge/assets/altar.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "0ef9c9b",
+    "forgeCommit": "924fec82",
     "tool": "scripts/apk3d-models.ts"
    }
   },
@@ -421,5 +421,5 @@
    }
   }
  },
- "byteSize": 2522024
+ "byteSize": 2524488
 }
