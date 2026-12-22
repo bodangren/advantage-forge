@@ -1,0 +1,57 @@
+Measure Review A (correctness and architecture) - round 3 re-review after the F3 remediation.
+Track riven_base_character_20261009, Phase 2: Build the base.
+Audited range 2b17e876..39e3c887, audited head 39e3c8878cd5efec21f50e17ee492681c8eeaaae (equal to HEAD).
+phase_base_sha 117567ea7def924df8337daac97625050991f355, role_base_sha 39e3c887.
+
+What the delta changes: scripts/preset-colour-check.mjs (the deciding mean over single-slot texels and
+the formula residual for shared texels), tests/riven-adversarial.test.ts (the ADV-P20 flag flip and
+the round 2 rows), and the measure records of the track.
+
+Checks and their results.
+1. Blend identity. An independent recomputation of the checker formula over the delivered base gives
+   0 differing bytes against recolor() from src/variants.ts for the presets sunny, forest, night and
+   frost. The clamp, the rounding, the channel order and the default floor of the ratio match
+   src/variants.ts:47-93 and docs/color-variants.md:38-44.
+2. Shared-texel decision. A texel that another slot masks with any nonzero byte is decided by its
+   distance from the blend of every masking slot (scripts/preset-colour-check.mjs:170-171, :199-200).
+   The mask threshold stays Math.round(0.98 * 255) = 250 at :143.
+3. Delivered base verdict. An independent recount gives 836637 eligible texels, 0 shared at the 0.98
+   threshold of the other slot and 39 shared soft edges (skin 26, hair 13). Every slot has at least 16
+   anchors (skin 671188, hair 81802, eyes 64, cloth 82165) and the shared residual is 0 or 1, so the
+   exit-0 verdict of the Riven base is right.
+4. Byte-identical outputs. The HEAD checker and the pre-fix checker (git show 2b17e876) give the same
+   exit status, stdout and stderr in 9 cases: the Riven base, the Riven base with FORGE_DEBUG=1, the
+   legacy chibi call, the legacy call with FORGE_DEBUG=1, an unknown pack, an unknown pack with
+   FORGE_DEBUG=1, --pack without a value, no arguments and a missing folder. The result was
+   ALL_IDENTICAL true.
+5. False-negative probe. In a copy of the delivered base one shared texel (skin mask 253, hair mask 1)
+   of the sunny preset was moved 20/255 on red. The HEAD checker exits 1 and prints
+   DRIFT: avatar-base/sunny/skin with the basis anchor error 3; shared formula residual 20. The
+   pre-fix checker exits 0 on the same fixture.
+6. Tests. The seven riven files give exit 0, Test Files 7 passed (7), Tests 352 passed (352). The six
+   other Phase 2 files give exit 0, Test Files 6 passed (6), Tests 327 passed (327).
+7. Test hygiene. tests/riven-adversarial.test.ts has no .only, .skip or .todo row and no measure/ path.
+8. Plan claims (measure/tracks/riven_base_character_20261009/plan.md:318-329). The red-before log shows
+   Tests 24 passed | 1 expected fail (25), the green log shows 7 files and 352 tests, the gate log shows
+   6 files and 327 tests, the colour-check logs end with result ok: every checked preset slot lands on
+   its option, and the shared-texel counts 836637, 0 at the 0.98 threshold, skin 26 and hair 13 with
+   any nonzero byte match my recount.
+9. Scope. The four commits of the range touch only scripts/preset-colour-check.mjs,
+   tests/riven-adversarial.test.ts and files under measure/. The dirty cover-headroom scripts belong to
+   other work and stayed untouched.
+
+Result: the F3 remediation is correct and the delivered work is unchanged and sound. No blocking
+finding. One late Nit (F6) on the two different means in the printed row goes to measure/tech-debt.md.
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: 76934145, 46fe1b55, b0d19621, 39e3c887 (audited range 2b17e876..39e3c887; HEAD 39e3c887)
+tests_run: vitest run of the 7 riven test files --maxWorkers=1 = exit 0, Test Files 7 passed (7), Tests 352 passed (352); vitest run of the 6 other Phase 2 files --maxWorkers=1 = exit 0, Test Files 6 passed (6), Tests 327 passed (327); node scripts/preset-colour-check.mjs avatar-base --pack riven-lands = exit 0; FORGE_DEBUG=1 of the same call = exit 0; node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot = exit 0; HEAD checker against git show 2b17e876 checker over 9 cases = same status, stdout and stderr; mutated shared texel probe = HEAD exit 1, pre-fix exit 0
+files_changed: measure/runs/riven_base_character_20261009/review-a-39e3c88.json, measure/runs/riven_base_character_20261009/review-a-39e3c88.log (both untracked, no commit)
+plan_updates: none (audit only, no plan or registry edit)
+known_failures: none in the audited range; the known pin row of tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the 53 tsc errors in 15 files stay as the baseline
+handoff: run_id 12524. Review A finds no blocking defect in the F3 remediation of scripts/preset-colour-check.mjs: the deciding mean runs over the texels a slot owns alone, a shared texel is decided by the formula residual, the blend matches src/variants.ts byte for byte, and every output and exit code is byte-identical to the pre-fix checker. The delivered Riven base is unchanged and still exits 0. One late Nit F6 (two different means in one printed row) goes to measure/tech-debt.md, not to Green. The result artifacts are untracked. The dirty scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to other work and stayed untouched.
+END_MEASURE_AGENT_RESULT

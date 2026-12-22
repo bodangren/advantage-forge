@@ -1,0 +1,34 @@
+Phase acceptance log (renewal): riven_base_character_20261009, Phase 3: Fit contract and porting recipe, HEAD f39405406136e0aeae95c6dd298fc37be0f9fed8. run_id 14757. Route kimi-code-plan-cn/k3.2-flash#high.
+
+Final renewal record. The role gate exited 0 at HEAD f39405406136e0aeae95c6dd298fc37be0f9fed8 and printed 'PASS: phase-acceptance gate passed'.
+- HEAD equals audited_head_sha, role_base_sha, and the PREREQ PASS head f39405406136e0aeae95c6dd298fc37be0f9fed8.
+- Prereq output ended with PREREQ PASS. Review A (run 14472) and Review C (run 14474) bind at 7dd94381 as ancestor-ok. Adversarial (run 14677) binds at a0e9ecbe as ancestor-ok. Review B and UX are skipped by the checker and not applicable by test-strategy.md section 2.1 and the PM order.
+- Prior acceptance passed Phase 3 at fbbf8115. Since 01602352 only PORTING.md, fit.md (223 to 217 points), and tests/riven-phase3-adversarial.test.ts changed on the Phase 3 deliverable surface. The seven src files, sockets.ts, and frozen tests are unchanged.
+- Targeted Vitest through heavy-run.sh at HEAD exited 0: 9 files passed, 682 passed, 6 expected fail (688). The six expected failures are the registered TD-83 it.fails rows.
+- Forge checks at HEAD: iron-helmet and leather-armor both exited 0 with fit ok. Helmet live numbers are 217 hidden points, -1.5 cm nearest, top 1.601 m, matching fit.md:73.
+- Typecheck has 53 baseline error TS lines and 0 new or gone lines against tsc-before-ee4f266.log.
+- node measure/tools/generate.mjs --check exited 0. Structural doctor exited 1 only on the foreign riven_game_skin_20261009 registry mismatch (measure/tracks.md:53 vs metadata.json:4).
+- G5 did not pass for avatar-base (6.5) and goblin-warrior (5.0); knight is 7.5. Follow-ups (a) to (k) stay recorded in plan.md:779-817.
+- Six nonblocking findings stay recorded. No blocking finding.
+
+MEASURE_AGENT_RESULT
+run_id: 14757
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 3: Fit contract and porting recipe
+audited_head_sha: f39405406136e0aeae95c6dd298fc37be0f9fed8
+phase_base_sha: 465a94d09c75ae8fadf1474c490f3bddcea58703
+role_base_sha: f39405406136e0aeae95c6dd298fc37be0f9fed8
+retry_recommendation: none
+commits: none
+tests_run: targeted Vitest exit 0 (9 files, 682 passed, 6 expected fail); forge check iron-helmet exit 0; forge check leather-armor exit 0; tsc 53 baseline errors and 0 new lines; generate check exit 0; structural doctor exit 1 on the foreign game-skin board mismatch; role gate exit 0 ('PASS: phase-acceptance gate passed')
+files: measure/runs/riven_base_character_20261009/phase-acceptance-p3-f394054.json, measure/runs/riven_base_character_20261009/phase-acceptance-p3-f394054.log
+plan_updates: none (gate-only role)
+known_failures: G5 below bar for avatar-base 6.5 and goblin-warrior 5.0 (follow-ups recorded); 6 TD-83 Phase 3 it.fails rows expected fail; PORTING.md:15 goblin scale 1.55 vs code 1.45 (ADV4-18 and ADV4-19 it.fails); stale 223 token in test-strategy.md:1238; tsc 53 baseline errors; structural doctor exit 1 on foreign riven_game_skin_20261009 board mismatch
+blocking_findings: 0
+nonblocking_findings: 6 (ADV3-F1 portParity hold Major; PORTING.md:15 scale, stale 223 token, TD-83 nits, G5 follow-ups, and foreign registry mismatch Nits)
+test_only_commits_allowed: head f39405406136e0aeae95c6dd298fc37be0f9fed8; review-a and review-c at 7dd9438193bacc471b322103a9d607a1a89ec89c are ancestor-ok through measure files and test-only tests/apk3d/source-pack-contract.test.ts; adversarial at a0e9ecbe13e0768f8bccbe5150b024565f593b64 is ancestor-ok through measure/ only
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-p3-f394054.json
+handoff: Phase 3 renewal passes at f3940540. Orchestrator: continue closeout and the remaining acceptance renewal. Keep the G5 follow-ups and six nonblocking findings. Route the game-skin board mismatch to that track's record owner.
+END_MEASURE_AGENT_RESULT

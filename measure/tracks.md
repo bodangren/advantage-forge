@@ -42,11 +42,6 @@ The two tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [~] **Track: Riven Lands base character, fit contract, and porting recipe**
-  *Link: [./tracks/riven_base_character_20261009/](./tracks/riven_base_character_20261009/)*
-  *QUEUE item 7: the Riven Lands base character.*
-  *Status: Phase 4 accepted at 8f425906. Phase 5 close step in progress. Final acceptance and closeout pending.*
-
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
   *Status: Phase 1 and Phase 3 batch 1 in build since 2026-12-22; base art round 1 running.*
@@ -54,6 +49,11 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
   *Status: parked 2026-12-22 (limit of 2): Phase 1 accepted at 804e340a; Phase 2 starts after the game set.*
+
+- [ ] **Track: Riven Lands base character follow-ups: gate G1, the knight polish, and the open debt**
+  *Link: [./tracks/riven_base_followup_20261222/](./tracks/riven_base_followup_20261222/)*
+  *Light card: the open rows of the archived base track. The base (6.5) and the goblin warrior (5.0) are below the bar; the game set art round owns their rework. Gate G1 (Daniel's design pick) is pending; a reversal re-opens the design task.*
+  *Status: planned (`[ ]`). Close TD-83 ADV3-F1 before the first shield or weapon port of the game set.*
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
   *Link: [./tracks/riven_heroes_20261009/](./tracks/riven_heroes_20261009/)*
@@ -330,6 +330,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] Riven Lands base character, fit contract, and porting recipe, completed 2026-12-22. Final acceptance passed at 8dfa3db5 (run 14861). The final-acceptance role gate passed on a0d8ac62; its full suite excluded `tests/preset-colour.test.ts`, a known failure of card tests_preset_colour_pin_20261216. Gate G5 did not pass: the knight rates 7.5, the base 6.5, and the goblin warrior 5.0. Gate G1 (the design pick) is pending with Daniel. The open rows are on the card riven_base_followup_20261222 and the game set card. The track moves to the archive.
+  *Link: [./archive/riven_base_character_20261009/](./archive/riven_base_character_20261009/)*
+  *Riven Lands base character, fit contract, and porting recipe*
 
 - [x] Card2D: keep the action row of an over-tall feedback card reachable on phones, completed 2026-12-21. Fix commit fb543b21 changes `src/apk3d/view2d/card2d.ts`: an `arrange()` redraw while the feedback is open lays out the whole card again, and `fit()` keeps the card bottom inside the canvas. Debt commit 10adac9d resolves TD-87 in the debt archive. Phase acceptance passed at 458ef4b1 (run 13449) and Final acceptance passed at 458ef4b1 (run 13461). The Final acceptance role gate ran the Card2D browser smoke (10 of 10 passed), not the full suite. The full suite at 4b845cad holds two failures of other tracks: `tests/preset-colour.test.ts` and `tests/apk3d/no-unpolyfilled-builtins.test.ts` (Riven `src/equip.ts`). The Nits of the audits stay in the TD-81 row of `measure/tech-debt.md`. TD-93 (the desktop HUD strip over a tall card) stays Open in the TD-12 row and is not part of this track. The track moves to the archive.
   *Link: [./archive/game_card2d_overtall_card_20261219/](./archive/game_card2d_overtall_card_20261219/)*

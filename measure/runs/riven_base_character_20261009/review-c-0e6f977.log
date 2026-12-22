@@ -1,0 +1,42 @@
+Review C (UX and API end-to-end contract), run_id 11885, route claude-agent/sonnet#xhigh.
+Track riven_base_character_20261009, phase "Phase 2: Build the base".
+Audited HEAD 0e6f977bde4f99d475b9b22a2441c38ac66e543e (role_base_sha). Phase base 117567ea7def924df8337daac97625050991f355.
+Git HEAD at entry: 8dd45e73, one Thai-track commit (tests/old-browser/index-math.test.ts only). The Riven paths are unchanged since 0e6f977b.
+
+Applicability: applicable (API only). test-strategy.md:343 requires Review C in Phase 2 for the API only.
+No browser and no security review (test-strategy.md:342,345).
+
+Checks and results:
+- RIVEN (humanoid-kind.ts:20) and rivenHumanoid (:319) are the two exports of the pack kind.
+- The avatar base imports ./parts/humanoid-kind.js. The kind imports the shared kind by the four-level path ../../../../assets/parts/humanoid-kind.js.
+- Slot, option, preset, and clip names equal the chibi base (assets/avatar-base.ts:30-41 against packs/riven-lands/assets/avatar-base.ts:24-35).
+- vitest tests/riven-variants.test.ts tests/riven-skeleton.test.ts => 2 files passed, 120 tests passed.
+- preset-colour-check avatar-base --pack riven-lands => exit 0, result ok.
+- preset-colour-check avatar-base --pack nope => exit 1, "Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands." (docs/pack-layout.md:270).
+- preset-colour-check avatar-base --pack => exit 2, the usage line with [--pack <id>].
+- No --pack on ball kite paint-splash paint-pot => exit 0. FORGE_PACK=riven-lands reads out/riven-lands/avatar-base. --pack wins over FORGE_PACK.
+- docs/pack-layout.md Tools counts hold: 14 tools plus forge check, 9 In and 5 Out (awk: tool_rows=15 in=10 out=5).
+- Output path out/riven-lands matches ./forge pack-paths --pack riven-lands and docs/pack-layout.md:333,363.
+- docs/color-variants.md:38-46 agrees with the summed-slot formula of the script.
+- No Riven commit touches assets/, src/, docs/color-variants.md, docs/equipment-fit.md, docs/avatar-system.md, or package.json.
+
+Findings: no blocking finding. One Major and four Nit, all non-blocking.
+F1 [Major] scripts/preset-colour-check.mjs:230-243. With FORGE_DEBUG=1 exported, JSON.parse of the pack-paths stdout fails on the line "[n ms] cli start" (src/cli/forge.ts:145). The script exits 1 and prints the JSON to stderr. The legacy call without --pack now exits 1 under FORGE_DEBUG=1; the old script (117567ea) exited 0. No repository caller sets FORGE_DEBUG, so it is not a Blocker. The eight sibling tools share the pattern (route that part to the pack-layout owner).
+F2 [Nit] docs/pack-layout.md:209-214. The shared import shows three levels for a source in assets/. A part in assets/parts/ needs four, as humanoid-kind.ts:1-2 uses.
+F3 [Nit] scripts/preset-colour-check.mjs:8-10,20-24,31. The header does not name exit 1 for a pack error, exit 2 for a usage error, or the FORGE_PACK folder. Two modified sentences have 30 and 32 words.
+F4 [Nit] scripts/preset-colour-check.mjs:71,84 and docs/pack-layout.md:387. The missing-texture message gives no hint to run a textured build (./forge all <asset> --pack <id>).
+F5 [Nit] tests/preset-colour.test.ts:268-271. No row covers FORGE_PACK, --pack over FORGE_PACK, --pack chibi-quest, --pack=<id>, or FORGE_DEBUG. I ran each by hand.
+
+MEASURE_AGENT_RESULT
+run_id: 11885
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (audit only; audited HEAD 0e6f977b)
+tests_run: vitest riven-variants + riven-skeleton => 120 passed; preset-colour-check avatar-base --pack riven-lands => exit 0; --pack nope => exit 1 with the document text; --pack => exit 2 with the usage line; ball kite paint-splash paint-pot without --pack => exit 0; the same call with FORGE_DEBUG=1 => exit 1 (F1)
+files: measure/runs/riven_base_character_20261009/review-c-0e6f977.json, measure/runs/riven_base_character_20261009/review-c-0e6f977.log
+plan_updates: none
+known_failures: the foreign pinned-table row of tests/preset-colour.test.ts (science-p3-ben, science-p3-lily) and the 53 tsc base errors stay, as the brief says; no blocking finding
+handoff: run_id 11885. PASS with no blocking finding; retry_recommendation none. The orchestrator routes F1 (Major: FORGE_DEBUG=1 breaks the call without --pack; fix in scripts/preset-colour-check.mjs:238 plus one test row) to Green, and F2 to F5 (Nit) as the dispositions allow. Read measure/runs/riven_base_character_20261009/review-c-0e6f977.json.
+END_MEASURE_AGENT_RESULT

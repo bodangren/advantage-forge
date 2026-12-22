@@ -1,0 +1,14 @@
+Phase 1 renewal acceptance passed at f39405406136e0aeae95c6dd298fc37be0f9fed8. Delta since a0e9ecbe is Measure records and Phase 2/3 Review B cells only. PREREQ PASS at HEAD. Provisional and refined role gate runs both exited 0.
+MEASURE_AGENT_RESULT
+run_id: 14765
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+commits: none (no commits made by acceptance; audited HEAD f39405406136e0aeae95c6dd298fc37be0f9fed8)
+tests_run: no vitest rerun per brief (Measure-only delta since a0e9ecbe pass); measure_prereq.py Phase 1: PREREQ PASS; node measure/tools/generate.mjs --check: exit 0; bash measure/doctor.sh --structural-only: exit 1 only for known riven_game_skin_20261009 board mismatch; phase-acceptance role-gate: PASS, exit 0
+files: measure/runs/riven_base_character_20261009/phase-acceptance-p1-f394054.json, measure/runs/riven_base_character_20261009/phase-acceptance-p1-f394054.log
+plan_updates: none
+known_failures: gate G1 pending with Daniel; measure/doctor.sh foreign riven_game_skin_20261009 board mismatch
+handoff: Phase 1 renewal accepted at f39405406136e0aeae95c6dd298fc37be0f9fed8 and its role gate exited 0. Closeout can continue after the other required acceptances pass. Do not commit from this role.
+END_MEASURE_AGENT_RESULT

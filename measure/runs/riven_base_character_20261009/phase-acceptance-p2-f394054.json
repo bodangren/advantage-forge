@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "run_id": "14756",
+  "baseline_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "current_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_is_current": true,
+  "prereq_head": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "prior_acceptance_sha": "1bd2763d14f9fc3786296c00c78ed2e29cc1972e",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-p2-7dd9438.json: bound.audited=7dd9438193bacc471b322103a9d607a1a89ec89c, kind=ancestor-ok, detail=\"7dd94381 to f3940540 touches only test files or measure/runs\"",
+    "review-c-p2-7dd9438.json: bound.audited=7dd9438193bacc471b322103a9d607a1a89ec89c, kind=ancestor-ok, detail=\"7dd94381 to f3940540 touches only test files or measure/runs\"",
+    "adversarial-p2-a0e9ecb.json: bound.audited=a0e9ecbe13e0768f8bccbe5150b024565f593b64, kind=ancestor-ok, detail=\"a0e9ecbe to f3940540 touches only test files or measure/runs\""
+  ],
+  "status": "pass",
+  "summary": "Phase 2 renewal passes at f39405406136e0aeae95c6dd298fc37be0f9fed8. All five Phase 2 tasks stay [x] with their recorded commit SHAs, and every non-deferred task is complete. Since the earlier acceptance at 1bd2763d the Phase 2 surface changed only through the reviewed G5 base reworks, the additive Phase 3 fit.md anchor section, and a game-skin hunk in docs/pack-layout.md. Nothing changed on that surface after 7dd94381. Fresh Review A (run 14472), Review C (run 14474), and adversarial run 14677 pass and bind through PREREQ ancestor-ok; Review B is not applicable by PM order in test-strategy.md section 2.1. Acceptance re-ran the six-file Phase 2 gate (327 of 327 passed), tests/riven-adversarial.test.ts (38 of 38 passed), ground and colour command checks, and rebuilt the textured outputs that a later --fast render had replaced. Gate G5, the foreign preset-colour pin failure, and the foreign registry doctor mismatch stay as recorded and do not belong to Phase 2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD and prereq: git rev-parse HEAD returned f39405406136e0aeae95c6dd298fc37be0f9fed8 at start and end, equal to role_base_sha and the prereq JSON head f39405406136e0aeae95c6dd298fc37be0f9fed8. measure_prereq.py ended with PREREQ PASS. Its ancestor-ok bindings are: review-a-p2-7dd9438.json and review-c-p2-7dd9438.json at 7dd9438193bacc471b322103a9d607a1a89ec89c (detail: 7dd94381 to f3940540 touches only test files or measure/runs) and adversarial-p2-a0e9ecb.json at a0e9ecbe13e0768f8bccbe5150b024565f593b64 (detail: a0e9ecbe to f3940540 touches only test files or measure/runs). The single test-only commit in 7dd94381..f3940540 is a0e9ecbe, which touches tests/apk3d/source-pack-contract.test.ts only. Commits a0e9ecbe..f3940540 change only measure/ paths (records, plan late lines, and the Review B applicability row).",
+    "Prerequisite roles: Review A run 14472 (review-a-p2-7dd9438.json), Review C run 14474 (review-c-p2-7dd9438.json), and adversarial run 14677 (adversarial-p2-a0e9ecb.json) each hold status pass with empty blocking_findings and violation arrays. test-strategy.md section 2.1 (line 61) marks Review B Not applicable by PM 2026-12-22 order and UX Not applicable (TD-43); Review C remains API-only and passed. The separate short Review B of two game skin contract files belongs to riven_game_skin_20261009, not this phase.",
+    "Prior acceptance and surface delta: phase-acceptance-1bd2763.json passed Phase 2 at 1bd2763d (run 13193). From 1bd2763d..HEAD the Phase 2 paths diff covers only packs/riven-lands/assets/avatar-base.ts (+28), packs/riven-lands/assets/parts/humanoid-kind.ts (G5 face, tunic, hair, trousers/boots reworks), packs/riven-lands/fit.md (+24, additive Phase 3 display-scale and anchor section), and docs/pack-layout.md (one hunk at line 430 in Names at run time, belonging to riven_game_skin_20261009). The Tools table and the pack-paths error table of docs/pack-layout.md are unchanged. Between 7dd94381 and HEAD the diff on all Phase 2 sources, scripts, docs, fit.md, and test files is empty. assets/ (the chibi shared base and kind) has no diff since phase_base_sha 117567ea.",
+    "Frozen tests and markers: sha256 matches the plan for tests/riven-skeleton.test.ts (74b68a60...), tests/riven-proportions.test.ts (2514a957...), tests/riven-clips.test.ts (ad1c22b2...), tests/riven-variants.test.ts (d5d58b4f...), tests/preset-colour.test.ts (1fdcb3d1...), and tests/helpers/riven-fit-table.ts (768951f2...). The five main Riven Phase 2 test files have 0 .only/.skip/.todo matches and 0 measure/(tracks|archive) matches. Plan tasks at plan.md:52, :111, :120, :193, :239 are all [x] with SHAs e2365f06, e2365f06, 86f198a5, cc16e930, and 9e8b8463.",
+    "Targeted tests at HEAD through heavy-run.sh: (1) plan gate group of six files (riven-variants, riven-skeleton, riven-proportions, riven-clips, riven-fit-table, riven-fit-table.adversarial) -> Test Files 6 passed (6), Tests 327 passed (327), exit 0. This matches the 327-test gate claims at plan.md:292, :316, :327, and :340 (A5). (2) tests/riven-adversarial.test.ts -> Test Files 1 passed (1), Tests 38 passed (38), exit 0, including ADV-P31 to ADV-P35. Combined with the 327 group this covers all 365 Riven gate tests plus the Phase 3 fit-table group.",
+    "Task 2 build time and Task 4 textured command check: the fresh adversarial render at a0e9ecb measured 2869 ms for --fast (limit 10000 ms) and out/riven-lands/avatar-base/stats.json still records the --fast render before this acceptance's textured build. Before acceptance ran the checker, out/riven-lands/avatar-base held the 10:25 --fast avatar-base.glb and no textures/ folder, so the checker exited 2 with missing out/riven-lands/avatar-base/textures/tint-mask.png. Acceptance then ran ./forge all avatar-base --pack riven-lands through heavy-run.sh: exit 0, 39308 triangles, textured 1024x1024 atlas and 4 preset atlases built, no 'warning:' line. After that build, node scripts/preset-colour-check.mjs avatar-base --pack riven-lands exited 0 with 'result ok: every checked preset slot lands on its option' (16 slot rows, max anchor error 4, formula residual 0 or 1). FORGE_DEBUG=1 produced the same passing result and no cli start line. The legacy call for ball kite paint-splash paint-pot also exited 0.",
+    "Live ground and sprite checks: ./forge check avatar-base --pack riven-lands exited 0 with 'ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.1 cm)' (inside the 0.015 m tolerance; Review C noted 0.1 cm after the G5 reworks). A sharp check of the 8 exact direction names for base and the 4 preset folders found direction_expected=40, direction_missing=0, wrong_size=0 (A7 exact names, not a glob).",
+    "Measure checks and anti-patterns: node measure/tools/generate.mjs --check exited 0 ('Measure facts are current (4 files).'). bash measure/doctor.sh --structural-only exited 1 only for the recorded foreign board mismatch 'measure/tracks.md: riven_game_skin_20261009 registry status differs from metadata'. measure/tracks.md:45-48 keeps this track [~] with 'Phase 4 accepted at 8f425906. Phase 5 close step in progress. Final acceptance and closeout pending.', so no A6 overstatement exists. A5 holds on the re-run 327 claims. A3/A4/A7 changed no framework surface in this phase; the earlier PA-1 and PA-2 bookkeeping items are closed (F13b and F14 appear in tech-debt.md and plan.md:374-381 hold the late-finding lines).",
+    "Known open items outside Phase 2 scope: gate G5 is recorded as not passed in Phase 4 (plan.md:752: base 6.5, knight 7.5, goblin 5.0, with follow-ups). tests/preset-colour.test.ts keeps its one foreign pin failure (science-p3-ben and science-p3-lily, card tests_preset_colour_pin_20261216); its sha256 is unchanged since the adversarial run that confirmed 14 pass and 1 pin fail. Gate G1 stays pending with Daniel as a working-input default, as in the earlier Phase 1 and Phase 2 acceptances."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> f39405406136e0aeae95c6dd298fc37be0f9fed8",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track riven_base_character_20261009 --phase \"Phase 2\" --for phase-acceptance -> verdict PASS, PREREQ PASS, head f39405406136e0aeae95c6dd298fc37be0f9fed8",
+    "git diff 1bd2763d..HEAD and git diff 7dd94381..HEAD over Phase 2 sources, tests, scripts, docs, and fit.md; git show --name-only a0e9ecbe (tests/apk3d/source-pack-contract.test.ts only)",
+    "sha256sum check of six frozen Red files and helper (all equal plan values); focus and A9 regex checks (0 matches)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; node node_modules/vitest/vitest.mjs run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1; node node_modules/vitest/vitest.mjs run tests/riven-adversarial.test.ts --maxWorkers=1; ...' -> 6 files 327 passed, then 1 file 38 passed; the trailing preset-colour-check step exited 2 because textures/ was absent after an earlier --fast render",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot; ./forge check avatar-base --pack riven-lands' -> exit 0; legacy result ok and ground ok (rest lowest 0.1 cm)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; ./forge all avatar-base --pack riven-lands; node scripts/preset-colour-check.mjs avatar-base --pack riven-lands; FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands' -> exit 0; textured build clean of warning: lines; both checker calls end 'result ok: every checked preset slot lands on its option'",
+    "node -e <sharp check of the 8 exact direction names x (base + 4 presets)> -> direction_expected=40 direction_missing=0 wrong_size=0",
+    "node measure/tools/generate.mjs --check -> exit 0 (Measure facts are current (4 files).)",
+    "bash measure/doctor.sh --structural-only -> exit 1 only for riven_game_skin_20261009 registry status differs from metadata",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-phase-acceptance --track riven_base_character_20261009 --phase 'Phase 2: Build the base' --baseline f39405406136e0aeae95c6dd298fc37be0f9fed8 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.log -> PASS: phase-acceptance gate passed, exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.2-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All five Phase 2 task contracts hold at f3940540: the 327 frozen gate tests and 38 adversarial rows pass, ground check is ok, and a fresh textured build passes the preset colour checker in normal and FORGE_DEBUG modes."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Frozen Red hashes match the plan and the 38 adversarial tests pass, including ADV-P31 to ADV-P35; score stays 4 because the original clips Red had zero failing rows (plan.md:128) and tests/preset-colour.test.ts retains its foreign pin failure."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Since 1bd2763d the Phase 2 surface delta contains only the recorded G5 base reworks, the additive Phase 3 fit.md anchor block, and one game-skin doc hunk, with zero Phase 2 surface changes after 7dd94381 and zero changes under assets/ since phase_base_sha."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every conclusion cites exact git diffs, six frozen sha256 values, fresh Review A/C/adversarial artifacts, and direct command exit codes and labeled test counts run at HEAD."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p2-7dd9438.json (run 14472) correctly found only the G5 reworks and an out-of-section pack-layout hunk; I confirmed the empty diff after 7dd94381 and re-ran its 327-test group green."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-p2-7dd9438.json (run 14474) verified the unchanged CLI texts and ground ok at 0.1 cm; my own ./forge check run at HEAD printed the same ground ok line."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-p2-a0e9ecb.json (run 14677) verified the pinned RIVEN fields and 219 riven rows; I re-ran tests/riven-adversarial.test.ts (38 of 38 pass) and rebuilt the textured outputs cleanly."
+    }
+  ],
+  "handoff": "Phase 2 renewal is accepted at f39405406136e0aeae95c6dd298fc37be0f9fed8 (run_id 14756). No blocker and no remediation required. Known non-Phase-2 items stay with their owners: Phase 4 G5 follow-ups, the foreign tests/preset-colour.test.ts pin card, and the riven_game_skin_20261009 board mismatch in doctor. Do not commit from this role; closeout can continue after all required phase acceptances pass."
+}

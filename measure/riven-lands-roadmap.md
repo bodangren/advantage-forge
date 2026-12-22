@@ -27,7 +27,7 @@ Every track starts with status `new` and has the same start gate. Measure runs o
 | Order | Track | Workstream | Scope | Depends on |
 | --- | --- | --- | --- | --- |
 | 1 | [Pack layout stage 1](./archive/riven_pack_layout_20261009/) | foundation | `packs/riven-lands/`, the `--pack` option, `out/<pack>/`, the pack key in the scope tables and the review tools | `repo_rename_advantage_forge_20261002` |
-| 2 | [Base character and fit](./tracks/riven_base_character_20261009/) | assets | The Riven humanoid kind, the avatar base, every shared clip, `fit.md`, `PORTING.md`, two style proofs (knight, goblin warrior) | 1 |
+| 2 | [Base character and fit](./archive/riven_base_character_20261009/) | assets | The Riven humanoid kind, the avatar base, every shared clip, `fit.md`, `PORTING.md`, two style proofs (knight, goblin warrior) | 1 |
 | 3 | [Game set](./tracks/riven_game_set_20261009/) | assets | Every asset that the games and the avatar pack load: 89 game rows, 142 avatar pieces, and the sunken vault (231 assets and one scene) | 2 |
 | 4 | [Game skin delivery](./tracks/riven_game_skin_20261009/) | games | Model packs, `secondary-riven-2d`, the avatar pack, the pack in the launch context, QC of 28 games, release to Reading Advantage | 2, 3 |
 | 5 | [Heroes](./tracks/riven_heroes_20261009/) | assets | 44 rows outside the game set | 3 |
@@ -88,3 +88,5 @@ Updated 2026-12-08: the pack layout track `riven_pack_layout_20261009` (order 1)
 Updated 2026-12-21: the base character track `riven_base_character_20261009` (order 2) built the base, the knight, and the goblin warrior, and ran three G5 review rounds. Final ratings: base 6.5, knight 7.5, goblin warrior 5.0. The base and the goblin warrior are below the bar and sit on the follow-up list (plan Phase 5 Task 1). The track is open: Phase 5 Task 2 is not done. Owner decisions still open: the five knight exceptions and gate G1.
 
 Updated 2026-12-22: the base character track `riven_base_character_20261009` (order 2) passed the Phase 4 acceptance at 8f425906 (run 14361). Phase 5 close step in progress. Final acceptance and closeout pending.
+
+Updated 2026-12-22 (closeout): the base character track `riven_base_character_20261009` (order 2) is done and archived. Gate G5 did not pass: base 6.5, knight 7.5, goblin warrior 5.0. Gate G1 is pending. The open rows are on the card [base follow-ups](./tracks/riven_base_followup_20261222/) and the [game set](./tracks/riven_game_set_20261009/) card.

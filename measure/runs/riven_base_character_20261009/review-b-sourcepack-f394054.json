@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "14761",
+  "role": "measure-review-b-security",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 5 closeout: PM-ordered Review B of the launch pack contract (commit 9d9a2b19)",
+  "baseline_sha": "70d57a188f85e0284b502b502328f385e7d34d68",
+  "phase_base_sha": "70d57a188f85e0284b502b502328f385e7d34d68",
+  "role_base_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "current_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned f39405406136e0aeae95c6dd298fc37be0f9fed8 at the start (before the provisional files), after both heavy-run test runs, and after the last probe, so HEAD equals role_base_sha and audited_head_sha. git status --short -- src tests packs printed no line, so no product or test path is modified or untracked. The dirty tree holds scripts/cover-headroom-*.mjs (modified, other work), bench/**, .vitest/, docs/book1-art/*.json and docs/*-mockups/* (untracked, other tracks); none of them is in the audited range 70d57a18..f3940540, and this role touched none of them.",
+  "security_applicability": "applicable",
+  "security_applicability_scope": "narrow, PM-ordered: src/apk3d/contracts/source-pack.ts (new, 26 lines, commit 9d9a2b19), the three added lines of src/apk3d/contracts/model-asset.ts (the launchPackSchema import and the optional pack key), and their callers only. The brief forbids review of any other file.",
+  "applicability_evidence": [
+    "test-strategy.md:62 (Phase 3 row, PM 2026-12-22) and plan.md:825 name this separate Review B: it covers only src/apk3d/contracts/source-pack.ts and the model-asset.ts lines of commit 9d9a2b19, and Phases 2 and 3 acceptance wait for it (plan.md:824).",
+    "git diff 9d9a2b19^..HEAD --name-only | grep -v '^measure/' lists exactly five paths: src/apk3d/contracts/index.ts, src/apk3d/contracts/model-asset.ts, src/apk3d/contracts/source-pack.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts. The PM's scope claim holds: the security-relevant lines live in 9d9a2b19.",
+    "Outside input exists in scope: readLaunchPack(value: unknown) validates a raw host launch value (src/apk3d/contracts/source-pack.ts:21-26), and modelPackSchema parses network-fetched manifest JSON (src/apk3d/stage/loader.ts:13-16: fetch then modelPackSchema.parse(await res.json())). The diff therefore touches outside input, so Review B applies.",
+    "The strategy table (test-strategy.md:54-64) marks Review B for Phase 3 as 'Not applicable ... a separate Review B covers only source-pack.ts and the model-asset.ts lines', which is this run."
+  ],
+  "status": "pass",
+  "summary": "Review B found no blocking finding on audited head f3940540. The two in-scope lines validate outside input with an allowlist and leak nothing. A live probe through heavy-run (node --import tsx) called readLaunchPack on 11 hostile values (path traversal '../EVILMARK', a URL, an XSS string, a newline header-injection string, a 100,000-character string, null, 5, {}, [], '__proto__'): all 11 refused, 0 accepted, 0 reflected. Every refusal text is the fixed string 'pack: Invalid option: expected one of \"chibi-quest\"|\"riven-lands\"', so no raw input reaches the error message, and there is no fallback to the default. modelPackSchema refused 5 of 5 hostile pack values ('../EVILMARK', a URL, 'nope', null, 5) at issue path ['pack'], and modelPackJson of a valid parse emits only the enum value. The parsed pack key reaches no path, file, import, or URL: the fetch URL comes from id and version (modelPackRoot at stage/loader.ts:14), file resolution reads root and file.path (model-pack.ts:306 reads binding.pack only as a record key), and SessionOptions.pack has no consumer (grep of src/apk3d/factory for '.pack' prints nothing). Even a future path wiring (plan D1) cannot traverse: the enum admits only two fixed lowercase kebab ids with no slash, dot-dot, colon, or scheme character. The added lines hold no eval, new Function, fetch, URL, spawn, or process.env (grep count 0) and no publish, draft, consent, school, or student token (count 0). One nonblocking finding F1: launchPackOf (source-pack.ts:16-18) refuses nothing at run time and the probe returned the raw hostile string, but no production caller exists (grep of src finds only the definition) and the gap is already recorded with an owner (test-strategy.md:170, Phase 3 gate row :235, D5 host refusal), so no hostile value reaches any sink today and the track does not hold. The one test file passed twice through heavy-run: 21 of 21, vitest_exit=0. A2 and A6 do not apply: no draft-to-published flip or named subject exists in the diff, and tracks.md claims only acceptance status, never a resolved security state, while the refusal rows T1-04 and T1-07a are green.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1: launchPackOf refuses nothing at run time (src/apk3d/contracts/source-pack.ts:16-18 returns options?.pack ?? DEFAULT_LAUNCH_PACK). A hostile probe value 'http://EVILMARK.example/p' passed through unchanged (probe output passThrough). No production caller exists today: grep -rn 'launchPackOf(|readLaunchPack' src finds only the definition, so no hostile value reaches a path, file, import, network URL, or unsafe message in this diff. The gap and its owner are already recorded: test-strategy.md:170 ('the host must call readLaunchPack on the raw value'), the Phase 3 gate row at :235, and decision D5 (host refuses an unknown pack). Nonblocking: no reachable sink, already owned by Phase 3 Task 1, and it does not hold the track (PM, 2026-12-22: a nonblocking item goes to a follow-up card). Disposition: no new card needed; the existing Phase 3 Task 1 row carries it."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned f39405406136e0aeae95c6dd298fc37be0f9fed8 at the start, after the test runs, and after the last probe. The brief states audited_head_sha as f3940540, the short form of that sha. phase_base_sha 70d57a188f85e0284b502b502328f385e7d34d68 is the parent of 9d9a2b19 (git rev-parse 9d9a2b19^), the base of the audited delta. role_base_sha equals the head at role start.",
+    "Diff scope: git diff 9d9a2b19^..HEAD --name-only | grep -v '^measure/' prints five paths (four under src/apk3d/, one test file). git show 9d9a2b19 --stat shows four files, 33 insertions: contracts/index.ts (+1 export), model-asset.ts (+3), source-pack.ts (+26 new), factory/types.ts (+3 type lines). The brief's line counts match.",
+    "readLaunchPack probe (heavy-run, node --import tsx, probe output printed as one JSON line): 11 hostile values, refused 11, accepted 0, reflected 0. All 11 errors equal 'pack: Invalid option: expected one of \"chibi-quest\"|\"riven-lands\"' (zod 4.6.7 fixed text; a separate node -e check confirmed the same message for '../riven-lands' and '<script>alert(1)</script>'). The 100,000-character string produced the same fixed text. No fragment of any input appears in any error.",
+    "launchPackOf gap probe (same run): launchPackOf({ pack: 'http://EVILMARK.example/p' }) returned the raw string. This is the recorded run-time gap, not a new defect. Callers: grep -rn 'launchPackOf(|readLaunchPack' src (excluding the contract file) exits 1 with no line. grep of src/apk3d/factory for '.pack' prints nothing, and SESSION_OPTIONS_DEFAULT (factory/types.ts:160) has no pack key, so no consumer reads SessionOptions.pack.",
+    "modelPackSchema probe (same run): 5 of 5 hostile pack values refused ('../EVILMARK', 'http://EVILMARK', 'nope', null, 5), 0 accepted. A valid parse with pack 'riven-lands' serialized by modelPackJson gives JSON whose pack value is exactly 'riven-lands'. The .strict() object and the byte-sum refine are unchanged (tests T1-07b, T1-08 green in the 21/21 run).",
+    "No sink for the manifest pack key: the only network fetch builds its URL from id and version via modelPackRoot (src/apk3d/stage/loader.ts:14, contracts/model-pack.ts:23), never from the manifest pack key. File resolution reads root plus file.path (editionModelIndex; sprite-asset.ts:465 uses edition.pack.root, a pre-existing field). model-pack.ts:306 uses binding.pack only as a record key into the packs map with an 'unknown pack' error (pre-existing line, not in the diff). Path traversal through the pack key is impossible: LAUNCH_PACK_IDS holds two fixed lowercase kebab ids (source-pack.ts:7), so no '/', '..', ':' or scheme can pass the enum.",
+    "Injection surface of the added lines: git show 9d9a2b19 -U0 filtered to added lines, counted 0 matches for eval(|new Function|child_process|spawn|exec|fetch(|https?://|node:net|node:http|process.env, and 0 matches for publish|draft|consent|anonymi|school|student|personal. source-pack.ts imports zod only (row T1-15 green: the import specifier list equals ['zod']), so the contract pulls no fs, net, or child-process module into the browser bundle.",
+    "Tests: bash heavy-run.sh -c 'timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --reporter=default; echo vitest_exit=$?' => Test Files 1 passed (1), Tests 21 passed (21), vitest_exit=0 (run twice; the second run waited through three heavy-run load holds, as the lock requires). The security rows are green: T1-04 refuses ten hostile reader values with /^pack:/ and only the error key; T1-07a refuses hostile manifest pack values at issue path ['pack']; T1-15 pins the zod-only import; T1-14 pins the enum to listKnownPackIds(). The Red log (measure/runs/riven_game_skin_20261009/red-p1-t1-0aaaa270.log) shows 14 rows failing at Red, so these rows can fail.",
+    "A2 (consent-blind publish gate) does not apply: the diff and the test flip no draft-to-published status and name no school, person, or student. grep of the added lines of 9d9a2b19 for publish|draft|consent|anonymi|school|student|personal prints 0.",
+    "A6 (registry overstatement) does not apply: measure/tracks.md lines 45-55 state only acceptance status ('Phase 4 accepted at 8f425906', 'Phase 1 accepted at 804e340a') and name no resolved security state. The refusal behaviour the plan claims is backed by green rows: T1-04 and T1-07a pass in this run (21/21), and the adversarial rerun record (measure/runs/riven_base_character_20261009/adversarial-p4-a0e9ecb.json) records the same file at 21/21.",
+    "CONTEST: the brief held no CONTEST item, so no finding was withdrawn or kept from an earlier round. This is the first Review B of this scope.",
+    "Auth, tenant, secret, persistence, and migration checks: the in-scope lines hold no credential, no token, no tenant or organization key, no database write, and no schema migration. They are pure validation over zod with a fixed enum. Error handling returns a typed { error } value (readLaunchPack) or throws a zod error (modelPackSchema.parse in the loader); neither path echoes raw input, as the probe shows."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 9d9a2b19; git rev-parse f3940540; git rev-parse 9d9a2b19^ => f39405406136e0aeae95c6dd298fc37be0f9fed8; 9d9a2b195e006d32f118c9d527a4ac4f63d0dc3d; 70d57a188f85e0284b502b502328f385e7d34d68",
+    "git show 9d9a2b19 --stat; git show 9d9a2b19:src/apk3d/contracts/source-pack.ts; git show 9d9a2b19 -- src/apk3d/contracts/model-asset.ts src/apk3d/contracts/index.ts src/apk3d/factory/types.ts => four files, 33 insertions, the 26-line contract and the 3 added model-asset lines",
+    "git diff 9d9a2b19^..HEAD --name-only | grep -v '^measure/' => exactly five paths (four src/apk3d, one test)",
+    "grep -rn 'readLaunchPack|launchPackSchema|launchPackOf|LAUNCH_PACK_IDS|DEFAULT_LAUNCH_PACK' over the repo; grep -rn 'launchPackOf(|readLaunchPack' src excluding the contract file => only the definition (exit 1); no production caller",
+    "grep -rn '\\.pack\\b' src/apk3d/factory => no line; SESSION_OPTIONS_DEFAULT at factory/types.ts:160 has no pack key",
+    "node -e (zod 4.6.7 message probe): z.enum(['chibi-quest','riven-lands']).safeParse('../riven-lands') and safeParse('<script>alert(1)</script>') => identical fixed message 'Invalid option: expected one of \"chibi-quest\"|\"riven-lands\"', no value echo",
+    "git show 9d9a2b19 -U0 | grep '^+' | grep -icE 'publish|draft|consent|anonymi|school|student|personal' => 0; same with 'eval\\(|new Function|child_process|spawn|exec|fetch\\(|https?://|node:net|node:http|process\\.env' => 0",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --reporter=default; echo vitest_exit=$?' => Test Files 1 passed (1), Tests 21 passed (21), vitest_exit=0 (twice)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node --import tsx --input-type=module -e <readLaunchPack 11 hostile values, launchPackOf pass-through, modelPackSchema 5 hostile pack values, modelPackJson round-trip>' => probe JSON: refused 11, accepted 0, reflected [], passThrough 'http://EVILMARK.example/p', schemaRefused 5, schemaAccepted 0, json pack 'riven-lands'",
+    "git rev-parse HEAD; git status --short -- src tests packs (after all runs) => f39405406136e0aeae95c6dd298fc37be0f9fed8; no line"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-b-sourcepack-f394054.json",
+    "measure/runs/riven_base_character_20261009/review-b-sourcepack-f394054.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The probe refused 11 of 11 hostile reader values with the fixed zod text and 0 refusals reflected, and modelPackSchema refused 5 of 5 hostile pack values at path ['pack'], matching spec FR-4 and plan Task 1."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 21/21 green run covers refusal (T1-04, T1-07a), drift (T1-14) and the zod-only import (T1-15) with 14 rows failing at Red, but no committed row pins that the error text excludes the raw input (I probed that live only)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 9d9a2b19^..HEAD --name-only | grep -v '^measure/' lists exactly the five scoped paths, and this role wrote only the two result artifacts under measure/runs/."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or file:line, including the heavy-run probe JSON (refused 11, reflected 0), vitest_exit=0 with 21 passed, and git rev-parse HEAD after all runs."
+    }
+  ]
+}

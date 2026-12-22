@@ -10,7 +10,7 @@ one design or asks for a round two. The images are in
 Riven Lands is the asset pack for secondary students (grades 7 to 12) in Reading Advantage.
 The pack keeps the gameplay meaning, the map positions, the pivots, and the interaction points
 of Chibi Quest. Only the proportions and the surface treatment change
-(`docs/pack-layout.md`, lines 475 to 478; `measure/tracks/riven_base_character_20261009/spec.md`,
+(`docs/pack-layout.md`, lines 475 to 478; `measure/archive/riven_base_character_20261009/spec.md`,
 lines 19 to 21).
 
 - **Mood.** The world is rugged and grounded. It has no gore and no realistic horror detail.

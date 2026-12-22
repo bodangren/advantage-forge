@@ -1,0 +1,34 @@
+MEASURE_AGENT_RESULT
+schema_version: 1
+run_id: 12527
+role: measure-review-c-ux-api
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 39e3c8878cd5efec21f50e17ee492681c8eeaaae
+audited_head_sha: 39e3c8878cd5efec21f50e17ee492681c8eeaaae
+current_head_sha: 39e3c8878cd5efec21f50e17ee492681c8eeaaae
+audited_head_is_current: true
+head_evidence: git rev-parse HEAD returned 39e3c8878cd5efec21f50e17ee492681c8eeaaae at audit start; equals audited/role base.
+contract_applicability: applicable
+applicability_evidence: scripts/preset-colour-check.mjs CLI surface (flags, usage, exit codes 0/1/2, messages, result lines, debug leaks) and docs/pack-layout.md; F3 changed b0d19621.
+status: pass
+summary: Round 3 re-audit after F3 (b0d19621). Shared texels decided by formula residual against documented blend of every masking slot; count/mean/anchors/residual remain over every eligible texel per plan/header. Required heavy-run commands pass: avatar-base --pack riven-lands exit 0 with and without FORGE_DEBUG=1 (identical output, no debug leak); --pack missing value exit 2 usage; unknown pack nope exit 1 pack error. --pack=riven-lands and FORGE_PACK=riven-lands exit 0. Messages/exit codes unchanged. One Nit: shared-texel drift basis does not name other masking slots. Three round 2 Nits already routed (not re-reported).
+blocking_findings: []
+nonblocking_findings: ["F5 [Nit] review-c: scripts/preset-colour-check.mjs:198-201 shared-texel drift basis shows shared formula residual but does not name which other slots mask the texel or label the texel class as shared in columns/failure line."]
+evidence: ["scripts/preset-colour-check.mjs:19-39 header matches plan F3 text","scripts/preset-colour-check.mjs:166-176 formula residual sums all masking slots","scripts/preset-colour-check.mjs:189-201 bad = decided>LIMIT || sharedResidual>LIMIT; basis includes shared formula residual","required run avatar-base --pack riven-lands exit 0 result ok","required run FORGE_DEBUG=1 same command exit 0 identical output no debug leak","required run --pack (missing value) exit 2 usage","required run --pack nope exit 1 Unknown source pack","--pack=riven-lands exit 0","FORGE_PACK=riven-lands exit 0","docs/pack-layout.md:387 agrees with script option form","docs/color-variants.md formula agrees with script"]
+commands: ["git rev-parse HEAD => 39e3c8878cd5efec21f50e17ee492681c8eeaaae","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands\" => exit 0","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 env FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands\" => exit 0 identical","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs --pack\" => exit 2 usage","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack nope\" => exit 1 unknown pack","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack=riven-lands\" => exit 0","HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 env FORGE_PACK=riven-lands node scripts/preset-colour-check.mjs avatar-base\" => exit 0"]
+changed_files: ["measure/runs/riven_base_character_20261009/review-c-39e3c88.json","measure/runs/riven_base_character_20261009/review-c-39e3c88.log"]
+test_strategy_violations: []
+live_contract_violations: []
+prod_wiring_violations: []
+route_parity_violations: []
+retry_recommendation: none
+confidence: high
+route: opencode/iceman-free (ra-quota pick review-c, run_id 12527)
+ratings: [{"axis":"correctness","score":5,"evidence":"Required runs exit 0/2/1 with expected messages; FORGE_DEBUG output identical; shared-texel formula residual decision matches plan (scripts/preset-colour-check.mjs:189-201)."},{"axis":"test_meaning","score":4,"evidence":"Phase gate/adversarial tests recorded as 352 passed in plan evidence; this round re-ran required CLI commands only."},{"axis":"scope_discipline","score":5,"evidence":"Audit only; wrote only measure/runs review-c-39e3c88 json/log."},{"axis":"evidence_quality","score":5,"evidence":"Every claim has command result or file:line evidence."}]
+ux_applicability: not_applicable
+webbridge_status: not_run
+webbridge_evidence: {"screenshots":[],"accessibility_snapshots":[],"interactions":[]}
+END_MEASURE_AGENT_RESULT

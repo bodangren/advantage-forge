@@ -1,0 +1,14 @@
+Phase 2 renewal acceptance complete at f39405406136e0aeae95c6dd298fc37be0f9fed8. Fresh Review A, Review C, and adversarial results bind through PREREQ ancestor-ok; Review B and UX are not applicable by test-strategy.md. Targeted tests, ground check, textured build, and colour checker all passed. Role gate exited 0.
+MEASURE_AGENT_RESULT
+run_id: 14756
+role: measure-phase-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (no commits made by acceptance; audited HEAD f39405406136e0aeae95c6dd298fc37be0f9fed8)
+tests_run: heavy-run vitest 6-file Phase 2 gate: 327 passed (exit 0); heavy-run vitest tests/riven-adversarial.test.ts: 38 passed (exit 0); heavy-run ./forge all avatar-base --pack riven-lands then preset-colour-check (normal and FORGE_DEBUG=1): result ok (exit 0); heavy-run legacy preset-colour-check and ./forge check avatar-base --pack riven-lands: ground ok, exit 0; sprite sharp check: 40 of 40 at 128x128; measure generate --check: exit 0; measure doctor --structural-only: exit 1 only for known riven_game_skin_20261009 board mismatch; phase-acceptance role-gate: PASS (exit 0)
+files: measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.json, measure/runs/riven_base_character_20261009/phase-acceptance-p2-f394054.log
+plan_updates: none
+known_failures: gate G5 not passed (Phase 4 follow-ups); tests/preset-colour.test.ts foreign pin row (card tests_preset_colour_pin_20261216); measure/doctor.sh foreign registry mismatch for riven_game_skin_20261009
+handoff: Phase 2 renewal is accepted at f39405406136e0aeae95c6dd298fc37be0f9fed8 and its role gate exited 0. Closeout can continue after the other required renewals pass. Do not commit from this role.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "0e6f977bde4f99d475b9b22a2441c38ac66e543e",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "0e6f977bde4f99d475b9b22a2441c38ac66e543e",
+  "audited_head_sha": "0e6f977bde4f99d475b9b22a2441c38ac66e543e",
+  "current_head_sha": "0e6f977bde4f99d475b9b22a2441c38ac66e543e",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "git rev-parse HEAD at entry printed 0e6f977bde4f99d475b9b22a2441c38ac66e543e, the role_base_sha. git status --short shows no change to the audited pack, document, script, or test files (only unrelated scripts/cover-headroom*.mjs edits and untracked files of other work).",
+  "applicability_evidence": [
+    "test-strategy.md:343-345 requires Review C in Phase 2 for the API only: RIVEN and rivenHumanoid are inputs of 15 later tracks.",
+    "test-strategy.md:322-328 lists the Phase 2 API items: the kind exports, the chibi parity of slot, option, preset and clip names, and the --pack cases of scripts/preset-colour-check.mjs.",
+    "The phase diff 117567ea..0e6f977b of the Riven track changes packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts, scripts/preset-colour-check.mjs, docs/pack-layout.md, tests/riven-variants.test.ts, and tests/preset-colour.test.ts. The range also holds commits of track game_thai_localization_20260928, which this review does not read.",
+    "git log --name-only of the Riven commits in the range against assets, src, docs/color-variants.md, and docs/equipment-fit.md prints no path, so the shared kind and base stay unchanged within the track scope."
+  ],
+  "status": "pass",
+  "summary": "The pack API and tool surface match the contract. RIVEN and rivenHumanoid are the two typed exports of the pack kind, and the base imports the shared kind by the documented relative path. Slot, option, preset, and clip names equal the chibi base. The new --pack option reads out/riven-lands/, exits 1 on an unknown pack with the exact document text, exits 2 on a missing value, and the call without --pack keeps every earlier caller. One Nit: the script header text predates --pack.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] review-c: scripts/preset-colour-check.mjs:10,31. The header text predates --pack. Line 31 lists exit 1 only for a slot drift and exit 2 only for a missing input, but `--pack nope` exits 1 with the pack error and `--pack` without a value exits 2 with the usage line. Line 10 says that a call without --pack reads out/<asset>/, but FORGE_PACK=riven-lands makes such a call read out/riven-lands/avatar-base/. docs/pack-layout.md:387,408-410 documents both forms. Fix: add one short sentence to the header: exit 1 also when the pack does not resolve, exit 2 also for a usage error, and the folder without --pack is the outDir of ./forge pack-paths, so FORGE_PACK selects it."
+  ],
+  "evidence": [
+    "packs/riven-lands/assets/parts/humanoid-kind.ts:20 exports RIVEN as HumanoidProportions and :319 exports rivenHumanoid(kind: HumanoidKind): AssetDefinition. RIVEN fills every key of the interface at assets/parts/humanoid-kind.ts:48-110.",
+    "packs/riven-lands/assets/avatar-base.ts:1 imports './parts/humanoid-kind.js' (the own-pack part form of docs/pack-layout.md:209), and packs/riven-lands/assets/parts/humanoid-kind.ts:1 imports '../../../../assets/parts/humanoid-kind.js' (the shared part by relative path, docs/pack-layout.md:211-214).",
+    "Slot, option, and preset parity: the chibi base (assets/avatar-base.ts:30-41) and the Riven base (packs/riven-lands/assets/avatar-base.ts:24-35) both have the slots skin, hair, eyes, cloth in that order, the option names fair/light/tan/brown/deep, brown/black/blond/auburn/silver/teal, brown/blue/green/hazel/violet, and sky/linen/moss/rose/slate, and the presets sunny, forest, night, frost with the same picks.",
+    "Clip parity: assets/parts/humanoid-kind.ts defines the 8 clips idle, walk, run, attack, hit, rest, cheer, cast (lines 879, 930, 931, 985, 1044, 1080, 1119, 1149). RIVEN.clips (packs/riven-lands/assets/parts/humanoid-kind.ts:112-120) retunes leg, stride, lift, foreSwing, heelZ, toeZ, and reach and renames no clip.",
+    "tests/riven-variants.test.ts V1-V10 compare the Riven base to the chibi base (slot names, defaults, option names and order, saturation, preset names, picks, and starter tints); G0-G18 guard each checker. The 120-test run of tests/riven-variants.test.ts and tests/riven-skeleton.test.ts passes.",
+    "The --pack contract runs: `--pack riven-lands` exits 0 with `result ok: every checked preset slot lands on its option`; `--pack nope` exits 1 with `Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.`; `--pack` with no value exits 2 with `usage: node scripts/preset-colour-check.mjs <asset> [<asset> ...] [--pack <id>]`.",
+    "Legacy callers: the call without --pack still exits 0 on ball, kite, paint-splash, and paint-pot (anchor errors 0 to 8, the same numbers as the earlier acceptance record). tests/preset-colour.test.ts:93-108 calls the script without --pack. package.json has no caller. The briefs of asset_chibi_sprouts_r1_20261022 call it on kite and ball without --pack.",
+    "Explicit pack forms: `--pack chibi-quest` reads out/avatar-base (7 drifting slots on the present stale output, exit 1; the old checker reported 9 there, so the phase does not regress it), and FORGE_PACK=riven-lands without --pack reads out/riven-lands/avatar-base (the same table as --pack riven-lands, exit 0).",
+    "docs/pack-layout.md:372-393 has the counts it states: 15 table rows are 14 tools plus forge check, 9 tools In and 5 Out (awk count: tool_rows=15 in=10 out=5, where in=10 includes forge check). The preset-colour-check row (:387) is In with the form `<asset> [<asset> ...] [--pack <id>]` and the asset folder `<outDir>/<asset>`. The paragraph at :403-406 names the two remaining out-scope check tools.",
+    "docs/color-variants.md:38-46 gives the summed-slot formula, and scripts/preset-colour-check.mjs:152-164 now sums every slot contribution, so the script agrees with the document.",
+    "Output paths: `--pack riven-lands` resolves pack.outDir `out/riven-lands` through `./forge pack-paths` (docs/pack-layout.md:326-336), and the missing-folder message is `missing out/riven-lands/avatar-base/...`.",
+    "Frozen Red files: sha256sum gives tests/riven-variants.test.ts d5d58b4f..., tests/preset-colour.test.ts 1fdcb3d1..., and tests/helpers/riven-fit-table.ts 768951f2..., equal to the plan record. git diff c496a9ae..HEAD on the five Riven test files prints nothing. grep for .only|.skip|.todo and for measure/(tracks|archive)/ prints nothing."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 0e6f977bde4f99d475b9b22a2441c38ac66e543e, equal to role_base_sha; audited_head_is_current=true",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-variants.test.ts tests/riven-skeleton.test.ts --maxWorkers=1\" => Test Files 2 passed (2), Tests 120 passed (120)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node scripts/preset-colour-check.mjs avatar-base --pack riven-lands\" => exit 0, result ok: every checked preset slot lands on its option",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node scripts/preset-colour-check.mjs avatar-base --pack nope\" => exit 1, Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node scripts/preset-colour-check.mjs avatar-base --pack\" => exit 2, usage: node scripts/preset-colour-check.mjs <asset> [<asset> ...] [--pack <id>]",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot\" => exit 0, result ok: every checked preset slot lands on its option",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node scripts/preset-colour-check.mjs avatar-base --pack chibi-quest\" => exit 1, 7 drifting slots on the stale out/avatar-base (the old checker reported 9); the explicit default pack reads out/avatar-base",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"FORGE_PACK=riven-lands node scripts/preset-colour-check.mjs avatar-base\" => exit 0, the same slot table as --pack riven-lands (the header line 10 is incomplete, N1)",
+    "awk '/^## Tools/{f=1;next} f&&/^## /{exit} f&&/^\\| `/{n++; if($0 ~ /\\| In \\|/) i++; if($0 ~ /\\| Out \\|/) o++} END{print \"tool_rows=\"n\" in=\"i\" out=\"o}' docs/pack-layout.md => tool_rows=15 in=10 out=5 (14 tools plus forge check; 9 tools In, 5 Out)",
+    "sha256sum tests/riven-variants.test.ts tests/preset-colour.test.ts tests/helpers/riven-fit-table.ts => d5d58b4f..., 1fdcb3d1..., 768951f2..., equal to the plan Red record",
+    "git diff --name-only c496a9ae..HEAD -- tests/riven-variants.test.ts tests/preset-colour.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts => empty",
+    "git log --name-only --grep='track_id: riven_base_character_20261009' 117567ea..0e6f977b -- assets src docs/color-variants.md docs/equipment-fit.md => empty (no Riven commit touches the shared files)",
+    "git diff --name-only 117567ea..0e6f977b -- packs/riven-lands/assets/parts/humanoid-kind.ts packs/riven-lands/assets/avatar-base.ts docs/pack-layout.md scripts/preset-colour-check.mjs tests/riven-variants.test.ts tests/preset-colour.test.ts => the six reviewed paths",
+    "grep -nE '\\.(only|skip|todo)\\b' tests/riven-variants.test.ts tests/preset-colour.test.ts tests/riven-skeleton.test.ts => no match; grep -nE 'measure/(tracks|archive)/' on the same files => no match"
+  ],
+  "changed_files": ["measure/runs/riven_base_character_20261009/review-c-duel-0e6f977.json", "measure/runs/riven_base_character_20261009/review-c-duel-0e6f977.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/subq-savant-1.4-free",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The four required runs give exit 0, 0, 1, and 2 with the exact texts, and the names equal the chibi base; the script header exit-code text is incomplete (N1)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "tests/riven-variants.test.ts V1-V10 compare against the chibi base and G0-G18 guard each checker; tests/preset-colour.test.ts P0-P9 cover the pack rows with guards, and the Red log shows 41 failed rows before Green."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The Riven commits of 117567ea..0e6f977b touch only the planned pack sources, script, document, tests, and Measure records; no Riven commit touches assets/, src/, docs/color-variants.md, or docs/equipment-fit.md."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim has a command result or a file:line, and the frozen hashes match the plan record."}
+  ],
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": { "screenshots": [], "accessibility_snapshots": [], "interactions": [] }
+}

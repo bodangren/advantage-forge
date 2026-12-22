@@ -11,6 +11,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 ## Phase 2: Characters (21 rows)
 
 - [~] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
+  - Carried from the closeout of `riven_base_character_20261009`: rows (a), (b), and (g) of its [follow-up list](../../archive/riven_base_character_20261009/plan.md). Base 6.5 and goblin warrior 5.0 are below the bar of 7.5. The independent judge is not from the claude family and not from a builder family.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
@@ -27,6 +28,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
 ## Phase 4: Avatar pieces (142 pieces)
 
 - [ ] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
+  - Before the first shield or weapon port: close TD-83 ADV3-F1 (row (d) of [the base follow-ups](../riven_base_followup_20261222/plan.md)).
 - [ ] Task: Run `./forge check <piece> --pack riven-lands` on every piece; fix show-through, gaps, floor, and clip clearance.
 - [ ] Task: Independent review per slot batch (bar 7.0); rework pieces below the bar.
 - [ ] Task: Fill `packs/riven-lands/avatar-catalog.tsv` for the ported pieces.

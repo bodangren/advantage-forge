@@ -1,0 +1,66 @@
+Review B (security and data handling), run 14761, PM-ordered narrow review of commit 9d9a2b19.
+Audited head f39405406136e0aeae95c6dd298fc37be0f9fed8 (current, confirmed at start, after both test runs, and at the end).
+Phase base 70d57a188f85e0284b502b502328f385e7d34d68 (parent of 9d9a2b19). Role base = audited head.
+Result file: measure/runs/riven_base_character_20261009/review-b-sourcepack-f394054.json
+
+Verdict: pass. No blocking finding. One nonblocking finding (F1), already recorded with an owner.
+
+security_applicability: applicable, narrow. PM scope: src/apk3d/contracts/source-pack.ts (new, 26 lines) and the
+three added lines of src/apk3d/contracts/model-asset.ts in 9d9a2b19, plus callers only.
+- test-strategy.md:62 and plan.md:825 name this separate Review B; Phases 2 and 3 acceptance wait for it (plan.md:824).
+- git diff 9d9a2b19^..HEAD --name-only | grep -v '^measure/' lists exactly five paths (four src/apk3d, one test).
+- Outside input exists in scope: readLaunchPack reads a raw host value (source-pack.ts:21-26); modelPackSchema
+  parses network-fetched JSON (stage/loader.ts:13-16).
+
+Check 1 (hostile value to a path, file, import, URL, or message): none reachable.
+- readLaunchPack probe (heavy-run, node --import tsx): 11 hostile values (../EVILMARK, URL, XSS, newline header
+  injection, 100,000-char string, null, 5, {}, [], __proto__) => refused 11, accepted 0, reflected 0.
+  Every error is the fixed zod 4.6.7 text: pack: Invalid option: expected one of "chibi-quest"|"riven-lands".
+  No fallback to the default on refusal (row T1-04 green).
+- modelPackSchema probe: 5 of 5 hostile pack values refused at issue path ['pack']; modelPackJson of a valid
+  parse emits only the enum value 'riven-lands'.
+- The manifest pack key reaches no sink: the fetch URL comes from id and version (modelPackRoot,
+  stage/loader.ts:14), file resolution reads root + file.path, and SessionOptions.pack has no consumer
+  (grep of src/apk3d/factory for '.pack' prints nothing; SESSION_OPTIONS_DEFAULT has no pack key).
+- Path traversal through the pack key is impossible: the enum holds two fixed lowercase kebab ids
+  (source-pack.ts:7), so no '/', '..', ':' or scheme can pass.
+- Import surface: source-pack.ts imports zod only (T1-15 green). Added lines hold no eval, new Function, fetch,
+  URL, spawn, or process.env (grep count 0).
+
+Check 2 (F1, nonblocking): launchPackOf refuses nothing at run time (source-pack.ts:16-18). The probe returned
+the raw string 'http://EVILMARK.example/p'. No production caller exists (grep of src finds only the definition),
+so no hostile value reaches a sink today. The gap is already recorded: test-strategy.md:170, Phase 3 gate row
+:235, decision D5 (host calls readLaunchPack on the raw value). Disposition: existing Phase 3 Task 1 row carries
+it; it does not hold the track. No new card needed.
+
+Check 3 (tests): heavy-run vitest run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 =>
+Test Files 1 passed (1), Tests 21 passed (21), vitest_exit=0 (run twice; the second run waited through three
+load holds). Security rows green: T1-04, T1-07a, T1-14, T1-15. The Red log shows 14 rows failing at Red.
+
+A2 (consent-blind publish gate) does not apply: no draft-to-published flip and no named subject; grep of the
+added lines for publish|draft|consent|anonymi|school|student|personal prints 0.
+A6 (registry overstatement) does not apply: tracks.md lines 45-55 claim only acceptance status, never a resolved
+security state, and the refusal rows are green (21/21 here; adversarial-p4-a0e9ecb.json records the same).
+
+Auth, tenant, secret, persistence, migration: the in-scope lines hold no credential, token, tenant key,
+database write, or migration. Pure zod validation with a fixed enum; error paths echo no raw input.
+
+The brief held no CONTEST item, so no withdrawn or kept item exists.
+
+MEASURE_AGENT_RESULT
+run_id: 14761
+role: measure-review-b-security
+status: pass
+track: riven_base_character_20261009
+phase: Phase 5 closeout: PM-ordered Review B of the launch pack contract (commit 9d9a2b19)
+baseline_sha: 70d57a188f85e0284b502b502328f385e7d34d68
+phase_base_sha: 70d57a188f85e0284b502b502328f385e7d34d68
+role_base_sha: f39405406136e0aeae95c6dd298fc37be0f9fed8
+audited_head_sha: f39405406136e0aeae95c6dd298fc37be0f9fed8
+commits: none (audit only; the two result files are untracked and the orchestrator must commit them)
+tests_run: bash heavy-run.sh -c 'timeout -k 30 600 node node_modules/vitest/vitest.mjs run tests/apk3d/source-pack-contract.test.ts --maxWorkers=1 --reporter=default; echo vitest_exit=$?' => 1 file passed, 21 passed (21), vitest_exit=0, run twice. heavy-run node --import tsx probe => refused 11, accepted 0, reflected 0, schemaRefused 5, schemaAccepted 0, passThrough 'http://EVILMARK.example/p'.
+files: measure/runs/riven_base_character_20261009/review-b-sourcepack-f394054.json, measure/runs/riven_base_character_20261009/review-b-sourcepack-f394054.log
+plan_updates: none (audit only; no implementation, test, plan, or registry file edited)
+known_failures: none blocking. F1 nonblocking: launchPackOf run-time refusal gap, already recorded at test-strategy.md:170 with owner Phase 3 Task 1 (D5); it does not hold the track.
+handoff: Pass with 0 blocking and 1 nonblocking on audited head f39405406136e0aeae95c6dd298fc37be0f9fed8 (HEAD is current; no src, test, or pack path is dirty). The in-scope lines validate outside input with an allowlist: 11 of 11 hostile reader values refused with fixed text and no reflection, 5 of 5 hostile manifest pack values refused, and the pack key reaches no path, file, import, or URL. This unblocks Phases 2 and 3 acceptance and the closeout (plan.md:824-825). F1 (launchPackOf refuses nothing) needs no Green work: no caller exists and Phase 3 Task 1 already owns it. A2 and A6 do not apply. The brief held no CONTEST item. Commit the two result files with an explicit-path commit whose message ends with (track_id: riven_base_character_20261009). The shell denies git commit in this role.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+run_id: 11884
+status: pass
+track_id: riven_base_character_20261009
+phase: Phase 2: Build the base
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 0e6f977bde4f99d475b9b22a2441c38ac66e543e
+audited_head_sha: 0e6f977bde4f99d475b9b22a2441c38ac66e543e
+result_path: measure/runs/riven_base_character_20261009/review-a-0e6f977.json
+blocking_findings: 0
+nonblocking_findings: 5 (N1 T3 clip rows C2-C5 pass for every probed retarget mutant; N2 checker anchor change has no test row; N3 plan.md:223 omits that the old rule failed the Riven base on 2 slots; N4 pack-layout exit-2 text; N5 built-head text of plan.md:54 and fit.md chin y versus the jaw carve and nose, a Phase 3 Task 2 risk)
+tests: targeted 6 files 327 passed (327); tests/preset-colour.test.ts 14 passed, 1 baseline failure (science-p3-ben, science-p3-lily)
+commands: preset-colour-check avatar-base --pack riven-lands exit 0; legacy ball kite paint-splash paint-pot exit 0; tsc 53 errors in 15 files, none owned
+retry_recommendation: none
+summary: The Phase 2 code meets the contract. RIVEN equals fit.md, names and presets equal the chibi base, options are muted, there is no build warning, and the checker change is sound. Shared sources are unchanged. All findings are non-blocking.
+handoff: Route N1 and N2 to the strategy role as test debt at Phase 5 closeout (default). Route N3 as a plan evidence line. Route N5 to Phase 3 Task 2 Red before it starts.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "39e3c887",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "audited_head_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "status": "pass",
+  "summary": "The F3 remediation of scripts/preset-colour-check.mjs is correct. The deciding mean now runs over the texels a slot owns alone, and a shared texel is decided by the distance from the documented blend of every masking slot. An independent recomputation of that blend gives 0 differing bytes against recolor() from src/variants.ts for the sunny, forest, night and frost presets of the delivered Riven base. The delivered base keeps exit 0, and the stdout, the stderr and the exit status are byte-identical to the pre-fix checker for the Riven call, the legacy chibi call, the FORGE_DEBUG call and the four error paths. A mutated copy of the delivered base shows the new checker reports a wrong shared texel (exit 1, shared formula residual 20) where the pre-fix checker stayed at exit 0. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: scripts/preset-colour-check.mjs:189 and :197 print two different means for one slot. The column mean err is the mean over every eligible texel, while the basis string mean error X is the mean over the texels the slot owns alone, which is the value that decides the verdict when the slot has fewer than 16 anchors. A reader of a DRIFT row can see a small column value and a large basis value with no line that says which texel set each mean uses. Rationale: the basis string always prints the deciding value, and every slot of the delivered base has at least 16 anchors, so no wrong result hides in the delivered work; this is a late finding of round 3 and goes to measure/tech-debt.md, not to Green."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 39e3c8878cd5efec21f50e17ee492681c8eeaaae, equal to audited_head_sha. The audited range 2b17e876..39e3c887 holds 76934145 (test rows), 46fe1b55 (adversarial record), b0d19621 (checker fix and the ADV-P20 flip) and 39e3c887 (plan record).",
+    "Blend identity: an independent recomputation of the checker formula over out/riven-lands/avatar-base gives 0 differing bytes and a max difference of 0 against recolor() from src/variants.ts for the presets sunny, forest, night and frost. The stored preset atlases differ from recolor() by at most 1 byte on at most 102 bytes per preset.",
+    "Shared-texel rule: scripts/preset-colour-check.mjs:170 marks a texel shared when another slot masks it with any nonzero byte, :171 keeps the formula residual of that texel, :192-193 builds the deciding mean over the single-slot texels, :194-200 picks the deciding value and the basis, and the limit stays 8/255. The mask threshold is Math.round(0.98 * 255) = 250 at :143.",
+    "Byte-identical outputs: the HEAD checker and the pre-fix checker (git show 2b17e876:scripts/preset-colour-check.mjs) give the same exit status, the same stdout and the same stderr in 9 cases: the Riven base, the Riven base with FORGE_DEBUG=1, the legacy chibi call, the legacy chibi call with FORGE_DEBUG=1, an unknown pack, an unknown pack with FORGE_DEBUG=1, --pack without a value, no arguments and a missing asset folder. The result was ALL_IDENTICAL true.",
+    "Exit codes and messages: the Riven base and the legacy call exit 0, an unknown pack exits 1 with the pack error, --pack without a value exits 2 with the usage line, no arguments exits 2 and a missing folder exits 2. Every code and message is identical to the pre-fix checker.",
+    "Delivered base verdict: an independent recount of out/riven-lands/avatar-base/textures/tint-mask.png gives 836637 eligible texels, 0 shared texels at the 0.98 threshold of the other slot and 39 shared soft edges with any nonzero byte of another slot (skin 26, hair 13). The per-slot recomputation gives anchors skin 671188, hair 81802, eyes 64 and cloth 82165, so every slot is decided by its anchor error, and the shared residual is 0 or 1, below the limit of 8. The exit-0 verdict is right.",
+    "False-negative probe: in a copy of the delivered base one shared texel (skin mask 253, hair mask 1) of the sunny preset was moved 20/255 on red. The HEAD checker exits 1 and prints DRIFT: avatar-base/sunny/skin with the basis anchor error 3; shared formula residual 20. The pre-fix checker on the same fixture exits 0 and prints ok (anchor error 3).",
+    "Tests: vitest run of tests/riven-adversarial.test.ts, tests/riven-clips.test.ts, tests/riven-variants.test.ts, tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, tests/riven-fit-table.test.ts and tests/riven-fit-table.adversarial.test.ts with --maxWorkers=1 gives exit 0, Test Files 7 passed (7) and Tests 352 passed (352). The Phase 2 gate command over the six other files gives exit 0, Test Files 6 passed (6) and Tests 327 passed (327).",
+    "Test rows: the flip in b0d19621 changes only it.fails to it on ADV-P20 (tests/riven-adversarial.test.ts:674); the body builds a two-slot overlap fixture, expects exit 0 and expects a residual of 0 on every printed slot row. ADV-P8 (:503) expects exit 1 for a shared texel that drifts. ADV-P10 (:541) and ADV-P11 (:553) pin the 250 and 249 mask threshold. ADV-P17, ADV-P18 and ADV-P19 pin the pack JSON parsing and the FORGE_DEBUG child.",
+    "Test hygiene: tests/riven-adversarial.test.ts has no .only, .skip or .todo row and no measure/ path.",
+    "Plan claims: the red-before log shows Tests 24 passed | 1 expected fail (25), the green log shows 7 files and 352 tests, the gate log shows 6 files and 327 tests, the colour-check logs end with result ok: every checked preset slot lands on its option, and the shared-texel counts 836637, 0 at the 0.98 threshold, skin 26 and hair 13 with any nonzero byte match my independent recount.",
+    "Scope: git diff-tree for the four commits of the range lists scripts/preset-colour-check.mjs, tests/riven-adversarial.test.ts and files under measure/runs and measure/tracks only. No asset, source, test-strategy or registry file changed.",
+    "Foreign dirty work: scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs are modified in the working tree and belong to other work. The audit did not touch them. The two result artifacts of this role are untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --format='%h %s' 2b17e876..39e3c887",
+    "git diff-tree -r --no-commit-id --name-only 76934145 b0d19621 46fe1b55 39e3c887",
+    "git diff 2b17e876 39e3c887 -- scripts/preset-colour-check.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\"",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands",
+    "FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands",
+    "node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot",
+    "node /tmp/opencode/audit/old-new-matrix.mjs (9 cases, HEAD checker against git show 2b17e876 checker, same status, stdout and stderr)",
+    "node --import tsx independent recomputation of the blend, the anchors, the shared counts and the verdict for the four presets",
+    "node independent recount of the shared and single texels of out/riven-lands/avatar-base/textures/tint-mask.png",
+    "node mutated copy of the delivered base: one shared texel moved 20/255 on red, HEAD checker exit 1 and pre-fix checker exit 0",
+    "grep -nE '\\.(only|skip|todo)\\b' tests/riven-adversarial.test.ts",
+    "grep -n 'measure/' tests/riven-adversarial.test.ts",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-review-a-correctness --track riven_base_character_20261009 --phase \"Phase 2: Build the base\" --baseline 117567ea7def924df8337daac97625050991f355 --result-file measure/runs/riven_base_character_20261009/review-a-39e3c88.json --log-file measure/runs/riven_base_character_20261009/review-a-39e3c88.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-39e3c88.json",
+    "measure/runs/riven_base_character_20261009/review-a-39e3c88.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The checker blend matches the product formula byte for byte (0 differing bytes against recolor() of src/variants.ts for all four presets) and the shared-texel decision follows the documented blend (scripts/preset-colour-check.mjs:151-201 against docs/color-variants.md:38-44)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "ADV-P20 (tests/riven-adversarial.test.ts:674) failed on the pre-fix checker and passes now, but the shared-residual drift row ADV-P8 (:503) also passes on the pre-fix checker, so that one claim has no failing-first row; the gap is the already routed nit on ADV-P8."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff-tree over the four commits of 2b17e876..39e3c887 lists only scripts/preset-colour-check.mjs, tests/riven-adversarial.test.ts and files under measure/."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan claim I checked has a command result: the 9-case byte-identical matrix, the 352-test and 327-test runs, the 836637/26/13 recount, the 0-differing-bytes blend proof and the mutated shared-texel probe."
+    }
+  ]
+}

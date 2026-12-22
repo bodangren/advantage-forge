@@ -1,0 +1,14 @@
+Final acceptance at f39405406136e0aeae95c6dd298fc37be0f9fed8 fails. PROJECT_LINT exits 1 on the recorded foreign riven_game_skin_20261009 registry mismatch. The corrected role gate exits 1 after PROJECT_TESTS hits its 3600-second timeout. No current-HEAD Vitest completion counts resulted. Product evidence and live Riven checks pass.
+MEASURE_AGENT_RESULT
+run_id: 14769
+role: measure-final-acceptance
+status: fail
+track: riven_base_character_20261009
+phase: final acceptance
+commits: none; audited HEAD f39405406136e0aeae95c6dd298fc37be0f9fed8
+tests_run: PROJECT_CHECKS exit 0; PROJECT_LINT exit 1 on foreign riven_game_skin_20261009 registry mismatch; bash measure/doctor.sh exit 1 on the same mismatch; forge base ground check and both fit proof checks exit 0; knight and goblin checks exit 0; Riven preset colour check exit 0; direct PROJECT_TESTS duplicate stopped with SIGTERM after the role gate started the same command; first role-gate invocation exit 1 because --exclude did not apply to bare gate commands; corrected final-acceptance role gate exit 1 with subprocess.TimeoutExpired after 3600 seconds in PROJECT_TESTS and no Vitest summary
+files: measure/runs/riven_base_character_20261009/final-acceptance-f394054.json, measure/runs/riven_base_character_20261009/final-acceptance-f394054.log
+plan_updates: none
+known_failures: FA-1 configured PROJECT_LINT fails on the foreign riven_game_skin_20261009 board mismatch; FA-2 PROJECT_TESTS timed out in the final role gate; gate G5 not passed after three rounds; gate G1 pending with Daniel; TD-83 expected fails; one foreign tests/preset-colour.test.ts pin failure
+handoff: The orchestrator or the riven_game_skin record owner must align the foreign registry and metadata. Then rerun final acceptance when the suite can finish inside the 3600-second gate timeout. Do not archive this track on the failed gate. Kimi performed Review A, the phase acceptances, and this PM-assigned final acceptance; that is a fact, not a finding. The separate game-skin Review B remains with its orchestrator and was not awaited.
+END_MEASURE_AGENT_RESULT

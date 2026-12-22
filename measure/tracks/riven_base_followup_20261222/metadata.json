@@ -1,0 +1,21 @@
+{
+  "track_id": "riven_base_followup_20261222",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-12-22T00:00:00Z",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "description": "Riven Lands base character follow-ups: gate G1, the knight polish, and the open debt",
+  "estimated_tasks": 7,
+  "actual_tasks": null,
+  "deviation_notes": "Created 2026-12-22 by the closeout of riven_base_character_20261009, so that its follow-up list and gate G1 stay visible after the archive.",
+  "workstream": "assets",
+  "retrospective": false,
+  "pack": "riven-lands",
+  "evidence": [
+    "measure/archive/riven_base_character_20261009/plan.md",
+    "packs/riven-lands/reviews.json"
+  ],
+  "dependencies": [
+    "riven_base_character_20261009"
+  ]
+}

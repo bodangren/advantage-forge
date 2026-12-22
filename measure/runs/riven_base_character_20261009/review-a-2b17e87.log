@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (audit only; run_id 12448; phase_base_sha 117567ea7def924df8337daac97625050991f355; role_base_sha and audited_head_sha 2b17e8760fb15555858bd7e170459917e41388d3, which equals HEAD)
+tests_run: Phase 2 gate through heavy-run: exit 0, 6 files, 327 passed (327); tests/riven-adversarial.test.ts through heavy-run: exit 0, 12 passed (12); 4-file targeted run through heavy-run: exit 1, 125 passed and 1 baseline pin failure (126); node scripts/preset-colour-check.mjs avatar-base --pack riven-lands with and without FORGE_DEBUG=1: exit 0, byte-identical output; legacy call ball kite paint-splash paint-pot: exit 0; tsc: exit 2, 53 errors in 15 files (0 owned, 0 new); generate --check and doctor --structural-only: exit 0; role-gate: PASS
+files_changed: measure/runs/riven_base_character_20261009/review-a-2b17e87.json, measure/runs/riven_base_character_20261009/review-a-2b17e87.log (both untracked; no commit)
+plan_updates: none (audit only)
+known_failures: baseline tests/preset-colour.test.ts pin row (card tests_preset_colour_pin_20261216: science-p3-ben, science-p3-lily); baseline tsc 53 errors in 15 files
+handoff: Pass. F1 is fixed: the child drops FORGE_DEBUG, the first-brace to last-brace JSON fallback fails closed on malformed input, and exit codes 0, 1, and 2 with all pinned messages stay identical with and without FORGE_DEBUG=1. F2 is fixed: shared texels enter the count, the mean, and the summed-slot residual, and stay out of the anchors. The delivered Riven mask has 0 shared texels at the 0.98 threshold, so the Riven and legacy outputs are byte-identical to 0e6f977. Two nonblocking round-3 late findings (RA2-1 stale [probe] comment in tests/riven-adversarial.test.ts:21-22,417,471; RA2-2 no residual assertion on a multi-channel shared texel in ADV-P8) meet no wrong-result exception. Route both to measure/tech-debt.md and record the two Late finding lines in plan.md; do not start a Green round. Both artifacts are left untracked. Facts changed: none.
+END_MEASURE_AGENT_RESULT

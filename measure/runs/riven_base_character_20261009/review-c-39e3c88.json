@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "12527",
+  "role": "measure-review-c-ux-api",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "audited_head_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "current_head_sha": "39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+  "audited_head_is_current": true,
+  "head_evidence": "git rev-parse HEAD returned 39e3c8878cd5efec21f50e17ee492681c8eeaaae at audit start and is used as audited_head_sha and role_base_sha. This commit is docs(measure) and records the F3 remediation; the script change under audit is b0d19621 in the same phase range.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md Phase 2 sets UX/API review yes (API surface) for the preset colour checker and pack forms.",
+    "scripts/preset-colour-check.mjs changed in b0d19621 (shared-texel blend decision) and is the CLI under audit.",
+    "docs/pack-layout.md is the contract for --pack forms, FORGE_PACK, pack-paths, and tool exit/error text."
+  ],
+  "status": "pass",
+  "summary": "Round 3 re-audit of Phase 2 after F3 (b0d19621). The checker now decides a shared texel by the formula residual against the documented blend of every masking slot, while count/mean/anchors/residual stay over every eligible texel as the plan states. Required runs pass: avatar-base --pack riven-lands exits 0 with and without FORGE_DEBUG=1 and identical output (no debug leak); --pack missing value exits 2 with usage; unknown pack exits 1 with the pack error. --pack=riven-lands and FORGE_PACK=riven-lands also exit 0. Messages and exit codes are unchanged. Drift basis text names shared formula residual but does not name the other masking slots (Nit). The three round 2 Review C Nits remain already routed and are not re-reported.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Nit] review-c: scripts/preset-colour-check.mjs:198-201. When a shared texel drifts, the row basis shows 'shared formula residual N' (or appends it) but does not name which other slots mask the texel or label the texel class as shared in the columns. The failure list names only the drifting slot (asset/preset/slot). A pack author can see the blend-residual cause, but cannot see which slots blend from the output alone."
+  ],
+  "evidence": [
+    "scripts/preset-colour-check.mjs:19-39 header states mean/count/residual keep every eligible texel (shared included) and shared texels are decided by formula residual against the documented blend; matches plan Phase 2 F3 fix text.",
+    "scripts/preset-colour-check.mjs:166-176 computes formula residual over all masking slots (factors summed per slot) for every eligible texel; shared texels get sharedResidual tracked separately.",
+    "scripts/preset-colour-check.mjs:189-201 decides by anchorError when anchors>=16 else singleError (single-slot mean only); bad = decided>LIMIT || sharedResidual>LIMIT; basis reports shared formula residual when it applies.",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok, 4 presets x 4 slots all ok (anchor errors 1-6, formula res 0-1).",
+    "FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, output identical to no-debug run, no FORGE_DEBUG/cli start line in output.",
+    "node scripts/preset-colour-check.mjs --pack => exit 2, stderr 'usage: node scripts/preset-colour-check.mjs <asset> [<asset> ...] [--pack <id>]'.",
+    "node scripts/preset-colour-check.mjs avatar-base --pack nope => exit 1, stderr \"Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.\"",
+    "node scripts/preset-colour-check.mjs avatar-base --pack=riven-lands => exit 0, result ok.",
+    "FORGE_PACK=riven-lands node scripts/preset-colour-check.mjs avatar-base => exit 0, result ok.",
+    "docs/pack-layout.md:387 lists preset-colour-check.mjs as In with option form '<asset> [<asset> ...] [--pack <id>]' and asset folder '<outDir>/<asset>' - agrees with script usage/behavior.",
+    "docs/color-variants.md recolour formula (sum of slot contributions, mix per slot) matches script comment/code and header reference.",
+    "Round 2 already-routed Nits not re-reported: header exit-code text, missing-texture hint, docs/pack-layout.md shared-import level count."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 39e3c8878cd5efec21f50e17ee492681c8eeaaae",
+    "git show --name-only b0d19621 => scripts/preset-colour-check.mjs, tests/riven-adversarial.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands\" => exit 0, result ok",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 env FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands\" => exit 0, identical output, no debug leak",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs --pack\" => exit 2, usage line",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack nope\" => exit 1, Unknown source pack 'nope'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node scripts/preset-colour-check.mjs avatar-base --pack=riven-lands\" => exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 env FORGE_PACK=riven-lands node scripts/preset-colour-check.mjs avatar-base\" => exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-c-39e3c88.json",
+    "measure/runs/riven_base_character_20261009/review-c-39e3c88.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/iceman-free (ra-quota pick review-c, run_id 12527)",
+  "ratings": [
+    { "axis": "correctness", "score": 5, "evidence": "Required runs give exit 0/2/1 with expected messages; FORGE_DEBUG=1 output identical; shared-texel decision uses formula residual per plan (scripts/preset-colour-check.mjs:189-201)." },
+    { "axis": "test_meaning", "score": 4, "evidence": "Adversarial tests cover FORGE_DEBUG/shared-texel cases per plan record (green-test-f3-46fe1b5.log 352 passed); this round did not re-run vitest, only the required CLI commands." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "Audit only; no implementation changes; wrote only measure/runs review-c-39e3c88 json/log." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "Every claim tied to a command result or file:line; required heavy-run commands executed and outputs captured." }
+  ],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": { "screenshots": [], "accessibility_snapshots": [], "interactions": [] }
+}

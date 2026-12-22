@@ -1,0 +1,40 @@
+Review C (UX and API end-to-end contract), duel side b, run_id 11876.
+Track riven_base_character_20261009, phase "Phase 2: Build the base".
+Audited HEAD 0e6f977bde4f99d475b9b22a2441c38ac66e543e (role_base_sha, current).
+Phase base 117567ea7def924df8337daac97625050991f355.
+
+Applicability: applicable. test-strategy.md:343-345 requires Review C in Phase 2 for the API only.
+The phase diff changes the pack kind, the pack base, scripts/preset-colour-check.mjs, docs/pack-layout.md, and two test files.
+The range also holds commits of track game_thai_localization_20260928; this review does not read them.
+No Riven commit in the range touches assets/, src/, docs/color-variants.md, or docs/equipment-fit.md.
+
+Checks and results:
+- RIVEN and rivenHumanoid are the two exports of packs/riven-lands/assets/parts/humanoid-kind.ts (RIVEN at :20, rivenHumanoid at :319).
+- packs/riven-lands/assets/avatar-base.ts imports './parts/humanoid-kind.js'; the kind imports the shared kind by the relative path ../../../../assets/parts/humanoid-kind.js (docs/pack-layout.md:209-214).
+- Slot, option, preset, and clip names equal the chibi base. The shared kind defines the 8 clips; RIVEN.clips only retunes parameters.
+- vitest tests/riven-variants.test.ts tests/riven-skeleton.test.ts => 2 files passed, 120 tests passed.
+- preset-colour-check --pack riven-lands => exit 0, result ok.
+- preset-colour-check --pack nope => exit 1, "Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands." (the text of docs/pack-layout.md).
+- preset-colour-check --pack => exit 2, the usage line with --pack <id>.
+- No --pack on ball kite paint-splash paint-pot => exit 0; the earlier callers keep working. package.json has no caller.
+- FORGE_PACK=riven-lands without --pack reads out/riven-lands/avatar-base. The explicit --pack chibi-quest reads out/avatar-base.
+- docs/pack-layout.md Tools counts hold: 14 tools plus forge check, 9 In and 5 Out.
+- docs/color-variants.md agrees: the script sums every slot contribution, as the document formula does.
+- Frozen Red hashes match the plan record. No .only/.skip/.todo and no track path in the test files.
+
+Findings: no blocking finding. One Nit:
+N1 [Nit] scripts/preset-colour-check.mjs:10,31. The header text predates --pack. It does not name the exit 1 pack error or the exit 2 usage error, and line 10 ignores FORGE_PACK.
+Fix: one short sentence in the header.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+commits: none (audit only; audited HEAD 0e6f977b)
+tests_run: vitest riven-variants + riven-skeleton => 120 passed; preset-colour-check --pack riven-lands => exit 0; --pack nope => exit 1; --pack => exit 2; no --pack on ball kite paint-splash paint-pot => exit 0
+files_changed: measure/runs/riven_base_character_20261009/review-c-duel-0e6f977.json, measure/runs/riven_base_character_20261009/review-c-duel-0e6f977.log
+plan_updates: none
+known_failures: the foreign baseline row of tests/preset-colour.test.ts (science-p3-ben, science-p3-lily) stays red; tsc has 53 base errors
+handoff: run_id 11876. No blocking finding; one Nit (N1, the script header text). The --pack contract, the chibi name parity, and the legacy callers hold. Read measure/runs/riven_base_character_20261009/review-c-duel-0e6f977.json.
+END_MEASURE_AGENT_RESULT

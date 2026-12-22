@@ -1,0 +1,14 @@
+Final acceptance passes its own checks at 8dfa3db503192d5444af303900f62922d23ccb38. Doctor, PROJECT_LINT, and PROJECT_CHECKS exit 0. Only foreign Measure files changed since run 14769. This result reuses the unchanged live Riven evidence of that run. It makes no new full-suite claim. The orchestrator role gate covers the full suite.
+MEASURE_AGENT_RESULT
+run_id: 14861
+role: measure-final-acceptance
+status: pass
+track: riven_base_character_20261009
+phase: final acceptance
+commits: none; audited HEAD 8dfa3db503192d5444af303900f62922d23ccb38
+tests_run: bash measure/doctor.sh exit 0 with boundary tests 4/4; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; track-scope exit 0 with 493 PATH lines; protected-path diff empty; 17 completed tasks have SHA evidence and no non-deferred task remains; A5, A6, and A9 pass; reused run 14769 ground, fit, style-proof, and preset-colour passes; this role did not run PROJECT_TESTS or the role gate
+files: measure/runs/riven_base_character_20261009/final-acceptance-8dfa3db.json, measure/runs/riven_base_character_20261009/final-acceptance-8dfa3db.log
+plan_updates: none
+known_failures: gate G5 did not pass after three rounds and has follow-ups; gate G1 stays pending with Daniel; TD-83 expected failures stay pinned; tests/preset-colour.test.ts holds one known foreign pin failure; no new full-suite result is claimed by this role
+handoff: This pass covers only this role's checks and reused evidence. The orchestrator must run the final-acceptance role gate with a 10800-second limit and PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --testTimeout=30000 --exclude tests/preset-colour.test.ts'. That gate is the full-suite check of this card. If it passes, route to measure-closeout. Do not archive before it passes.
+END_MEASURE_AGENT_RESULT

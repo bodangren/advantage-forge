@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 4: Style proofs and review",
+  "run_id": "14765",
+  "baseline_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "phase_base_sha": "103c3f8ad0d13932252b96838e8a8a3f0a66b61e",
+  "role_base_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "current_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_is_current": true,
+  "prereq_head": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "prior_acceptance_sha": "a0e9ecbe13e0768f8bccbe5150b024565f593b64",
+  "prereq_ancestor_ok_bindings": [
+    "review-a-p4-804e340.json: bound.audited=804e340ae1fef56acdbc6e5d707c1f913165ab2e, kind=ancestor-ok, detail=\"804e340a to f3940540 touches only test files or measure/runs\"",
+    "review-c-p4-804e340.json: bound.audited=804e340ae1fef56acdbc6e5d707c1f913165ab2e, kind=ancestor-ok, detail=\"804e340a to f3940540 touches only test files or measure/runs\"",
+    "adversarial-p4-a0e9ecb.json: bound.audited=a0e9ecbe13e0768f8bccbe5150b024565f593b64, kind=ancestor-ok, detail=\"a0e9ecbe to f3940540 touches only test files or measure/runs\""
+  ],
+  "status": "pass",
+  "summary": "Phase 4 renewal passes at f3940540. All four tasks stay [x] with SHAs. The delta since the prior pass at a0e9ecbe touches only Measure records, lessons, and Phase 2/3 Review B cells. PREREQ PASS binds at f3940540. Recorded G5 and follow-up nits stay nonblocking. The phase-acceptance role gate exited 0 with --result-file and --log-file.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance (FR-7 portParity comparison scope): TD-83 ADV3-F1 stays open. tests/helpers/port-parity.ts omits equip.hold and ADV3-29 stays it.fails. No Riven Phase 4 source declares equip.hold and KN-G1 guards it. Owner: Red and the spec owner before the first shield or weapon port.",
+    "F2 [Nit] phase-acceptance (FR-7 PORTING.md Route B accuracy): ADV4-F2 stays open. packs/riven-lands/PORTING.md:15 states RIVEN_GOBLIN.scale 1.55, but the export is 1.45. ADV4-18 and ADV4-19 stay it.fails. Plan follow-up (j) tracks the fix. Owner: Green or the record owner.",
+    "F3 [Nit] phase-acceptance (fit.md head row token consistency): test-strategy.md:1238 still names 223 points; the live pin is 217. Plan follow-up (i) tracks it. Owner: the strategy record owner.",
+    "F4 [Nit] phase-acceptance (gate G5 family check reporting): the section 7.5 family check reports 0 violations because it reads dicts as scalars. The plan discloses the real overlaps in follow-up (f). Owner: the record owner.",
+    "F5 [Nit] phase-acceptance (gate G5 rating freshness): OBS-2 remains open. The knight round 3 rating 7.5 predates the iris fix 63a6a21f. Plan follow-up (h) records the PM decision of no fourth round. Owner: the next knight round.",
+    "F6 [Nit] phase-acceptance (gate G5 judge independence): an independent judge remains owed for avatar-base and goblin-warrior, recorded in follow-up (g). Owner: the closeout and follow-up owners.",
+    "F7 [Nit] phase-acceptance (repository doctor check): bash measure/doctor.sh exits 1 only because measure/tracks.md:53 and metadata.json:4 disagree for foreign track riven_game_skin_20261009. The Phase 4 files are unchanged. Owner: the riven_game_skin record owner."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f39405406136e0aeae95c6dd298fc37be0f9fed8, equal to role_base_sha and the measure_prereq.py head.",
+    "measure_prereq.py for Phase 4 ended with PREREQ PASS. It binds review-a-p4-804e340.json and review-c-p4-804e340.json at 804e340a and adversarial-p4-a0e9ecb.json at a0e9ecb as ancestor-ok ('touches only test files or measure/runs'). Review B and UX are not applicable.",
+    "git diff a0e9ecbe..HEAD lists only measure/lessons-learned.md, measure/runs/ records, plan.md, and test-strategy.md. Non-measure diff is empty. The test-strategy.md change touches only the Phase 2 and Phase 3 Review B cells. The Phase 4 row and Phase 4 plan evidence stay unchanged.",
+    "phase_counts for Phase 4 returned (4, 4, 0, 0, 4): four [x] tasks, all with SHAs. Prior renewal phase-acceptance-p4-a0e9ecb.json passed at a0e9ecbe (run 14675) after its 631-pass plus 2 expected-fail targeted run. Per the brief, no test rerun was repeated for this Measure-only delta.",
+    "A5 holds. Plan lines 746-754 record that G5 did not pass and bind the prior 631-test run to 8f425906. They make no new clean-suite claim. Gate G1 stays pending with Daniel. The foreign tests/preset-colour.test.ts pin failure stays outside Phase 4.",
+    "node measure/tools/generate.mjs --check exited 0. bash measure/doctor.sh exited 1 only for the foreign riven_game_skin_20261009 board mismatch. A3, A4, A6, and A7 changed no framework surface in this delta."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff a0e9ecbe..HEAD",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track riven_base_character_20261009 --phase 'Phase 4' --for phase-acceptance -> PREREQ PASS",
+    "node measure/tools/generate.mjs --check -> exit 0",
+    "bash measure/doctor.sh -> exit 1 only for riven_game_skin_20261009",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase 'Phase 4: Style proofs and review' --baseline f39405406136e0aeae95c6dd298fc37be0f9fed8 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-p4-f394054.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-p4-f394054.log -> PASS, exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p4-f394054.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p4-f394054.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.2-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All four tasks stay complete and no Phase 4 file changed since a0e9ecbe; G5 and PORTING.md:15 retain their recorded follow-ups."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The a0e9ecbe pass proved 631 passed and 2 expected fail; git diff a0e9ecbe..HEAD proves no Phase 4 test or source changed afterward."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff a0e9ecbe..HEAD outside measure/ is empty and the only strategy edit concerns Phase 2 and Phase 3 Review B applicability."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Exact git diff, phase_counts, PREREQ PASS bindings, and generate/doctor exit codes back every renewal claim."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "opencode/nemotron-3.5-lightning-free", "agreed": true, "score": 4, "evidence": "review-a-p4-804e340.json passed and binds via PREREQ ancestor-ok; my diff confirms no Phase 4 change after it."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/nemotron-3.5-lightning-free", "agreed": true, "score": 4, "evidence": "review-c-p4-804e340.json passed and binds via PREREQ ancestor-ok; its API surface is untouched since 804e340a."},
+    {"reviewer_role": "adversarial", "reviewer_route": "opencode-go/glm-5.3#high", "agreed": true, "score": 5, "evidence": "adversarial-p4-a0e9ecb.json passed at a0e9ecbe and binds via PREREQ ancestor-ok over a measure-only delta."}
+  ],
+  "handoff": "Phase 4 renewal is accepted at f39405406136e0aeae95c6dd298fc37be0f9fed8 (run_id 14765) and its role gate exited 0. Carry the seven nonblocking findings to closeout. The orchestrator can proceed to closeout after the other required acceptances pass. Do not commit from this role."
+}

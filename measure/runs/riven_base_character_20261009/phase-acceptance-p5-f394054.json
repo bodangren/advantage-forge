@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 5: Close",
+  "run_id": "14765",
+  "baseline_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "phase_base_sha": "8f425906ba8f9e4fdebdd4ea5d0ae35354449629",
+  "role_base_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "current_head_sha": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "audited_head_is_current": true,
+  "prereq_head": "f39405406136e0aeae95c6dd298fc37be0f9fed8",
+  "prior_acceptance_sha": null,
+  "prereq_ancestor_ok_bindings": [
+    "review-a-p5-7dd9438.json: bound.audited=7dd9438193bacc471b322103a9d607a1a89ec89c, kind=ancestor-ok, detail=\"7dd94381 to f3940540 touches only test files or measure/runs\""
+  ],
+  "status": "pass",
+  "summary": "Phase 5 first acceptance passes at f3940540. Tasks 1 and 2 are [x] with SHAs. Task 3 is the deferred closeout step itself and runs after this gate. All 16 named evidence paths exist. Ratings and round-3 durations match source records. PREREQ PASS binds Review A at HEAD. The phase-acceptance role gate exited 0 with --result-file and --log-file.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] phase-acceptance (gate G5 quality bar and Phase 5 follow-up list): avatar-base (6.5) and goblin-warrior (5.0) stay below 7.5 after three rounds; knight is 7.5. Follow-ups (a) to (k) at plan.md:778-818 keep their last ratings. Items (f) and (g) still owe an independent judge. No Phase 5 task criterion breaks. Owner: the recorded follow-up owners.",
+    "F2 [Nit] phase-acceptance (Phase 5 Task 1 build-time text freshness): plan.md:763 cites out/riven-lands/avatar-base/stats.json milliseconds 19489 from round 3. Phase 2 acceptance later rebuilt avatar-base (run 14756), so the mutable stats.json now reads 22100. The round 3 build time of 96 s in g5-prep-r3-8bd3ad91.json is unchanged and matches the plan, so Task 1's build-time criterion holds. Owner: the closeout record owner.",
+    "F3 [Nit] phase-acceptance (doctor and foreign preset-pin checks): bash measure/doctor.sh exits 1 only for the foreign riven_game_skin_20261009 board mismatch, which arose after Task 2 passed at 8f425906. The foreign tests/preset-colour.test.ts pin failure also stays outside this track. Generated facts are current. Owner: the foreign track record owners.",
+    "F4 [Nit] phase-acceptance (strategy and plan close-note accuracy): test-strategy.md:1253 says a Phase 5 task fixes docs/pack-layout.md:46, but no Phase 5 task lists that edit and line 46 describes the historical stage 1 tree. plan.md:824 says Phases 2 and 3 acceptance waits for Review B, superseded by the PM order at line 825 and passes at runs 14756 and 14757. Neither note breaks a Phase 5 task criterion. Owner: the closeout record owner."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f39405406136e0aeae95c6dd298fc37be0f9fed8 at start and end. measure_prereq.py for Phase 5 ended with PREREQ PASS, head=f39405406136e0aeae95c6dd298fc37be0f9fed8, and binds review-a-p5-7dd9438.json (audited 7dd94381) as ancestor-ok with detail '7dd94381 to f3940540 touches only test files or measure/runs'. Review B, Review C, adversarial, and UX are not applicable under test-strategy.md section 8.",
+    "phase_counts for Phase 5: Close returned (3, 2, 0, 0, 2). Task 1 (4cf08366) and Task 2 (8f425906) are [x] with SHAs. Task 3 at plan.md:821 is '- [ ] Task: Run the final acceptance and the closeout. (deferred: this is the closeout step itself; the closeout marks it done with its commit sha)'. The role gate counts 0 non-deferred incomplete tasks, matching the brief.",
+    "Task 1 evidence paths: all 16 named files exist (3 round records, 5 reviewer JSONs, 2 prep records, 3 r3 cards, and 3 stats.json files). out/riven-lands stats bounds max-y are 1.612 m, 1.935 m (size y 1.931), and 1.545 m; triangles are 39308, 74251, and 40440. g5-prep-r3-8bd3ad91.json rows record 96, 132, and 81 s with exit_code 0 and warnings=[]. The head count 1.6/0.32 = 5 lies in the spec range 4.75 to 5.25.",
+    "Task 1 ratings: packs/riven-lands/reviews.json holds overall 6.5, 7.5, and 5.0 with reviewer claude-agent/opus#high, matching plan.md:766-770 and g5-round3-c55de58.json. Below-bar rows 6.5 and 5.0 sit on follow-up items (a) and (b) with their round 3 issues verbatim. scripts/record-reviews.py has no follow-up field as stated.",
+    "Task 1 roadmap check: measure/riven-lands-roadmap.md lines 88-90 record the 2026-12-21 ratings 6.5/7.5/5.0 and the 2026-12-22 Phase 4 acceptance with Phase 5 close in progress. measure/tracks.md:48 says 'Phase 4 accepted at 8f425906. Phase 5 close step in progress. Final acceptance and closeout pending.' Neither registry nor roadmap overstates ratings (A6).",
+    "Task 2 and generated facts: node measure/tools/generate.mjs --check exited 0 ('Measure facts are current (4 files).') and git status --short measure/generated is empty. Task 2's claim of doctor exit 0 is bound to commit 8f425906; doctor now exits 1 only on the later foreign game-skin board mismatch (F3).",
+    "Phase 5 scope diff: git diff --name-status 8f425906..HEAD outside measure/ lists only the other track's launch-pack contract files (src/apk3d/contracts/index.ts, model-asset.ts, source-pack.ts, src/apk3d/factory/types.ts, tests/apk3d/source-pack-contract.test.ts) and docs/apk3d-cartridge.md plus docs/pack-layout.md. No Phase 5 task required a product file change.",
+    "Section 8 A11 recipe ran on plan.md, fit.md, PORTING.md, and docs/pack-layout.md. fit.md and PORTING.md printed 0 DRIFT candidates. plan.md hits are model route strings, removed duel branch names, and relative output names; pack-layout hits are relative directory or provenance examples. The A11 scan changes no Phase 5 task result.",
+    "A5 holds: every Phase 5 measure and rating traces to a JSON record, except the later-mutated stats.json ms field noted in F2. Gate G5 not passing is stated openly at plan.md:748 and :752. Gate G1 stays pending with Daniel. Tests were not run because section 8 specifies artifact checks and no criterion needed a vitest run."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> f39405406136e0aeae95c6dd298fc37be0f9fed8",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_prereq.py --repo . --track riven_base_character_20261009 --phase 'Phase 5' --for phase-acceptance -> PREREQ PASS",
+    "python3 reads of 3 stats.json files, g5-prep-r3-8bd3ad91.json, g5-round3-c55de58.json, and packs/riven-lands/reviews.json; test -f on all 16 evidence paths (16 present, 0 missing)",
+    "git diff --name-status 8f425906ba8f9e4fdebdd4ea5d0ae35354449629..HEAD -- . ':!measure'",
+    "A11 path scan from test-strategy.md section 4.4 on plan.md, fit.md, PORTING.md, and docs/pack-layout.md",
+    "node measure/tools/generate.mjs --check -> exit 0; bash measure/doctor.sh --structural-only -> exit 1 only for riven_game_skin_20261009; bash measure/doctor.sh -> exit 1 for the same single error; git status --short measure/generated -> empty",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track riven_base_character_20261009 --phase 'Phase 5: Close' --baseline f39405406136e0aeae95c6dd298fc37be0f9fed8 --result-file measure/runs/riven_base_character_20261009/phase-acceptance-p5-f394054.json --log-file measure/runs/riven_base_character_20261009/phase-acceptance-p5-f394054.log -> PASS, exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p5-f394054.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-p5-f394054.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.2-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Tasks 1 and 2 satisfy their normal and edge cases with matching stats, prep durations, reviews.json ratings, roadmap lines, and current generated facts; Task 3 is the deferred closeout itself."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Section 8 defines artifact checks and no new tests; I opened every evidence file and recomputed the checks, with only minor stale note text left as nits."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Phase 5 commits changed plan.md, roadmap, generated status, and Measure records while reviews.json already held the recorded ratings; non-measure changes since 8f425906 belong to the separate game-skin launch-pack work."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites file paths, field values, command exit codes, and the exact PREREQ ancestor-ok binding."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "review-a-p5-7dd9438.json passed Tasks 1 and 2 with exact stats and rating checks that I re-verified; the later avatar-base stats.json ms change came from run 14756 after its audit."}
+  ],
+  "handoff": "Phase 5 is accepted at f39405406136e0aeae95c6dd298fc37be0f9fed8 (run_id 14765) and its role gate exited 0. Now that all five phases have passed acceptance at this HEAD, the orchestrator runs closeout (Phase 5 Task 3) and marks Task 3 done with its commit SHA. Carry follow-ups (a)-(k), gate G1, the foreign pin row, and the foreign doctor mismatch. Do not commit from this role."
+}

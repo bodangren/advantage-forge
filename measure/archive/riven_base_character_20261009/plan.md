@@ -1,6 +1,6 @@
 # Riven Lands base character and fit contract
 
-Status: in progress. The start gate is past: the Primary Advantage cutover finished on 2026-10-20 (`docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_pack_layout_20261009`. This plan owns execution status.
+Status: done, archived 2026-12-22. The open rows (a) to (k) and gate G1 are on the card [riven_base_followup_20261222](../../tracks/riven_base_followup_20261222/plan.md), and `riven_game_set_20261009` owns the art rework. The start gate is past: the Primary Advantage cutover finished on 2026-10-20 (`docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_pack_layout_20261009`. This plan owns execution status.
 
 Rules for every phase:
 
