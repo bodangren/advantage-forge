@@ -3,15 +3,15 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf } from '../../../src/inde
 /**
  * Design note — Riven Lands tavern counter, from mockups/game-set/counter.jpg.
  *
- * Same footprint as Chibi Quest: 2.0 m long (X), 0.60 m deep (Z), 0.75 m tall, stands on y = 0,
- * counter top at y = 0.75 (the interaction point), front faces +Z. Bounds 2.002 x 0.751 x 0.601 m
- * against the source 2.0 x 0.75 x 0.603 m.
+ * Same footprint as Chibi Quest: 2.0 m long (X), 0.603 m deep (Z, -0.275 to 0.328), 0.75 m tall,
+ * stands on y = 0, counter top at y = 0.75 (the interaction point), front faces +Z. The source's
+ * raised foot rail keeps its place and sets the front limit.
  * One idea: a pale worn slab over a near-black plank front, framed by proud rails and
  * corbelled corner posts.
- * Detail: seven proud planks with wide splits and per-plank tone, a proud sill and apron,
- * posts cut from one crisp prism with chips knocked out of their corners, and notches and
- * end splits in the slab rim. No brass rail.
- * Wear reads at 128 px: broad mottling, plank-to-plank tone, stains and splits of 30 mm or more.
+ * Detail: seven proud planks with per-plank tone, a proud sill and apron, posts cut from one
+ * crisp prism with block joints and chips, a notched slab rim, and a muted iron foot rail.
+ * Wear reads at 128 px: broad mottling, plank-to-plank tone, stains, and pointed splits cut
+ * 14 mm or deeper into the wood.
  */
 
 const TOP_PALE = rgb('#cfae75');
@@ -28,13 +28,16 @@ const FRAME_LIT = rgb('#564c44');
 const FRAME_DEEP = rgb('#241f1d');
 const STAIN = rgb('#2a231d');
 const CRACK = rgb('#141110');
+const IRON = rgb('#6f6a65');
+const IRON_LIT = rgb('#928b83');
+const IRON_DEEP = rgb('#47413d');
 
 const TOP_Y = 0.712;
 const TOP_H = 0.076;
 const TOP_Z = 0.005;
-// Slab depth 0.60 m keeps the bounds depth within 5% of the Chibi Quest source (0.603 m).
-const FRONT = TOP_Z + 0.3;
-const BACK = TOP_Z - 0.3;
+// The slab spans the source's z range, so the foot rail alone sets the front limit.
+const FRONT = TOP_Z + 0.28;
+const BACK = TOP_Z - 0.28;
 
 // Seven proud planks with open joints: 184 mm wide, 23 mm gaps, proud of the carcass face.
 const PW = 0.184;
@@ -51,57 +54,117 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-type Stroke = [number, number, number, number, number];
+type Split = [number, number, number, number, number];
 
-const jag = (v: number) => 0.012 * noise.fbm(v * 26, 3.7, 1.3, 2);
-
-const stroke = (list: Stroke[], u: number, v: number) => {
-  let best = 9;
-  for (const [u0, v0, u1, v1, w] of list) {
-    const du = u1 - u0;
-    const dv = v1 - v0;
-    const t = clamp(((u - u0) * du + (v - v0) * dv) / (du * du + dv * dv));
-    const taper = w * (0.3 + 0.7 * Math.sin(Math.PI * (0.1 + 0.8 * t)));
-    best = Math.min(best, Math.hypot(u - u0 - du * t, v - v0 - dv * t) / taper);
-  }
-  return 1 - smooth(0.3, 1.6, best);
+// A pointed, irregular split outline from one end to the other, `w` at its widest.
+const splitOutline = ([u0, v0, u1, v1, w]: Split, seed: number) => {
+  const len = Math.hypot(u1 - u0, v1 - v0);
+  const nu = -(v1 - v0) / len;
+  const nv = (u1 - u0) / len;
+  const at = (t: number, off: number): [number, number] => [
+    u0 + (u1 - u0) * t + nu * off,
+    v0 + (v1 - v0) * t + nv * off,
+  ];
+  const bend = (i: number) => (noise.random(seed, i, 2) - 0.5) * w * 0.9;
+  const half = (k: number) => (w / 2) * k;
+  return profile.polygon([
+    at(0, 0),
+    at(0.3, bend(1) + half(0.75)),
+    at(0.52, bend(2) + half(1)),
+    at(0.76, bend(3) + half(0.55)),
+    at(1, 0),
+    at(0.74, bend(3) - half(0.4)),
+    at(0.46, bend(2) - half(0.9)),
+    at(0.22, bend(1) - half(0.55)),
+  ]);
 };
+
+// Cutters for splits in a face that looks along Z (u = x, v = y), `depth` deep on each side.
+const faceSplits = (list: Split[], z: number, depth: number) =>
+  list.map((c, i) => sdf.extrude(splitOutline(c, i + 3), depth * 2, 0.001).at(0, 0, z));
+
+// Cutters for splits in the slab top (u = x, v = -z).
+const topSplits = (list: Split[], depth: number) =>
+  list.map((c, i) =>
+    sdf
+      .extrude(splitOutline(c, i + 17), depth * 2, 0.001)
+      .rotateX(-90)
+      .at(0, TOP_Y + TOP_H / 2, 0),
+  );
 
 const blob = (x: number, z: number, cx: number, cz: number, rx: number, rz: number) =>
   smooth(1, 0.15, Math.hypot((x - cx) / rx, (z - cz) / rz));
 
-// Splits on the slab top: 30 to 44 mm wide, readable at 128 px.
-const TOP_SPLITS: Stroke[] = [
-  [-0.97, 0.05, -0.56, 0.01, 0.04],
-  [-0.63, -0.13, -0.19, -0.15, 0.036],
-  [0.08, -0.06, 0.5, -0.02, 0.034],
-  [0.44, 0.13, 0.9, 0.1, 0.04],
-  [-0.16, 0.2, 0.21, 0.21, 0.032],
+// Splits in the slab top.
+const TOP_SPLITS: Split[] = [
+  [-0.99, -0.05, -0.62, -0.035, 0.026],
+  [-0.66, 0.12, -0.36, 0.11, 0.02],
+  [0.06, 0.04, 0.44, 0.052, 0.024],
+  [0.5, -0.14, 0.86, -0.128, 0.024],
+  [-0.2, -0.19, 0.08, -0.198, 0.02],
+  [0.72, 0.1, 0.99, 0.09, 0.022],
 ];
-// Splits along the slab front face (u = x, v = y).
-const TOP_EDGE: Stroke[] = [
-  [-0.86, 0.744, -0.8, 0.7, 0.034],
-  [-0.4, 0.69, -0.33, 0.738, 0.038],
-  [0.16, 0.742, 0.24, 0.696, 0.036],
-  [0.6, 0.688, 0.68, 0.74, 0.04],
-  [0.9, 0.736, 0.95, 0.7, 0.032],
+// Splits in the slab front and back faces.
+const TOP_EDGE: Split[] = [
+  [-0.88, 0.752, -0.79, 0.702, 0.03],
+  [-0.52, 0.694, -0.34, 0.722, 0.028],
+  [0.02, 0.718, 0.14, 0.712, 0.018],
+  [0.33, 0.712, 0.53, 0.684, 0.032],
+  [0.74, 0.722, 0.83, 0.73, 0.018],
+  [0.86, 0.682, 0.97, 0.708, 0.024],
 ];
-// Vertical splits down the planks (u = x, v = y).
-const PLANK_SPLITS: Stroke[] = [
-  [-0.66, 0.56, -0.64, 0.19, 0.038],
-  [-0.6, 0.18, -0.58, 0.46, 0.032],
-  [-0.45, 0.58, -0.44, 0.3, 0.036],
-  [-0.36, 0.2, -0.35, 0.5, 0.04],
-  [-0.2, 0.53, -0.21, 0.22, 0.034],
-  [-0.05, 0.19, -0.06, 0.49, 0.038],
-  [0.14, 0.57, 0.15, 0.26, 0.036],
-  [0.24, 0.2, 0.25, 0.45, 0.032],
-  [0.4, 0.51, 0.39, 0.2, 0.04],
-  [0.56, 0.22, 0.57, 0.56, 0.036],
-  [0.66, 0.5, 0.65, 0.27, 0.034],
+// Splits in the front planks, plank by plank: long and short, some open at a plank end.
+const PLANK_SPLITS: Split[][] = [
+  [
+    [-0.66, 0.63, -0.645, 0.47, 0.028],
+    [-0.6, 0.13, -0.59, 0.36, 0.026],
+  ],
+  [
+    [-0.45, 0.52, -0.438, 0.37, 0.026],
+    [-0.37, 0.31, -0.366, 0.19, 0.022],
+  ],
+  [
+    [-0.2, 0.63, -0.212, 0.42, 0.03],
+    [-0.245, 0.13, -0.232, 0.27, 0.024],
+  ],
+  [
+    [0.035, 0.52, 0.02, 0.35, 0.026],
+    [-0.055, 0.34, -0.05, 0.13, 0.028],
+  ],
+  [
+    [0.2, 0.46, 0.21, 0.24, 0.028],
+    [0.275, 0.63, 0.268, 0.51, 0.022],
+  ],
+  [
+    [0.44, 0.63, 0.425, 0.45, 0.028],
+    [0.38, 0.33, 0.39, 0.13, 0.024],
+  ],
+  [
+    [0.615, 0.55, 0.628, 0.36, 0.03],
+    [0.665, 0.29, 0.66, 0.17, 0.022],
+  ],
+];
+const BACK_SPLITS: Split[] = [
+  [-0.63, 0.55, -0.62, 0.32, 0.028],
+  [-0.22, 0.13, -0.21, 0.34, 0.026],
+  [0.22, 0.63, 0.208, 0.44, 0.028],
+  [0.62, 0.42, 0.63, 0.22, 0.026],
+];
+const SILL_SPLITS: Split[] = [
+  [-0.6, 0.07, -0.33, 0.082, 0.03],
+  [-0.12, 0.092, 0.06, 0.078, 0.026],
+  [0.05, 0.036, 0.2, 0.044, 0.022],
+  [0.38, 0.064, 0.66, 0.072, 0.03],
+];
+// Splits in the post faces (+x side; the mirror copies them).
+const POST_SPLITS: Split[] = [
+  [0.815, 0.004, 0.828, 0.095, 0.022],
+  [0.775, 0.36, 0.766, 0.19, 0.024],
+  [0.83, 0.6, 0.818, 0.5, 0.02],
 ];
 
 const plankIndex = (u: number) => Math.max(0, Math.min(6, Math.floor((u - P0) / PITCH)));
+const plankZ = (i: number) => 0.196 + (noise.random(i, 7, 3) - 0.5) * 0.012;
 
 // Paint must stay continuous: hard steps get cut into mesh seams, and the seam mesh then folds
 // under triangle reduction. No coordinate branches, no floor steps, transitions over 15 mm or more.
@@ -127,12 +190,7 @@ const topPaint = (x: number, y: number, z: number) => {
   const phase = (z - BACK) / 0.19;
   const seamD = Math.abs(phase - Math.round(phase)) * 0.19;
   c = mixRgb(c, TOP_DEEP, 0.45 * (1 - smooth(0.0, 0.022, seamD)));
-  // Wide splits on the top face, wrapping onto the rim.
-  const split = Math.max(
-    stroke(TOP_SPLITS, x, z - TOP_Z + jag(x)) * (1 - side),
-    stroke(TOP_EDGE, x, y + jag(x)) * side,
-  );
-  return mixRgb(c, TOP_CRACK, 0.9 * split);
+  return c;
 };
 
 const boardPaint = (x: number, y: number, z: number) => {
@@ -152,8 +210,7 @@ const boardPaint = (x: number, y: number, z: number) => {
   // Water stain along the foot and a broad patch mid height.
   c = mixRgb(c, STAIN, 0.6 * smooth(0.4, 0.16, y) * (0.45 + 0.55 * noise.fbm(x * 2.6, 1, z * 3, 2)));
   c = mixRgb(c, STAIN, 0.45 * blob(x, z, -0.3, 0, 0.3, 0.2));
-  // Wide vertical splits, a dark open joint at each plank side, and a worn arris inside it.
-  c = mixRgb(c, CRACK, 0.92 * stroke(PLANK_SPLITS, x + jag(y), y));
+  // A dark open joint at each plank side and a worn arris inside it.
   c = mixRgb(c, CRACK, 0.85 * (1 - smooth(0.0, 0.016, edge)));
   c = mixRgb(c, BOARD_LIT, 0.5 * (smooth(0.01, 0.02, edge) * (1 - smooth(0.02, 0.045, edge))));
   return c;
@@ -166,7 +223,7 @@ const postPaint = (x: number, y: number, z: number) => {
   const grain = noise.fbm(x * 30, y * 6, z * 30, 3);
   c = mixRgb(c, FRAME_LIT, 0.4 * smooth(0.1, 0.5, -grain));
   c = mixRgb(c, FRAME_DEEP, 0.45 * smooth(0.15, 0.55, grain));
-  // Block joints under the cap and above the foot, plus scuffs near the floor.
+  // Shade in the cut block joints, plus scuffs near the floor.
   c = mixRgb(c, CRACK, 0.85 * (1 - smooth(0.006, 0.02, Math.abs(y - 0.103))));
   c = mixRgb(c, CRACK, 0.8 * (1 - smooth(0.006, 0.02, Math.abs(y - 0.44))));
   c = mixRgb(c, STAIN, 0.5 * smooth(0.14, 0.02, y) * (0.4 + 0.6 * noise.fbm(x * 6, 2, z * 6, 2)));
@@ -198,24 +255,22 @@ const railPaint = (x: number, y: number, z: number) => {
   c = mixRgb(c, FRAME_DEEP, 0.68 * smooth(0.45, 0.95, mottle));
   c = mixRgb(c, FRAME_LIT, 0.4 * smooth(0.1, 0.5, -grain));
   c = mixRgb(c, FRAME_DEEP, 0.45 * smooth(0.15, 0.55, grain));
-  // Long splits along the sill and the apron, and grime at the floor.
-  c = mixRgb(c, CRACK, 0.8 * stroke(RAIL_SPLITS, x + jag(y), y));
+  // Grime at the floor.
   c = mixRgb(c, STAIN, 0.55 * smooth(0.15, 0.02, y) * (0.4 + 0.6 * noise.fbm(x * 2.4, 2, z * 3, 2)));
   return mixRgb(c, CRACK, 0.7 * apronF * (1 - smooth(0.006, 0.03, Math.abs(y - 0.605))));
 };
 
-const RAIL_SPLITS: Stroke[] = [
-  [-0.62, 0.06, -0.3, 0.075, 0.026],
-  [-0.1, 0.05, 0.24, 0.062, 0.024],
-  [0.4, 0.07, 0.66, 0.058, 0.026],
-  [-0.5, 0.645, -0.16, 0.655, 0.024],
-  [0.2, 0.65, 0.55, 0.642, 0.026],
-];
+const ironPaint = (x: number, y: number, z: number) => {
+  const mottle = 0.5 + 0.5 * noise.fbm(x * 9, y * 40, z * 40, 3);
+  let c = mixRgb(IRON, IRON_DEEP, 0.75 * smooth(0.45, 0.85, mottle));
+  c = mixRgb(c, IRON_LIT, 0.6 * smooth(0.165, 0.178, y) * (1 - smooth(0.4, 0.7, mottle)));
+  return mixRgb(c, IRON_DEEP, 0.6 * (1 - smooth(0.146, 0.16, y)));
+};
 
 export default defineAsset({
   name: 'counter',
   description:
-    'Riven Lands tavern counter: a chipped pale timber slab over a near-black plank front with proud rails and corbelled corner posts.',
+    'Riven Lands tavern counter: a split pale timber slab over a near-black plank front with corbelled corner posts and a muted iron foot rail.',
   detail: 0.007,
   texture: { size: 1024 },
 
@@ -224,7 +279,7 @@ export default defineAsset({
     const notch = (x: number, z: number, w: number, d: number, yaw: number) =>
       sdf.box([w, 0.26, w], 0.001).rotateY(45).scale([1, 1, d / w]).rotateY(yaw).at(x, TOP_Y, z);
     const slab = sdf
-      .box([2.0, TOP_H, 0.6], 0.006)
+      .box([2.0, TOP_H, 0.56], 0.006)
       .at(0, TOP_Y, TOP_Z)
       .displace(0.003, (x, y, z) => noise.fbm(x * 5, y * 10, z * 6, 2), 2)
       .subtract(
@@ -236,26 +291,25 @@ export default defineAsset({
         notch(-0.58, BACK, 0.046, 0.026, -13),
         notch(0.52, BACK, 0.04, 0.026, 7),
         // Corner chips and end-grain splits.
-        sdf.box([0.1, 0.28, 0.07], 0.002).rotateY(18).at(-1.0, TOP_Y, 0.26),
-        sdf.box([0.08, 0.28, 0.08], 0.002).rotateY(-14).at(1.0, TOP_Y, -0.22),
+        sdf.box([0.1, 0.28, 0.07], 0.002).rotateY(18).at(-1.0, TOP_Y, 0.24),
+        sdf.box([0.08, 0.28, 0.08], 0.002).rotateY(-14).at(1.0, TOP_Y, -0.2),
         sdf.box([0.03, 0.28, 0.22], 0.002).rotateY(2).at(-1.0, TOP_Y, -0.04),
         sdf.box([0.028, 0.28, 0.16], 0.002).rotateY(-3).at(1.0, TOP_Y, 0.06),
       );
-    k.body('top', slab.paintFn(topPaint), {
+    const slabCuts = sdf.union(
+      ...topSplits(TOP_SPLITS, 0.014),
+      ...faceSplits(TOP_EDGE, FRONT, 0.016),
+      ...faceSplits(TOP_EDGE, BACK, 0.016),
+    );
+    const top = slab.subtract(slabCuts).paintFn(topPaint).paintWhere(slabCuts.round(0.003), TOP_CRACK, 0.003);
+    k.body('top', top, {
       color: '#b8904f',
       roughness: 0.8,
       metalness: 0,
       detail: 0.006,
       textureDensity: 1.4,
-      maxTriangles: 900,
-      bump: (x, y, z) => {
-        const side = 1 - smooth(0.716, 0.748, y);
-        const split = Math.max(
-          stroke(TOP_SPLITS, x, z - TOP_Z + jag(x)) * (1 - side),
-          stroke(TOP_EDGE, x, y + jag(x)) * side,
-        );
-        return 0.0012 * noise.fbm(x * 6, y * 40, z * 34, 2) - 0.0026 * split;
-      },
+      maxTriangles: 1150,
+      bump: (x, y, z) => 0.0012 * noise.fbm(x * 6, y * 40, z * 34, 2),
     });
 
     // --------------------------------------------------------------- planks
@@ -263,22 +317,30 @@ export default defineAsset({
     const planks = [];
     for (let i = 0; i < 7; i++) {
       const x0 = P0 + i * PITCH;
-      const z = 0.196 + (noise.random(i, 7, 3) - 0.5) * 0.012;
+      const z = plankZ(i);
       const p = sdf
         .box([PW, PLANK_TOP - PLANK_BOTTOM, z - CARRIAGE_Z], 0.004)
         .at(x0 + PW / 2, (PLANK_TOP + PLANK_BOTTOM) / 2, (z + CARRIAGE_Z) / 2);
       planks.push(p, p.rotateY(180));
     }
-    k.body('boards', sdf.union(carcass, ...planks).paintFn(boardPaint), {
+    const boardCuts = sdf.union(
+      ...PLANK_SPLITS.flatMap((list, i) => faceSplits(list, plankZ(i), 0.018)),
+      // Back planks are the front ones turned round, so x maps to the plank of -x.
+      ...BACK_SPLITS.flatMap((c) => faceSplits([c], -plankZ(plankIndex(-c[0])), 0.018)),
+    );
+    const boards = sdf
+      .union(carcass, ...planks)
+      .subtract(boardCuts)
+      .paintFn(boardPaint)
+      .paintWhere(boardCuts.round(0.003), CRACK, 0.003);
+    k.body('boards', boards, {
       color: '#38312d',
       roughness: 0.85,
       metalness: 0,
       detail: 0.007,
       textureDensity: 1.3,
-      maxTriangles: 1000,
-      bump: (x, y, z) =>
-        0.0012 * noise.fbm(x * 34, y * 5, z * 34, 2) -
-        0.003 * stroke(PLANK_SPLITS, x + jag(y), y),
+      maxTriangles: 1550,
+      bump: (x, y, z) => 0.0012 * noise.fbm(x * 34, y * 5, z * 34, 2),
     });
 
     // ---------------------------------------------------------------- posts
@@ -299,10 +361,17 @@ export default defineAsset({
       [0.906, 0.644],
       [0.71, 0.644],
     ]);
+    const postCuts = sdf.union(
+      ...faceSplits(POST_SPLITS, 0.266, 0.016),
+      // Block joints above the foot and under the corbel.
+      sdf.box([0.3, 0.014, 0.03], 0.001).at(0.81, 0.103, 0.266),
+      sdf.box([0.3, 0.014, 0.03], 0.001).at(0.81, 0.44, 0.266),
+    );
     const post = sdf
       .extrude(postProfile, 0.146, 0.004)
       .at(0, 0, 0.193)
       .subtract(
+        postCuts,
         // Chips at the cap corner, the foot corner and the shaft arris.
         sdf.box([0.05, 0.06, 0.2], 0.001).rotateY(24).at(0.9, 0.646, 0.2),
         sdf.box([0.04, 0.05, 0.18], 0.001).rotateY(-18).at(0.9, 0.0, 0.25),
@@ -310,13 +379,14 @@ export default defineAsset({
       )
       .mirror('x')
       .mirror('z');
-    k.body('posts', post.paintFn(postPaint), {
+    const postDark = postCuts.round(0.003).mirror('x').mirror('z');
+    k.body('posts', post.paintFn(postPaint).paintWhere(postDark, CRACK, 0.003), {
       color: '#403934',
       roughness: 0.85,
       metalness: 0,
       detail: 0.006,
       textureDensity: 1.3,
-      maxTriangles: 1000,
+      maxTriangles: 1100,
       bump: (x, y, z) => 0.0012 * noise.fbm(x * 26, y * 12, z * 26, 2),
     });
 
@@ -335,7 +405,7 @@ export default defineAsset({
       metalness: 0,
       detail: 0.007,
       textureDensity: 1.2,
-      maxTriangles: 500,
+      maxTriangles: 200,
       bump: (x, y, z) => 0.0012 * noise.fbm(x * 26, y * 30, z * 8, 2),
     });
 
@@ -346,16 +416,31 @@ export default defineAsset({
         sdf.box([1.58, 0.085, 0.1], 0.005).at(0, 0.6475, 0.196),
       )
       .mirror('z');
-    k.body('rails', rails.paintFn(railPaint), {
+    const sillCuts = sdf.union(...faceSplits(SILL_SPLITS, 0.25, 0.016));
+    const sillDark = sillCuts.round(0.003);
+    const sills = rails.subtract(sillCuts).paintFn(railPaint).paintWhere(sillDark, CRACK, 0.003);
+    k.body('rails', sills, {
       color: '#403934',
       roughness: 0.85,
       metalness: 0,
       detail: 0.007,
       textureDensity: 1.2,
-      maxTriangles: 600,
-      bump: (x, y, z) =>
-        0.0012 * noise.fbm(x * 30, y * 14, z * 30, 2) -
-        0.0026 * stroke(RAIL_SPLITS, x + jag(y), y),
+      maxTriangles: 450,
+      bump: (x, y, z) => 0.0012 * noise.fbm(x * 30, y * 14, z * 30, 2),
+    });
+
+    // ------------------------------------------------------------ foot rail
+    // The source's raised rail on its three brackets, in muted iron. The brackets sit on the
+    // sill and run back to the planks.
+    const bar = sdf.cylinder(0.018, 1.7, 0.006).rotateZ(90).at(0, 0.16, 0.31);
+    const bracketAt = (x: number) => sdf.box([0.035, 0.035, 0.133], 0.006).at(x, 0.158, 0.2485);
+    k.body('rail', sdf.union(bar, bracketAt(-0.7), bracketAt(0), bracketAt(0.7)).paintFn(ironPaint), {
+      color: '#6f6a65',
+      roughness: 0.55,
+      metalness: 0.65,
+      detail: 0.005,
+      textureDensity: 1.2,
+      maxTriangles: 270,
     });
   },
 });
