@@ -12,7 +12,7 @@ The knight in `packs/riven-lands/assets/knight.ts` replaces the original rig wit
 
 Route B fits a source that carries its own rig and its own joints. The pack owns a copy of a family kind with its own table of proportions, for example the goblin kind. The copy reads its joints from that table, so one file holds one source of truth. The copy keeps the bone names, the clip names, and the slot names of the Chibi Quest kind. When the port builds, run `portParity` on the source pair and list each accepted difference in the test.
 
-The goblin copy in `packs/riven-lands/assets/parts/goblin-kind.ts` builds its shapes in world meters on the adult turnaround. The skeleton reads each joint from `RIVEN_GOBLIN.joints`. The clips keep their own unit of `RIVEN_GOBLIN.scale` world meters, which is 1.45. The copy scales each pose move by that factor. Rotations do not change, so the clips keep their angles. The bone names, the clip names, the body names, and the slot names stay those of the Chibi Quest kind.
+The goblin copy in `packs/riven-lands/assets/parts/goblin-kind.ts` builds its shapes in world meters on the adult turnaround. The skeleton reads each joint from `RIVEN_GOBLIN.joints`. The clips keep their own unit of `RIVEN_GOBLIN.scale` world meters, which is 1.45. The copy scales each pose move by that factor. Rotations do not change, so the clips keep their angles. The copy draws its shapes upright and leans them forward by height (`LEAN`). The joints and the clip targets take the same lean, so the hunch and the rig agree. The bone names, the clip names, the body names, and the slot names stay those of the Chibi Quest kind.
 
 ## Route C: a space warp
 

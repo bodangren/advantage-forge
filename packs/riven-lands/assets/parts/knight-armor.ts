@@ -59,22 +59,25 @@ export function knightArmor(k: AssetContext, torso: sdf.Shape) {
   const calf = sdf.revolve(profile.polygon([
     [0, 0.45], [0.048, 0.445], [0.058, 0.4], [0.066, 0.32], [0.062, 0.26],
     [0.051, 0.18], [0.04, 0.11], [0.036, 0.068], [0, 0.062],
-  ])).at(0.089, 0, 0);
-  const ridge = sdf.capsule([0.089, 0.42, 0.05], [0.089, 0.12, 0.032], 0.013);
+  ]));
+  const ridge = sdf.capsule([0, 0.42, 0.05], [0, 0.12, 0.032], 0.013);
   // A knee cop that blends into the greave: a flat plate with rounded edges and a point below.
-  const poleyn = sdf.box([0.142, 0.096, 0.05], 0.02).rotateX(-8).at(0.088, 0.448, 0.038)
-    .union(sdf.cone([0.088, 0.418, 0.056], [0.088, 0.386, 0.044], 0.033, 0.012));
+  const poleyn = sdf.box([0.142, 0.096, 0.05], 0.02).rotateX(-8).at(0, 0.448, 0.038)
+    .union(sdf.cone([0, 0.418, 0.056], [0, 0.386, 0.044], 0.033, 0.012));
+  // The greave is built upright and then tilted onto the leg line from the knee to the ankle.
+  const tilt = (Math.atan2(ankle[0] - knee[0], knee[1] - ankle[1]) * 180) / Math.PI;
   const shin = calf.smoothUnion(0.012, ridge).smoothUnion(0.014, poleyn)
-    .paintWhere(band(0.346, 0.019).union(band(0.131, 0.023)), '#ac874e').bone('shin.L');
+    .paintWhere(band(0.346, 0.019).union(band(0.131, 0.023)), '#ac874e')
+    .at(0, -ankle[1], 0).rotateZ(tilt).at(ankle[0], ankle[1], 0).bone('shin.L');
   // A long pointed sabaton: a heel, a raised instep, and a toe that tapers to a point.
   const sabaton = sdf.chain([
-    [0.09, 0.048, -0.062, 0.044],
-    [0.09, 0.062, -0.005, 0.06],
-    [0.09, 0.055, 0.055, 0.056],
-    [0.09, 0.038, 0.115, 0.042],
-    [0.09, 0.022, 0.165, 0.024],
-    [0.09, 0.014, 0.205, 0.006],
-  ], 0.008).scale([1.12, 0.85, 1]).smoothIntersect(0.006, sdf.halfSpace([0, -1, 0], -0.004))
+    [0, 0.048, -0.062, 0.044],
+    [0, 0.062, -0.005, 0.06],
+    [0, 0.055, 0.055, 0.056],
+    [0, 0.038, 0.115, 0.042],
+    [0, 0.022, 0.165, 0.024],
+    [0, 0.014, 0.205, 0.006],
+  ], 0.008).scale([1.12, 0.85, 1]).at(ankle[0] + 0.011, 0, 0).smoothIntersect(0.006, sdf.halfSpace([0, -1, 0], -0.004))
     .paintWhere(band(0.006, 0.012), '#383941')
     .paintWhere(band(0.05, 0.008), '#8e959f').bone('foot.L');
   k.body('greaves', pair(shin.union(sabaton)), steel);
