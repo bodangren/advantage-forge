@@ -59,13 +59,14 @@ export default defineAsset({
 
     // Sigil on the right page (+X side) and runes on the left page.
     const on = (s: number, sh: ReturnType<typeof sdf.box>) => pageFrame(s, sh);
-    const R = 0.05;
-    const pt = (i: number): [number, number, number] => {
-      const a = (i * 2 * Math.PI) / 5 + Math.PI / 2;
-      return [Math.cos(a) * R, 0.031, Math.sin(a) * R];
-    };
-    const bars = [0, 1, 2, 3, 4].map((i) => sdf.capsule(pt(i), pt((i + 2) % 5), 0.007));
-    const sig = on(1, sdf.union(sdf.torus(0.065, 0.012).at(0, 0.03, 0), ...bars));
+    const dots = [0, 1, 2, 3, 4, 5].map((i) => {
+      const a = (i * Math.PI) / 3;
+      return sdf.sphere(0.007).at(Math.cos(a) * 0.049, 0.031, Math.sin(a) * 0.049);
+    });
+    const sig = on(
+      1,
+      sdf.union(sdf.torus(0.069, 0.009).at(0, 0.03, 0), sdf.torus(0.03, 0.009).at(0, 0.03, 0), sdf.sphere(0.012).at(0, 0.03, 0), ...dots),
+    );
     k.body('sigil', sig, {
       color: '#5cf55c',
       roughness: 0.3,
