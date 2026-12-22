@@ -1,0 +1,130 @@
+{
+  "run_id": "15267",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3",
+  "role": "art-review",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "ad33307d411e212ff34eea02ea8591244d0cfa3b",
+  "audited_head_sha": "ad33307d411e212ff34eea02ea8591244d0cfa3b",
+  "status": "fail",
+  "verdict": "fail",
+  "bar": 7.0,
+  "images_viewed": true,
+  "assets": [
+    {
+      "id": "rubble",
+      "commit": "76d60cea",
+      "score": 7.4,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "Angular faces and cut cracks distinguish broken masonry from rounded boulders. The top stone connects to the main heap mesh. The small stones reach the floor.",
+      "largest_difference_from_mockup": "The source has a small cluster, not a high mound. The smaller cluster and the retained moss are correct.",
+      "one_fix": "Reduce the moss shell at its exposed edges so the patches stay flat against the stone.",
+      "footprint": {"original_size_m": [0.8319, 0.4226, 0.7559], "render_size_m": [0.8310, 0.4210, 0.7540], "result": "pass", "note": "The ground origin and placements of the main pieces remain. Sharper edges increase local contact but do not increase the placement envelope. The vault places it as a static floor prop."},
+      "triangles": {"textured": 3242, "budget": 2894, "maximum_integer": 3472, "pass": true},
+      "sprites_128": "Pass. The slab, main blocks, and scattered stones read in all directions.",
+      "render_sha256": "f0a17b0996df2209b5a9f5844c7464dfdc162a3a4728b929a5e50af98ee837f9",
+      "sprite_preview_sha256": "33075db1d7ac362e1099d735ab6b54445ce4ec263c424c1ac2fae4d212b22d10",
+      "glb_sha256": "24d3159a7cdc322d2c7f9deed817930094c1161b0009dbec3b372c62afe08022"
+    },
+    {
+      "id": "gold-pile",
+      "commit": "55135acc",
+      "score": 7.3,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The hollow goblets, coin edges, and two teal gems read as treasure. Some round marks on the exposed core look painted rather than stacked.",
+      "largest_difference_from_mockup": "The source has no stone pedestal. Keeping three goblets, two gems, and five ground coins is correct.",
+      "one_fix": "Move two hidden flank coins onto the exposed side and back patches. Keep them inside the existing envelope.",
+      "footprint": {"original_size_m": [0.5463, 0.2836, 0.5175], "render_size_m": [0.5494, 0.2844, 0.5171], "result": "pass", "note": "At y = 5 mm, the overall X and Z spans each grow by about 1 mm. The central patch is narrower on all eight sampled rays. Its axial spans are 254 by 216 mm, down from 303 by 245 mm. The five loose coins meet the floor. The origin and placement envelope remain."},
+      "triangles": {"textured": 4094, "budget": 3600, "maximum_integer": 4320, "pass": true},
+      "sprites_128": "Pass. The goblet mouths and separate coins identify the treasure from every direction.",
+      "render_sha256": "12c15617940fc75782a379c8d9671dcdfe715e9a8bd667777035f6a294ca415b",
+      "sprite_preview_sha256": "8798973b504c2adcb4708fff5474a03c7edb723965132fb290f26d0e194c8a47",
+      "glb_sha256": "85bc01bd855206cf2594b0a4fa075fe771f5cc58d7273c1c0e70bf2e025edf78"
+    },
+    {
+      "id": "torch-sconce",
+      "commit": "549ef665",
+      "score": 7.7,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The yellow core and orange tips remain visible against stone at 128 px. The two detached flecks are sparks. The back hides the flame as expected.",
+      "largest_difference_from_mockup": "The source's tall wall strip remains. The round plate matches the mockup. It stays inside the wall width and keeps its mounting position.",
+      "one_fix": "Extend the warm stone tint onto the nearest upper block without increasing the brightness of the whole flame.",
+      "footprint": {"original_size_m": [0.4130, 1.2035, 0.4361], "render_size_m": [0.4138, 1.2028, 0.4357], "result": "pass", "note": "The origin, wall backing, and torch projection remain. The plate is wider but does not extend past the wall. Sharper bottom edges increase contact inside the same wall profile."},
+      "triangles": {"textured": 2700, "budget": 2600, "maximum_integer": 3120, "pass": true},
+      "sprites_128": "Pass. The torch reads as lit wherever its flame is visible. The vault and Dungeon Liberator add separate point lights. Labyrinth expects a decorative flame only. The exact game view was not run.",
+      "render_sha256": "831afa2c65597ac373193151280c05677ba247b8d00219054a79e354cc3b3be4",
+      "sprite_preview_sha256": "55eaedc062019f29882c8ed57e9e910d62b8ca241d7ec0e17a4c0a996a54114c",
+      "glb_sha256": "f6704dbf7c0d0b67ae2612f4df7fc77328b6cd8fa153967942b9007cc4dbb750"
+    },
+    {
+      "id": "arch",
+      "commit": "979c9afc",
+      "score": 7.0,
+      "verdict": "pass",
+      "pass": true,
+      "seen": "The pale wedge stones, two piers, and dark recess read at small sizes. The ledges read as thin trim bars rather than bearing stones.",
+      "largest_difference_from_mockup": "The rectangular wall field and dark panel come from the source. The asset is a recessed doorway, not the mockup's freestanding open arch.",
+      "one_fix": "Reduce the pale highlight at the front of each ledge. Keep the inner edge and the wall ends unchanged.",
+      "footprint": {"original_size_m": [2.2000, 2.4000, 0.5687], "render_size_m": [2.2019, 2.4000, 0.5703], "result": "pass", "note": "Stone ends stay at x ±1.10 m on 0.60 m courses. The shallower bevel adds local thickness. At y = 1.04 m the ledges add about 37 mm of depth on each face. At z = 0.14 m the opening still measures 1.003 m wide. The crown moves down 3 mm. The opaque shadow panel retains the source depth."},
+      "triangles": {"textured": 2720, "budget": 2296, "maximum_integer": 2755, "pass": true},
+      "sprites_128": "Pass. The ring and passage recess stay clear in the front, back, and diagonal views. The side views show the wall depth.",
+      "render_sha256": "cd8ba7f090e527419b5863b1c7d912100dcd3af5281d625d674f2feda9c5c511",
+      "sprite_preview_sha256": "500846127d29b14f3fe68364172188c56d0d59c9063bad081ccd06eef410da18",
+      "glb_sha256": "df0871f47572561c0432ac2ed07cac7dddca27df203b0959f10313e17cc4f966"
+    },
+    {
+      "id": "altar",
+      "commit": "ad33307d",
+      "score": 7.5,
+      "verdict": "fail",
+      "pass": false,
+      "seen": "The heavy slab, cut joints, and warm lamps read as a stone altar. The first mark resembles the historical Ansuz rune (ᚨ). The last resembles a square lowercase h.",
+      "largest_difference_from_mockup": "The broad slab, two lamps, and five marks follow the source layout. The approved changes to the outer marks do not affect the verdict.",
+      "one_fix": "Bevel or retract the lower edge of the first course to match the source floor band. Keep the slab and lamps in place.",
+      "footprint": {"original_size_m": [1.2000, 1.0329, 0.7992], "render_size_m": [1.1998, 1.0313, 0.8000], "original_ground_section_xz_mm": [1024.2, 686.6], "render_ground_section_xz_mm": [1079.2, 717.7], "ground_section_y_m": 0.005, "result": "fail", "note": "The base projects 55 mm wider and 31 mm deeper in the 5 mm floor section despite the matching overall size. Pivot, slab height at y = 0.90 m, and lamp centers remain. No live placement test ran."},
+      "triangles": {"textured": 4708, "budget": 4170, "maximum_integer": 5004, "pass": true},
+      "sprites_128": "Pass. The slab, stepped base, lamps, and front band identify the altar at 128 px.",
+      "render_sha256": "c28aa55126c1c36d4d29f5804d8a1e6b3b3666e14cead4581df2435f3dc89383",
+      "sprite_preview_sha256": "6ca362dcad2e083c8ad7d75de7f41e046c6cf63d987447584208cd0c7eb492c0",
+      "glb_sha256": "3f0574ddaa263ae6005b750faac914fa2035d26c047dad7e8ca5e7153d673b06"
+    }
+  ],
+  "blocking_findings": [
+    "F1 [Green] Acceptance criterion FR-7, altar: the floor section is 55 mm wider and 31 mm deeper at y = 5 mm. Restore the source base contact at packs/riven-lands/assets/altar.ts:149–165. Use the source base bevel at assets/altar.ts:99. Keep the upper slab and pivot."
+  ],
+  "nonblocking_findings": [
+    "Rubble finish, packs/riven-lands/assets/rubble.ts:260–269: the moss looks raised at wide exposed edges. Thin the shell at those edges. The rock cluster still reads.",
+    "Gold-pile finish, packs/riven-lands/assets/gold-pile.ts:219–226, 240–244: the core shows painted coin rings on the side and back. Move two hidden flank coins onto those patches. Treasure recognition and placement remain.",
+    "Torch-sconce finish, packs/riven-lands/assets/torch-sconce.ts:173–185, 401–402: the warm tint on stone remains faint. Extend it onto the nearest upper block. The flame itself reads as lit.",
+    "Arch finish, packs/riven-lands/assets/arch.ts:226–237, 291–292: the new ledges read as pale trim strips. Reduce their front-edge highlight. The ledges do not narrow the doorway or reach the module ends."
+  ],
+  "evidence": [
+    "The initial HEAD matched the brief's final asset commit and role base. Batch 6 records the Phase 3 base. Git confirms that base is the first Phase 3 asset commit's parent.",
+    "Reviewed the exact range 8dfa3db503192d5444af303900f62922d23ccb38..ad33307d411e212ff34eea02ea8591244d0cfa3b. git diff --check exited 0. It includes earlier asset batches and separate character work.",
+    "The range changes no Measure orchestration scripts, framework contract tests, or framework registry. The changed Riven tests cover the separate character work.",
+    "The Read tool opened all 20 images. The five mockups match their worktree copies byte for byte. Each sprite set has eight direction PNGs at 128 by 128 pixels.",
+    "All ten GLB triangle counts match their stats.json files. All five Riven counts meet game-set-draft.md:88–93. None of the ten GLBs has a scene node transform.",
+    "GLB triangle intersections give the floor sections, the gold core cross sections, and the arch pier and crown measurements. This method does not depend on vertex density.",
+    "The GLB materials confirm the torch emission change from #ff9a3c at 2 to #ff8c0a at 0.55. The separate vault and room lights remain at stage3d.ts:33–42, 64–67, 91–96 and dungeon-liberator/view/room.ts:74–81. Labyrinth/view/maze.ts:92–104 mounts torches without dedicated lights.",
+    "vault-places.ts:108–125, 166–184, and 192–221 records the same layout placements. Sorcerer-ziggurat/view/ziggurat.ts:170 places the altar at its summit. Dragon-flight/view/game.ts:125–139 clones the arch as a gate.",
+    "The main-checkout Phase 3 plan at lines 46–54 records 20 passes and three follow-ups. The review verdicts at ad33307d match that count and those names. Neither checkout's Phase 3 plan claims tests or final exports passed.",
+    "During the review the branch advanced to 550ae6e4. The diff from the audited SHA adds only the hanging-cage source and mockup. It does not change any of the five audited assets."
+  ],
+  "limits": [
+    "No test, render, browser, or server ran. This track has no test-strategy.md. The archived base character strategy covers the separate character work.",
+    "The review covers the existing artifacts at the five named source commits. GLB hashes identify the reviewed files. Git does not date the ignored builds.",
+    "The review checks the asset shape and game placement code. It does not prove live lighting, collision, or assembly.",
+    "Neither checkout has an initialized graph database. The audit used source references for the asset IDs. Build-graph checkpoint: no-report-warranted."
+  ],
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The altar GLB floor section fails the footprint criterion in spec.md:58."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Sections through both altar GLBs detect a change that the overall sizes in stats.json hide."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The five named asset commits change only their assigned asset files and mockups."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The read-tool records and GLB hashes identify the reviewed outputs without a fresh build."}
+  ]
+}

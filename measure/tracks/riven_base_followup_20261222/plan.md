@@ -36,7 +36,7 @@ The card `riven_game_set_20261009` or the card named on the line works these row
 - [ ] Task: (d) Close the Major debt ADV3-F1 in TD-83: `portParity` skips `equip.hold`.
   - Limit: close it before the first shield or weapon port of `riven_game_set_20261009` Phase 4.
   - The other open items of TD-83 stay in [the debt registry](../../tech-debt.md).
-- [ ] Task: (i) Change the token `223 points` to `217 points` in side task S1 of the archived [test strategy](../../archive/riven_base_character_20261009/test-strategy.md).
-  - Read `packs/riven-lands/fit.md` first. The branch `riven-game-set` changes the point count.
+- [ ] Task: (i) Change the tokens `223 points` and `1.5 cm` to `40 points` and `0.8 cm` in side task S1 of the archived [test strategy](../../archive/riven_base_character_20261009/test-strategy.md).
+  - Source: the merged `packs/riven-lands/fit.md` says "40 points (up to 0.8 cm)".
 - [ ] Task: (j) Correct `RIVEN_GOBLIN.scale` and the body ratio text in `packs/riven-lands/PORTING.md`, then flip rows ADV4-18 and ADV4-19 from `it.fails` to `it`.
   - State: the branch `riven-game-set` rewrites this text. Check the rows after that branch merges.

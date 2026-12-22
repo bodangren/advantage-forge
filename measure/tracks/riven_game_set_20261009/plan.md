@@ -50,6 +50,13 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
+  - Result: batches 6 and 7 are reviewed (`measure/runs/riven_game_set_20261009/review-batch6.json` and `review-batch7.json`). 24 of 68 assets passed.
+  - Result: `altar` is fixed (`af1afdfa`) and waits for a new check.
+  - Result: `hanging-cage` is built and waits for review.
+  - Result: 3 assets are on follow-up.
+  - Result: the branch is merged to `master` as `e0d1fcbf`.
+  - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
+  - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
 - [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 

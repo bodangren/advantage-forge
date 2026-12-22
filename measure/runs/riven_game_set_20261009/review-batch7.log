@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 15267
+role: art-review
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3
+commits: none; audited ad33307d411e212ff34eea02ea8591244d0cfa3b
+tests_run: none; inspected 20 images and 10 existing GLBs
+files: measure/runs/riven_game_set_20261009/review-batch7.json, measure/runs/riven_game_set_20261009/review-batch7.log
+plan_updates: none
+known_failures: Altar floor contact fails FR-7. Four assets pass.
+handoff: Green restores the altar base footprint. The orchestrator records the four passes and routes the altar recheck.
+END_MEASURE_AGENT_RESULT

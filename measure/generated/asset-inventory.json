@@ -19168,11 +19168,131 @@
       ]
     },
     {
+      "id": "apple",
+      "source_path": "packs/riven-lands/assets/apple.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/food/apple"
+      ]
+    },
+    {
       "id": "avatar-base",
       "source_path": "packs/riven-lands/assets/avatar-base.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
+    },
+    {
+      "id": "barrel",
+      "source_path": "packs/riven-lands/assets/barrel.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/containers/barrel"
+      ]
+    },
+    {
+      "id": "bone-pile",
+      "source_path": "packs/riven-lands/assets/bone-pile.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bottle",
+      "source_path": "packs/riven-lands/assets/bottle.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/containers/bottle"
+      ]
+    },
+    {
+      "id": "brazier",
+      "source_path": "packs/riven-lands/assets/brazier.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/brazier"
+      ]
+    },
+    {
+      "id": "bread",
+      "source_path": "packs/riven-lands/assets/bread.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/food/bread"
+      ]
+    },
+    {
+      "id": "campfire-out",
+      "source_path": "packs/riven-lands/assets/campfire-out.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "candle-cluster",
+      "source_path": "packs/riven-lands/assets/candle-cluster.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "cauldron",
+      "source_path": "packs/riven-lands/assets/cauldron.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/craft-and-trade/cauldron"
+      ]
+    },
+    {
+      "id": "chains",
+      "source_path": "packs/riven-lands/assets/chains.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/world/chains"
+      ]
+    },
+    {
+      "id": "chandelier",
+      "source_path": "packs/riven-lands/assets/chandelier.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/chandelier"
+      ]
+    },
+    {
+      "id": "counter",
+      "source_path": "packs/riven-lands/assets/counter.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/counter"
+      ]
+    },
+    {
+      "id": "crate",
+      "source_path": "packs/riven-lands/assets/crate.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/containers/crate"
+      ]
+    },
+    {
+      "id": "fireplace",
+      "source_path": "packs/riven-lands/assets/fireplace.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/fireplace"
+      ]
     },
     {
       "id": "goblin-warrior",
@@ -19181,6 +19301,22 @@
       "family": "enemies",
       "catalog_source_ids": [
         "enemies/humanoid/goblin-warrior"
+      ]
+    },
+    {
+      "id": "gold-pile",
+      "source_path": "packs/riven-lands/assets/gold-pile.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "hay-bale",
+      "source_path": "packs/riven-lands/assets/hay-bale.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/food/hay-bale"
       ]
     },
     {
@@ -19251,6 +19387,85 @@
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
+    },
+    {
+      "id": "pumpkin",
+      "source_path": "packs/riven-lands/assets/pumpkin.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/food/pumpkin"
+      ]
+    },
+    {
+      "id": "round-table",
+      "source_path": "packs/riven-lands/assets/round-table.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/round-table"
+      ]
+    },
+    {
+      "id": "rubble",
+      "source_path": "packs/riven-lands/assets/rubble.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "sack",
+      "source_path": "packs/riven-lands/assets/sack.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/containers/sack"
+      ]
+    },
+    {
+      "id": "sarcophagus",
+      "source_path": "packs/riven-lands/assets/sarcophagus.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/world/sarcophagus"
+      ]
+    },
+    {
+      "id": "shelf",
+      "source_path": "packs/riven-lands/assets/shelf.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/shelf"
+      ]
+    },
+    {
+      "id": "stool",
+      "source_path": "packs/riven-lands/assets/stool.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/furniture/stool"
+      ]
+    },
+    {
+      "id": "treasure-chest",
+      "source_path": "packs/riven-lands/assets/treasure-chest.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/containers/treasure-chest"
+      ]
+    },
+    {
+      "id": "workbench",
+      "source_path": "packs/riven-lands/assets/workbench.ts",
+      "pack": "riven-lands",
+      "family": "props",
+      "catalog_source_ids": [
+        "props/craft-and-trade/workbench"
+      ]
     }
   ],
   "scene_sources": [
@@ -20055,12 +20270,13 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 6,
+      "asset_sources": 31,
       "scene_sources": 0,
       "by_family": {
         "enemies": 1,
         "equipment": 2,
-        "heroes": 1
+        "heroes": 1,
+        "props": 20
       }
     }
   },
@@ -22605,7 +22821,7 @@
     },
     {
       "id": "1.0",
-      "source_path": "demo/public/packs/sunken-vault/1.0.0/pack.json",
+      "source_path": "demo/public/packs/sunken-vault/1.0.1/pack.json",
       "source_present": true
     }
   ],

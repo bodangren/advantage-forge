@@ -44,7 +44,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: build since 2026-12-22. World assets: 20 of 68 passed review, 3 on follow-up. Base art round 4 is allowed (PM decision, 2026-12-23).*
+  *Status: build since 2026-12-22. World assets: 24 of 68 passed review, 3 on follow-up. Base art round 4 is allowed (PM decision, 2026-12-23).*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
@@ -94,6 +94,14 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [ ] **Track: Riven Lands effects geometry: 33 catalog rows outside the game set**
   *Link: [./tracks/riven_fx_geometry_20261009/](./tracks/riven_fx_geometry_20261009/)*
+
+- [ ] **Track: Release of the redrawn marks**
+  *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
+  *Light card. Status: the sources and the Forge packs are done. The monorepo sync and the demo publish wait.*
+
+- [ ] **Track: Sorcerer Ziggurat 2D: the Thai line covers the middle word card**
+  *Link: [./tracks/sorcerer_thai_line_overlap_20261223/](./tracks/sorcerer_thai_line_overlap_20261223/)*
+  *Light card. Status: planned (`[ ]`).*
 
 - [ ] **Track: Browser tests close their browser when they end**
   *Link: [./tracks/browser_test_teardown_20261222/](./tracks/browser_test_teardown_20261222/)*
