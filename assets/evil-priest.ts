@@ -361,24 +361,35 @@ export default defineAsset({
       bone: 'head',
       bump: (x, y, z) => 0.0007 * noise.fbm(x * 90, y * 90, z * 90, 2),
     });
-    // The symbol: an inverted cross with forked tips, lying on the hat's front wall.
+    // The emblem: a flame with a hollow heart, lying on the hat's front wall and on the medallion.
     const SY = 0.078;
     const alpha = Math.atan(0.04 / 0.132) / rad;
-    const bar = (a: [number, number], b: [number, number], r: number) => sdf.capsule([a[0], a[1], 0], [b[0], b[1], 0], r);
-    const symbolLocal = sdf
-      .smoothUnion(
-        0.004,
-        bar([0, -0.05], [0, 0.04], 0.0058),
-        bar([-0.028, -0.01], [0.028, -0.01], 0.0058),
-        bar([0, 0.04], [-0.014, 0.056], 0.0045),
-        bar([0, 0.04], [0.014, 0.056], 0.0045),
-        bar([-0.028, -0.01], [-0.034, 0.006], 0.0045),
-        bar([0.028, -0.01], [0.034, 0.006], 0.0045),
-        sdf.sphere(0.0085).at(0, -0.052, 0),
-        sdf.sphere(0.0072).at(-0.031, -0.01, 0),
-        sdf.sphere(0.0072).at(0.031, -0.01, 0),
-      )
-      .scale([0.95, 0.95, 1.1])
+    const flame = (size: number, depth: number) => {
+      const outline = (points: [number, number][]) =>
+        profile.polygon(points.map(([x, y]): [number, number] => [x * size, y * size]), { smooth: true, samples: 4 });
+      const outer = outline([
+        [0.006, 0.06],
+        [0.016, 0.032],
+        [0.036, -0.006],
+        [0.032, -0.04],
+        [0, -0.06],
+        [-0.032, -0.04],
+        [-0.036, -0.008],
+        [-0.02, 0.014],
+        [-0.024, 0.038],
+        [-0.006, 0.022],
+      ]);
+      const heart = outline([
+        [0.003, 0.006],
+        [0.014, -0.022],
+        [0.01, -0.038],
+        [0, -0.042],
+        [-0.012, -0.036],
+        [-0.014, -0.022],
+      ]);
+      return sdf.extrude(outer, depth, 0.002 * size).subtract(sdf.extrude(heart, depth * 2));
+    };
+    const symbolLocal = flame(1, 0.012)
       .rotateX(alpha)
       .at(0, SY, hatR(SY) * HAT_Z);
     k.body('hat-symbol', hatPose(symbolLocal), { color: C.symbol, roughness: 0.5, detail: 0.003, bone: 'head', emissive: C.symbol, emissiveIntensity: 0.25 });
@@ -540,9 +551,7 @@ export default defineAsset({
       .union(
         sdf.cylinder(0.03, 0.008, 0.003).rotateX(90).at(0, 0, 0),
         sdf.torus(0.026, 0.0036).rotateX(90).at(0, 0, 0.004),
-        sdf.capsule([0, -0.017, 0.006], [0, 0.015, 0.006], 0.0032),
-        sdf.capsule([-0.011, -0.006, 0.006], [0.011, -0.006, 0.006], 0.0032),
-        sdf.sphere(0.0055).at(0, 0.02, 0.005),
+        flame(0.36, 0.006).at(0, 0, 0.006),
       )
       .at(0, MED_Y, medZ);
     k.body('chain', banded(sdf.union(...chainLinks, medallion)), { color: C.iron, roughness: 0.5, metalness: 0.7, detail: 0.003 });
