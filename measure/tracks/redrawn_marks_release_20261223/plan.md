@@ -13,8 +13,11 @@ Track: `redrawn_marks_release_20261223`.
   - Result: `db9ca264` (sunken-vault 1.0.1, 2D pack 1.6.1) and `9c22b513` (2D pack 1.6.2).
 - [b] Task: Sync the release to the monorepo. — deferred:monorepo
   - Handoff: `out/monorepo-sync/handoff-ed8f045c.md`, sent to the PM on 2026-12-23.
-  - Wait: the monorepo commit. Owner: the monorepo project.
+  - Wait: only for Primary, with the release of 28 December. Owner: the monorepo project.
   - PM dates (2026-12-23): website copies by 24 December 12:00. The Primary app gets it with the release of 28 December.
+  - PM fact (2026-12-23): the altar files of handoff `ed8f045c` are live on the website since the night of 2026-12-23.
+    Evidence: Monorepo commit `362206700` on `master`. The PM compared the live files with the commit.
+  - A later redraw of two altar marks will replace those files with the marks handoff due 26 December.
 - [~] Task: Redraw of marks, items and backdrops and the sarcophagus lid.
   - Due: a file-copy handoff by 26 December 18:00, with the same file names and sizes and neutral commit text.
   - Due with the handoff: one side-by-side picture at student size.
