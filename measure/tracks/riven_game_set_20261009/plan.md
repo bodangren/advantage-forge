@@ -90,6 +90,9 @@ PM order (2026-12-23):
   - PM decision (2026-12-23): one human and one creature start first. They are the villager and the goblin warrior face.
   - PM decision (2026-12-23): send the PM the picture next to the reference.
   - PM decision (2026-12-23): the other characters start only when the faces of these two reach the bar.
+  - Result (2026-12-23): the villager face is 7.0, below the bar of 7.5. The goblin warrior face is 7.5, a borderline value. These are builder ratings only.
+  - Evidence: commits `03da1dfd` and `d6791d37` on branch `riven-characters`.
+  - Next: one more pass and one independent picture review come after the sentence panel.
 - [ ] Task: Independent review of the characters (bar 7.5); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` and `./forge check <name> --pack riven-lands` for each accepted row; record the evidence.
 
@@ -110,6 +113,9 @@ PM order (2026-12-23):
   - Result: the branch is merged to `master` as `e0d1fcbf`. The merge holds the branch through `1e317a70` only.
   - Result of batch 8 (`measure/runs/riven_game_set_20261009/review-batch8.json`): `hanging-cage` and `altar` pass. 26 of 68 assets passed.
   - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is done and the joint re-checks passed in batch 9.
+  - Result (2026-12-23): six flat tiles are built on branch `riven-game-set` (`0650440a` to `48dce976`). The image review is open.
+  - Result (2026-12-23): `stairs`, `wall-corner`, `wall`, and `well` are built on branch `riven-game-set` (`256d5253`). The image review is open.
+  - Follow-up: `stairs`, `wall-corner`, and `well` need a textured rebuild before the review.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
@@ -130,6 +136,10 @@ PM order (2026-12-23):
     - `lantern-handheld` `703895dd`
   - Result: all six pieces passed the image review (`measure/runs/riven_game_set_20261009/review-pieces1.json` and `review-recheck-hem-shield.json`).
   - Body armor and capes may start. They started on 2026-12-23.
+  - Result (2026-12-23): the head pieces are built on branch `riven-game-set` (`d37629e7`). The image review is open.
+  - Result (2026-12-23): the body armor and cape pieces are built on branch `riven-game-set` (`293b689d` to `f25f7faa`). The image review is open.
+  - Follow-up: `shoulder-armor` must pass `forge check`. A tag in the frozen base tunic stops it now.
+  - Record before deletion: the last commits of the unmerged duel branches are `duel/d-15356-b` `a520a4cf` and `duel/d-15392-b` `7e68bec7`.
   - Before the first shield or weapon port: close TD-83 ADV3-F1 (row (d) of [the base follow-ups](../riven_base_followup_20261222/plan.md)).
 - [ ] Task: Run `./forge check <piece> --pack riven-lands` on every piece; fix show-through, gaps, floor, and clip clearance.
 - [ ] Task: Independent review per slot batch (bar 7.0); rework pieces below the bar.
