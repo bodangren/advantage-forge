@@ -18,7 +18,7 @@ Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2
 - [x] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
   Result: branch `sentence-panel`; commits `f7075e1a` (kit), `1a312300` and `dbc4b6ac` (games), `1f49f615` (phone layout). The 60 loop, kit, and geometry cases pass at `4e15bc06`. The branch is not merged.
 - [x] Task: Make the 2D round buttons 44 px or more, when the change is small.
-  Result: commit `1a312300`. The tap area is 55 game px, which is 44 px on a 390 px phone. The drawn size stays the same.
+  Result: commit `1a312300`. The tap area is 55 game px, which is 44 px on a 390 px phone. `button` keeps its drawn height of 48 game px. The default disc of `StatusBar2D.icon` grew from 36 to 44 game px (commit `f7075e1a`).
   Note: no automated test proves that the tap areas do not overlap.
 - [~] Task: Run the reviews.
   Note: review A passed at `1f49f615` (`measure/runs/sentence_panel_20261223/review-a-1f49f615.json`, in the worktree of branch `sentence-panel`, not committed).

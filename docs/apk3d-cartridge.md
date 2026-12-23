@@ -673,8 +673,11 @@ Every sentence game shows one panel in both views: the meaning of the sentence (
 
 A 390 px phone shows the 480 px game, so a button of 44 game px is about 36 px on the screen.
 `button` and `StatusBar2D.icon` therefore take a tap area of at least `TAP_MIN` (55 game px,
-44 px on that phone). The drawn button does not grow. The icons stand apart, so two tap areas
-do not overlap. A view that stacks `button`s keeps their centers 55 game px or more apart.
+44 px on that phone). `button` draws a pill 48 game px high and at least 80 game px wide, as
+before; only its tap area is higher. `StatusBar2D.icon` draws a disc 44 game px across by default
+(radius 22; it was 36 game px, radius 18), and its tap area is 55 game px square, or the disc when
+a `radius` makes it larger. The icons stand apart, so two tap areas do not overlap. A view that
+stacks `button`s keeps their centers 55 game px or more apart.
 
 ## 10. Simulation and testing (decision i)
 
