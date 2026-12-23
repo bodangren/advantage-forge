@@ -193,6 +193,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
+    // The shared sentence panel (the meaning on top, then the blanks), under the status bar.
     const panel = new WordPanel2D(scene, 66);
 
     audio.defineMood('run', { bpm: 116, chords: [[57, 60, 64], [62, 65, 69], [55, 59, 62], [60, 64, 67]], busy: true, drum: false });

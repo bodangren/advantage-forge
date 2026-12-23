@@ -93,6 +93,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     spellEl.textContent = t('sentence', { index: Math.min(s.sentence + 1, s.sentences.length), total: s.sentences.length });
     pips(courageEl, s.courage, TUNING.courage);
     if (!sentence) return;
+    // The shared sentence panel: the meaning on top, then one blank for each word of the
+    // sentence that the student has not found yet. It takes the translation as it is.
     sentenceBar(bar, sentence.words, s.word, s.helper, sentence.translation);
   }
 
