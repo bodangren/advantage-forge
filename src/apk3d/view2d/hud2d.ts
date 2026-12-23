@@ -4,7 +4,7 @@
  * round buttons. Every text comes from the caller (the game's catalog), as in the 3D HUD.
  */
 import type * as Phaser from 'phaser';
-import { spreadBoxes } from '../sim/index.js';
+import { blankOf, spreadBoxes } from '../sim/index.js';
 
 export const FONT = "'Fredoka', 'Mitr', 'Noto Sans Thai', system-ui, sans-serif";
 export const COLORS = { ink: '#2b1d3a', paper: 0xfffdf7, night: 0x121a2c, gold: 0xffd84a, green: 0x2fa84f, red: 0xe0452f, purple: 0x6a3fd1, tagFill: 0x2b1d3a };
@@ -162,19 +162,21 @@ export class StatusBar2D {
 
   set(value: string, right: string): void {
     this.value.setText(value).setScale(1);
+    this.place.setScale(1);
     this.right.setText(right);
-    // A long value (a phone, many meters) shrinks into the room left of the right text.
+    // A long value (a phone, many meters) or place name shrinks into the room left of the right text.
     const room = this.right.x - this.right.width - 12 - this.value.x;
-    if (room > 0 && this.value.width > room) this.value.setScale(room / this.value.width);
+    for (const line of [this.value, this.place]) if (room > 0 && line.width > room) line.setScale(room / line.width);
   }
 
   /**
    * A round button at the right end (the story book, the sound); returns its label object.
    * `label` is the accessible name from the game's catalog; `glyph` is the visible character.
-   * `radius` lets a view meet its composition's minimum touch target.
+   * `radius` lets a view meet its composition's minimum touch target; the default makes a button
+   * of 44 game px.
    */
   icon(label: string, onTap: () => void, options: { glyph?: string; radius?: number } = {}): Phaser.GameObjects.Text {
-    const r = options.radius ?? 18;
+    const r = options.radius ?? 22;
     const x = this.edge - r;
     const disc = this.scene.add.circle(x, 34, r, 0xffffff, 0.14).setScrollFactor(0).setDepth(19_001).setName(label);
     const t = text(this.scene, x, 34, options.glyph ?? label, 18).setOrigin(0.5).setScrollFactor(0).setDepth(19_002).setName(label);
@@ -185,10 +187,88 @@ export class StatusBar2D {
   }
 }
 
+type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string }> };
+const Segmenter = (Intl as unknown as { Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter }).Segmenter;
+
+/** Breaks a too wide Thai line between words: Thai has no spaces, so Phaser would break inside a word. */
+function wrapThai(label: Phaser.GameObjects.Text, value: string, maxWidth: number): void {
+  if (!Segmenter || !thai(value) || label.width <= maxWidth) return;
+  const lines = [''];
+  for (const { segment } of new Segmenter('th', { granularity: 'word' }).segment(value)) {
+    const line = lines[lines.length - 1]!;
+    label.setText(line + segment);
+    if (line && label.width > maxWidth) lines.push(segment);
+    else lines[lines.length - 1] = line + segment;
+  }
+  label.setText(lines.join('\n'));
+}
+
 /**
- * A word panel under the status bar, in screen space: a sentence to build (done words green, the
- * next word highlighted in Helper mode) or a label over one big word ("Find the meaning of" /
- * "brave"). `bottom` is the screen y under the panel, for the arena's free area.
+ * The content of the sentence panel (the 2D twin of `sentenceBar`): the meaning of the sentence
+ * on top, then the words as blanks that fill in word by word. The first `found` words show, the
+ * others are blanks; `helper` marks the next blank. An empty or missing `meaning` leaves the
+ * meaning line out; `words = []` gives the meaning only.
+ *
+ * `box` is centered on its x = 0 and starts at its y = 0. It has no background: the caller puts
+ * it on its own paper (a card, an order card) and places it. `WordPanel2D.sentence` and
+ * `Card2D.sentence` draw it for you.
+ */
+export function sentenceBlock(
+  scene: Phaser.Scene,
+  words: readonly string[],
+  found: number,
+  helper: boolean,
+  meaning: string | undefined,
+  maxWidth: number,
+  size = 20,
+): { box: Phaser.GameObjects.Container; width: number; height: number } {
+  const children: Phaser.GameObjects.Text[] = [];
+  let width = 0;
+  let height = 0;
+  if (meaning) {
+    const top = text(scene, 0, 0, meaning, size, COLORS.ink).setOrigin(0.5, 0).setPadding(2, 2, 2, 1).setName('sentence-meaning');
+    wrapThai(top, meaning, maxWidth);
+    top.setWordWrapWidth(maxWidth, true);
+    children.push(top);
+    width = top.width;
+    height = top.height;
+  }
+  const labels = words.map((w, k) => {
+    const done = k < found;
+    const t = text(scene, 0, 0, done ? w : blankOf(w), size, done ? '#2fa84f' : '#b9a9cc').setOrigin(0, 0).setPadding(3, 1, 3, 1);
+    if (!done && k === found && helper) t.setBackgroundColor('#ffe98a');
+    return t;
+  });
+  // Lines of words, each line centered.
+  const lines: Phaser.GameObjects.Text[][] = [];
+  let x = 0;
+  for (const t of labels) {
+    if (!lines.length || (x + t.width > maxWidth && lines[lines.length - 1]!.length)) {
+      lines.push([]);
+      x = 0;
+    }
+    lines[lines.length - 1]!.push(t);
+    x += t.width + 6;
+  }
+  if (height && lines.length) height += 2;
+  for (const line of lines) {
+    const lineW = line.reduce((sum, t) => sum + t.width + 6, -6);
+    width = Math.max(width, lineW);
+    let lx = -lineW / 2;
+    for (const t of line) {
+      t.setPosition(lx, height);
+      lx += t.width + 6;
+    }
+    height += size + 10;
+  }
+  children.push(...labels);
+  return { box: scene.add.container(0, 0, children).setName('sentence-panel'), width, height };
+}
+
+/**
+ * A word panel under the status bar, in screen space: the sentence panel (the meaning over a
+ * sentence to build) or a label over one big word ("Find the meaning of" / "brave"). `bottom` is
+ * the screen y under the panel, for the arena's free area.
  */
 export class WordPanel2D {
   private box: Phaser.GameObjects.Container | null = null;
@@ -201,36 +281,12 @@ export class WordPanel2D {
     this.bottom = y;
   }
 
-  sentence(words: readonly string[], next: number, helper: boolean): void {
-    const size = 20;
-    const maxW = Math.min(this.scene.scale.width - 40, 640);
-    const labels = words.map((w, k) => {
-      const done = k < next;
-      const t = text(this.scene, 0, 0, w, size, done ? '#2fa84f' : COLORS.ink).setOrigin(0, 0).setPadding(3, 1, 3, 1);
-      if (!done && k === next && helper) t.setBackgroundColor('#ffe98a');
-      return t;
-    });
-    // Lines of words, each line centered.
-    const lines: Phaser.GameObjects.Text[][] = [[]];
-    let x = 0;
-    for (const t of labels) {
-      if (x + t.width > maxW && lines[lines.length - 1]!.length) {
-        lines.push([]);
-        x = 0;
-      }
-      lines[lines.length - 1]!.push(t);
-      x += t.width + 6;
-    }
-    const lineH = size + 12;
-    const width = Math.max(...lines.map((l) => l.reduce((sum, t) => sum + t.width + 6, -6))) + 28;
-    lines.forEach((line, i) => {
-      let lx = -line.reduce((sum, t) => sum + t.width + 6, -6) / 2;
-      for (const t of line) {
-        t.setPosition(lx, 10 + i * lineH);
-        lx += t.width + 6;
-      }
-    });
-    this.show(labels, width, lines.length * lineH + 12);
+  /** The sentence panel: see `sentenceBlock` for the arguments. Nothing to show hides the panel. */
+  sentence(words: readonly string[], found: number, helper: boolean, meaning?: string): void {
+    if (!meaning && !words.length) return this.hide();
+    const block = sentenceBlock(this.scene, words, found, helper, meaning, Math.min(this.scene.scale.width - 40, 640));
+    block.box.setPosition(0, 8);
+    this.show([block.box], block.width + 28, block.height + 14);
   }
 
   target(label: string, value: string): void {

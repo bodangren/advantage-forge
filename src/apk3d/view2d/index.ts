@@ -25,6 +25,7 @@ export {
   FONT,
   popup,
   recolorTag,
+  sentenceBlock,
   StatusBar2D,
   tag,
   text,

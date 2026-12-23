@@ -393,14 +393,25 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
-.sentence-bar .found {
+.sentence-bar:empty {
+  display: none;
+}
+/* The panel content, on the bar or in a slot of a card or bubble; it takes the slot's font size. */
+[data-sentence-panel] .sentence-meaning {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+[data-sentence-panel] .sentence-meaning.th {
+  font-size: 1.1em;
+}
+[data-sentence-panel] .found {
   color: var(--green);
 }
-.sentence-bar .blank {
+[data-sentence-panel] .blank {
   color: #b9a9cc;
   letter-spacing: 1px;
 }
-.sentence-bar .blank.next {
+[data-sentence-panel] .blank.next {
   color: var(--purple);
   text-decoration: underline;
 }

@@ -9,7 +9,7 @@
  * `targets` lists the center of every tappable element (game pixels) for the QC driver.
  */
 import type * as Phaser from 'phaser';
-import { COLORS, FONT, text } from './hud2d.js';
+import { COLORS, FONT, sentenceBlock, text } from './hud2d.js';
 
 export interface Rect {
   x: number;
@@ -398,6 +398,14 @@ export class Card2D {
       .setOrigin(options.center ? 0.5 : 0, 0);
     this.add(t);
     this.y += t.height + GAP;
+  }
+
+  /** The sentence panel as a block of the card: see `sentenceBlock` for the arguments. */
+  sentence(words: readonly string[], found: number, helper: boolean, meaning?: string, size = 22): void {
+    const block = sentenceBlock(this.scene, words, found, helper, meaning, this.width - 2 * PAD, size);
+    block.box.setPosition(this.width / 2, this.y);
+    this.add(block.box);
+    this.y += block.height + GAP;
   }
 
   /** Text with `<b>…</b>` parts in bold and `\n` line breaks, wrapped word by word. */
