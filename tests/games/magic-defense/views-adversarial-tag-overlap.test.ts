@@ -1,6 +1,6 @@
 import { chromium, type Browser } from 'playwright';
 import { createServer } from 'vite';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 
 /**
  * Compact landscape (480x320) is out of play for Magic Defense (orchestrator decision
@@ -23,6 +23,7 @@ it('shows the kit turn cover at 480x320 with 150% text and resumes on return to 
     await server.listen();
     browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-unsafe-swiftshader'] });
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    onTestFinished(() => page.close());
     // Raw seed 14 gives game seed 7.
     await page.addInitScript(() => {
       const original = Crypto.prototype.getRandomValues;

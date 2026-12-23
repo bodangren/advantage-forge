@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 
 /**
  * Kit turn-cover contract for Magic Defense compact landscape (C-R15-1, C-R15-2,
@@ -137,8 +137,14 @@ async function settle(page: Page): Promise<void> {
   await page.waitForTimeout(800);
 }
 
-it('the kit turn cover shows and fills every compact landscape viewport', async () => {
+async function openPage(): Promise<Page> {
   const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  onTestFinished(() => page.close());
+  return page;
+}
+
+it('the kit turn cover shows and fills every compact landscape viewport', async () => {
+  const page = await openPage();
   try {
     await seedPage(page);
     await mountGame(page);
@@ -172,7 +178,7 @@ it('the kit turn cover shows and fills every compact landscape viewport', async 
 }, 180_000);
 
 it('the cover exposes an accessible instruction a screen reader announces', async () => {
-  const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await openPage();
   try {
     await seedPage(page);
     await mountGame(page);
@@ -216,7 +222,7 @@ it('the cover exposes an accessible instruction a screen reader announces', asyn
 }, 180_000);
 
 it('everything under the cover is inert: Tab never reaches the spell card and clicks do nothing', async () => {
-  const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await openPage();
   try {
     await seedPage(page);
     await mountGame(page);
@@ -267,7 +273,7 @@ it('everything under the cover is inert: Tab never reaches the spell card and cl
 }, 180_000);
 
 it('a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE)', async () => {
-  const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await openPage();
   try {
     await seedPage(page);
     await mountGame(page);
@@ -356,7 +362,7 @@ it('a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE)
 }, 240_000);
 
 it('rotating back without the reader resumes the round', async () => {
-  const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await openPage();
   try {
     await seedPage(page);
     await mountGame(page);
