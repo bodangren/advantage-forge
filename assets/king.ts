@@ -293,7 +293,7 @@ export default humanoidAsset({
     const scepterJewel = sdf.ellipsoid([0.02, 0.026, 0.02]).at(0, 0.232, 0).paint(C.ruby);
     k.body('scepter', sc(sdf.union(scepterGold, scepterJewel)), { color: C.gold, roughness: 0.35, metalness: 0.8, detail: 0.003, bone: 'knife.R' });
 
-    // ------------------------------------------------------------------ the orb with a cross, held in the left hand
+    // ------------------------------------------------------------------ the orb with a small gold ball on top, held in the left hand
     const GL = h.arms.L.GRIP;
     const orbAt = (s: sdf.Shape) => s.at(GL[0], GL[1] + 0.058, GL[2] + 0.005);
     const orb = sdf.union(
@@ -301,8 +301,7 @@ export default humanoidAsset({
       sdf.torus(0.04, 0.007).at(0, 0, 0),
       sdf.torus(0.03, 0.007).at(0, -0.03, 0),
       sdf.cylinder(0.016, 0.01, 0.003).at(0, 0.04, 0),
-      sdf.box([0.01, 0.042, 0.01], 0.003).at(0, 0.066, 0),
-      sdf.box([0.032, 0.01, 0.01], 0.003).at(0, 0.072, 0),
+      sdf.sphere(0.012).at(0, 0.056, 0),
     );
     const orbGem = sdf.sphere(0.009).at(0, 0.0, 0.043).paint(C.ruby);
     k.body('orb', orbAt(sdf.union(orb, orbGem)), { color: C.gold, roughness: 0.3, metalness: 0.8, detail: 0.003, bone: 'knife.L' });
