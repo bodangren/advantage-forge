@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 76.
-Tracks by status: new: 24; in_progress: 50; completed: 2.
-Tracks by workstream: assets: 35; games: 38; foundation: 3.
+Tracks: 84.
+Tracks by status: new: 32; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 35; games: 46; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -32,18 +32,23 @@ Tracks by workstream: assets: 35; games: 38; foundation: 3.
 | [game_astral_mage_20260928](../tracks/game_astral_mage_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_castle_defense_20260928](../tracks/game_castle_defense_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_castle_defense_rebuild_20261029](../tracks/game_castle_defense_rebuild_20261029/) | in_progress | games | 4/11 | 11 | — |
+| [game_common_tools_20261223](../tracks/game_common_tools_20261223/) | new | games | 0/3 | 3 | — |
 | [game_devourer_slime_port_20260928](../tracks/game_devourer_slime_port_20260928/) | in_progress | games | 5/6 | 6 | — |
 | [game_dragon_flight_port_20260928](../tracks/game_dragon_flight_port_20260928/) | in_progress | games | 5/6 | 6 | — |
 | [game_dragon_rider_20260928](../tracks/game_dragon_rider_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_dungeon_liberator_port_20260928](../tracks/game_dungeon_liberator_port_20260928/) | in_progress | games | 5/6 | 6 | — |
 | [game_enchanted_library_20260928](../tracks/game_enchanted_library_20260928/) | in_progress | games | 11/12 | 8 | — |
+| [game_finish_now_20261223](../tracks/game_finish_now_20261223/) | new | games | 0/3 | 3 | — |
+| [game_generator_20261223](../tracks/game_generator_20261223/) | new | games | 0/3 | 3 | — |
 | [game_griffin_riders_escape_20260928](../tracks/game_griffin_riders_escape_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_griffin_sky_joust_20260928](../tracks/game_griffin_sky_joust_20260928/) | in_progress | games | 12/14 | 8 | — |
 | [game_gryphon_patrol_20260928](../tracks/game_gryphon_patrol_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_haunted_library_20260928](../tracks/game_haunted_library_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [game_hear_english_20261223](../tracks/game_hear_english_20261223/) | new | games | 0/3 | 3 | — |
 | [game_hero_vs_zombie_port_20260928](../tracks/game_hero_vs_zombie_port_20260928/) | in_progress | games | 5/6 | 6 | — |
 | [game_labyrinth_goblin_king_20260928](../tracks/game_labyrinth_goblin_king_20260928/) | in_progress | games | 7/8 | 7 | — |
 | [game_magic_defense_20260928](../tracks/game_magic_defense_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [game_missed_word_20261223](../tracks/game_missed_word_20261223/) | new | games | 0/3 | 3 | — |
 | [game_monster_encounters_port_20260928](../tracks/game_monster_encounters_port_20260928/) | in_progress | games | 1/6 | 6 | — |
 | [game_paladins_twin_soul_20260928](../tracks/game_paladins_twin_soul_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_platform_port_20260928](../tracks/game_platform_port_20260928/) | in_progress | games | 11/13 | 10 | — |
@@ -53,14 +58,16 @@ Tracks by workstream: assets: 35; games: 38; foundation: 3.
 | [game_rune_forge_chamber_20260928](../tracks/game_rune_forge_chamber_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_rune_match_20260928](../tracks/game_rune_match_20260928/) | in_progress | games | 9/10 | 7 | — |
 | [game_shadow_gate_dungeon_20260928](../tracks/game_shadow_gate_dungeon_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [game_shell_20261223](../tracks/game_shell_20261223/) | new | games | 0/4 | 4 | — |
 | [game_sorcerer_ziggurat_20260928](../tracks/game_sorcerer_ziggurat_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_spellweavers_run_20260928](../tracks/game_spellweavers_run_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_storm_castle_tower_20260928](../tracks/game_storm_castle_tower_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [game_stuck_help_20261223](../tracks/game_stuck_help_20261223/) | new | games | 0/3 | 3 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
-| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | in_progress | assets | 5/6 | 8 | — |
+| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | new | assets | 5/6 | 8 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_base_followup_20261222](../tracks/riven_base_followup_20261222/) | new | assets | 2/7 | 7 | — |
@@ -78,6 +85,7 @@ Tracks by workstream: assets: 35; games: 38; foundation: 3.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
+| [sentence_panel_20261223](../tracks/sentence_panel_20261223/) | in_progress | games | 0/6 | 6 | — |
 | [sorcerer_thai_line_overlap_20261223](../tracks/sorcerer_thai_line_overlap_20261223/) | new | games | 0/1 | 1 | — |
 | [tests_preset_colour_pin_20261216](../tracks/tests_preset_colour_pin_20261216/) | new | assets | 0/1 | 1 | — |
 | [typecheck_td35_errors_20261216](../tracks/typecheck_td35_errors_20261216/) | new | assets | 0/1 | 1 | — |

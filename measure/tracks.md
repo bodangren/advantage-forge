@@ -9,6 +9,8 @@ This registry gives each historical, current, and planned work item one Measure 
 - [Asset production](#asset-production)
 - [Games](#games)
 - [Riven Lands pack](#riven-lands-pack)
+- [Game kit: planned after 22 January 2027](#game-kit-planned-after-22-january-2027)
+- [Riven Lands catalog](#riven-lands-catalog)
 - [Shelved Tracks](#shelved-tracks)
 
 ## Priority order
@@ -19,9 +21,13 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Release of the redrawn marks**
+- [ ] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: in progress. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo copies (deferred:monorepo, PM date 10 January) and new landing screenshots in Primary stay open.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: `[b]` deferred:monorepo: the open work waits on the monorepo copies, and the Forge-only marks task follows after 10 January. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo copies (deferred:monorepo, PM date 10 January) and new landing screenshots in Primary stay open.*
+
+- [~] **Track: One sentence panel for all sentence games**
+  *Link: [./tracks/sentence_panel_20261223/](./tracks/sentence_panel_20261223/)*
+  *Standard card. PM order (2026-12-23): ready in Forge by 2027-01-05, so that the monorepo project can port it. Priority: directly after the redraws of 26 December and before the next Riven Lands set. Status: in progress.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
@@ -58,6 +64,38 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
   *Link: [./tracks/riven_base_followup_20261222/](./tracks/riven_base_followup_20261222/)*
   *Light card: the open rows of the archived base track. The base (6.5) and the goblin warrior (5.0) are below the bar; the game set art round owns their rework. Gate G1 (the design pick): design C, try 1 (PM decision, 2026-12-23); a reversal re-opens the design task.*
   *Status: planned (`[ ]`). Close TD-83 ADV3-F1 before the first shield or weapon port of the game set.*
+
+## Game kit: planned after 22 January 2027
+
+- [ ] **Track: Game kit: the child hears the English after a right answer**
+  *Link: [./tracks/game_hear_english_20261223/](./tracks/game_hear_english_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 2.5. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: common tools for words, sentences and results**
+  *Link: [./tracks/game_common_tools_20261223/](./tracks/game_common_tools_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, part 3. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: one game shell for both views**
+  *Link: [./tracks/game_shell_20261223/](./tracks/game_shell_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, part 4. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: a missed word comes back later**
+  *Link: [./tracks/game_missed_word_20261223/](./tracks/game_missed_word_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, part 2. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: help for a child who is stuck**
+  *Link: [./tracks/game_stuck_help_20261223/](./tracks/game_stuck_help_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, part 1. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: "Finish now" and a class time**
+  *Link: [./tracks/game_finish_now_20261223/](./tracks/game_finish_now_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, part 5. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+- [ ] **Track: Game kit: a generator for new games**
+  *Link: [./tracks/game_generator_20261223/](./tracks/game_generator_20261223/)*
+  *Light card. Source: game kit review of 2026-12-23, section 3b, other new parts. Status: planned (`[ ]`). Do not start before 22 January 2027.*
+
+## Riven Lands catalog
 
 - [ ] **Track: Riven Lands heroes: 44 catalog rows outside the game set**
   *Link: [./tracks/riven_heroes_20261009/](./tracks/riven_heroes_20261009/)*

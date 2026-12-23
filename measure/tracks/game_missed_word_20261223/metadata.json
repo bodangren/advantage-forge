@@ -1,0 +1,16 @@
+{
+  "track_id": "game_missed_word_20261223",
+  "type": "feature",
+  "status": "new",
+  "lane": "light",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-23T00:00:00Z",
+  "description": "A missed word comes back later in the run, so the child practices it again.",
+  "estimated_tasks": 3,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-23 from the game kit review, section 3b, part 2. The lane is set again when the card starts.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [],
+  "dependencies": []
+}

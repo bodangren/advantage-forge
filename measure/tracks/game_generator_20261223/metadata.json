@@ -1,0 +1,19 @@
+{
+  "track_id": "game_generator_20261223",
+  "type": "feature",
+  "status": "new",
+  "lane": "light",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-23T00:00:00Z",
+  "description": "A generator makes new games faster, and one common test checks all games.",
+  "estimated_tasks": 3,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-23 from the game kit review, section 3b, other new parts. The lane is set again when the card starts.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [],
+  "dependencies": [
+    "game_common_tools_20261223",
+    "game_shell_20261223"
+  ]
+}
