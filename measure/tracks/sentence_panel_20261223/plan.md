@@ -10,7 +10,8 @@ Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2
 
 - [ ] Task: Review the specification.
   Note: waits for a review route (none open on 2026-12-23 morning; PM order: the loop test starts now, the review must pass before the panel code merges).
-- [~] Task: Write the test strategy.
+- [x] Task: Write the test strategy.
+  Result: `measure/tracks/sentence_panel_20261223/test-strategy.md`, commit `0ce74a33`.
 - [ ] Task: Write the failing loop test.
 - [ ] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
 - [ ] Task: Make the 2D round buttons 44 px or more, when the change is small.
