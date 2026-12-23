@@ -119,8 +119,14 @@ PM order (2026-12-23):
   - Result: the branch is merged to `master` as `e0d1fcbf`. The merge holds the branch through `1e317a70` only.
   - Result of batch 8 (`measure/runs/riven_game_set_20261009/review-batch8.json`): `hanging-cage` and `altar` pass. 26 of 68 assets passed.
   - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is done and the joint re-checks passed in batch 9.
-  - Result (2026-12-23): six flat tiles are built on branch `riven-game-set` (`0650440a` to `48dce976`). The image review is open.
-  - Progress (2026-12-23): the picture review of the six flat tiles started.
+  - Result (2026-12-23): six flat tiles are built on branch `riven-game-set` (`0650440a` to `48dce976`).
+  - Result of batch 10 (2026-12-23, bar 7.0): all six flat tiles pass the independent review. 41 of 68 assets passed.
+  - Batch 10 scores: `grass-ground` 7.5, `river-straight` 8.0, `wood-floor` 8.0, `floor` 7.5, `walkway` 7.5, and `floor-cracked` 7.5.
+  - `floor-cracked` first scored 6.5, because a corner motif repeated as a grid. Commit `ac776e3e` on branch `riven-game-set` fixes it.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch10.json` and `review-batch10-cracked.json`.
+  - The `reviews.json` rows of batch 10 are added when branch `riven-game-set` is merged.
+  - Follow-up (nonblocking): three tiles print a surface-check warning on the vertex-color `check` mesh only.
+  - Follow-up (nonblocking): `floor-cracked` no longer has the broken corner of its reference.
   - Result (2026-12-23): `stairs`, `wall-corner`, `wall`, and `well` are built on branch `riven-game-set` (`256d5253`). The image review is open.
   - Follow-up: `stairs`, `wall-corner`, and `well` need a textured rebuild before the review.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.

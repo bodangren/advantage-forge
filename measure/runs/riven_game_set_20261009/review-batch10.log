@@ -1,0 +1,30 @@
+Art review, run 15831, route kimi-code-plan-cn/kimi-for-coding.
+Source: measure/runs/riven_game_set_20261009/tiles-batch10.png (one picture, no browser, no code, no tests).
+Bar: 7.0 passes. Ground tiles must be calm, readable, clearly the named material in the reference's style, and join without an eye-catching seam or grid.
+
+Scores:
+- grass-ground  7.5 pass  joints invisible in 3x3
+- river-straight 8.0 pass  4.4 mm end-to-end step not visible
+- wood-floor     8.0 pass  staggered deck, no seam
+- floor          7.5 pass  grout grid continues across tiles
+- floor-cracked  6.5 FAIL  dark circular corner motif repeats on a perfect grid in the 3x3 layouts
+- walkway        7.5 pass  ~4 mm stringer-end step not visible; 1.2 m parallel spacing per design
+
+Symbol check: no runes, no religious or political signs, no inverted cross, no five-point star in a circle. River foam marks are abstract wave lines.
+
+Blocking fault (1):
+- floor-cracked: the dark circular corner motif (ring with two dots) repeats at every tile corner and forms an eye-catching dot grid across both 3x3 layouts. Fix: delete the motif or move it off the corner and break its symmetry. This blocks the joint bar for a ground tile.
+
+Nonblocking faults are listed per tile in review-batch10.json.
+
+MEASURE_AGENT_RESULT
+run_id: 15831
+role: ux-browser-review (art review by single image per brief; no browser applicable)
+status: fail
+track: riven_game_set_20261009
+phase: props/architecture/nature batches
+tests_run: none (audit-only art review of one picture, per brief)
+files: measure/runs/riven_game_set_20261009/review-batch10.json, measure/runs/riven_game_set_20261009/review-batch10.log
+known_failures: floor-cracked scores 6.5 (below 7.0 bar); blocking fault: repeating dark corner motif forms an eye-catching grid in the 3x3 layouts
+handoff: Green fixes floor-cracked corner motif, then re-render batch row for re-review
+END_MEASURE_AGENT_RESULT

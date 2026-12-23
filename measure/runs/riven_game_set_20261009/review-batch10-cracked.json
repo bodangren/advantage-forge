@@ -1,0 +1,32 @@
+{
+  "run_id": "15831",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "review_type": "art_review_single_image",
+  "image": "measure/runs/riven_game_set_20261009/tiles-batch10-cracked.png",
+  "tile": "floor-cracked",
+  "bar": "7.0 passes; calm, readable, clearly the named material in the reference's style, joins without an eye-catching seam or grid",
+  "previous_score": 6.5,
+  "score": 7.5,
+  "pass": true,
+  "joints": "Tile edges meet cleanly and the grout grid continues across the 3x3 layouts with no seam or step. The blocking dark corner motif is gone and no dot grid remains.",
+  "reads_as_cracked_floor": "Yes. The render reads as a cracked stone slab floor against its reference: gray slabs, dark grout, and thin crack lines. It loses the reference's broken corner with rubble, but the named material and the cracked state are clear.",
+  "repeating_crack": "The main angular crack still repeats once per tile and aligns into rows in the 3x3 top view. It is discernible when looking for it, but the lines are thin and sit inside the grout grid, so it reads as crackle rather than as a repeating mark. It does not catch the eye at the low gameplay angle. Nonblocking.",
+  "faults": [
+    {
+      "fault": "The main crack zigzag repeats on a regular grid in the 3x3 top view; a careful eye can spot the aligned chevrons.",
+      "fix": "Mirror or rotate the crack per instance, or add a second crack variant so repeats do not align.",
+      "blocking": false
+    },
+    {
+      "fault": "Per-slab value range is narrow; slabs read as uniform mid-gray where the reference has stronger tonal variation.",
+      "fix": "Widen per-slab value variation in the paint.",
+      "blocking": false
+    }
+  ],
+  "symbol_check": {
+    "runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false
+  }
+}

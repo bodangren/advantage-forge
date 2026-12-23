@@ -1,0 +1,124 @@
+{
+  "run_id": "15831",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "review_type": "art_review_single_image",
+  "image": "measure/runs/riven_game_set_20261009/tiles-batch10.png",
+  "bar": "7.0 passes; calm, readable, clearly the named material in the reference's style, joins without an eye-catching seam or grid",
+  "symbol_check": {
+    "runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "note": "River foam marks are abstract wave lines, neutral. No forbidden symbols on any tile."
+  },
+  "tiles": [
+    {
+      "name": "grass-ground",
+      "score": 7.5,
+      "pass": true,
+      "joints": "Joins are invisible in both 3x3 layouts; mottle continues across edges with no seam or grid.",
+      "faults": [
+        {
+          "fault": "The reference's signature central sand clearing is missing; dirt appears only as scattered mottle, so the tile does not read as the same asset as the reference.",
+          "fix": "Paint one soft-edged dirt patch near the tile center, sized like the reference clearing.",
+          "blocking": false
+        },
+        {
+          "fault": "Side faces are flat dark brown; the reference shows a rocky strata edge.",
+          "fix": "Add a rocky value band on the side faces with paintFn noise.",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "name": "river-straight",
+      "score": 8.0,
+      "pass": true,
+      "joints": "Water and bank edges line up across tiles in both 3x3 layouts; the known 4.4 mm end-to-end step is not visible. Stripes continue cleanly.",
+      "faults": [
+        {
+          "fault": "White foam squiggles read as scratches or glyphs at tile scale and add noise under the characters' feet.",
+          "fix": "Lower foam opacity and density, or keep foam only near bank edges.",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "name": "wood-floor",
+      "score": 8.0,
+      "pass": true,
+      "joints": "Plank courses stagger correctly; the 3x3 layout reads as one continuous deck with no eye-catching seam.",
+      "faults": [
+        {
+          "fault": "Planks are warmer and lighter than the reference's dark weathered wood.",
+          "fix": "Darken the wood base color and add stronger per-plank value variation.",
+          "blocking": false
+        },
+        {
+          "fault": "The reference's stone footings are absent; the side profile is a plain slab edge.",
+          "fix": "Optional: add a stone block at two corners of the underside, as in the reference.",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "name": "floor",
+      "score": 7.5,
+      "pass": true,
+      "joints": "Grout grid continues across tiles; stones at shared edges meet without gaps or steps. No eye-catching seam.",
+      "faults": [
+        {
+          "fault": "Value contrast is low; stones read as uniform light gray while the reference has darker, mossy grout and wider stone value range.",
+          "fix": "Deepen the grout value and widen per-stone value variation.",
+          "blocking": false
+        },
+        {
+          "fault": "Some stone outlines are near-rectangular and regular, giving a machined look.",
+          "fix": "Increase jitter on stone corner positions.",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "name": "floor-cracked",
+      "score": 6.5,
+      "pass": false,
+      "joints": "Tile edges meet cleanly, but a dark circular corner motif (a ring with two dots) repeats at every tile corner and forms a regular dot grid across both 3x3 layouts. This is an eye-catching repeating grid, which fails the joint bar for a ground tile.",
+      "faults": [
+        {
+          "fault": "The dark circular corner motif repeats on a perfect grid in the 3x3 layouts and catches the eye from gameplay distance.",
+          "fix": "Delete the motif, or move it off the corner and break its symmetry so repeats do not align.",
+          "blocking": true
+        },
+        {
+          "fault": "Crack lines are thin and low contrast; the tile reads as plain gray floor from distance.",
+          "fix": "Widen and darken the crack lines slightly.",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "name": "walkway",
+      "score": 7.5,
+      "pass": true,
+      "joints": "Known ~4 mm step at the stringer ends is not visible; the three parallel runs with 1.2 m spacing are per the declared layout and read as intended.",
+      "faults": [
+        {
+          "fault": "The reference's arch is lost; the render is nearly flat and reads as a plank strip rather than a small bridge.",
+          "fix": "Add the slight camber from the reference along the 3.2 m length.",
+          "blocking": false
+        },
+        {
+          "fault": "Plank cross-joints repeat at one fixed pitch along the strip, giving a ruler-regular rhythm.",
+          "fix": "Vary the plank pitch by one plank width between segments.",
+          "blocking": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "passed": ["grass-ground", "river-straight", "wood-floor", "floor", "walkway"],
+    "failed": ["floor-cracked"],
+    "blocking_faults": ["floor-cracked: repeating dark corner motif forms an eye-catching grid in the 3x3 layouts"]
+  }
+}
