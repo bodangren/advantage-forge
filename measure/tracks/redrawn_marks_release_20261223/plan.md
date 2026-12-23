@@ -68,14 +68,16 @@ Track: `redrawn_marks_release_20261223`.
   - Also: `docs/character-reviews.json` and some reference pictures in `docs/` describe or show earlier marks.
   - PM decisions G1 to G6 and D1 to D8 stay as decided.
   - Result (2026-12-24): 160 candidates, and 159 judged. 14 sources will be redrawn.
-  - One candidate is not judged: `storytime-flag-pole` has no render and shows the Thai national flag. It is left unchanged, and it is a question for the PM.
+  - One candidate is not judged: `storytime-flag-pole` has no render and shows the Thai national flag. It is left unchanged.
+  - PM decision (2026-12-24): the Thai national flag on `storytime-flag-pole` stays. It is normal at a Thai school.
+  - PM decision (2026-12-24): the earlier reference pictures and review text in `docs/` stay as they are.
   - Limits: the check found the candidates by keyword, and it used mostly front views.
   - Evidence: `measure/runs/redrawn_marks_release_20261223/source-check.json` (local file, not committed), checked at commit `55c06434`.
 - [~] Task: Redraw of marks in 14 Forge-only sources.
   - Started 2026-12-24.
   - Assets: `king`, `general`, `gold-coin`, `death-knight`, `bandage`, `storytime-nurse-cap`, `shrine-keeper`, `familiar-cat`, `clay-golem`, `guild-member`, `warrior`, `treasure-map`, `spear-warden`.
   - Also `stone-golem` and `colossal-golem`, which change through one shared part.
-  - Reference pictures and review text in `docs/` that show earlier marks stay as they are for now.
+  - Reference pictures and review text in `docs/` that show earlier marks stay as they are (PM decision, 2026-12-24).
 - [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.
