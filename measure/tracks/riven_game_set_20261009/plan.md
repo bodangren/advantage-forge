@@ -2,11 +2,38 @@
 
 Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Builders work in the worktree `../advantage-forge-riven-set` (branch `riven-game-set`). The branch merges after the base closes. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns execution status.
 
+PM order (2026-12-23):
+
+- No new Riven batch starts until the sentence panel (track `sentence_panel_20261223`) is built. Builds that already run finish.
+- After the panel, one batch runs at a time. A batch is finished when its one independent review passes and its record is in. Only then does the next batch start.
+- No two batches and no two phases run in parallel.
+- Order after the panel:
+  1. The villager face and the goblin warrior face, for the picture of 26 December.
+  2. The cleric, by 10 January. Its redraw handoff is already done: see the [redrawn marks card](../redrawn_marks_release_20261223/plan.md).
+  3. The world assets.
+- Other equipment and characters wait.
+- A review goes only to a model route that can read pictures. `opencode/iceman-free` cannot.
+- Phase 3 gets one acceptance at its end, not one for each batch.
+
 ## Phase 1: Contract and scope
 
-- [ ] Task: Confirm that `riven_base_character_20261009` is accepted; read `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`.
-- [ ] Task: Recount the game rows, the 2D actors and presets, and the ready avatar pieces from their sources; record any change in the scope table.
-- [ ] Task: Write `packs/riven-lands/briefs/game-set.md`: each row with its Chibi Quest source path, its kind, its palette, and its triangle budget; the kinds to port and their order.
+- [x] Task: Confirm that `riven_base_character_20261009` is accepted; read `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`.
+  - Result: PM decision (2026-12-23): the base is accepted.
+  - Evidence: `measure/archive/riven_base_character_20261009/plan.md` (status done, archived 2026-12-22, closeout commit `7d053852`).
+  - Evidence: final acceptance passed at `8dfa3db5` (`measure/runs/riven_base_character_20261009/final-acceptance-8dfa3db.json`).
+  - The closeout records that gate G5 did not pass: base 6.5 and goblin warrior 5.0, against a bar of 7.5.
+  - Later art rounds: body 7.8 and stance 7.7 pass (`measure/runs/riven_game_set_20261009/review-art-round-4.json`). The leather armor fit passes at 7.6 (`review-recheck-hem-shield.json`).
+  - The avatar face (7.0) and the goblin warrior (7.4) stay below the bar.
+  - Read on 2026-12-23: `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`.
+- [x] Task: Recount the game rows, the 2D actors and presets, and the ready avatar pieces from their sources; record any change in the scope table.
+  - Evidence: `measure/runs/riven_game_set_20261009/game-set-draft.md` and `recount-report.md` (recount of 2026-12-22, commit `3d743291`).
+  - Game rows: 89 in the spec. The 30 game manifests load 99 distinct models: 86 are in the spec, and 13 are not.
+  - The spec says 28 games. The other 3 rows of the 89 are heroes for the 2D pack only.
+  - 2D pack: 435 files, 32 actor names, 21 presets on 7 actors.
+  - Avatar catalog: 165 ready rows. The spec slot table holds 142. The extra 23 are accessory (10) and tool (13) rows.
+  - PM decision (2026-12-23): the 13 extra models and the 23 extra avatar rows join after the 68 world assets. The note is under the scope table of `spec.md`.
+- [x] Task: Write `packs/riven-lands/briefs/game-set.md`: each row with its Chibi Quest source path, its kind, its palette, and its triangle budget; the kinds to port and their order.
+  - Evidence: `packs/riven-lands/briefs/game-set.md` (21 characters, 68 world assets, 13 extra models, 165 avatar rows by slot).
 
 ## Phase 2: Characters (21 rows)
 
@@ -86,7 +113,7 @@ Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets d
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
-- [ ] Task: Independent review per batch (bar 7.0); rework rows below the bar; stop after three reviews.
+- [ ] Task: Independent review of each batch (bar 7.0), one batch at a time; rework rows below the bar; stop after three reviews. Phase 3 gets one acceptance at its end, not one for each batch.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 
 ## Phase 4: Avatar pieces (142 pieces)

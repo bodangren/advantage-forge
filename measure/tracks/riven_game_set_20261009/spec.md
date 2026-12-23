@@ -43,6 +43,7 @@ proportions and the surface treatment change (`docs/pack-layout.md`, `docs/hamle
 | equipment | 1 | lantern |
 | **Total** | **89** | 21 characters and 68 world assets (86 models that the game manifests load, and 3 heroes for the 2D pack only) |
 
+- **Scope change (PM decision, 2026-12-23):** 13 more models that the game manifests load, and 23 more ready avatar rows (accessory 10, tool 13), join this track after the 68 world assets. The list is in `packs/riven-lands/briefs/game-set.md`.
 - **Avatar pieces:** the 142 `ready` rows of `docs/avatar-catalog.tsv` (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1). 72 are equipment catalog rows; the others are character pieces with no catalog row.
 - **Scene:** the sunken vault (`scenes/sunken-vault.ts`), the stage of the battle games. 16 game manifests load its pack.
 - **Style proofs:** the knight and the goblin warrior come from `riven_base_character_20261009`. This track accepts them as built and does not rebuild them.
