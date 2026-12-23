@@ -232,7 +232,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         }
         case 'powerStarted': {
           audio.play('victory');
-          void banner(scene, t('powerBannerTitle'), t('powerBannerText'), 2.4);
+          // Under the power badge, which sits under the word panel.
+          void banner(scene, t('powerBannerTitle'), t('powerBannerText'), 2.4, panel.bottom + 90);
           scene.cameras.main.shake(300, 0.006);
           const at = slimeTop();
           popup(scene, at.x, at.y, t('powerUp'), 'good');

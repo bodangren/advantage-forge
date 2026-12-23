@@ -23,10 +23,22 @@ export class Banner {
   async show(title: string, text: string, seconds = 2.2): Promise<void> {
     this.el.querySelector('h3')!.textContent = title;
     this.el.querySelector('p')!.textContent = text;
+    this.place();
     this.el.classList.add('on');
     await this.timeline.wait(seconds);
     this.el.classList.remove('on');
     await this.timeline.wait(0.35);
+  }
+
+  /** Moves the banner under the sentence panel (and a badge below it), so it hides neither. */
+  private place(): void {
+    let under = 0;
+    for (const part of Array.from((this.el.parentElement?.children ?? []) as ArrayLike<HTMLElement>)) {
+      if (!part.classList.contains('sentence-bar') && !part.classList.contains('banner-below')) continue;
+      if (part.offsetHeight) under = Math.max(under, part.offsetTop + part.offsetHeight || 0);
+    }
+    // The banner is centered on its `top`.
+    this.el.style.top = under ? `max(22%, ${under + this.el.offsetHeight / 2 + 10}px)` : '';
   }
 }
 

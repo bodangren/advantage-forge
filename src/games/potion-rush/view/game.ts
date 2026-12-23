@@ -284,7 +284,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     if (c.leaving) return;
     actor.yaw = 0;
     if (actor.has('talk')) void actor.play('talk');
-    hud.anchor(bubble, () => stage.screenOf(actor, 1.2), { spread: true });
+    // A short phone stands the customers closer than a bubble is wide: the outer bubbles move outward.
+    const besideNeighbors = (): ReturnType<typeof stage.screenOf> => {
+      const at = stage.screenOf(actor, 1.2);
+      if (slot === 1) return at;
+      const middle = hud.el.clientWidth / 2;
+      return { ...at, x: middle + Math.sign(at.x - middle) * Math.max(Math.abs(at.x - middle), bubble.offsetWidth + 4) };
+    };
+    hud.anchor(bubble, besideNeighbors, { spread: true });
     fillBubble(bubble, slot);
     bubble.classList.add('on');
   }

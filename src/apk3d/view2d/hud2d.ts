@@ -114,8 +114,14 @@ export function popup(scene: Phaser.Scene, x: number, y: number, value: string, 
   scene.tweens.add({ targets: t, y: y - 60, alpha: { from: 1, to: 0 }, scale: { from: 0.7, to: 1.05 }, duration: 1000, ease: 'Cubic.Out', onComplete: () => t.destroy() });
 }
 
-/** A message across the top ("Rush hour!", "Shop closed!"); resolves after it fades. */
-export function banner(scene: Phaser.Scene, title: string, body: string, seconds = 2.2): Promise<void> {
+/** The screen y under the word panel that a scene shows now. */
+const panelBottoms = new WeakMap<Phaser.Scene, number>();
+
+/**
+ * A message across the top ("Rush hour!", "Shop closed!"); resolves after it fades. It stays under
+ * the word panel, and under `below` (the screen y of a badge the game shows there).
+ */
+export function banner(scene: Phaser.Scene, title: string, body: string, seconds = 2.2, below = 0): Promise<void> {
   const { width } = scene.scale;
   const w = Math.min(width - 32, 480);
   const box = scene.add.graphics().setScrollFactor(0);
@@ -123,7 +129,9 @@ export function banner(scene: Phaser.Scene, title: string, body: string, seconds
   const t1 = text(scene, 0, body ? -22 : -14, title, 26, '#6a3fd1').setOrigin(0.5);
   const t2 = text(scene, 0, 16, body, 16, COLORS.ink, false).setOrigin(0.5);
   // Under the status bar and a word panel (a tall screen has room for it lower down).
-  const c = scene.add.container(width / 2, Math.max(150, scene.scale.height * 0.3), [box, t1, t2]).setDepth(20_000).setScrollFactor(0).setAlpha(0);
+  const under = Math.max(below, panelBottoms.get(scene) ?? 0);
+  const y = Math.max(150, scene.scale.height * 0.3, under ? under + 52 : 0);
+  const c = scene.add.container(width / 2, y, [box, t1, t2]).setDepth(20_000).setScrollFactor(0).setAlpha(0);
   return new Promise((resolve) => {
     scene.tweens.add({ targets: c, alpha: 1, duration: 300, hold: seconds * 1000, yoyo: true, onComplete: () => (c.destroy(), resolve()) });
   });
@@ -323,6 +331,7 @@ export class WordPanel2D {
     this.box?.destroy();
     this.box = null;
     this.bottom = this.y;
+    panelBottoms.delete(this.scene);
   }
 
   private show(children: Phaser.GameObjects.GameObject[], width: number, height: number): void {
@@ -332,5 +341,6 @@ export class WordPanel2D {
     bg.fillStyle(COLORS.paper, 0.97).fillRoundedRect(-width / 2, 0, width, height, 14);
     this.box = this.scene.add.container(this.scene.scale.width / 2, this.y, [bg, ...children]).setScrollFactor(0).setDepth(18_500);
     this.bottom = this.y + height + 8;
+    panelBottoms.set(this.scene, this.bottom);
   }
 }

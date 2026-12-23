@@ -69,6 +69,8 @@
 }
 .banner {
   position: absolute;
+  /* The word tags come later in the HUD: the message stays whole over them for its short time. */
+  z-index: 2;
   left: 50%;
   top: 22%;
   transform: translate(-50%, -50%);
@@ -315,6 +317,26 @@
   font-weight: 700;
   font-size: 14px;
   box-shadow: 0 3px 0 #b8841a;
+}
+/* A narrow phone: a smaller status bar, so a long place name stays above the sentence panel. */
+@media (max-width: 380px) {
+  .apk3d-hud .status {
+    gap: 5px;
+  }
+  .apk3d-hud .place {
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .apk3d-hud .place small {
+    font-size: 11px;
+  }
+  .apk3d-hud .meter {
+    padding: 4px 6px;
+  }
+  .apk3d-hud .meter b {
+    font-size: 15px;
+  }
 }
 
 /* The joystick of arena games (joystick.ts): a touch area under the other controls, and a
