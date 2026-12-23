@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo copies are open. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
+Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for both handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -31,9 +31,14 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` (57 files). It replaces `handoff-ed8f045c`.
   - Evidence: picture `measure/runs/riven_game_set_20261009/marks-before-after.png` (local file).
   - Versions: skin 1.2.2, sunken-vault 1.0.3, 2D pack 1.6.4.
-- [ ] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md`.
-  - The monorepo project applies it to Primary and the website, at the release of 28 December (PM).
-  - Not applied or tested in the monorepo yet.
+- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md`.
+  - Each part of the handoff has a commit. The website part is not on `origin/master`.
+  - Packages and Primary: commit `7eeeb9585`, on `origin/master`. The 48 files match the handoff at that commit.
+  - At `origin/master` (`346bb8eec`), 47 of the 48 files match. The 2D `pack.json` has the later cleric state.
+  - Versions and test line: `sunken-vault` 1.0.3 and `primary-chibi-2d` 1.6.4 at `7eeeb9585`. The test line reads `1.0.3`.
+  - Website: commit `ae8636c9d`, on branch `track/www-art-after-20261228`. The 9 files match at that commit.
+  - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`, also has them. The later cleric `pack.json` replaces one file.
+  - Evidence: monorepo commits 7eeeb9585, ae8636c9d, b5dcb6a9f
 - [x] Task: Redraw of the cleric model and sprites.
   - Due: a handoff by 10 January.
   - Started 2026-12-23.
@@ -46,9 +51,18 @@ Track: `redrawn_marks_release_20261223`.
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
-- [ ] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
-  - The monorepo project applies it by 10 January (PM date).
-  - Not applied or tested in the monorepo yet.
+- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
+  - Each part of the handoff has a commit. The website part is not on `origin/master`.
+  - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.
+  - Versions: `heroes` 1.0.2 and `primary-chibi-2d` 1.6.5.
+  - The handoff has no Primary files. The app rebuild step was not checked.
+  - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
+  - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
+  - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
+- [b] Task: Website files of the two handoffs on monorepo `origin/master`. (deferred:monorepo)
+  - `origin/master` at `346bb8eec` has the old website files: none of the handoff website files match.
+  - No remote ref contains `ae8636c9d`, `6d760d1d7`, or `b5dcb6a9f` (local refs, no fetch).
+  - Not checked: monorepo tests, app rebuild, and the live sites.
 - [ ] Task: Record the new landing screenshots in Primary.
   - The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
   - Not made yet.

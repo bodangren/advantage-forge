@@ -23,7 +23,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [ ] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: planned. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo project applies the marks handoff at the release of 28 December and the cleric handoff by 10 January. This card then records the monorepo commits and the new landing screenshots in Primary. The Forge-only marks task follows after 10 January.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: planned. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only. This card then records the website merge and the new landing screenshots in Primary. The Forge-only marks task follows after 10 January.*
 
 - [ ] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
