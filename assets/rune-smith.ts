@@ -439,7 +439,7 @@ export default defineAsset({
     k.body('belt', belt.bone('spine'), { color: C.belt, roughness: 0.7 });
     const beltZ = sdf.raycast(belt, [0, beltY, 1], [0, 0, -1])![2];
 
-    // Brass: two bib buckles, the belt buckle, the anvil charm, and the bracer studs.
+    // Brass: two bib buckles, the belt buckle, the anvil badge, and the bracer studs.
     const bibStud = (x: number) => {
       const p = sdf.surfacePoint(bib, [x, 0.41, 0.4], 0);
       return sdf.sphere(0.0095).at(p[0], p[1], p[2] + 0.002);
@@ -457,31 +457,32 @@ export default defineAsset({
       const t = Math.min(1, Math.max(0, (DOT_R + 0.001 - Math.hypot(Math.abs(x) - DOT_X, y - beltY)) / 0.005));
       return -0.004 * t * t * (3 - 2 * t);
     };
+    // A squat anvil badge flat on the belt: wider than tall, horn toward the buckle, thick waist.
     const anvilP = profile.polygon(
       [
-        [-0.019, 0.008],
-        [-0.008, 0.012],
-        [0.014, 0.012],
-        [0.014, 0.006],
-        [0.006, 0.003],
-        [0.005, -0.005],
-        [0.012, -0.008],
-        [0.012, -0.012],
-        [-0.012, -0.012],
-        [-0.012, -0.008],
-        [-0.005, -0.005],
-        [-0.006, 0.003],
-        [-0.012, 0.005],
+        [-0.029, 0.01],
+        [-0.014, 0.016],
+        [0.022, 0.016],
+        [0.022, 0.004],
+        [0.013, 0.002],
+        [0.012, -0.006],
+        [0.019, -0.01],
+        [0.019, -0.016],
+        [-0.017, -0.016],
+        [-0.017, -0.01],
+        [-0.01, -0.006],
+        [-0.011, 0.002],
+        [-0.019, 0.004],
       ],
       { smooth: false },
     );
     const CHARM_X = 0.085;
-    const charmZ = sdf.raycast(skirt, [CHARM_X, 0.19, 1], [0, 0, -1])![2] + 0.008;
+    const beltAt = (x: number) => sdf.raycast(belt, [x, beltY, 1], [0, 0, -1])![2];
+    const charmYaw = (Math.atan2(beltAt(CHARM_X - 0.025) - beltAt(CHARM_X + 0.025), 0.05) * 180) / Math.PI;
     const anvil = sdf
-      .union(
-        sdf.extrude(anvilP, 0.016, 0.002).rotateZ(10).at(CHARM_X, 0.188, charmZ),
-        sdf.capsule([CHARM_X, beltY - 0.02, charmZ], [CHARM_X, 0.2, charmZ], 0.0045),
-      )
+      .extrude(anvilP, 0.014, 0.002)
+      .rotateY(charmYaw)
+      .at(CHARM_X, beltY, beltAt(CHARM_X) + 0.003)
       .bone('spine');
     // The bracer: a dark iron cylinder on the left forearm with five brass studs on the outer face.
     const bracerShape = sdf
