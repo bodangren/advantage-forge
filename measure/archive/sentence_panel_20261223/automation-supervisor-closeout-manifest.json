@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "track": "sentence_panel_20261223",
+  "run_id": "15869",
+  "archived_at": "2026-12-23",
+  "track_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "audited_head_sha": "32522a9a58d60844343778a4c2e478c39798264e",
+  "evidence_commit_sha": "93acf897c32101b362b2613ca5fc785b473c119f",
+  "merge_commit_sha": "086c96d20871f4a5764ebb5ea48e33a40e8c1503",
+  "pre_closeout_head_sha": "086c96d20871f4a5764ebb5ea48e33a40e8c1503",
+  "closeout_commit_sha": "the commit that adds this file",
+  "audited_head_is_pre_closeout_head": false,
+  "audited_head_binding": "git diff 32522a9a..086c96d2 is empty outside measure/. The merged code and tests equal the audited tree.",
+  "lane": "standard: one phase, the specification review, reviews A, B, and C, and Final acceptance",
+  "final_acceptance": {
+    "file": "measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.json",
+    "run_id": "15861",
+    "status": "pass",
+    "note": "The first pass at 2ec07734 failed on the real-phone evidence. A touch tap in phone emulation replaced that evidence by decision of 2026-12-23. PROJECT_TESTS passed by reuse from 8f44db18."
+  },
+  "task_markers": "pass: the archived plan holds 8 [x] tasks, 0 [~], 0 [ ], and 0 [b] lines. Each [x] task carries a commit SHA or a result path.",
+  "gates": {
+    "focused_tests": "HEAVY_PRIORITY=p1 heavy-run.sh, vitest run on the four sentence panel test files with --maxWorkers=1, after the merge and the move: 4 files passed, 64 tests passed",
+    "generated_facts": "./measure/generate.sh exit 0 after the move; ./measure/doctor.sh runs clean on the closeout commit",
+    "full_suite": "not run at closeout: the orchestrator named the focused tests. No code or test file differs from the audited tree, and no test or script reads measure/tracks/sentence_panel_20261223 or measure/archive/sentence_panel_20261223."
+  },
+  "antipatterns_clean": [
+    "A5 false claim: each pass claim in the plan has a result file or a commit.",
+    "A6 registry note: the archived registry entry names phone emulation as the touch proof. It claims no real-phone result.",
+    "A9 archived-track path: no test or script names the active track path."
+  ],
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md (registry link, moved to the archived section)",
+    "measure/archive/sentence_panel_20261223/plan.md (test strategy path, repointed to the archive)",
+    "measure/generated/status.md (regenerated)"
+  ],
+  "a9_fix": "Not needed: no test or script references the active track path.",
+  "link_repairs_after_move": [
+    "spec.md: the link to sorcerer_thai_line_overlap_20261223 now points to ../../tracks/",
+    "plan.md: the test strategy path now points to measure/archive/"
+  ],
+  "deferred": [
+    "A tap on a real phone follows the Monorepo port: task on hud_touch_followups_20261223",
+    "FA-4 and FA-5 (3D pressed-edge tap, 3D status button size, joystick start on the panel): hud_touch_followups_20261223",
+    "FA-2 (no automated tap-overlap check over 18 games): note on hud_touch_followups_20261223",
+    "FA-3 (the priority sentence in spec.md is stale): history only, no repair"
+  ],
+  "open_related_cards": [
+    "sorcerer_thai_line_overlap_20261223 stays open. The spec says that this track resolves it, and tests/games/shared/sentence-panel-geometry-2d.test.ts passes for Sorcerer Ziggurat 2D. The closeout brief did not include that card."
+  ],
+  "retained_evidence": "all files under measure/runs/sentence_panel_20261223/; phones-2d.png and phones-3d.png stay local and untracked",
+  "artifact_cleanup": "none: the orchestrator named no bulky artifacts to delete. Two untracked duplicates of spec-review-r1 files were removed from master before the merge after a byte comparison.",
+  "tech_debt": "no change",
+  "lessons_learned": "no change"
+}

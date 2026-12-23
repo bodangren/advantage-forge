@@ -25,10 +25,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
   *Light card. PM order (2026-12-23): before the world assets. Status: planned. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo project applies the marks handoff at the release of 28 December and the cleric handoff by 10 January. This card then records the monorepo commits and the new landing screenshots in Primary. The Forge-only marks task follows after 10 January.*
 
-- [~] **Track: One sentence panel for all sentence games**
-  *Link: [./tracks/sentence_panel_20261223/](./tracks/sentence_panel_20261223/)*
-  *Standard card. PM order (2026-12-23): ready in Forge by 2027-01-05, so that the monorepo project can port it. Priority: directly after the redraws of 26 December and before the next Riven Lands set. Status: in progress.*
-
 - [ ] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
   *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
@@ -388,6 +384,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] One sentence panel for all sentence games, completed 2026-12-23. The 18 sentence games use one panel of the shared kit in 3D and 2D: the meaning on top and blanks. Merge `086c96d2`. Final acceptance passed at 32522a9a (run 15861). The touch proof is a tap in phone emulation; the real-phone tap follows the Monorepo port. The open touch findings are on the card hud_touch_followups_20261223. The track moves to the archive.
+  *Link: [./archive/sentence_panel_20261223/](./archive/sentence_panel_20261223/)*
+  *One sentence panel for all sentence games*
 
 - [x] Riven Lands base character, fit contract, and porting recipe, completed 2026-12-22. Final acceptance passed at 8dfa3db5 (run 14861). The final-acceptance role gate passed on a0d8ac62; its full suite excluded `tests/preset-colour.test.ts`, a known failure of card tests_preset_colour_pin_20261216. Gate G5 did not pass: the knight rates 7.5, the base 6.5, and the goblin warrior 5.0. Gate G1 (the design pick) is pending with Daniel. The open rows are on the card riven_base_followup_20261222 and the game set card. The track moves to the archive.
   *Link: [./archive/riven_base_character_20261009/](./archive/riven_base_character_20261009/)*

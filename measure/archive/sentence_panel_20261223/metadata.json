@@ -1,0 +1,22 @@
+{
+  "track_id": "sentence_panel_20261223",
+  "type": "feature",
+  "status": "done",
+  "lane": "standard",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-23T00:00:00Z",
+  "description": "One sentence panel for all sentence games: the Thai meaning on top and blanks, the same in 3D and 2D",
+  "estimated_tasks": 6,
+  "actual_tasks": 8,
+  "deviation_notes": "Card opened 2026-12-23 on the PM order of the same day. Closed 2026-12-23. Final acceptance passed at 32522a9a (run 15861), after a first pass at 2ec07734 failed only on the real-phone evidence. A touch tap in phone emulation replaced that evidence by decision of 2026-12-23. The real-phone tap moves to the Monorepo port and is a task on hud_touch_followups_20261223.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "measure/archive/sentence_panel_20261223/plan.md",
+    "measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.json",
+    "measure/runs/sentence_panel_20261223/tap-check.json",
+    "measure/archive/sentence_panel_20261223/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-23"
+}

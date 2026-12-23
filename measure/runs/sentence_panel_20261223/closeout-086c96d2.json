@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "run_id": "15869",
+  "track": "sentence_panel_20261223",
+  "status": "pass",
+  "audited_head_sha": "32522a9a58d60844343778a4c2e478c39798264e",
+  "pre_closeout_head_sha": "086c96d20871f4a5764ebb5ea48e33a40e8c1503",
+  "merge_commit_sha": "086c96d20871f4a5764ebb5ea48e33a40e8c1503",
+  "manifest": "measure/archive/sentence_panel_20261223/automation-supervisor-closeout-manifest.json",
+  "tests": "4 files passed, 64 tests passed",
+  "blocking_findings": [],
+  "route": "claude-agent/sonnet#high"
+}

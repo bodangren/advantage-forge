@@ -4,7 +4,9 @@ Status: planned. The plan records execution state. Lane: light. One phase.
 
 Track: `hud_touch_followups_20261223`.
 
-Evidence: `measure/runs/sentence_panel_20261223/tap-check.json` on branch `sentence-panel`. The check used Haunted Library on a 390 px phone.
+Evidence: `measure/runs/sentence_panel_20261223/tap-check.json`. The check used Haunted Library on a 390 px phone.
+
+Note: no automated test checks tap-area overlap across the 18 sentence games (finding FA-2 of the sentence panel final acceptance).
 
 ## Phase 1: Touch targets
 
@@ -12,3 +14,5 @@ Evidence: `measure/runs/sentence_panel_20261223/tap-check.json` on branch `sente
   - Start point: the pressed style in `src/games/haunted-library/view/haunted-library.css` moves the button. The Down button must answer a tap near its top edge.
 - [ ] Task: Give the sound button and the story button of the 3D status bar a tap area of at least 44 px by 44 px on a 390 px phone.
 - [ ] Task: Keep the floating joystick still when a touch starts on the sentence panel, in the 3D view and the 2D view.
+- [ ] Task: Tap the sentence panel and the round buttons on a real phone, in the 3D view and the 2D view.
+  - Start condition: the monorepo project ports the sentence panel.

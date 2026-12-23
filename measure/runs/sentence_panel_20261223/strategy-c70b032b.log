@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+run_id: 15501
+role: measure-strategy
+model: deepseek-v4.1-flash-1214
+track: sentence_panel_20261223
+phase: "## Phase 1: Panel"
+status: complete
+artifacts:
+  strategy: measure/tracks/sentence_panel_20261223/test-strategy.md (119 lines)
+  plan: measure/tracks/sentence_panel_20261223/plan.md (Paths line added, tasks split, review note restored)
+commits:
+  strategy_and_plan: 0ce74a33
+  plan_evidence: 6a16a55f
+gates:
+  red_test_command: "node node_modules/vitest/vitest.mjs run tests/games/shared/sentence-panel-loop.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts --maxWorkers=1"
+  green_test_command: "same three files, exit 0"
+  full_suite: "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1'"
+  result: "no test run in this role; the strategy names the commands and the gates"
+risk: high
+reviews: "review A then final acceptance; adversarial yes; browser yes; security no; UX/API no"
+not_applicable_evidence:
+  anti_patterns_file: "measure/anti-patterns.md is absent; the strategy cites the canonical catalog (A1 to A11, A1 and A8 retired)"
+phase_base_sha: "capture git rev-parse HEAD right after 0ce74a33, before the Red role writes a test"
+handoff: "none; no product decision is open"
+facts_changed: "none (no price, date, status, number or name changed)"
+END_MEASURE_AGENT_RESULT
