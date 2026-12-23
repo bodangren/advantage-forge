@@ -137,14 +137,6 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 - [ ] **Track: Riven Lands effects geometry: 33 catalog rows outside the game set**
   *Link: [./tracks/riven_fx_geometry_20261009/](./tracks/riven_fx_geometry_20261009/)*
 
-- [ ] **Track: Sorcerer Ziggurat 2D: the Thai line covers the middle word card**
-  *Link: [./tracks/sorcerer_thai_line_overlap_20261223/](./tracks/sorcerer_thai_line_overlap_20261223/)*
-  *Light card. Status: planned (`[ ]`).*
-
-- [ ] **Track: Browser tests close their browser when they end**
-  *Link: [./tracks/browser_test_teardown_20261222/](./tracks/browser_test_teardown_20261222/)*
-  *PM request 2026-12-22. Light card. Status: the teardown change is on `master` (`1ae9a4cb`); the full suite run is open.*
-
 - [ ] **Track: A forge render does not overwrite the Vite cache of a running test suite**
   *Link: [./tracks/forge_vite_cache_20261222/](./tracks/forge_vite_cache_20261222/)*
   *Light card. Status: planned (`[ ]`). Until then, export `FORGE_VITE_CACHE="$HOME/.cache/forge-vite"` for forge runs.*
@@ -384,6 +376,14 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] Sorcerer Ziggurat 2D: the Thai line is clear of the word cards, completed 2026-12-23. `sentence_panel_20261223` covers it (merge `086c96d2`). The 2D geometry test passes at 844 x 390 and 390 x 844.
+  *Link: [./archive/sorcerer_thai_line_overlap_20261223/](./archive/sorcerer_thai_line_overlap_20261223/)*
+  *Sorcerer Ziggurat 2D: the Thai line is clear of the word cards*
+
+- [x] Browser tests close their browser when they end, completed 2026-12-23. Commit `88fca9b6`. The full suite passed at `8f44db18`, and the process check after the runs found no headless Chrome process.
+  *Link: [./archive/browser_test_teardown_20261222/](./archive/browser_test_teardown_20261222/)*
+  *Browser tests close their browser when they end*
 
 - [x] One sentence panel for all sentence games, completed 2026-12-23. The 18 sentence games use one panel of the shared kit in 3D and 2D: the meaning on top and blanks. Merge `086c96d2`. Final acceptance passed at 32522a9a (run 15861). The touch proof is a tap in phone emulation; the real-phone tap follows the Monorepo port. The open touch findings are on the card hud_touch_followups_20261223. The track moves to the archive.
   *Link: [./archive/sentence_panel_20261223/](./archive/sentence_panel_20261223/)*

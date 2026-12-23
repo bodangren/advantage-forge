@@ -27,7 +27,7 @@ The child reads the Thai meaning, sees the blanks, and builds the English senten
 3. potion-rush keeps its full word order by design. It gets only the meaning.
 4. The panel hides the meaning line when an item has no meaning.
 5. The meaning is the `translation` field of the story data. The track adds no new Thai text.
-6. In Sorcerer Ziggurat 2D, the panel does not cover the word cards. This resolves [`sorcerer_thai_line_overlap_20261223`](../../tracks/sorcerer_thai_line_overlap_20261223/).
+6. In Sorcerer Ziggurat 2D, the panel does not cover the word cards. This resolves [`sorcerer_thai_line_overlap_20261223`](../sorcerer_thai_line_overlap_20261223/).
 7. Only when the change is small: the 2D round buttons in `src/apk3d/view2d/hud2d.ts` are 44 px or more.
 
 ## Done when

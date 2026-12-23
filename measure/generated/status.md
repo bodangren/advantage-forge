@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 84.
-Tracks by status: new: 33; in_progress: 49; completed: 2.
-Tracks by workstream: assets: 35; games: 46; foundation: 3.
+Tracks: 82.
+Tracks by status: new: 31; in_progress: 49; completed: 2.
+Tracks by workstream: assets: 35; games: 44; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -21,7 +21,6 @@ Tracks by workstream: assets: 35; games: 46; foundation: 3.
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
 | [avatar_equipment_gp_20261127](../tracks/avatar_equipment_gp_20261127/) | in_progress | games | 2/4 | 3 | — |
 | [book1_art_20261215](../tracks/book1_art_20261215/) | new | assets | 8/16 | 12 | — |
-| [browser_test_teardown_20261222](../tracks/browser_test_teardown_20261222/) | new | games | 2/3 | 3 | — |
 | [chibi_quest_upkeep_20261222](../tracks/chibi_quest_upkeep_20261222/) | new | assets | 0/5 | 5 | — |
 | [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | in_progress | foundation | 2/6 | 5 | 2 |
 | [forge_vite_cache_20261222](../tracks/forge_vite_cache_20261222/) | new | assets | 0/2 | 2 | — |
@@ -86,7 +85,6 @@ Tracks by workstream: assets: 35; games: 46; foundation: 3.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
-| [sorcerer_thai_line_overlap_20261223](../tracks/sorcerer_thai_line_overlap_20261223/) | new | games | 0/1 | 1 | — |
 | [tests_preset_colour_pin_20261216](../tracks/tests_preset_colour_pin_20261216/) | new | assets | 0/1 | 1 | — |
 | [typecheck_td35_errors_20261216](../tracks/typecheck_td35_errors_20261216/) | new | assets | 0/1 | 1 | — |
 | [workbooks_science_p3_l1_pictures_20261205](../tracks/workbooks_science_p3_l1_pictures_20261205/) | completed | assets | 11/11 | 11 | — |

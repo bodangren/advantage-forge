@@ -1,16 +1,19 @@
 {
   "track_id": "sorcerer_thai_line_overlap_20261223",
   "type": "bug",
-  "status": "new",
+  "status": "done",
   "lane": "light",
   "created_at": "2026-12-23T00:00:00Z",
   "updated_at": "2026-12-23T00:00:00Z",
   "description": "Sorcerer Ziggurat 2D: the Thai line covers the middle word card",
   "estimated_tasks": 1,
-  "actual_tasks": null,
+  "actual_tasks": 1,
   "deviation_notes": "Light card opened 2026-12-23. No spec review, review role, gate, or final acceptance role.",
   "workstream": "games",
   "retrospective": false,
-  "evidence": [],
-  "dependencies": []
+  "evidence": [
+    "measure/archive/sorcerer_thai_line_overlap_20261223/plan.md"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-23"
 }
