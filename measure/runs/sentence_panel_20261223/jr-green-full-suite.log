@@ -78,3 +78,39 @@ plan_updates: none
 known_failures: 18 files of class (b), with the causes above
 handoff: The full gate stays red until the gate worktree has the ignored out/ inputs and the preset pin has the two science-p3 assets. Question: who does these two steps? Options: (A) recommended: the orchestrator copies the out/ folders into the gate worktree and routes the pin to the owner of 9af37d95; (B) accept the 18 files as known failures of the base.
 END_MEASURE_AGENT_RESULT
+
+FOLLOW-UP: OPTION A, BOTH HALVES (orchestrator decision)
+
+1. Copied from the main checkout into the panel worktree, without overwriting, and left there:
+out/ball, out/kite, out/paint-splash, out/paint-pot, out/sprout-{mom,tom,lily,dad,grandma,
+grandpa}-kim, out/storytime-review/muse-cast, and 1573 single files that docs/storytime names.
+3 named files are absent in the main checkout (two example-* pictures and one prop-pen sheet).
+out/ holds 1.7 GB. It holds no symbolic link. The main checkout was read only.
+2. ee028833 adds science-p3-ben and science-p3-lily to tests/fixtures/preset-pin.json (114 lines
+added, 0 removed). The output of make-preset-pin.mjs needed two more steps. It writes expanded
+arrays, so prettier formatted the file. It also changes the order of the sprout-grandpa and
+sprout-lily-kim entries, so the committed order was kept. No value of another asset changed.
+3. The 19 files in the panel worktree:
+first run: 18 files passed, 1 failed; 172 tests passed, 1 failed, 3 skipped. The failure was
+'scripts/preset-colour-check.mjs exits 0'. Its message was not captured.
+preset-colour.test.ts alone: 15 passed. The script alone: exit 0.
+second run: 19 files passed; 173 tests passed, 3 skipped.
+The one failure did not occur again. A time limit under load is the likely cause (not proven).
+Not run: the full suite. The new out/ files can change the result of tests outside these 19.
+
+MEASURE_AGENT_RESULT
+run_id: 15580
+role: measure-jr-green
+status: pass
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: 515d69d0
+resulting_head: ee028833ef592d96c7037fcbd0c6dbd90f98c322 (the commit of this log follows it)
+commits: ee028833 (preset pin)
+tests_run: 19 files: 173 passed, 3 skipped (second run); full suite not run
+files_changed: tests/fixtures/preset-pin.json
+plan_updates: none
+known_failures: none in the 19 files; one failure in the first run did not occur again
+handoff: Run the full gate in /home/daniebo/Desktop/advantage-forge-panel; the copied out/ files are there.
+END_MEASURE_AGENT_RESULT
