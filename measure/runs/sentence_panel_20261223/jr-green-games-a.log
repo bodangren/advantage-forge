@@ -1,0 +1,73 @@
+Sentence panel, Green part 2 of 3: nine games on the shared panel (track_id: sentence_panel_20261223)
+
+RESULT OF THE PART
+The nine games use the shared panel in both views, and the change is committed (1a312300).
+17 of their 18 loop cases pass. Castle Defense 2D cannot pass with the committed fake scene, so the
+part is blocked on a Mid Red retry.
+
+BLOCKED CASE
+tests/games/shared/sentence-panel-loop.test.ts, '2D view', 'castle-defense'.
+The game opens its word card after the intro banner and the attackers' walk end. The fake scene in
+sentence-panel-harness.ts never completes a tween or a timer: tweens.add ignores onComplete, and
+time.delayedCall ignores its callback. So the card never opens. The fake 3D timeline does resolve,
+and the 3D case passes.
+Proof: a temporary probe (deleted, not committed) mounted the real 2D view with tweens.add and
+time.delayedCall calling their callbacks in a microtask. The panel showed once, with the meaning
+and three blanks; with an empty translation it showed no meaning line.
+Fix: in the harness, complete tweens and timers for this mount (mount2d, before
+config.scene.create). Green did not edit the harness and did not change the game flow for the fake.
+
+WHAT CHANGED
+- castle-defense: the panel is in div.cd-sentence (3D) and Card2D.sentence (2D). The word buttons
+  and the blank text are unchanged. The sentence slot is now 22 px and centered.
+- potion-rush: the meaning only, above the word order, in the order bubble (3D) and card (2D).
+- labyrinth, sorcerer-ziggurat, storm-castle-tower: the translation goes to the panel; the second
+  meaning text of Sorcerer Ziggurat and Storm Castle Tower is removed.
+- gryphon-patrol, spellweavers-run, griffin-sky-joust, griffin-riders-escape: the prompt box (3D)
+  and view2d/prompt.ts (2D, four files removed) are replaced by the panel. No label and no
+  fallback text. The unused strings 'build' and 'next' are removed. The 2D tag limit moved from
+  panel.bottom + 26 to + 18, so the tags keep their place under the panel.
+- Kit (hud2d.ts): StatusBar2D.icon and button() have a tap area of TAP_MIN = 55 game px (44 px on
+  a 390 px phone). The drawn shapes are unchanged. The icon centers are 55 px apart (before: 50),
+  so two tap areas do not overlap.
+- docs/apk3d-cartridge.md: new section 9.3.
+
+TESTS
+Every run used heavy-run.sh.
+1. Red baseline: not run again before the edit. The part 1 log gives 38 failed, 22 passed.
+2. GREEN_TEST_COMMAND: exit 1, 19 failed, 41 passed. The failures are castle-defense 2D (above)
+   and 18 cases of the nine games of part 3. Kit, geometry (Sorcerer overlap in portrait and
+   landscape, 18 button cases) pass.
+3. Non-browser, the nine game folders, filled-shelves (2 files), magic-defense scene, views-access,
+   views-adversarial, views-overlay, views-regress, views-review, and tests/apk3d: 95 files
+   passed; 1557 passed, 9 expected fail, 2 skipped.
+4. Browser, three files per command, with the display variable:
+   selector-2d, card2d-overtall, card2d-overtall-adversarial: 37 passed, 1 expected fail.
+   magic-defense views-layout-spec, rail-2d, live-2d-narrowing, live-2d-rotation, rail-scene,
+   rail-tall-card, live-2d-answer-geometry, adversarial-r26, browser-teardown: 30 passed.
+5. One command of this part was wrong: the filter 'magic-defense/views-' also matched browser
+   files, more than three, without the display variable. Green stopped it. Its failures were
+   WebGL context errors and give no evidence.
+6. Not run: the full suite.
+typecheck: no error in a source file of this part.
+measure/doctor.sh: exit with one broken link in an archived track and three stale generated facts,
+as in part 1. No file of this part is named. Not regenerated.
+Not checked: no real-browser look at the new panel in these nine games, and no phone tap on the
+new tap areas.
+
+MEASURE_AGENT_RESULT
+run_id: 15580
+role: measure-jr-green
+status: blocked
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: f5f08b35
+resulting_head: 1a31230060887619fd7f72db06e126b2d46300f8
+commits: 1a312300 (nine games, kit tap areas, doc); this log follows it on branch sentence-panel
+tests_run: GREEN_TEST_COMMAND exit 1 (19 failed, 41 passed); non-browser exit 0; browser exit 0
+files_changed: src/games/{castle-defense,potion-rush,labyrinth,sorcerer-ziggurat,storm-castle-tower,gryphon-patrol,spellweavers-run,griffin-sky-joust,griffin-riders-escape} views; src/apk3d/view2d/hud2d.ts; docs/apk3d-cartridge.md
+plan_updates: none (the brief forbids plan edits); no task is flipped
+known_failures: castle-defense 2D loop case (harness); 18 loop cases of part 3
+handoff: Mid Red retry needed. Question: may Mid Red make the fake scene in sentence-panel-harness.ts complete tweens and timers for the Castle Defense 2D mount? Options: (A) yes, recommended: call tweens.add onComplete and the time.delayedCall callback in a microtask; (B) no: then the specification must say that Castle Defense 2D shows the panel before its intro ends, which changes the game.
+END_MEASURE_AGENT_RESULT
