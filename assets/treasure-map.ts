@@ -56,7 +56,12 @@ const mapPaint = (x: number, y: number, z: number) => {
     const cz = 0.15;
     const cd = Math.hypot(x - cx, z - cz);
     if (cd < 0.026) c = BRASS;
-    if (Math.abs(cd - 0.026) < 0.002 || (cd < 0.026 && (Math.abs(x - cx) < 0.0025 || Math.abs(z - cz) < 0.0025))) c = INK;
+    if (Math.abs(cd - 0.026) < 0.002) c = INK;
+    // One compass needle, tilted: the red half points up the map, the white half down.
+    const tilt = (30 * Math.PI) / 180;
+    const along = (x - cx) * Math.sin(tilt) - (z - cz) * Math.cos(tilt);
+    const across = (x - cx) * Math.cos(tilt) + (z - cz) * Math.sin(tilt);
+    if (Math.abs(along) / 0.022 + Math.abs(across) / 0.007 < 1) c = along > 0 ? RED : rgb('#fbf6e8');
     if (cd < 0.006) c = rgb('#f0d070');
   }
   return c;
