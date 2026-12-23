@@ -669,6 +669,13 @@ Every sentence game shows one panel in both views: the meaning of the sentence (
 - The panel marks are `data-sentence-panel` and `data-sentence-meaning` (3D), and the object names
   `sentence-panel` and `sentence-meaning` (2D). Tests read them.
 
+### 9.3 Tap areas of the 2D round buttons
+
+A 390 px phone shows the 480 px game, so a button of 44 game px is about 36 px on the screen.
+`button` and `StatusBar2D.icon` therefore take a tap area of at least `TAP_MIN` (55 game px,
+44 px on that phone). The drawn button does not grow. The icons stand apart, so two tap areas
+do not overlap. A view that stacks `button`s keeps their centers 55 game px or more apart.
+
 ## 10. Simulation and testing (decision i)
 
 One pattern for turn-based and real-time games:

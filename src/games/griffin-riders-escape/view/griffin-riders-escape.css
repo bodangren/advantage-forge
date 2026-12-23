@@ -1,43 +1,4 @@
-/* Griffin Riders Escape HUD: the prompt, the gate tags, and the courage pips. */
-.escape-prompt {
-  position: absolute;
-  left: 50%;
-  top: calc(78px + env(safe-area-inset-top, 0px));
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  padding: 8px 18px 10px;
-  border-radius: 20px;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-}
-.escape-prompt small {
-  display: block;
-  color: #7a6a8a;
-  font-size: 13px;
-  font-weight: 600;
-}
-.escape-prompt b {
-  display: block;
-  font-size: 24px;
-  line-height: 1.2;
-}
-.escape-prompt b.th {
-  font-size: 26px;
-}
-.escape-prompt .sentence-bar {
-  position: static;
-  transform: none;
-  margin-top: 6px;
-  padding: 4px 8px;
-  max-width: none;
-  box-shadow: none;
-  background: transparent;
-  font-size: 22px;
-}
+/* Griffin Riders Escape HUD: the gate tags, and the courage pips. */
 .gate-tag {
   position: absolute;
   transform: translate(-50%, -100%);

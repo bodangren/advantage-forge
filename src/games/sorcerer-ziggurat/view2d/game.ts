@@ -12,7 +12,7 @@ import { preloadAssetBindings, toGameResults, spriteSheetId, type PracticeInput 
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
-import { Actor2D, Arena2D, banner, COLORS, depthOf, fitGameSize, popup, registerSheetAnimations, StatusBar2D, tag, text, WordPanel2D } from '../../../apk3d/view2d/index.js';
+import { Actor2D, Arena2D, banner, COLORS, depthOf, fitGameSize, popup, registerSheetAnimations, StatusBar2D, tag, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import {
   createSorcererZiggurat,
   evidenceOf,
@@ -100,7 +100,6 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const promptText = text(scene, W / 2, 0, '', 16, '#ffffff').setOrigin(0.5, 0).setScrollFactor(0).setDepth(19_000).setStroke('#2b1d3a', 4);
 
     audio.defineMood('ziggurat', { bpm: 88, chords: [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], busy: false, drum: false });
     audio.defineSfx('hop', (s) => s.tone(420, 0.2, 'triangle', 0.12, 0, 1.6));
@@ -189,9 +188,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const ritual = s.climb[shown.ritual];
-      if (ritual) panel.sentence(ritual.words, shown.found, s.helper);
+      if (ritual) panel.sentence(ritual.words, shown.found, s.helper, ritual.translation);
       arena.top = panel.bottom;
-      promptText.setY(panel.bottom + 6);
       status.set(t('ritual', { ritual: Math.min(shown.ritual + 1, s.rituals), rituals: s.rituals }), '❤'.repeat(shown.courage) + '♡'.repeat(Math.max(0, s.maxCourage - shown.courage)));
     }
 
@@ -223,7 +221,6 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           crystalGlow = 0.35;
           hero.lift = 0;
           hero.placeAt(foot.x, foot.z + 0.4);
-          promptText.setText(ev.translation ?? '');
           break;
         }
         case 'tierOffered':

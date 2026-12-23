@@ -13,13 +13,12 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock } from '../../../apk3d/sim/index.js';
-import { animationKeyOf, banner, COLORS, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf } from '../../../apk3d/view2d/index.js';
+import { animationKeyOf, banner, COLORS, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import { SKY, TUNING, createGryphonPatrol, evidenceOf, scoreOf, type PatrolCommand, type PatrolEvent, type PatrolState } from '../core/index.js';
 import { FILES_2D, HEROES_2D } from '../manifest.js';
 import { nextChoice } from '../qc/bot.js';
 import strings from '../strings.en.js';
 import { SIZES, groundLayout } from '../view/sky-plan.js';
-import { PromptPanel2D } from './prompt.js';
 
 /** Frame widths of the sheets in pixels, to size a sprite in meters. */
 const FRAME = { gryphon: 156, bat: 112, rider: 120 } as const;
@@ -142,7 +141,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const panel = new PromptPanel2D(scene, 66);
+    const panel = new WordPanel2D(scene, 66);
 
     audio.defineMood('patrol', { bpm: 112, chords: [[62, 66, 69], [67, 71, 74], [64, 67, 71], [69, 73, 76]], busy: true, drum: false });
     audio.defineSfx('shoot', (sx) => sx.noise(0.18, 0.12, 1400));
@@ -154,7 +153,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const st = sim.state;
       const sentence = st.sentences[Math.min(st.sentence, st.sentences.length - 1)];
       status.set(t('sentence', { index: Math.min(st.sentence + 1, st.sentences.length), total: st.sentences.length }), '●'.repeat(st.courage) + '○'.repeat(Math.max(0, TUNING.courage - st.courage)));
-      if (sentence) panel.set(t('next'), sentence.translation ?? t('build'), sentence.words, st.word, st.helper);
+      if (sentence) panel.sentence(sentence.words, st.word, st.helper, sentence.translation);
     }
 
     // ---------------------------------------------------------------- bats
@@ -359,7 +358,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           bat.sprite.play(animationKeyOf(edition, 'giant-bat.fly', `fly.${nextDir}`));
         }
         bat.sprite.setPosition(p.x, p.y).setDepth(2000);
-        const panelBottom = panel.bottom + 26;
+        const panelBottom = panel.bottom + 18;
         bat.tag.setPosition(p.x, Math.max(panelBottom, p.y - SIZES.bat * kx * 0.75));
       }
       if (st.shot) {

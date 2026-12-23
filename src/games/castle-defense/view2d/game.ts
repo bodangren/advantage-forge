@@ -104,9 +104,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       showStep(shown, pick) {
         card.begin();
         card.line(t('buildThe'), 16, '#6a5a8a', { bold: false });
-        if (shown.translation) card.line(shown.translation, 26);
         const blanks = Array.from({ length: shown.total - shown.built.length }, () => t('blank'));
-        card.line([...shown.built, ...blanks].join(' '), 22);
+        card.sentence([...shown.built, ...blanks], shown.built.length, false, shown.translation);
         awaiting = 'step';
         void card.choose(shown.step.choices.filter((c) => !c.blocked).map((c) => ({ id: String(c.index), text: c.word }))).then((id) => {
           awaiting = null;

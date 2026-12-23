@@ -93,9 +93,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const bar = document.createElement('div');
   bar.className = 'sentence-bar';
   hud.el.append(bar);
-  const gloss = document.createElement('div');
-  gloss.className = 'tower-gloss';
-  hud.el.append(gloss);
   const joystick = attachJoystick(hud.el, { hint: t('move'), change: (x, y) => loop.dispatch({ type: 'steer', x, z: y }) });
 
   audio.defineMood('storm', { bpm: 100, chords: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]], busy: false, drum: true });
@@ -195,8 +192,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawHud(): void {
     const s = sim.state;
     const tw = s.shift[s.tower];
-    if (tw) sentenceBar(bar, tw.words, s.next, s.helper);
-    gloss.textContent = tw?.translation ?? '';
+    if (tw) sentenceBar(bar, tw.words, s.next, s.helper, tw.translation);
     towerEl.textContent = t('tower', { tower: Math.min(s.tower + 1, s.towers), towers: s.towers });
     courageEl.textContent = '❤'.repeat(s.courage) + '♡'.repeat(Math.max(0, s.maxCourage - s.courage));
     const right = new Set(s.helper ? rightWindowsOf(s).map((w) => w.id) : []);
@@ -483,7 +479,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       lantern.removeFromParent();
       status.remove();
       bar.remove();
-      gloss.remove();
       cover.remove();
     },
     test: {

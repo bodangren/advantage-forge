@@ -13,7 +13,7 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock } from '../../../apk3d/sim/index.js';
-import { Actor2D, banner, COLORS, fitGameSize, Joystick2D, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, text, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
+import { Actor2D, banner, COLORS, fitGameSize, Joystick2D, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import {
   createStormCastleTower,
   evidenceOf,
@@ -110,8 +110,6 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const gloss = text(scene, W / 2 + 40, H - 26, '', 18, COLORS.ink).setOrigin(0.5, 1).setPadding(12, 6, 12, 8).setBackgroundColor('#fffaf0').setScrollFactor(0).setDepth(19_200);
-    gloss.setWordWrapWidth(Math.max(140, W - 190));
     const joystick = new Joystick2D(scene, {
       hint: t('move'),
       top: 66,
@@ -216,8 +214,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const tw = s.shift[s.tower];
-      if (tw) panel.sentence(tw.words, s.next, s.helper);
-      gloss.setText(tw?.translation ?? '').setVisible(!!tw?.translation);
+      if (tw) panel.sentence(tw.words, s.next, s.helper, tw.translation);
       status.set(t('tower', { tower: Math.min(s.tower + 1, s.towers), towers: s.towers }), '❤'.repeat(s.courage) + '♡'.repeat(Math.max(0, s.maxCourage - s.courage)));
       const right = new Set(s.helper ? rightWindowsOf(s).map((w) => w.id) : []);
       for (const w of s.windows) {

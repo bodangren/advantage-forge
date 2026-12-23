@@ -194,11 +194,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const sentence = s.shift[s.sentence];
       if (sentence) {
         const found = s.gateOpen ? sentence.words.length : s.next;
-        panel.sentence(
-          sentence.words.map((w, i) => (i < found ? w : '_'.repeat(Math.min(6, Math.max(3, w.length))))),
-          found,
-          s.helper,
-        );
+        panel.sentence(sentence.words, found, s.helper, sentence.translation);
       }
       arena.top = panel.bottom;
       fit();

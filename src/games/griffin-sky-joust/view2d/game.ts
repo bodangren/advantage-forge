@@ -14,12 +14,11 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock } from '../../../apk3d/sim/index.js';
-import { animationKeyOf, banner, Figure2D, fitGameSize, popup, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf } from '../../../apk3d/view2d/index.js';
+import { animationKeyOf, banner, Figure2D, fitGameSize, popup, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import { ARENA, TUNING, createGriffinSkyJoust, evidenceOf, isTarget, scoreOf, type JoustCommand, type JoustEvent, type JoustState } from '../core/index.js';
 import { FILES_2D, HEROES_2D } from '../manifest.js';
 import { nextCommand } from '../qc/bot.js';
 import strings from '../strings.en.js';
-import { PromptPanel2D } from './prompt.js';
 
 /**
  * Sheet frame widths on screen, in arena pixels (before the fit scale). The side rows fill part of
@@ -140,7 +139,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const panel = new PromptPanel2D(scene, 66);
+    const panel = new WordPanel2D(scene, 66);
 
     audio.defineMood('joust', { bpm: 124, chords: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [67, 71, 74]], busy: true, drum: false });
     audio.defineSfx('flap', (sx2) => sx2.noise(0.18, 0.1, 900));
@@ -152,7 +151,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const st = sim.state;
       const sentence = st.sentences[Math.min(st.sentence, st.sentences.length - 1)];
       status.set(t('sentence', { index: Math.min(st.sentence + 1, st.sentences.length), total: st.sentences.length }), '●'.repeat(st.courage) + '○'.repeat(Math.max(0, TUNING.courage - st.courage)));
-      if (sentence) panel.set(t('next'), sentence.translation ?? t('build'), sentence.words, sentence.cleared ? sentence.words.length : st.word, st.helper);
+      if (sentence) panel.sentence(sentence.words, sentence.cleared ? sentence.words.length : st.word, st.helper, sentence.translation);
     }
 
     // ---------------------------------------------------------------- riders

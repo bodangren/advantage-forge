@@ -129,6 +129,23 @@ export function banner(scene: Phaser.Scene, title: string, body: string, seconds
   });
 }
 
+/**
+ * The smallest tap area of a round button, in game px: a 390 px phone shows the 480 px game, so
+ * 55 game px are 44 px on its screen. The drawn button can be smaller than its tap area.
+ */
+export const TAP_MIN = 55;
+
+type TapBox = { x: number; y: number; width: number; height: number };
+
+/** Makes a box in the local coordinates of an object its tap area. */
+function tapArea(target: Phaser.GameObjects.GameObject, box: TapBox): void {
+  target.setInteractive({
+    hitArea: box,
+    hitAreaCallback: (a: TapBox, x: number, y: number) => x >= a.x && x <= a.x + a.width && y >= a.y && y <= a.y + a.height,
+    useHandCursor: true,
+  });
+}
+
 /** A round button with a label (Serve!, Blast) in screen space; `onTap` on click or tap. */
 export function button(scene: Phaser.Scene, x: number, y: number, value: string, onTap: () => void, fill = COLORS.gold, color = COLORS.ink): Phaser.GameObjects.Container {
   const label = text(scene, 0, 0, value, 20, color).setOrigin(0.5);
@@ -138,7 +155,8 @@ export function button(scene: Phaser.Scene, x: number, y: number, value: string,
   box.fillStyle(0x000000, 0.3).fillRoundedRect(-w / 2, -h / 2 + 5, w, h, 24);
   box.fillStyle(fill, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 24);
   const c = scene.add.container(x, y, [box, label]).setSize(w, h).setScrollFactor(0);
-  c.setInteractive({ useHandCursor: true }).on('pointerup', onTap);
+  tapArea(c, { x: 0, y: (h - TAP_MIN) / 2, width: w, height: TAP_MIN });
+  c.on('pointerup', onTap);
   return c;
 }
 
@@ -149,6 +167,8 @@ export class StatusBar2D {
   private readonly right: Phaser.GameObjects.Text;
   /** The x where the next icon ends (icons fill from the right edge). */
   private edge: number;
+  /** The left end of the last tap area: the next one ends there, so two never overlap. */
+  private tapEdge = Number.POSITIVE_INFINITY;
 
   constructor(private readonly scene: Phaser.Scene, placeLabel: string) {
     const { width } = scene.scale;
@@ -172,16 +192,20 @@ export class StatusBar2D {
   /**
    * A round button at the right end (the story book, the sound); returns its label object.
    * `label` is the accessible name from the game's catalog; `glyph` is the visible character.
-   * `radius` lets a view meet its composition's minimum touch target; the default makes a button
-   * of 44 game px.
+   * `radius` lets a view meet its composition's minimum touch target; the default draws a disc
+   * of 44 game px. The tap area is `TAP_MIN` or the disc, whichever is larger.
    */
   icon(label: string, onTap: () => void, options: { glyph?: string; radius?: number } = {}): Phaser.GameObjects.Text {
     const r = options.radius ?? 22;
-    const x = this.edge - r;
+    const tap = Math.max(TAP_MIN, 2 * r);
+    const x = Math.min(this.edge - r, this.tapEdge - tap / 2);
     const disc = this.scene.add.circle(x, 34, r, 0xffffff, 0.14).setScrollFactor(0).setDepth(19_001).setName(label);
     const t = text(this.scene, x, 34, options.glyph ?? label, 18).setOrigin(0.5).setScrollFactor(0).setDepth(19_002).setName(label);
-    disc.setInteractive({ useHandCursor: true }).on('pointerup', onTap);
-    this.edge -= 2 * r + 6;
+    // The hit box is in the local coordinates of the disc: its center is at (r, r).
+    tapArea(disc, { x: r - tap / 2, y: r - tap / 2, width: tap, height: tap });
+    disc.on('pointerup', onTap);
+    this.tapEdge = x - tap / 2;
+    this.edge = x - r - 6;
     this.right.setX(this.edge - 8);
     return t;
   }
