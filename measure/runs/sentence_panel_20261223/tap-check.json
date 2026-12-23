@@ -1,0 +1,461 @@
+{
+  "game": "haunted-library",
+  "story": "aunt-anna-and-the-band",
+  "seed": 7,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "views": {
+    "3d": {
+      "panel": {
+        "rect": {
+          "left": 16,
+          "top": 76,
+          "width": 358,
+          "height": 123
+        },
+        "taps": [
+          {
+            "label": "meaning line",
+            "point": {
+              "x": 195,
+              "y": 100.6
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 4800,
+              "after": 5333
+            },
+            "pass": true
+          },
+          {
+            "label": "centre",
+            "point": {
+              "x": 195,
+              "y": 137.5
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 5533,
+              "after": 6067
+            },
+            "pass": true
+          },
+          {
+            "label": "word line",
+            "point": {
+              "x": 195,
+              "y": 180.6
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 6267,
+              "after": 6800
+            },
+            "pass": true
+          }
+        ]
+      },
+      "buttons": [
+        {
+          "control": "sound",
+          "tapArea": {
+            "left": 343,
+            "top": 10,
+            "width": 37,
+            "height": 33
+          },
+          "atLeast44": false,
+          "edgesThatFaceAButton": ["left"],
+          "taps": [
+            {
+              "label": "centre",
+              "onDrawnButton": true,
+              "point": {
+                "x": 361.5,
+                "y": 26.5
+              },
+              "buttonsThatAnswered": ["sound"],
+              "controlsThatChangedTheGame": ["sound"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, left edge",
+              "onDrawnButton": false,
+              "point": {
+                "x": 341.5,
+                "y": 26.5
+              },
+              "buttonsThatAnswered": ["sound"],
+              "controlsThatChangedTheGame": ["sound"],
+              "pass": true
+            }
+          ]
+        },
+        {
+          "control": "story",
+          "tapArea": {
+            "left": 259,
+            "top": 10,
+            "width": 76,
+            "height": 33
+          },
+          "atLeast44": false,
+          "edgesThatFaceAButton": ["right"],
+          "taps": [
+            {
+              "label": "centre",
+              "onDrawnButton": true,
+              "point": {
+                "x": 297,
+                "y": 26.5
+              },
+              "buttonsThatAnswered": ["story"],
+              "controlsThatChangedTheGame": ["story"],
+              "pass": true,
+              "gameResumedAfterStory": true
+            },
+            {
+              "label": "44 px box, right edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 317,
+                "y": 26.5
+              },
+              "buttonsThatAnswered": ["story"],
+              "controlsThatChangedTheGame": ["story"],
+              "pass": true,
+              "gameResumedAfterStory": true
+            },
+            {
+              "label": "tap area, right edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 333,
+                "y": 26.5
+              },
+              "buttonsThatAnswered": ["story"],
+              "controlsThatChangedTheGame": ["story"],
+              "pass": true,
+              "gameResumedAfterStory": true
+            }
+          ]
+        },
+        {
+          "control": "open",
+          "tapArea": {
+            "left": 264,
+            "top": 686,
+            "width": 112,
+            "height": 72
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["bottom"],
+          "taps": [
+            {
+              "label": "centre",
+              "onDrawnButton": true,
+              "point": {
+                "x": 320,
+                "y": 722
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, bottom edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 320,
+                "y": 742
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            },
+            {
+              "label": "tap area, bottom edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 320,
+                "y": 756.9
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            }
+          ]
+        },
+        {
+          "control": "down",
+          "tapArea": {
+            "left": 262,
+            "top": 770,
+            "width": 114,
+            "height": 56
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["top"],
+          "taps": [
+            {
+              "label": "centre",
+              "onDrawnButton": true,
+              "point": {
+                "x": 319,
+                "y": 798
+              },
+              "buttonsThatAnswered": ["down"],
+              "controlsThatChangedTheGame": ["down"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, top edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 319,
+                "y": 778
+              },
+              "buttonsThatAnswered": ["down"],
+              "controlsThatChangedTheGame": ["down"],
+              "pass": true
+            },
+            {
+              "label": "tap area, top edge",
+              "onDrawnButton": true,
+              "point": {
+                "x": 319,
+                "y": 772
+              },
+              "buttonsThatAnswered": [],
+              "controlsThatChangedTheGame": [],
+              "pass": false
+            }
+          ]
+        }
+      ],
+      "overlappingTapAreas": [],
+      "pageErrors": []
+    },
+    "2d": {
+      "panel": {
+        "rect": {
+          "left": 34.1,
+          "top": 92.1,
+          "width": 321.8,
+          "height": 71.5
+        },
+        "taps": [
+          {
+            "label": "meaning line",
+            "point": {
+              "x": 195,
+              "y": 106.4
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 6900,
+              "after": 7433
+            },
+            "pass": true
+          },
+          {
+            "label": "centre",
+            "point": {
+              "x": 195,
+              "y": 127.9
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 7633,
+              "after": 8167
+            },
+            "pass": true
+          },
+          {
+            "label": "word line",
+            "point": {
+              "x": 195,
+              "y": 152.9
+            },
+            "buttonsThatAnswered": [],
+            "controlsThatChangedTheGame": [],
+            "heroMoved": false,
+            "joystickTouched": true,
+            "gameTimeMs": {
+              "before": 8367,
+              "after": 8900
+            },
+            "pass": true
+          }
+        ]
+      },
+      "buttons": [
+        {
+          "control": "sound",
+          "tapArea": {
+            "left": 336.8,
+            "top": 37.3,
+            "width": 44.7,
+            "height": 44.7
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["left"],
+          "taps": [
+            {
+              "label": "centre",
+              "point": {
+                "x": 359.1,
+                "y": 59.6
+              },
+              "buttonsThatAnswered": ["sound"],
+              "controlsThatChangedTheGame": ["sound"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, left edge",
+              "point": {
+                "x": 339.1,
+                "y": 59.6
+              },
+              "buttonsThatAnswered": ["sound"],
+              "controlsThatChangedTheGame": ["sound"],
+              "pass": true
+            }
+          ]
+        },
+        {
+          "control": "story",
+          "tapArea": {
+            "left": 292.1,
+            "top": 37.3,
+            "width": 44.7,
+            "height": 44.7
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["right"],
+          "taps": [
+            {
+              "label": "centre",
+              "point": {
+                "x": 314.4,
+                "y": 59.6
+              },
+              "buttonsThatAnswered": ["story"],
+              "controlsThatChangedTheGame": ["story"],
+              "pass": true,
+              "gameResumedAfterStory": true
+            },
+            {
+              "label": "44 px box, right edge",
+              "point": {
+                "x": 334.4,
+                "y": 59.6
+              },
+              "buttonsThatAnswered": ["story"],
+              "controlsThatChangedTheGame": ["story"],
+              "pass": true,
+              "gameResumedAfterStory": true
+            }
+          ]
+        },
+        {
+          "control": "open",
+          "tapArea": {
+            "left": 292.5,
+            "top": 745.8,
+            "width": 65,
+            "height": 44.7
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["top"],
+          "taps": [
+            {
+              "label": "centre",
+              "point": {
+                "x": 325,
+                "y": 768.1
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, top edge",
+              "point": {
+                "x": 325,
+                "y": 748.1
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            },
+            {
+              "label": "tap area, top edge",
+              "point": {
+                "x": 325,
+                "y": 746
+              },
+              "buttonsThatAnswered": ["open"],
+              "controlsThatChangedTheGame": ["open"],
+              "pass": true
+            }
+          ]
+        },
+        {
+          "control": "down",
+          "tapArea": {
+            "left": 283.6,
+            "top": 693.8,
+            "width": 82.9,
+            "height": 44.7
+          },
+          "atLeast44": true,
+          "edgesThatFaceAButton": ["bottom"],
+          "taps": [
+            {
+              "label": "centre",
+              "point": {
+                "x": 325,
+                "y": 716.1
+              },
+              "buttonsThatAnswered": ["down"],
+              "controlsThatChangedTheGame": ["down"],
+              "pass": true
+            },
+            {
+              "label": "44 px box, bottom edge",
+              "point": {
+                "x": 325,
+                "y": 736.1
+              },
+              "buttonsThatAnswered": ["down"],
+              "controlsThatChangedTheGame": ["down"],
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "overlappingTapAreas": [],
+      "pageErrors": []
+    }
+  },
+  "pass": false,
+  "failures": ["3d down, tap area, top edge: answered []"]
+}
