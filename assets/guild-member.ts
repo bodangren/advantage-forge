@@ -227,9 +227,23 @@ export default humanoidAsset({
       sdf.cylinder(0.034, 0.012, 0.004).rotateX(90).at(0, 0.251, bz + 0.002),
       sdf.torus(0.034, 0.006).rotateX(90).at(0, 0.251, bz + 0.006),
     );
-    const emblem = sdf.union(sdf.box([0.034, 0.008, 0.1], 0.002).at(0, 0.251, bz), sdf.box([0.008, 0.034, 0.1], 0.002).at(0, 0.251, bz)).intersect(
-      sdf.halfSpace([0, 0, -1], -(bz + 0.0035)),
-    );
+    // The four-point star of the banner, small.
+    const emblem = sdf
+      .extrude(
+        profile.polygon([
+          [0, 0.025],
+          [0.0075, 0.0075],
+          [0.025, 0],
+          [0.0075, -0.0075],
+          [0, -0.025],
+          [-0.0075, -0.0075],
+          [-0.025, 0],
+          [-0.0075, 0.0075],
+        ]),
+        0.1,
+      )
+      .at(0, 0.251, bz)
+      .intersect(sdf.halfSpace([0, 0, -1], -(bz + 0.0035)));
     const badgePaint = badge.paintWhere(emblem, C.bronzeDark, 0.0015);
     k.body('badge', badgePaint.union(buttons).bone('chest'), { color: C.bronze, roughness: 0.38, metalness: 0.8, detail: 0.003 });
 
