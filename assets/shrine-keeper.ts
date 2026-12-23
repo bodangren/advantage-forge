@@ -213,8 +213,8 @@ export default humanoidAsset({
       0.006,
       sdf.capsule(along(-0.24), along(0.42), 0.0165),
       sdf.sphere(0.021).at(...along(0.425)),
-      // the crossbar near the top and a short side stub that carry the cords
-      sdf.capsule(side(0.36, 1, 0.05), stubTipA, 0.011),
+      // a peg near the top and a short lower stub on the other side; both carry the cords
+      sdf.capsule(along(0.36), stubTipA, 0.011),
       sdf.capsule(along(0.2), stubTipB, 0.009),
     );
     k.body('wand', wand.bone('knife.R'), {
