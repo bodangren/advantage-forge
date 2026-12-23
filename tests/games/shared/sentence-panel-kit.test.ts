@@ -83,7 +83,7 @@ describe('2D kit panel', () => {
           `found ${found}: the found slots do not show the sentence words in order`,
         ).toEqual(WORDS.slice(0, found));
         expect(
-          read.slotTexts.filter((text) => (WORDS as readonly string[]).includes(text.text.trim())).map((text) => text.text),
+          read.slotTexts.slice(found).filter((text) => (WORDS as readonly string[]).includes(text.text.trim())).map((text) => text.text),
           `found ${found}: an unfound word shows in the panel`,
         ).toEqual([]);
       }
