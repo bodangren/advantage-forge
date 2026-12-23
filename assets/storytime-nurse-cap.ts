@@ -4,17 +4,17 @@ import { defineAsset, profile, sdf } from '../src/index.js';
  * Design note — Storytime nurse cap, a small picture prop without a person.
  * Role: a white nurse's cap for the nurse's things page, readable at book-page size.
  * Size: about 0.16 m wide, 0.07 m tall, and 0.09 m deep, on y = 0 and facing +Z.
- * One idea: a soft folded white cap with one clear green medical cross.
+ * One idea: a soft folded white cap with one clear green heart.
  * Shape language: a low rounded trapezoid with a broad folded cuff.
- * Palette: warm white #f7f5ee, fold shadow #dedfd9, green cross #4f9c78.
+ * Palette: warm white #f7f5ee, fold shadow #dedfd9, green heart #4f9c78.
  * Materials: rough white cloth, a slightly darker cloth fold, matte green embroidery.
- * Detail: one folded crown, one bottom cuff, one simple green cross.
+ * Detail: one folded crown, one bottom cuff, one simple green heart.
  * Rig/animation: none.
  */
 
 export default defineAsset({
   name: 'storytime-nurse-cap',
-  description: "A small soft white nurse's cap with a folded cuff and a green medical cross.",
+  description: "A small soft white nurse's cap with a folded cuff and a green heart.",
   detail: 0.0015,
   texture: { size: 512 },
 
@@ -54,22 +54,16 @@ export default defineAsset({
       maxTriangles: 3500,
     });
 
-    const crossOutline = profile.polygon([
-      [-0.004, 0.014],
-      [0.004, 0.014],
-      [0.004, 0.006],
-      [0.012, 0.006],
-      [0.012, -0.002],
-      [0.004, -0.002],
-      [0.004, -0.01],
-      [-0.004, -0.01],
-      [-0.004, -0.002],
-      [-0.012, -0.002],
-      [-0.012, 0.006],
-      [-0.004, 0.006],
-    ]);
-    const cross = sdf.extrude(crossOutline, 0.003, 0.001).at(0, 0.039, 0.044);
-    k.body('green-cross', cross, {
+    const heartOutline = profile.polygon(
+      Array.from({ length: 48 }, (_, i): [number, number] => {
+        const t = (i / 48) * 2 * Math.PI;
+        const x = 16 * Math.sin(t) ** 3;
+        const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        return [x * 0.00078, y * 0.00078 + 0.004];
+      }),
+    );
+    const heart = sdf.extrude(heartOutline, 0.003, 0.001).at(0, 0.039, 0.044);
+    k.body('green-heart', heart, {
       color: '#4f9c78',
       roughness: 0.86,
       detail: 0.0009,
