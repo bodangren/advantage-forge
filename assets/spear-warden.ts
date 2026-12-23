@@ -311,16 +311,16 @@ export default defineAsset({
     const rowY = [0.286, 0.322, 0.358, 0.394];
     const rows = sdf.union(...rowY.map((y) => torso.round(0.0165).smoothIntersect(0.003, sdf.box([0.6, 0.008, 0.6], 0.003).at(0, y, 0))));
     k.body('rows', rows, { color: C.bronze, roughness: 0.45, metalness: 0.7, bone: 'chest', bump: scales, detail: 0.008 });
-    // The gold chest plate over the leather: two pectoral bulges, a sternum ridge, an abdomen band, and rims.
+    // The gold chest plate over the leather: two pectoral bulges joined in the middle, an abdomen band, and rims.
     const torsoZ = (x: number, y: number) => sdf.raycast(torso, [x, y, 1], [0, 0, -1])![2];
     const pecX = 0.052;
     const pecY = 0.362;
     const pecZ = torsoZ(pecX, pecY) - 0.004;
     const pec = (sx: number) => sdf.ellipsoid([0.058, 0.043, 0.032]).at(sx * pecX, pecY, pecZ);
-    // A short ridge that stays between the two pectorals and crosses no bronze row.
-    const sternum = sdf.capsule([0, 0.366, torsoZ(0, 0.366) + 0.007], [0, 0.352, torsoZ(0, 0.352) + 0.007], 0.011);
+    // The middle of the plate joins the two pectorals into one broad breastplate, with no ridge.
+    const bridge = sdf.ellipsoid([0.06, 0.04, 0.028]).at(0, pecY, torsoZ(0, pecY) - 0.003);
     const abdomen = torso.round(0.021).smoothIntersect(0.004, sdf.box([0.6, 0.03, 0.6], 0.005).at(0, 0.3, 0));
-    k.body('chest-plate', sdf.smoothUnion(0.012, pec(1), pec(-1), sternum, abdomen), {
+    k.body('chest-plate', sdf.smoothUnion(0.012, pec(1), pec(-1), bridge, abdomen), {
       color: C.bronze,
       roughness: 0.35,
       metalness: 0.9,
