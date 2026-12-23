@@ -6,8 +6,12 @@ Track: `sentence_panel_20261223`. Specification: [spec.md](./spec.md).
 
 ## Phase 1: Panel
 
-- [~] Task: Review the specification.
-- [ ] Task: Write the test strategy and the failing loop test.
+Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2d.ts, src/games/*/view/game.ts, src/games/*/view2d/game.ts, tests/games/shared/sentence-panel-harness.ts, tests/games/shared/sentence-panel-loop.test.ts, tests/games/shared/sentence-panel-kit.test.ts, tests/games/shared/sentence-panel-geometry-2d.test.ts, tests/host/sentence-panel-shots.browser.test.ts
+
+- [ ] Task: Review the specification.
+  Note: waits for a review route (none open on 2026-12-23 morning; PM order: the loop test starts now, the review must pass before the panel code merges).
+- [~] Task: Write the test strategy.
+- [ ] Task: Write the failing loop test.
 - [ ] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
 - [ ] Task: Make the 2D round buttons 44 px or more, when the change is small.
 - [ ] Task: Run the reviews.
