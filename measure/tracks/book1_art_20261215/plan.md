@@ -459,7 +459,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 3: Lessons 2 to 14 (due 2027-01-12)
 
-- [b] Task 7: Math P3 Lessons 2 to 14 art. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 7: Math P3 Lessons 2 to 14 art. Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p3-L<02..14>.tsv`. A lesson starts
     when its TSV exists.
   - Style and prompt rules as Task 2. Use the Tally Town references.
@@ -471,7 +471,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [b] Task 8: Science P3 Lessons 2 to 14 art. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 8: Science P3 Lessons 2 to 14 art. Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p3-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
   - Style and prompt rules as Task 3. Use the Task 1 model (meta/muse-image, Task 1 result).
@@ -483,7 +483,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [b] Task 9: Zhongwen Book 1 Lessons 2 to 14 art. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 9: Zhongwen Book 1 Lessons 2 to 14 art. Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/zhongwen-b1-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
   - Style and prompt rules as Task 4. Use the Shophouse Lane references.
@@ -495,7 +495,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [b] Task 10: Math P4 Lessons 2 to 14 art. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 10: Math P4 Lessons 2 to 14 art. Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-L<02..14>.tsv`. A lesson starts
     when its TSV exists.
   - Style and prompt rules as Task 5. Use the Tally Town references.
@@ -507,7 +507,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [b] Task 11: Science P4 Lessons 2 to 14 art. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 11: Science P4 Lessons 2 to 14 art. Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p4-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
   - Style and prompt rules as Task 6. Use the Task 1 model (meta/muse-image, Task 1 result).
@@ -519,7 +519,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [b] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv) — deferred:workbooks, final list after the picture placement step
+- [ ] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv). Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/` lists `math-p3-b1-L01.tsv` (2 slots),
     `math-p4-b1-L01.tsv` (2), `science-p3-b1-L01.tsv` (3), `science-p4-b1-L01.tsv` (3) and
     `zhongwen-b1-L01.tsv` (13). 23 slots, each 1200x1200 px at 300 dpi.
@@ -573,7 +573,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Look check: a vision route, independent of the picture model and the builder. It comes next
     and is not part of this task.
 
-- [b] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv) — deferred:workbooks, final list after the picture placement step
+- [ ] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv). Starts when Workbooks says the picture list is final (after the picture placement step).
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-b1-L10.tsv` (3 slots,
     1200x1200 px at 300 dpi).
   - Style and prompt rules as Task 5. Use the Tally Town references.
@@ -618,7 +618,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
     Tasks 7 to 11 wait for the art-requests TSV files from Workbooks. The folder `~/Desktop/handoff/book1-redesign/art-requests/` does not exist.
 
-- [b] Task 12b: The final hand-off and the spend report for Lessons 2 to 14. — deferred:workbooks, final list after the picture placement step
+- [ ] Task 12b: The final hand-off and the spend report for Lessons 2 to 14. Starts when Workbooks says the picture list is final (after the picture placement step).
   - The final report waits for Tasks 7 to 11.
   - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
     `check-table.md`.

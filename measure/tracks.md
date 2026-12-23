@@ -23,7 +23,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [ ] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: `[b]` deferred:monorepo: the open work waits on the monorepo copies, and the Forge-only marks task follows after 10 January. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo copies (deferred:monorepo, PM date 10 January) and new landing screenshots in Primary stay open.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: planned. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo project applies the marks handoff at the release of 28 December and the cleric handoff by 10 January. This card then records the monorepo commits and the new landing screenshots in Primary. The Forge-only marks task follows after 10 January.*
 
 - [~] **Track: One sentence panel for all sentence games**
   *Link: [./tracks/sentence_panel_20261223/](./tracks/sentence_panel_20261223/)*
@@ -35,8 +35,8 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [ ] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
-  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
-  *Status: parked 2026-12-22 (limit of 2): waits for Workbooks' final art lists after the picture placement step. The Lesson 1 slot pictures are built; their sizes can change.*
+  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
+  *Status: planned. The open art starts when Workbooks says that the picture list is final (after the picture placement step). No picture is bought before that. The Lesson 1 slot pictures are built; the independent vision check is not done, and their sizes can change.*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 

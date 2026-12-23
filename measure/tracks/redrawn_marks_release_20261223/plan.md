@@ -13,14 +13,16 @@ Track: `redrawn_marks_release_20261223`.
 - [x] Task: Release the packs in Forge.
   - Result: `db9ca264` (sunken-vault 1.0.1, 2D pack 1.6.1) and `9c22b513` (2D pack 1.6.2).
   - Evidence: commits db9ca264, 9c22b513
-- [b] Task: Sync the release to the monorepo. — deferred:monorepo
+- [x] Task: Sync the first handoff (altar files) to the monorepo project.
+  - Result: the altar files of handoff `ed8f045c` are live (monorepo commit `362206700`, checked by the PM).
+  - `out/monorepo-sync/handoff-marks-cb32fdcc.md` replaces the rest of that handoff. The tasks below record it.
+  - Evidence: monorepo commit 362206700
   - Handoff: `out/monorepo-sync/handoff-ed8f045c.md`, sent to the PM on 2026-12-23.
-  - Wait: only for Primary, with the release of 28 December. Owner: the monorepo project.
-  - PM dates (2026-12-23): website copies by 24 December 12:00. The Primary app gets it with the release of 28 December.
+  - PM dates (2026-12-23): website copies by 24 December 12:00. The release of the Primary app is 28 December.
   - PM fact (2026-12-23): the altar files of handoff `ed8f045c` are live on the website since the night of 2026-12-23.
     Evidence: Monorepo commit `362206700` on `master`. The PM compared the live files with the commit.
   - A later redraw of two altar marks will replace those files with the marks handoff due 26 December.
-  - Handoff `ed8f045c` is replaced by `out/monorepo-sync/handoff-marks-cb32fdcc.md`. The next task but one records its copy.
+  - Handoff `ed8f045c` is replaced by `out/monorepo-sync/handoff-marks-cb32fdcc.md`. The next task but one records its monorepo commit.
 - [x] Task: Redraw of marks, items and backdrops and the sarcophagus lid.
   - Due: a file-copy handoff by 26 December 18:00, with the same file names and sizes and neutral commit text.
   - Due with the handoff: one side-by-side picture at student size.
@@ -29,8 +31,8 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` (57 files). It replaces `handoff-ed8f045c`.
   - Evidence: picture `measure/runs/riven_game_set_20261009/marks-before-after.png` (local file).
   - Versions: skin 1.2.2, sunken-vault 1.0.3, 2D pack 1.6.4.
-- [b] Task: Copy handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` into Primary and the website. — deferred:monorepo
-  - Wait: for the release of 28 December (PM). Owner: the monorepo project.
+- [ ] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md`.
+  - The monorepo project applies it to Primary and the website, at the release of 28 December (PM).
   - Not applied or tested in the monorepo yet.
 - [x] Task: Redraw of the cleric model and sprites.
   - Due: a handoff by 10 January.
@@ -44,10 +46,12 @@ Track: `redrawn_marks_release_20261223`.
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
-- [b] Task: Copy handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` into the monorepo. — deferred:monorepo
-  - Wait: PM date 10 January. Owner: the monorepo project.
-- [b] Task: New landing screenshots in Primary after both handoffs are applied. — deferred:monorepo
-  - Wait: after `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md` are applied. Owner: the monorepo project.
+- [ ] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
+  - The monorepo project applies it by 10 January (PM date).
+  - Not applied or tested in the monorepo yet.
+- [ ] Task: Record the new landing screenshots in Primary.
+  - The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
+  - Not made yet.
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd
