@@ -519,7 +519,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv). Starts when Workbooks says the picture list is final (after the picture placement step).
+- [ ] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv). Built 2026-12-22. Open: the independent vision check, on a picture-reading route, after the two tracks now in progress free a slot.
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/` lists `math-p3-b1-L01.tsv` (2 slots),
     `math-p4-b1-L01.tsv` (2), `science-p3-b1-L01.tsv` (3), `science-p4-b1-L01.tsv` (3) and
     `zhongwen-b1-L01.tsv` (13). 23 slots, each 1200x1200 px at 300 dpi.
@@ -573,7 +573,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Look check: a vision route, independent of the picture model and the builder. It comes next
     and is not part of this task.
 
-- [ ] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv). Starts when Workbooks says the picture list is final (after the picture placement step).
+- [ ] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv). Built 2026-12-22. Open: the independent vision check, on a picture-reading route, after the two tracks now in progress free a slot.
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-b1-L10.tsv` (3 slots,
     1200x1200 px at 300 dpi).
   - Style and prompt rules as Task 5. Use the Tally Town references.
