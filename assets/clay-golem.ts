@@ -219,24 +219,15 @@ export default defineAsset({
     );
     const body1 = groove(body0, seamCut, 0.004);
 
-    // Carved marks cut as real grooves (0.006): a five-stroke rune word on the chest and a shield panel on the belly.
-    const stroke = (cx: number, cy: number, w: number, h: number, rot: number) => sdf.extrude(profile.rect([w, h], w * 0.4), 0.3).rotateZ(rot).at(cx, cy, 0.18);
-    const runeWord = sdf.union(
-      stroke(-0.064, 0.655, 0.012, 0.062, 0),
-      stroke(-0.032, 0.655, 0.012, 0.062, 0),
-      stroke(0.0, 0.655, 0.012, 0.066, 20),
-      stroke(0.032, 0.658, 0.012, 0.056, -15),
-      stroke(0.064, 0.655, 0.012, 0.062, 0),
-      sdf.extrude(profile.rect([0.06, 0.011], 0.004), 0.3).at(-0.032, 0.635, 0.18),
-      sdf.extrude(profile.rect([0.05, 0.011], 0.004), 0.3).rotateZ(-20).at(0.045, 0.643, 0.18),
-    );
+    // Carved marks cut as real grooves (0.006): three dots on the chest and a shield panel on the belly.
+    const chestDots = sdf.union(...[-0.048, 0, 0.048].map((x) => sdf.extrude(profile.circle(0.015), 0.3).at(x, 0.655, 0.18)));
     const panelOutline = sdf.extrude(shield, 0.4).at(0, 0, 0.2).subtract(sdf.extrude(profile.offsetProfile(shield, -0.008), 0.5).at(0, 0, 0.2));
     const glyph = sdf.union(
       sdf.extrude(profile.rect([0.05, 0.009], 0.003), 0.4).rotateZ(35).at(-0.026, 0.445, 0.2),
       sdf.extrude(profile.rect([0.05, 0.009], 0.003), 0.4).rotateZ(-35).at(0.02, 0.445, 0.2),
       sdf.extrude(profile.rect([0.045, 0.009], 0.003), 0.4).at(0.0, 0.42, 0.2),
     );
-    const marks = sdf.union(runeWord, panelOutline, glyph).intersect(trunkOnly).intersect(front(0.1));
+    const marks = sdf.union(chestDots, panelOutline, glyph).intersect(trunkOnly).intersect(front(0.1));
     const body2 = groove(body1, marks, 0.006);
     const bodyPainted = body2
       .paintFn(mottle)

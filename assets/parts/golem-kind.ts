@@ -95,7 +95,7 @@ export interface GolemKind {
 
 /** The golem's stone shapes and slot colors that a kind builds on. */
 export interface GolemShape {
-  /** The shoulder boulders, collar, rune plate, and back stone (rigid on `chest`). */
+  /** The shoulder boulders, collar, chest plate, and back stone (rigid on `chest`). */
   readonly mantle: sdf.Shape;
   /** The waist band (rigid on `hips`). */
   readonly belt: sdf.Shape;
@@ -242,7 +242,7 @@ export function golemAsset(kind: GolemKind): AssetDefinition {
         kind.moss !== false && mossCore.dist(x, y, z) < 0.01 ? 0.0025 * noise.fbm(x * 140, y * 140, z * 140, 2) : stoneBump(x, y, z);
       k.body('core', coreMossy, { color: T.sage, roughness: 0.85, textureDensity: 1.5, bump: coreBump });
 
-      // ------------------------------------------------------------------ mantle: shoulder boulders, collar, rune plate
+      // ------------------------------------------------------------------ mantle: shoulder boulders, collar, chest plate
       const boulderL = sdf.union(
         crack(rock([0.3, 0.26, 0.31], 21), sdf.union(sdf.box([0.5, 0.014, 0.5]).rotateZ(14).at(0, 0.02, 0), sdf.box([0.014, 0.5, 0.5]).rotateY(25).at(0.035, 0, 0), sdf.box([0.5, 0.5, 0.014]).rotateY(-10).at(0, 0.12, 0.06))).rotateZ(-22).at(0.37, 0.73, -0.015),
         rock([0.22, 0.12, 0.25], 22).rotateZ(-30).at(0.33, 0.845, -0.02), // high at the neck, low outside: round shoulders
@@ -308,11 +308,13 @@ export function golemAsset(kind: GolemKind): AssetDefinition {
       const limbs = pair(sdf.union(gauntletL, fistL, kneeL, footL));
       k.body('limbs', limbs, { color: T.stone, roughness: 0.9, detail: 0.0055, bump: stoneBump, ...flat });
 
-      // ------------------------------------------------------------------ glow: rune eyes and the chest rune (emissive on a dark base)
+      // ------------------------------------------------------------------ glow: the eyes and the chest ring (emissive on a dark base)
       const eyes = pair(sdf.ellipsoid([0.035, 0.029, 0.017]).at(EYE[0], EYE[1], eyeZ - 0.012));
       k.body('eyes', eyes, { color: T.glowDark, emissive: T.glow, emissiveIntensity: 2.2, roughness: 0.3, bone: 'head', detail: 0.004 });
-      const star = sdf.union(...[0, 60, 120].map((a) => sdf.box([0.056, 0.009, 0.1], 0.003).rotateZ(a).at(RUNE[0], RUNE[1], RUNE[2])));
-      const rune = sdf.cylinder(0.04, 0.03, 0.006).rotateX(90).at(RUNE[0], RUNE[1], RUNE[2] - 0.025).paintWhere(star, T.glowPale, 0.002);
+      // The chest mark: a ring with a dot.
+      const disc = (r: number) => sdf.cylinder(r, 0.1).rotateX(90);
+      const mark = sdf.union(disc(0.029).subtract(disc(0.021)), disc(0.01)).at(RUNE[0], RUNE[1], RUNE[2]);
+      const rune = sdf.cylinder(0.04, 0.03, 0.006).rotateX(90).at(RUNE[0], RUNE[1], RUNE[2] - 0.025).paintWhere(mark, T.glowPale, 0.002);
       k.body('rune', rune, { color: T.glowDark, emissive: T.glow, emissiveIntensity: 2.2, roughness: 0.3, bone: 'chest', detail: 0.004, textureDensity: 2 });
 
       // ------------------------------------------------------------------ the kind's extra bodies

@@ -545,7 +545,6 @@ export default defineAsset({
       .union(
         sdf.box([0.062, 0.05, 0.014], 0.007).subtract(sdf.box([0.036, 0.028, 0.06], 0.004)),
         sdf.box([0.008, 0.03, 0.012], 0.003).at(0, 0, 0.001),
-        sdf.box([0.03, 0.008, 0.012], 0.003).at(0, 0, 0.001),
       )
       .at(0, beltY, beltZ + 0.004)
       .paint(C.buckle)

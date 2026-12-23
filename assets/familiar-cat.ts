@@ -49,24 +49,13 @@ export default catAsset({
     );
     const collar = neckline.round(0.014).smoothSubtract(0.004, neckline.round(-0.008)).smoothIntersect(0.006, sdf.box([0.6, 0.036, 0.6], 0.01).rotateX(29).at(0, 0.35, 0.075));
     k.body('collar', collar, { color: '#6a3a9a', roughness: 0.5, detail: 0.003, bone: 'neck' });
-    // The charm: a big crescent moon hanging at the front of the collar with a small star beside
-    // it, and a star at the tail tip.
+    // The charm: a big crescent moon hanging at the front of the collar. A star sits at the tail tip.
     const front = sdf.raycast(collar, [0, 0.27, 2], [0, 0, -1]);
     const fz = (front?.[2] ?? 0.22) + 0.008;
     const moon = sdf
       .extrude(profile.circle(0.032), 0.01, 0.003)
       .subtract(sdf.extrude(profile.circle(0.027), 0.1).at(0.016, 0.01, 0))
       .at(0, 0.235, fz);
-    const starShape = (r: number) =>
-      profile.polygon(
-        Array.from({ length: 8 }, (_, i) => {
-          const a = (i / 8) * 2 * Math.PI;
-          const rr = i % 2 === 0 ? r : r * 0.38;
-          return [rr * Math.sin(a), rr * Math.cos(a)] as [number, number];
-        }),
-      );
-    const charmStar = sdf.extrude(starShape(0.016), 0.008, 0.002).at(0.042, 0.25, fz - 0.004);
-    k.body('charm-star', charmStar, { color: magic, emissive: magic, emissiveIntensity: 1.6, roughness: 0.3, detail: 0.002, bone: 'neck' });
     const star = sdf.extrude(
       profile.polygon(Array.from({ length: 10 }, (_, i) => {
         const a = (i / 10) * 2 * Math.PI;

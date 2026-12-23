@@ -145,18 +145,21 @@ export default humanoidAsset({
     k.body('hat', hat, { color: C.hat, roughness: 0.6, detail: 0.005 });
 
     // The gold cockade with a dark center on the front fold, and the white plume fan on top.
-    const starPts: Array<[number, number]> = Array.from({ length: 10 }, (_, i) => {
-      const r = i % 2 === 0 ? 0.03 : 0.0125;
-      const a = (Math.PI / 5) * i;
-      return [r * Math.sin(a), r * Math.cos(a) + 0.002];
-    });
-    const star = sdf.extrude(profile.polygon(starPts), 0.06);
+    const diamond = sdf.extrude(
+      profile.polygon([
+        [0, 0.022],
+        [0.016, 0],
+        [0, -0.022],
+        [-0.016, 0],
+      ]),
+      0.06,
+    );
     const slopeZ = (y: number) => sdf.raycast(crown, [0, y, 1], [0, 0, -1])?.[2] ?? 0.2;
     const cy = 0.2;
     const lean = (Math.atan2(slopeZ(cy - 0.03) - slopeZ(cy + 0.03), 0.06) * 180) / Math.PI;
     const cockade = sdf
       .smoothUnion(0.004, sdf.cylinder(0.04, 0.016, 0.006).rotateX(90), sdf.cylinder(0.032, 0.026, 0.006).rotateX(90).at(0, 0, 0.004))
-      .paintWhere(star, '#c8281e', 0.001)
+      .paintWhere(diamond, C.hat, 0.001)
       .rotateX(-lean)
       .at(0, cy, slopeZ(cy) + 0.002);
     k.body('cockade', hatPose(cockade).bone('head'), { color: C.gold, roughness: 0.4, metalness: 0.6, detail: 0.003 });
