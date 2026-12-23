@@ -15,14 +15,14 @@ import { defineAsset, motion, profile, sdf } from '../src/index.js';
  *   0.1 to 0.135, robe hem 0.068, sunburst center 0.43 (radius 0.08).
  * Palette (60/30/10): warm white robe #f2ede3; gold stole, yoke, and hem band #e2b23a; dark brown
  *   hair #2e211a; peach skin #f2c7a4; brown wood, book cover, and shoes #5a3822.
- * Value plan: the dark hair frames the light face (focal point); the gold stole and cross are the
+ * Value plan: the dark hair frames the light face (focal point); the gold stole and diamonds are the
  *   second contrast on the white robe; the dark sunburst core and book cover frame the sides.
  * Bodies: skin, hair (with the brows), robe (with the white collar), trim (yoke, stole, hem band,
- *   fringe), sleeves, gold (the cross on the stole), pants (hidden legs), shoes, staff,
- *   staff-gold (the sunburst), holy-flash, book, holy-cross.
+ *   fringe), sleeves, gold (the diamonds on the stole), pants (hidden legs), shoes, staff,
+ *   staff-gold (the sunburst), holy-flash, book, holy-mark.
  * Rig: the cleric's chibi skeleton with knees, without the beard bone, plus `skirt` (the robe below
  *   the waist sways), `sun` (the holy flash at the staff head, scaled up in the attack), and `relic`
- *   (the cross on the book, scaled up in the blessing). The staff is rigid on the right hand, the
+ *   (the diamond on the book, scaled up in the blessing). The staff is rigid on the right hand, the
  *   book on the left hand. Clips: idle, walk, run, attack (the sun staff raised with a flash of holy
  *   light), attack2 (a blessing with the book), hit, death, victory.
  */
@@ -410,22 +410,20 @@ export default defineAsset({
       detail: 0.005,
     });
 
-    // The gold cross on the stole: a long upright with round knobs at the ends.
-    const crossZ = sdf.raycast(robeShape, [0, 0.3, 1], [0, 0, -1])![2] + 0.012;
-    const knob = (x: number, y: number) => sdf.sphere(0.016).at(x, y, 0);
-    const stoleCross = sdf
-      .smoothUnion(
-        0.008,
-        sdf.capsule([0, 0.228, 0], [0, 0.382, 0], 0.011),
-        sdf.capsule([-0.046, 0.292, 0], [0.046, 0.292, 0], 0.011),
-        knob(0, 0.226),
-        knob(0, 0.384),
-        knob(-0.05, 0.292),
-        knob(0.05, 0.292),
-      )
-      .scale([1, 1, 0.55])
-      .at(0, 0, crossZ);
-    k.body('gold', banded(stoleCross), { color: C.gold, roughness: 0.28, metalness: 0.9 });
+    // Three gold diamonds down the stole, raised, following the cloth. Each one stays between the
+    // heights where the stole changes bone (0.23 and 0.33), so no diamond is cut in two.
+    const diamond = (w: number, h: number) =>
+      profile.polygon([
+        [0, h / 2],
+        [-w / 2, 0],
+        [0, -h / 2],
+        [w / 2, 0],
+      ]);
+    const stoleDiamonds = robeShape
+      .round(0.021)
+      .subtract(robeShape.round(0.006))
+      .smoothIntersect(0.003, sdf.union(...[0.353, 0.304, 0.255].map((y) => sdf.extrude(diamond(0.056, 0.044), 0.4).at(0, y, 0.2))));
+    k.body('gold', banded(stoleDiamonds), { color: C.gold, roughness: 0.28, metalness: 0.9, detail: 0.004 });
 
     // ------------------------------------------------------------------ bell sleeves
     const sleeve = (sh: V3, el: V3, wr: V3, up: string, fore: string) => {
@@ -494,12 +492,9 @@ export default defineAsset({
       .paintWhere(frame(0.078, 0.118), C.goldPaint, 0.002)
       .paintWhere(frame(0.064, 0.104), C.panel, 0.002);
     k.body('book', bookPose(bookLocal), { color: C.cover, roughness: 0.6, bone: 'hand.L', textureDensity: 1.5 });
-    // A small gold cross on the cover glows a little; the blessing scales it up out of the book.
-    const bookCross = sdf.union(
-      sdf.extrude(profile.rect([0.009, 0.05], 0.003), 0.008),
-      sdf.extrude(profile.rect([0.034, 0.009], 0.003), 0.008).at(0, 0.009, 0),
-    );
-    k.body('holy-cross', bookPose(bookCross.at(0.005, 0, 0.019)).bone('relic'), {
+    // A small gold diamond on the cover glows a little; the blessing scales it up out of the book.
+    const bookDiamond = sdf.extrude(diamond(0.036, 0.05), 0.008, 0.001);
+    k.body('holy-mark', bookPose(bookDiamond.at(0.005, 0, 0.019)).bone('relic'), {
       color: C.gold,
       roughness: 0.3,
       metalness: 0.6,
@@ -609,7 +604,7 @@ export default defineAsset({
     });
 
     // attack2: a blessing. The priest plants the staff, turns his left side forward, and holds the
-    // holy book out at shoulder height beside him, the cover toward the target; the cross on the
+    // holy book out at shoulder height beside him, the cover toward the target; the diamond on the
     // cover flares out of the book, big and bright, pulses, and settles.
     k.animation('attack2', {
       duration: 1.5,

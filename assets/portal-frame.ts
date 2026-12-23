@@ -5,18 +5,18 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf, type Rgb } from '../src/
  *
  * Role: dungeon gate landmark in the Sunken Vault; must read at 128 px. No rig, no clips.
  * Size: 2.4 m tall (Y), 2.0 m wide (X), 1.0 m deep (Z); stands on y = 0, faces +Z, centred on Y.
- * One idea: a chunky empty stone gate — two fluted pillars under a rune-lit lintel with a gold
+ * One idea: a chunky empty stone gate — two fluted pillars under a lit lintel with a gold
  *   keystone medallion — promising a way through. Reads as an open doorway, never a wall.
  * Shape language: square/boxy (sturdy, reliable) with a broad rounded arch feel from the
  *   overhanging lintel; soft bevels everywhere.
  * Palette (Sunken Vault): stone cool gray #6f7680 / dark #4b525c (dominant), iron #4a4f55 /
  *   #363a3f with highlight #a8acb1 (bands and studs), old gold #d4a93a (keystone medallion and
- *   knobs, accent), rune glow #ff9a3c emissive over dark base #4a1405 (focal point).
+ *   knobs, accent), lintel glow #ff9a3c emissive over dark base #4a1405 (focal point).
  * Materials: stone (0.9 roughness, worley cells + bump), worn iron (0.5 / 0.7), old gold
- *   (0.3 / 1), emissive runes (dark base + emissive 1.8).
+ *   (0.3 / 1), emissive lintel marks (dark base + emissive 1.8).
  * Detail list: (1) two-step base, (2) plinth + fluted tapered shaft + carved capital per
- *   pillar, (3) rune-band lintel with keystone, (4) gold medallion and knobs, (5) iron bands
- *   and studs. Focal point: the glowing rune band and gold keystone.
+ *   pillar, (3) lintel with a row of circles, squares and diamonds, and a keystone, (4) gold medallion and knobs, (5) iron bands
+ *   and studs. Focal point: the glowing band and gold keystone.
  */
 
 const STEP1: [number, number, number] = [2.0, 0.13, 1.0];
@@ -37,8 +37,8 @@ const C = {
   ironHi: rgb('#a8acb1'),
   gold: rgb('#d4a93a'),
   goldDark: rgb('#8a6b1f'),
-  runeBase: rgb('#4a1405'),
-  runeGlow: rgb('#ff9a3c'),
+  glowBase: rgb('#4a1405'),
+  glow: rgb('#ff9a3c'),
 };
 
 const sstep = (e0: number, e1: number, v: number): number => {
@@ -97,20 +97,15 @@ const spiralStencil = (x: number) =>
     )
     .at(x, CAP_Y, 0.24);
 
-/** One rune: union of thin rotated boxes. Local coords, centred on (0, 0). */
-const rune = (strokes: [number, number, number, number][]) =>
-  sdf.union(
-    ...strokes.map(([x1, y1, x2, y2]) => {
-      const len = Math.hypot(x2 - x1, y2 - y1);
-      const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-      return sdf.box([len + 0.022, 0.024, 0.04], 0.01).rotateZ(ang).at((x1 + x2) / 2, (y1 + y2) / 2, 0);
-    }),
-  );
+/** A solid lintel mark, flat in XY, centred on (0, 0). */
+const circleMark = () => sdf.extrude(profile.circle(0.062), 0.04, 0.008);
+const squareMark = () => sdf.extrude(profile.rect([0.11, 0.11], 0.008), 0.04, 0.008);
+const diamondMark = () => sdf.extrude(profile.rect([0.098, 0.098], 0.008), 0.04, 0.008).rotateZ(45);
 
 export default defineAsset({
   name: 'portal-frame',
   description:
-    'Empty 2.4 m stone gate frame: fluted pillars on a two-step base, carved capitals, and a rune-lit lintel with a gold keystone medallion. No door.',
+    'Empty 2.4 m stone gate frame: fluted pillars on a two-step base, carved capitals, and a lintel lit with circles, squares and diamonds around a gold keystone medallion. No door.',
   detail: 0.03,
   texture: { size: 1024 },
   reference: 'docs/item-mockups/portal-frame-mock.jpg',
@@ -187,34 +182,19 @@ export default defineAsset({
       bump: stoneBump,
     });
 
-    // ---------------------------------------------------------------- glowing rune band
-    const runeRow = sdf.union(
-      rune([
-        [0, -0.08, 0, 0.08],
-        [0, 0.08, 0.07, -0.02],
-      ]).at(-0.55, LINTEL_Y, LINTEL_FRONT),
-      rune([
-        [-0.05, -0.08, -0.05, 0.08],
-        [-0.05, 0.04, 0.06, 0.08],
-        [0.06, 0.08, 0.06, -0.04],
-      ]).at(-0.28, LINTEL_Y, LINTEL_FRONT),
-      rune([
-        [0, -0.08, 0, 0.08],
-        [-0.06, 0.02, 0.06, 0.02],
-        [0.06, 0.02, 0, 0.08],
-      ]).at(0.28, LINTEL_Y, LINTEL_FRONT),
-      rune([
-        [-0.06, -0.08, -0.06, 0.08],
-        [-0.06, -0.08, 0.06, 0.08],
-        [0.06, -0.08, -0.06, 0.02],
-      ]).at(0.55, LINTEL_Y, LINTEL_FRONT),
+    // ---------------------------------------------------------------- glowing band: circles, squares, diamonds
+    const markRow = sdf.union(
+      circleMark().at(-0.55, LINTEL_Y, LINTEL_FRONT),
+      squareMark().at(-0.28, LINTEL_Y, LINTEL_FRONT),
+      diamondMark().at(0.28, LINTEL_Y, LINTEL_FRONT),
+      circleMark().at(0.55, LINTEL_Y, LINTEL_FRONT),
     );
-    k.body('runes', runeRow, {
-      color: C.runeBase,
+    k.body('marks', markRow, {
+      color: C.glowBase,
       roughness: 0.2,
-      emissive: C.runeGlow,
+      emissive: C.glow,
       emissiveIntensity: 1.8,
-      detail: 0.02,
+      detail: 0.012,
     });
 
     // ---------------------------------------------------------------- gold: keystone medallion and knobs
