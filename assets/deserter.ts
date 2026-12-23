@@ -7,7 +7,7 @@ import { defineAsset, motion, noise, profile, rgb, sdf } from '../src/index.js';
  * pauldrons, the gauntlets, and the pennant taken away.
  *
  * Role: a wounded army deserter, a road enemy; seen in 3D and as a 128 px sprite. The bandage over
- *   one eye, the big brown beard, the faded blue tabard with its gold fleur, and the spear must read.
+ *   one eye, the big brown beard, the faded blue tabard with its three gold squares, and the spear must read.
  * One idea: a tired, bare-headed soldier with a dirty bandage wrapped over one eye and a huge beard,
  *   still in a rusty mail shirt and a chipped blue tabard, leaning on a plain spear, a bread sack
  *   in the other hand.
@@ -15,9 +15,9 @@ import { defineAsset, motion, noise, profile, rgb, sdf } from '../src/index.js';
  *   tuft at 0.93, the beard hem at 0.43, the tabard hem at 0.135; the spear tip at 0.98.
  * Shape language: round and slumped (head, beard, sack, bread) against the straight spear.
  * Palette (60/30/10): tabard blue #4a86b8, beige bandage #c8c0ac, brown beard #5a3a26 and boots;
- *   rusty grey mail #6a6660; gold fleur #d4a83a as the accent, with a red ribbon tab.
+ *   rusty grey mail #6a6660; gold squares #d4a83a as the accent, with a red ribbon tab.
  * Value plan: the light bandage and skin over the dark beard are the focal point; the blue tabard
- *   with the gold fleur is the second.
+ *   with the gold squares is the second.
  * Bodies: skin, band, hair, mail, tabard, gold, belt, iron, ribbon, trousers, boots, wraps, sack,
  *   bread, spear-haft, spear-head.
  * Rig: the rogue's skeleton; the spear is rigid on `hand.R`, the sack and bread on `hand.L`.
@@ -108,7 +108,7 @@ const gripFist = (g: V3) =>
 
 export default defineAsset({
   name: 'deserter',
-  description: 'Chibi army deserter: a bare head with a brown tuft, a dirty bandage over one eye, a big brown beard, a rusty mail shirt, a chipped blue tabard with a gold fleur, a bread sack, and a plain spear.',
+  description: 'Chibi army deserter: a bare head with a brown tuft, a dirty bandage over one eye, a big brown beard, a rusty mail shirt, a chipped blue tabard with three small gold squares, a bread sack, and a plain spear.',
   detail: 0.005,
   reference: 'docs/enemy-mockups/deserter_001.jpg',
   // Color slots for individual deserters (the first option is the default look): the tabard, the
@@ -392,61 +392,17 @@ export default defineAsset({
         return base;
       });
     k.body('tabard', tabard.bone('spine'), { color: T.cloth, roughness: 0.85, bump: (x, y, z) => 0.0012 * noise.fbm(x * 70, y * 70, z * 70, 2) });
-    // The gold fleur on the chest: a raised emblem that follows the tabard's surface.
-    const petal = (s: number) =>
-      profile.polygon(
-        [
-          [0.01, 0.012],
-          [0.022, 0.02],
-          [0.034, 0.034],
-          [0.046, 0.04],
-          [0.053, 0.03],
-          [0.05, 0.016],
-          [0.04, 0.004],
-          [0.026, -0.003],
-          [0.012, -0.002],
-        ].map(([x, y]) => [s * x!, y!] as [number, number]),
-        { smooth: false },
-      );
-    const fleurTop = profile.polygon(
-      [
-        [0, 0.062],
-        [0.008, 0.048],
-        [0.014, 0.03],
-        [0.012, 0.012],
-        [0.01, 0.0],
-        [-0.01, 0.0],
-        [-0.012, 0.012],
-        [-0.014, 0.03],
-        [-0.008, 0.048],
-      ],
-      { smooth: false },
-    );
-    const fleurTail = profile.polygon(
-      [
-        [0.012, -0.002],
-        [0.014, -0.016],
-        [0.02, -0.034],
-        [0.006, -0.03],
-        [0, -0.05],
-        [-0.006, -0.03],
-        [-0.02, -0.034],
-        [-0.014, -0.016],
-        [-0.012, -0.002],
-      ],
-      { smooth: false },
-    );
-    const fleur = sdf.union(
-      sdf.extrude(fleurTop, 0.5, 0.003),
-      sdf.extrude(petal(1), 0.5, 0.003),
-      sdf.extrude(petal(-1), 0.5, 0.003),
-      sdf.extrude(fleurTail, 0.5, 0.003),
-      sdf.extrude(profile.rect([0.06, 0.014], 0.004), 0.5, 0.003).at(0, 0.005, 0),
+    // Three small gold squares on the chest, one over two: raised, following the tabard's surface.
+    const square = profile.rect([0.03, 0.03], 0.003);
+    const squares = sdf.union(
+      sdf.extrude(square, 0.5, 0.003).at(0, 0.046, 0),
+      sdf.extrude(square, 0.5, 0.003).at(-0.029, 0, 0),
+      sdf.extrude(square, 0.5, 0.003).at(0.029, 0, 0),
     );
     const emblem = tabardBase
       .round(0.016)
       .subtract(tabardBase.round(0.006))
-      .smoothIntersect(0.003, fleur.at(0, 0.32, 0.25));
+      .smoothIntersect(0.003, squares.at(0, 0.303, 0.25));
     const beltY = 0.25;
     const belt = tabardBase.round(0.018).smoothIntersect(0.006, sdf.box([0.5, 0.03, 0.5], 0.006).at(0, beltY, 0));
     k.body('belt', belt.bone('spine'), { color: C.belt, roughness: 0.7 });

@@ -5,16 +5,16 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf, type Rgb } from '../src/
  *
  * Role: graveyard decoration for the Sunken Vault dungeon kit; must read at 128 px.
  * Size: about 0.8 m tall, 0.52 m wide with the side tabs, stands on y = 0, centred on Y, faces +Z.
- * One idea: a broad rounded-top headstone with a chunky raised cross in a dark recessed panel,
+ * One idea: a broad rounded-top headstone with a recessed oval in a dark recessed panel,
  *   leaning slightly, over a two-tier footing and a row of cobbles on a low mound of earth.
  * Shape language: square dominant (sturdy slab and footing), round secondary (wide arched crown,
  *   cobbles); the sideways lean and the side tabs break the flat silhouette.
  * Palette: dungeon stone #6f7680 (dominant), dark #4b525c (recess, earth, ground grime),
- *   pale #9aa1ab (cross, worn edges), moss #4d6b3a accent low on the stone.
+ *   pale #9aa1ab (oval rim, worn edges), moss #4d6b3a accent low on the stone.
  * Materials: weathered stone (roughness 0.9, metalness 0), damp earth (roughness 0.95),
  *   cobbles stone. All grain and pitting live in `bump`, not in geometry.
- * Details: arched slab (big), two footing tiers + side tabs (medium), carved cross, jagged
- *   crack, moss, grain bump (small). Focal point: the pale cross on the dark panel.
+ * Details: arched slab (big), two footing tiers + side tabs (medium), carved oval, jagged
+ *   crack, moss, grain bump (small). Focal point: the pale-rimmed oval on the dark panel.
  * Rig/animation: none (static prop).
  */
 
@@ -67,13 +67,22 @@ const POCKET_Y = BORDER;
 const RECESS = 0.026; // how deep the panel is cut into the front face
 const POCKET_Z = SLAB_D / 2 - RECESS + 0.17; // extrude centre so the cut floor sits at the panel
 
-const CROSS_Y = 0.345;
-const CROSS_Z = 0.055;
+const OVAL_Y = 0.345;
+const OVAL_RX = 0.062;
+const OVAL_RY = 0.09;
+const FLOOR_Z = SLAB_D / 2 - RECESS; // the panel floor
+
+function ovalProfile(rx: number, ry: number, segs = 32): [number, number][] {
+  return Array.from({ length: segs }, (_, i) => {
+    const a = (2 * Math.PI * i) / segs;
+    return [rx * Math.cos(a), ry * Math.sin(a)];
+  });
+}
 
 export default defineAsset({
   name: 'gravestone',
   description:
-    'Weathered 0.8 m gravestone: leaning rounded-top stone slab with a raised cross in a dark recessed panel, a crack, and cobbles on a low mound of earth in front.',
+    'Weathered 0.8 m gravestone: leaning rounded-top stone slab with a recessed oval in a dark recessed panel, a crack, and cobbles on a low mound of earth in front.',
   reference: 'docs/item-mockups/gravestone-mock.jpg',
   detail: 0.008,
   texture: { size: 1024 },
@@ -95,13 +104,10 @@ export default defineAsset({
       .subtract(pocketLocal)
       .at(0, 0, 0.052);
 
-    // Carved cross: two rounded bars, a plus with a slightly longer lower arm.
-    const crossLocal = sdf
-      .union(
-        sdf.box([0.06, 0.2, 0.034], 0.015).at(0, 0.012, 0),
-        sdf.box([0.155, 0.06, 0.034], 0.015).at(0, 0.036, 0),
-      )
-      .at(0, CROSS_Y, CROSS_Z);
+    // Carved oval: a hollow sunk below the panel floor, with a pale worn rim.
+    const oval = (grow: number, depth: number, z: number) =>
+      sdf.extrude(profile.polygon(ovalProfile(OVAL_RX + grow, OVAL_RY + grow)), depth, 0.004).at(0, OVAL_Y, z);
+    const hollow = oval(0, 0.06, FLOOR_Z - 0.014 + 0.03);
 
     // Side tabs: small rounded blocks that break the silhouette.
     const tabs = sdf.box([0.085, 0.12, 0.115], 0.032).at(0.24, 0.4, 0).mirror('x', 0);
@@ -153,11 +159,12 @@ export default defineAsset({
     const slabWorld = slabSolid
       .subtract(pocketLocal)
       .smoothUnion(0.005, frameSolid)
-      .smoothUnion(0.008, crossLocal)
       .smoothUnion(0.012, tabs)
+      .smoothSubtract(0.008, hollow)
       .paintFn(stonePaint)
       .paintWhere(pocketLocal.round(0.002), '#2f353e', 0.008) // shadowed recess
-      .paintWhere(crossLocal.round(0.004), '#c2cbd8', 0.004) // pale carved cross
+      .paintWhere(oval(0.022, 0.06, FLOOR_Z), '#b4bdcb', 0.003) // pale worn rim
+      .paintWhere(oval(-0.002, 0.08, FLOOR_Z), '#5a626e', 0.003) // the hollow
       .paintWhere(crackLocal, CRACK_DARK, 0.0025) // dark crack
       .rotateZ(TILT_Z)
       .rotateX(TILT_X)

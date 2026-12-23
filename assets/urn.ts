@@ -9,15 +9,15 @@ import { defineAsset, mixRgb, noise, profile, rgb, sdf, type Rgb, type Sdf } fro
  *   belly. Stands on y = 0, faces +Z.
  * One idea: a heavy round-bellied funerary stone vessel — chamfered foot, fat
  *   belly, narrow neck, flared lip — sealed by a chunky low domed lid with a
- *   knob. A recessed band around the belly carries six carved rune marks;
+ *   knob. A recessed band around the belly carries carved triangles and dots;
  *   faint moss creeps up from the shaded ground line.
  * Shape language: round dominant (revolved body, domed lid, round knob).
- *   One angular accent (the rune band breaks the silhouette with its groove).
+ *   One angular accent (the band breaks the silhouette with its groove).
  * Palette: dungeon stone cool gray #6f7680 (dominant), mid #58606c, dark
  *   #4b525c, shadow #373c44, pale worn #8a8f99, moss green #5f7f4d / dark #3f5a30.
  * Materials: one stone body per part (roughness 0.92, metalness 0).
  * Detail list: primary stone body (foot, belly, neck, lip); secondary lid
- *   (dome + knob); tertiary carved rune band recess + six rune glyphs;
+ *   (dome + knob); tertiary carved band recess + three triangles and three dot rows;
  *   moss stain at the ground line; stone grain in bump.
  * Rig/animation: none (static prop).
  */
@@ -38,7 +38,7 @@ const smoothstep = (e0: number, e1: number, v: number): number => {
 };
 
 // Two reference heights in the body — kept here so paint and bump agree.
-const BAND_Y = 0.155; // centre of the carved rune band
+const BAND_Y = 0.155; // centre of the carved band
 const BAND_HALF_H = 0.022; // half-height of the band recess
 
 /** Cool gray stone: dark base, mid belly, pale worn shoulder/foot, low-freq patches, fine grain. */
@@ -60,7 +60,7 @@ const stonePaintFn =
     return c;
   };
 
-/** Soft stone grain plus a recessed groove for the carved rune band. */
+/** Soft stone grain plus a recessed groove for the carved band. */
 const bandedStoneBump =
   (bands: readonly number[]) =>
   (x: number, y: number, z: number): number => {
@@ -110,75 +110,43 @@ const bodyPaintFn = (x: number, y: number, z: number): Rgb => {
   return c;
 };
 
-// Six rune centres, evenly spaced around the band, with a 10° offset so they
-// sit on the visible front half rather than dead-on with the +Z axis.
-const RUNE_ANGLES = [10, 70, 130, 190, 250, 310];
-// Each rune is a small geometric mark — different shapes so the band reads as
-// a string of distinct sigils rather than six copies of the same glyph.
-type Seg = readonly [number, number, number, number];
-const RUNE_SHAPES: readonly (readonly Seg[])[] = [
-  // 0: I-beam (vertical + two short serifs)
-  [
-    [-0.008, -0.026, 0.008, -0.026],
-    [0, -0.026, 0, 0.026],
-    [-0.01, 0.026, 0.01, 0.026],
-  ],
-  // 1: chevron < pointing left
-  [
-    [-0.022, -0.018, 0.018, -0.004],
-    [0.018, -0.004, -0.022, 0.018],
-  ],
-  // 2: diamond / four strokes to centre
-  [
-    [-0.022, 0, 0, 0.022],
-    [0, 0.022, 0.022, 0],
-    [0.022, 0, 0, -0.022],
-    [0, -0.022, -0.022, 0],
-  ],
-  // 3: triangle (pointing left)
-  [
-    [0.018, -0.024, 0.018, 0.024],
-    [0.018, 0.024, -0.022, 0],
-    [-0.022, 0, 0.018, -0.024],
-  ],
-  // 4: X-cross
-  [
-    [-0.02, -0.02, 0.02, 0.02],
-    [-0.02, 0.02, 0.02, -0.02],
-  ],
-  // 5: triangle (upward)
-  [
-    [-0.022, -0.016, 0.022, -0.016],
-    [0.022, -0.016, 0, 0.022],
-    [0, 0.022, -0.022, -0.016],
-  ],
-];
+// Six places, evenly spaced around the band, with a 10° offset so they sit on the
+// visible front half rather than dead-on with the +Z axis.
+const MARK_ANGLES = [10, 70, 130, 190, 250, 310];
+
+/** A solid triangle, point up, in the XY plane at the band height. */
+const triangleMark = (): Sdf =>
+  sdf
+    .extrude(
+      profile.polygon([
+        [-0.022, -0.016],
+        [0.022, -0.016],
+        [0, 0.02],
+      ]),
+      0.03,
+    )
+    .at(0, BAND_Y, 0);
+
+/** Three separated dots in a level row at the band height. */
+const dotMark = (): Sdf => sdf.union(...[-0.02, 0, 0.02].map((x) => sdf.cylinder(0.0065, 0.03).rotateX(90).at(x, BAND_Y, 0)));
 
 /**
- * Build a single stencil shape that covers all six rune glyphs, used as a
- * paintWhere region to paint the carved marks onto the stone surface.
+ * One stencil that covers the six band marks (triangles and dot rows in turn), used as a
+ * paintWhere region to paint them onto the stone surface.
  */
-const buildRuneStencil = (bodyRadiusAtBand: number): Sdf => {
-  const runeBodies: Sdf[] = [];
-  for (let i = 0; i < RUNE_ANGLES.length; i++) {
-    const a = (RUNE_ANGLES[i]! * Math.PI) / 180;
-    const cx = Math.cos(a);
-    const cz = Math.sin(a);
-    const glyph = sdf.smoothUnion(
-      0.003,
-      ...RUNE_SHAPES[i]!.map(([x1, y1, x2, y2]) =>
-        sdf.capsule([x1, BAND_Y + y1, 0], [x2, BAND_Y + y2, 0], 0.006),
-      ),
-    );
-    runeBodies.push(glyph.rotateY(-((a * 180) / Math.PI) - 90).at(cx * bodyRadiusAtBand, 0, cz * bodyRadiusAtBand));
-  }
-  return sdf.union(...runeBodies);
-};
+const buildMarkStencil = (bodyRadiusAtBand: number): Sdf =>
+  sdf.union(
+    ...MARK_ANGLES.map((deg, i) => {
+      const a = (deg * Math.PI) / 180;
+      const mark = i % 2 === 0 ? triangleMark() : dotMark();
+      return mark.rotateY(-deg - 90).at(Math.cos(a) * bodyRadiusAtBand, 0, Math.sin(a) * bodyRadiusAtBand);
+    }),
+  );
 
 export default defineAsset({
   name: 'urn',
   description:
-    'Funerary stone urn: round belly, narrow neck, flared lip, domed lid with knob, carved rune band, moss stain.',
+    'Funerary stone urn: round belly, narrow neck, flared lip, domed lid with knob, a band of triangles and dots, moss stain.',
   detail: 0.008,
   reference: 'docs/item-mockups/urn-mock.jpg',
   texture: { size: 1024 },
@@ -218,15 +186,14 @@ export default defineAsset({
     // linear interp at y=0.155 gives r ≈ 0.164.
     const bodyR = 0.164;
     // The "carved" band reads through paint only — a darker stripe with a thin
-    // pale worn edge — keeping the body as a single clean solid. The rune
-    // glyphs are painted onto the body via a stencil so they read as carved
-    // marks without protruding past the silhouette.
-    // Runestones are painted LIGHTER than the dark band so they read as carved
-    // marks cut through the dark stain to the pale stone beneath.
-    const runeStencil = buildRuneStencil(bodyR);
+    // pale worn edge — keeping the body as a single clean solid. The triangles
+    // and dots are painted onto the body via a stencil so they read as carved
+    // marks without protruding past the silhouette. They are painted LIGHTER than
+    // the dark band, as if cut through the dark stain to the pale stone beneath.
+    const markStencil = buildMarkStencil(bodyR);
     const stone = bodyShape
       .paintFn(bodyPaintFn)
-      .paintWhere(runeStencil, STONE_PALE, 0.001);
+      .paintWhere(markStencil, STONE_PALE, 0.001);
 
     k.body('stone', stone, {
       color: '#6f7680',
