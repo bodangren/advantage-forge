@@ -1,0 +1,80 @@
+Sentence panel: the failures of the full test run (track_id: sentence_panel_20261223)
+
+RESULT
+One of the 19 failing files fails because of this track, and it is fixed (4d801fec). The other
+18 files fail with the same test names on the code before the panel (6a16a55f).
+
+THE RUN AT 05c998e9
+Full suite, one worker, in the panel worktree: 19 files failed, 360 passed, 4 skipped;
+44 tests failed, 6013 passed. Peak Chrome renderer count: 1. Duration 3117 s.
+Report: out/full-suite.json (ignored file).
+The gate reported 46 failed tests. On a tree with no out/sprout-mom-kim files,
+proportion-cast-options.test.ts fails 2 more tests ('missing base is checked as a file before
+any import', 'record links, directories and outside paths are refused'). That gives 46. This is
+an inference: the gate log was not read.
+Class (c), time limit or load: none found.
+
+CLASS (a), CAUSED BY THIS TRACK
+tests/old-browser/index-math.test.ts (2 tests): the test pins three helper calls of the two
+Spellweaver's Run views to line numbers. The panel change removed lines above them.
+Fix: comments on the panel call restore the line numbers. The test is unchanged.
+
+CLASS (b), FAILS THE SAME BEFORE THE TRACK
+Cause I (input): the test reads files under out/, which git ignores. The panel worktree does not
+have them. With copies of those files from the main checkout, these tests pass at 4d801fec.
+Cause P (pin): assets science-p3-ben and science-p3-lily are not in tests/fixtures/preset-pin.json.
+The column 'commit' names the last commit of the test file, or of the cause for cause P.
+
+file (tests failed)                          cause  input under out/                      commit
+mom-kim-sheet.test.ts (8)                    I      storytime-review/muse-cast, sprout    e10890f9
+mom-kim-sheet.adversarial.test.ts (5)        I      same                                  e4df76e1
+mom-kim-sheet.adversarial-r2.test.ts (2)     I      same                                  56781137
+mom-kim-sheet.adversarial-r3.test.ts (1)     I      same                                  dc8b8b51
+proportion-cast-options.test.ts (4)          I      sprout-mom-kim                        762650a8
+sprout-mom-kim.test.ts (2)                   I      sprout-mom-kim                        ba884846
+sprout-child-base.test.ts (3)                I      sprout-tom-kim                        5d436c45
+sprout-tom-kim.test.ts (1)                   I      sprout-tom-kim                        5d436c45
+sprout-lily-kim.test.ts (1)                  I      sprout-lily-kim                       5d436c45
+sprout-dad-kim.test.ts (2)                   I      sprout-dad-kim                        d519ae1f
+sprout-grandma-kim.test.ts (2)               I      sprout-grandma-kim                    d519ae1f
+sprout-grandpa-kim.test.ts (2)               I      sprout-grandpa-kim                    d519ae1f
+storytime-card-specs.test.ts (1)             I      storytime reference pictures          ad9cc588
+storytime-cover-specs.test.ts (1)            I      storytime covers, storytime-review    17c955ce
+storytime-family-word-specs.test.ts (1)      I      storytime, asset views                82fd4fed
+storytime-u2-family-words.test.ts (2)        I      storytime, asset views                b20c9ff9
+storytime-u2-specs.test.ts (2)               I      storytime, asset views                a24f3558
+preset-colour.test.ts (1 of 2)               I      ball, kite, paint-splash, paint-pot   -
+preset-colour.test.ts (1 of 2)               P      -                                     9af37d95
+
+Smallest fix for cause I: run the gate in a checkout that has the out/ files, or copy the named
+folders into the gate worktree before the run.
+Smallest fix for cause P: run 'node --import tsx scripts/make-preset-pin.mjs', then check that the
+diff adds only the two assets.
+
+TESTS
+Every run used heavy-run.sh.
+1. Full suite at 05c998e9: above.
+2. The 19 files at 6a16a55f in a temporary worktree: 44 tests failed; index-math passed.
+3. At 4d801fec: index-math, the three sentence panel files, and tests/games/spellweavers-run:
+   8 files, 103 tests passed.
+4. The 19 files at 4d801fec in a temporary worktree with the out/ copies: 18 files passed;
+   172 tests passed, 1 failed (cause P), 3 skipped.
+5. Not run again: the full suite after the fix (the fix adds comments only).
+The temporary worktrees are removed. The main checkout was read only.
+
+MEASURE_AGENT_RESULT
+run_id: 15580
+role: measure-jr-green
+status: partial
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: 05c998e9e631ad38ba285c82578eef57be2dd8f9
+resulting_head: 4d801fecc1cd8360ba1a725518864bf0fa3afb47
+commits: 4d801fec (two Spellweaver's Run views); this log follows it
+tests_run: full suite exit 1 at 05c998e9; targeted files exit 0 at 4d801fec
+files_changed: src/games/spellweavers-run/view/game.ts, src/games/spellweavers-run/view2d/game.ts
+plan_updates: none
+known_failures: 18 files of class (b), with the causes above
+handoff: The full gate stays red until the gate worktree has the ignored out/ inputs and the preset pin has the two science-p3 assets. Question: who does these two steps? Options: (A) recommended: the orchestrator copies the out/ folders into the gate worktree and routes the pin to the owner of 9af37d95; (B) accept the 18 files as known failures of the base.
+END_MEASURE_AGENT_RESULT
