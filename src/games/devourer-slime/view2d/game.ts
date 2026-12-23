@@ -171,7 +171,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const sentence = s.shift[s.sentence];
-      if (sentence) panel.sentence(sentence.words, s.next, s.helper);
+      if (sentence) panel.sentence(sentence.words, s.next, s.helper, sentence.translation);
       arena.top = panel.bottom;
       for (const b of s.bubbles) {
         const view = bubbles.get(b.id);
@@ -232,7 +232,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         }
         case 'powerStarted': {
           audio.play('victory');
-          void banner(scene, t('powerBannerTitle'), t('powerBannerText'), 2.4);
+          // Under the power badge, which sits under the word panel.
+          void banner(scene, t('powerBannerTitle'), t('powerBannerText'), 2.4, panel.bottom + 90);
           scene.cameras.main.shake(300, 0.006);
           const at = slimeTop();
           popup(scene, at.x, at.y, t('powerUp'), 'good');

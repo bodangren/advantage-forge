@@ -1,0 +1,84 @@
+Red run 15513 (route opencode-go/subq-savant-1.4-free), track sentence_panel_20261223, Phase 1: Panel.
+Task: "Write the failing loop test" (plan.md, left at [~]: the mid-red gate needs a [~] task).
+
+role_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe (git rev-parse HEAD at the first step)
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe (supplied by the orchestrator)
+red commit (tests and harness): 0b464256fc15960d896788eff75c5368fb0e602b
+this log: committed after the tests commit on branch sentence-panel
+plan update: measure/tracks/sentence_panel_20261223/plan.md in the main checkout (master), committed alone
+
+dirty tree before editing:
+  worktree /home/daniebo/Desktop/advantage-forge-panel (branch sentence-panel): clean.
+  main checkout /home/daniebo/Desktop/advantage-forge (master): M scripts/cover-headroom-local.mjs,
+  M scripts/cover-headroom-repair-local.mjs, untracked .vitest/, bench/** images, measure/graph.db and
+  runs of other tracks: unrelated user or other-session work. Never touched, never staged.
+  plan.md: one line [ ] to [~], committed by path as f494b4b8.
+
+files (all new):
+  tests/games/shared/sentence-panel-harness.ts: the fixture (one sentence, three words, the Thai meaning
+    from code points), fake DOM, fake Stage3D, fake Phaser scene, fake kit services, the 36 explicit
+    dynamic imports of the real views, the mount helpers, and the panel readers.
+  tests/games/shared/sentence-panel-loop.test.ts: 18 games x 3D and 2D = 36 cases, each with a second
+    pass on the empty-meaning fixture; afterAll asserts 18 unique ids and 36 cases ran (A4).
+  tests/games/shared/sentence-panel-kit.test.ts: sentenceBar and WordPanel2D fill found 0 to n; the
+    meaning line hides when the item has no meaning.
+  tests/games/shared/sentence-panel-geometry-2d.test.ts: the Sorcerer Ziggurat meaning against every ritual
+    word card (portrait 390x844 and landscape 844x390), and the named StatusBar2D.icon discs 44 px.
+  no production file changed.
+
+RED_TEST_COMMAND:
+  HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/games/shared/sentence-panel-loop.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts --maxWorkers=1'
+  exit=1  Test Files  3 failed (3)  Tests  57 failed | 3 passed (60)  duration_seconds=7.17
+  rows_wrong_reason=0: every failure is an AssertionError; no mount threw (36 of 36 loop cases and
+  36 of 36 empty-meaning mounts resolve; the empty-meaning mounts were proven with a temporary probe
+  that was deleted before the commit).
+
+counts per view:
+  3D loop: 18 failed, 0 passed (all: [data-sentence-panel] missing; no harness crash)
+  2D loop: 18 failed, 0 passed (all: 'sentence-panel' container missing; no harness crash)
+  kit 3D: 1 failed (no meaning line), 1 passed (no meaning line for an empty meaning)
+  kit 2D: 1 failed (no meaning text), 1 passed (no meaning text for an empty meaning)
+  geometry: 20 cases, 18 round-button cases failed (radius 18 = 36 px), landscape overlap failed,
+  portrait overlap passed.
+
+failing assertions (first message of each row):
+  <game> 3D panel: the root marker [data-sentence-panel] is missing under hud.el (18 games)
+  <game> 2D panel: the container named 'sentence-panel' is missing (18 games)
+  kit 3D: found 0: the meaning line is missing; kit 2D: found 0: the meaning text is missing
+  landscape 844x390: the meaning line covers a word card (one word card)
+  <game>: a round button is under 44 px (radius 18, 36 px across; 18 games)
+
+strategy deviation: section 4 says the overlap exits 1 at 390 x 844. In the harness the portrait word
+  cards sit at the bottom (the camera clamps them there; the meaning is at y=124) and do not overlap.
+  The overlap of the source screenshot (sorcerer_thai_line_overlap_20261223, landscape 2D) is
+  landscape: the word cards are near the top and the meaning covers the middle one. The portrait case
+  is kept as the strategy wrote it, and the landscape rotation case is added.
+
+tsc: only the 4 intended Red errors remain (the kit test calls the extended signatures that Green
+  must add: sentenceBar with the meaning, WordPanel2D.sentence with the meaning). The harness has
+  no type error.
+
+handoff: Green implements the shared panel in src/apk3d/hud/widgets.ts (sentenceBar gains the
+  meaning, the [data-sentence-panel] root, [data-sentence-meaning], and keeps span.found|span.blank)
+  and src/apk3d/view2d/hud2d.ts (WordPanel2D.sentence gains the meaning, a 'sentence-panel' container,
+  a 'sentence-meaning' text, and blanks for the unfound words), then calls it in the 18 games in both
+  views (potion-rush: meaning only) and raises the StatusBar2D.icon radius to 22 or more. The Red
+  tests are the contract.
+
+MEASURE_AGENT_RESULT
+run_id: 15513
+role: measure-mid-red
+status: complete
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+baseline_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+resulting_head: 0b464256fc15960d896788eff75c5368fb0e602b
+commits: 0b464256 (tests and harness); this log follows it on branch sentence-panel
+tests_run: RED_TEST_COMMAND exit 1: Test Files 3 failed (3), Tests 57 failed | 3 passed (60), 7.17 s
+files_changed: tests/games/shared/sentence-panel-harness.ts, tests/games/shared/sentence-panel-loop.test.ts, tests/games/shared/sentence-panel-kit.test.ts, tests/games/shared/sentence-panel-geometry-2d.test.ts, measure/runs/sentence_panel_20261223/mid-red-6a16a55f.log
+plan_updates: main checkout plan.md [~] as f494b4b8 before the work; [x] with the branch commit after it
+known_failures: 18 3D loop cases (panel missing), 18 2D loop cases (panel missing), kit fill 3D and 2D (meaning missing), landscape Sorcerer Ziggurat overlap, 18 round-button cases (36 px)
+handoff: Green adds the shared panel to widgets.ts and hud2d.ts, calls it in the 18 games in both views (potion-rush: meaning only), and makes the round buttons 44 px or more. Portrait overlap passes today; the landscape rotation is the failing overlap case.
+END_MEASURE_AGENT_RESULT

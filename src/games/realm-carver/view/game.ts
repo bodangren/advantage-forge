@@ -175,7 +175,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawHud(): void {
     const s = sim.state;
     const sentence = s.shift[Math.min(s.realm, s.realms - 1)];
-    if (sentence) sentenceBar(bar, sentence.words, s.phase === 'complete' ? sentence.words.length : s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.phase === 'complete' ? sentence.words.length : s.next, s.helper, sentence.translation);
     realmEl.textContent = t('realm', { realm: Math.min(s.realm + 1, s.realms), realms: s.realms });
     pips(courageEl, s.courage, s.maxCourage);
   }

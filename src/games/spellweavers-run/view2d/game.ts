@@ -14,13 +14,12 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock, atIndex } from '../../../apk3d/sim/index.js';
-import { animationKeyOf, banner, COLORS, depthOf, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf } from '../../../apk3d/view2d/index.js';
+import { animationKeyOf, banner, COLORS, depthOf, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import { createSpellweaversRun, evidenceOf, scoreOf, TUNING, type SpellweaversCommand, type SpellweaversEvent, type SpellweaversState } from '../core/index.js';
 import { FILES_2D, HEROES_2D } from '../manifest.js';
 import { nextChoice } from '../qc/bot.js';
 import strings from '../strings.en.js';
 import { CHUNK, FOREST, kindOf, laneX, MEADOW, ORB_COLORS, rng } from '../view/land-plan.js';
-import { PromptPanel2D } from './prompt.js';
 
 const PPM = 64;
 const ELEVATION = 45;
@@ -194,7 +193,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const panel = new PromptPanel2D(scene, 66);
+    // The shared sentence panel (the meaning on top, then the blanks), under the status bar.
+    const panel = new WordPanel2D(scene, 66);
 
     audio.defineMood('run', { bpm: 116, chords: [[57, 60, 64], [62, 65, 69], [55, 59, 62], [60, 64, 67]], busy: true, drum: false });
     audio.defineSfx('collect', (sx) => [784, 988, 1319].forEach((f, i) => sx.tone(f, 0.22, 'triangle', 0.14, i * 0.06)));
@@ -205,7 +205,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const st = sim.state;
       const sentence = st.sentences[Math.min(st.sentence, st.sentences.length - 1)];
       status.set(t('sentence', { index: Math.min(st.sentence + 1, st.sentences.length), total: st.sentences.length }), '●'.repeat(st.courage) + '○'.repeat(Math.max(0, TUNING.courage - st.courage)));
-      if (sentence) panel.set(t('next'), sentence.translation ?? t('build'), sentence.words, st.word, st.helper);
+      if (sentence) panel.sentence(sentence.words, st.word, st.helper, sentence.translation);
     }
 
     // ---------------------------------------------------------------- orbs
@@ -397,7 +397,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       hero.setPosition(at.x + lift.x, at.y + lift.y).setDepth(depthOf(camZ, 0.05));
       heroShadow.setPosition(at.x, at.y).setDepth(depthOf(camZ, 0) - 500);
       if (performance.now() >= busyUntil) heroLoop(st.speed > 0.1 && !finished ? 'run' : 'idle');
-      const top = panel.bottom + 26;
+      const top = panel.bottom + 18;
       for (const [roundId, list] of rows) {
         if (list[0] && list[0].z > camZ + 6) {
           lowerOrbs(roundId);
@@ -408,7 +408,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           o.arch?.setPosition(base.x, base.y).setDepth(depthOf(o.z, 0.01));
           const ball = screen(o.x, ORB_Y + Math.sin(time / 320 + o.x) * 0.08, o.z);
           o.ball.setPosition(ball.x, ball.y).setDepth(depthOf(o.z, 0.02));
-          // The tags wait under the prompt panel until their orbs come into view.
+          // The tags wait under the sentence panel until their orbs come into view.
           const over = screen(o.x, 3.3, o.z);
           o.tag.setPosition(over.x, Math.max(top, over.y));
         }

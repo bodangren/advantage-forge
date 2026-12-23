@@ -60,7 +60,7 @@ At 390 x 844, mount each 2D scene. Read the recorded `scene.add.circle(x, 34, r,
 
 - Fakes sit at the platform seams only: DOM, Phaser, Stage3D, audio. No fake covers the kit panel and no fake covers a game's own call.
 - Fixtures are built in the test from typed data, so a change to a story pack does not break the loop.
-- Live behavior: the 18 pictures, and one real phone tap per view on the panel. A green unit result alone does not close the phase.
+- Live behavior: the 18 pictures, and one touch tap per view on the panel (3D and 2D). Orchestrator decision, 2026-12-23: no real phone is available to the build machine, so the tap evidence is a touch tap in a phone browser context (390 x 844, hasTouch, isMobile). The context taps on the sentence panel (the game must not break, and nothing under the panel may be needed there) and on each round button (the right control answers, also near the edge shared with its neighbour). The result is recorded under `measure/runs/sentence_panel_20261223/`. A tap on a real phone moves to the Monorepo port of the panel, where the games reach phones; it is a follow-up, not done. A green unit result alone does not close the phase.
 
 ## 7. The 18 phone pictures
 

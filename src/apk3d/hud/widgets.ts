@@ -3,6 +3,7 @@
  * answer feedback, and pip meters. Widgets hold no UI text of their own: every label comes from
  * the caller (from the game's string catalog), so they are ready for localization.
  */
+import { blankOf } from '../sim/index.js';
 import type { Timeline } from '../stage/timeline.js';
 import { esc, hasThai } from './dom.js';
 
@@ -22,10 +23,22 @@ export class Banner {
   async show(title: string, text: string, seconds = 2.2): Promise<void> {
     this.el.querySelector('h3')!.textContent = title;
     this.el.querySelector('p')!.textContent = text;
+    this.place();
     this.el.classList.add('on');
     await this.timeline.wait(seconds);
     this.el.classList.remove('on');
     await this.timeline.wait(0.35);
+  }
+
+  /** Moves the banner under the sentence panel (and a badge below it), so it hides neither. */
+  private place(): void {
+    let under = 0;
+    for (const part of Array.from((this.el.parentElement?.children ?? []) as ArrayLike<HTMLElement>)) {
+      if (!part.classList.contains('sentence-bar') && !part.classList.contains('banner-below')) continue;
+      if (part.offsetHeight) under = Math.max(under, part.offsetTop + part.offsetHeight || 0);
+    }
+    // The banner is centered on its `top`.
+    this.el.style.top = under ? `max(22%, ${under + this.el.offsetHeight / 2 + 10}px)` : '';
   }
 }
 
@@ -176,13 +189,26 @@ export function feedback(card: Card, good: boolean, html: string, actions: reado
 }
 
 /**
- * A sentence as blanks that fill in word by word (arena games): the found words show, the
- * others are blanks; `next` marks the next blank (Helper mode).
+ * The sentence panel of the sentence games (the 3D twin of `WordPanel2D.sentence`): the meaning
+ * of the sentence on top, then the words as blanks that fill in word by word. The found words
+ * show, the others are blanks; `markNext` marks the next blank (Helper mode).
+ *
+ * `el` becomes the panel: a `div.sentence-bar` on the HUD, or a slot inside a card or a bubble.
+ * Its whole content is replaced. The panel takes the font size of `el`.
+ *
+ * `meaning` is the sentence translation. An empty or missing meaning leaves the meaning line out;
+ * do not pass a stand-in text. `words = []` shows the meaning only (a game that shows its word
+ * order elsewhere).
  */
-export function sentenceBar(el: HTMLElement, words: readonly string[], found: number, markNext: boolean): void {
-  el.innerHTML = words
-    .map((w, i) => (i < found ? `<span class="found">${esc(w)}</span>` : `<span class="blank ${markNext && i === found ? 'next' : ''}">${'_'.repeat(Math.min(6, Math.max(3, w.length)))}</span>`))
+export function sentenceBar(el: HTMLElement, words: readonly string[], found: number, markNext: boolean, meaning: string | undefined = ''): void {
+  el.setAttribute('data-sentence-panel', '');
+  const top = meaning
+    ? `<div class="sentence-meaning${hasThai(meaning) ? ' th' : ''}" data-sentence-meaning${hasThai(meaning) ? ' lang="th"' : ''}>${esc(meaning)}</div>`
+    : '';
+  const slots = words
+    .map((w, i) => (i < found ? `<span class="found">${esc(w)}</span>` : `<span class="blank ${markNext && i === found ? 'next' : ''}">${blankOf(w)}</span>`))
     .join(' ');
+  el.innerHTML = `${top}${slots ? `<div class="sentence-words">${slots}</div>` : ''}`;
 }
 
 /** Fills `el` with `max` pips, `value` of them lit (health, courage). */

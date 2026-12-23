@@ -197,7 +197,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawHud(): void {
     const s = sim.state;
     const sentence = s.shift[s.gateOpen ? s.sentences - 1 : s.sentence];
-    if (sentence) sentenceBar(bar, sentence.words, s.gateOpen ? sentence.words.length : s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.gateOpen ? sentence.words.length : s.next, s.helper, sentence.translation);
     sentenceEl.textContent = t('sentence', { n: Math.min(s.sentence + 1, s.sentences), total: s.sentences });
     coinsEl.textContent = t('coins', { coins: s.coins });
   }

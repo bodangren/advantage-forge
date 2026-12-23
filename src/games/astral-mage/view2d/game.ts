@@ -137,7 +137,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const ritual = s.casting[s.ritual];
-      if (ritual) panel.sentence(ritual.words, s.next, s.helper);
+      if (ritual) panel.sentence(ritual.words, s.next, s.helper, ritual.translation);
       arena.top = panel.bottom;
       const next = s.crystals.find((c) => c.kind === 'word' && c.index === s.next && !c.struck);
       for (const c of s.crystals) {

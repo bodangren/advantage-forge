@@ -24,8 +24,6 @@ export default {
       sentence: 'Spell {index}/{total}',
       courage: 'Courage',
       story: '📖 Story',
-      build: 'Build the sentence in order.',
-      next: 'Which orb is the next word?',
       collected: 'Word!',
       again: 'Try this word again.',
       rested: 'Rested and brave again!',

@@ -17,7 +17,7 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock } from '../../../apk3d/sim/index.js';
-import { Actor2D, banner, button, COLORS, depthOf, fitGameSize, popup, project, recolorTag, registerSheetAnimations, StatusBar2D, tag, text, textureKeyOf } from '../../../apk3d/view2d/index.js';
+import { Actor2D, banner, button, COLORS, depthOf, fitGameSize, popup, project, recolorTag, registerSheetAnimations, StatusBar2D, tag, text, textureKeyOf, sentenceBlock } from '../../../apk3d/view2d/index.js';
 import { createPotionRush, evidenceOf, scoreOf, targetFor, type Mood, type PotionRushCommand, type PotionRushEvent, type PotionRushState } from '../core/index.js';
 import { CUSTOMER_CLIPS_2D, FILES_2D, HERO_CLIPS_2D, HEROES_2D } from '../manifest.js';
 import { nextDrop } from '../qc/bot.js';
@@ -462,6 +462,14 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const lineH = size + 9;
       let x = 34;
       let y = 8;
+      // The meaning of the sentence on top, beside the mood face (the sentence panel without blanks).
+      if (order.translation) {
+        const meaning = sentenceBlock(scene, [], 0, false, order.translation, w - 42, 14);
+        meaning.box.setPosition((w + 26) / 2, 6);
+        box.add(meaning.box);
+        x = 8;
+        y = Math.max(30, 8 + meaning.height);
+      }
       const words = order.words.map((word) => {
         const label = text(scene, 0, 0, word, size, COLORS.ink).setOrigin(0, 0).setPadding(2, 1, 2, 1);
         if (x + label.width > w - 8 && x > 12) {

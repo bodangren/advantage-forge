@@ -13,13 +13,12 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { createFixedStepLoop, createManualClock } from '../../../apk3d/sim/index.js';
-import { animationKeyOf, banner, COLORS, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf } from '../../../apk3d/view2d/index.js';
+import { animationKeyOf, banner, COLORS, Figure2D, fitGameSize, popup, recolorTag, registerSheetAnimations, SPRITE_PPM, StatusBar2D, tag, textureKeyOf, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import { TUNING, createGriffinRidersEscape, evidenceOf, laneX, scoreOf, type EscapeCommand, type EscapeEvent, type EscapeState, type GateInfo } from '../core/index.js';
 import { FILES_2D, HEROES_2D } from '../manifest.js';
 import { nextChoice } from '../qc/bot.js';
 import strings from '../strings.en.js';
 import { CHUNK, GATE_COLORS, SIZES, chunkLayout, rng } from '../view/land-plan.js';
-import { PromptPanel2D } from './prompt.js';
 
 /** Frame widths of the sheets in pixels, to size a sprite in meters. */
 const FRAME = { griffin: 156, bat: 112, rider: 120 } as const;
@@ -194,7 +193,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const panel = new PromptPanel2D(scene, 66);
+    const panel = new WordPanel2D(scene, 66);
 
     audio.defineMood('escape', { bpm: 124, chords: [[57, 60, 64], [62, 65, 69], [55, 59, 62], [60, 64, 67]], busy: true, drum: false });
     audio.defineSfx('whoosh', (sx) => sx.noise(0.14, 0.06, 1800));
@@ -206,7 +205,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const st = sim.state;
       const sentence = st.sentences[Math.min(st.sentence, st.sentences.length - 1)];
       status.set(t('sentence', { index: Math.min(st.sentence + 1, st.sentences.length), total: st.sentences.length }), '●'.repeat(st.courage) + '○'.repeat(Math.max(0, TUNING.courage - st.courage)));
-      if (sentence) panel.set(t('next'), sentence.translation ?? t('build'), sentence.words, st.word, st.helper);
+      if (sentence) panel.sentence(sentence.words, st.word, st.helper, sentence.translation);
     }
 
     // ---------------------------------------------------------------- waves
@@ -410,7 +409,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         for (const g of wave.gates) {
           const p = screen(laneX(g.lane), wave.z);
           g.ring.setPosition(p.x, p.y).setVisible(visible).setDepth(depth);
-          g.tag.setPosition(p.x, Math.max(panel.bottom + 26, p.y - 1.5 * kx)).setVisible(visible);
+          g.tag.setPosition(p.x, Math.max(panel.bottom + 18, p.y - 1.5 * kx)).setVisible(visible);
         }
         for (const s of wave.storms) {
           const p = screen(laneX(s.lane), wave.z);

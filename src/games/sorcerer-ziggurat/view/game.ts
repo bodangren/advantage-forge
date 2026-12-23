@@ -72,9 +72,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const bar = document.createElement('div');
   bar.className = 'sentence-bar';
   hud.el.append(bar);
-  const prompt = document.createElement('div');
-  prompt.className = 'zig-prompt hud-top';
-  hud.el.append(prompt);
   const hint = document.createElement('div');
   hint.className = 'zig-hint';
   hint.textContent = t('aim');
@@ -96,7 +93,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawHud(): void {
     const s = sim.state;
     const ritual = s.climb[shown.ritual];
-    if (ritual) sentenceBar(bar, ritual.words, shown.found, s.helper);
+    if (ritual) sentenceBar(bar, ritual.words, shown.found, s.helper, ritual.translation);
     ritualEl.textContent = t('ritual', { ritual: Math.min(shown.ritual + 1, s.rituals), rituals: s.rituals });
     courageEl.textContent = '❤'.repeat(shown.courage) + '♡'.repeat(Math.max(0, s.maxCourage - shown.courage));
   }
@@ -159,7 +156,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
         world.glowCrystal(0.35);
         hero.placeAt(foot.x, foot.y, foot.z, 180);
         target.copy(foot);
-        prompt.textContent = ev.translation ?? '';
         break;
       }
       case 'tierOffered':
@@ -288,7 +284,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       world.dispose();
       status.remove();
       bar.remove();
-      prompt.remove();
       hint.remove();
     },
     test: {

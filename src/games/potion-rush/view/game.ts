@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { toGameResults, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import type { Game3DContext, Game3DInstance } from '../../../apk3d/factory/index.js';
-import { esc, hit, makeDraggable } from '../../../apk3d/hud/index.js';
+import { esc, hit, makeDraggable, sentenceBar } from '../../../apk3d/hud/index.js';
 import { createFixedStepLoop, type LoopClock } from '../../../apk3d/sim/index.js';
 import { Actor, burst, isAvatarBody, playerBody, ShotRig, smooth } from '../../../apk3d/stage/index.js';
 import { createPotionRush, evidenceOf, scoreOf, targetFor, type PotionRushCommand, type PotionRushEvent, type PotionRushState } from '../core/index.js';
@@ -260,7 +260,15 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     const words = order.words
       .map((w, k) => `<span class="${k < done ? 'done' : k === done && state.helper ? 'next' : ''}">${esc(w)}</span>`)
       .join(' ');
-    return `<span class="mood">${MOOD_ICON[s.mood]}</span><span class="words">${words}</span><i class="patience"><b></b></i>`;
+    return `<span class="mood">${MOOD_ICON[s.mood]}</span><div class="meaning"></div><span class="words">${words}</span><i class="patience"><b></b></i>`;
+  }
+
+  /** The bubble of one order: its word order, and the meaning of the sentence (the panel without blanks). */
+  function fillBubble(bubble: HTMLElement, slot: number): void {
+    bubble.innerHTML = orderHtml(sim.state, slot);
+    const meaning = bubble.querySelector<HTMLElement>('.meaning');
+    const order = sim.state.orders.find((o) => o.id === sim.state.slots[slot]?.orderId);
+    if (meaning && order) sentenceBar(meaning, [], 0, false, order.translation);
   }
 
   async function arrive(slot: number, customerId: string, kind: string, from: THREE.Vector3): Promise<void> {
@@ -276,8 +284,15 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     if (c.leaving) return;
     actor.yaw = 0;
     if (actor.has('talk')) void actor.play('talk');
-    hud.anchor(bubble, () => stage.screenOf(actor, 1.2), { spread: true });
-    bubble.innerHTML = orderHtml(sim.state, slot);
+    // A short phone stands the customers closer than a bubble is wide: the outer bubbles move outward.
+    const besideNeighbors = (): ReturnType<typeof stage.screenOf> => {
+      const at = stage.screenOf(actor, 1.2);
+      if (slot === 1) return at;
+      const middle = hud.el.clientWidth / 2;
+      return { ...at, x: middle + Math.sign(at.x - middle) * Math.max(Math.abs(at.x - middle), bubble.offsetWidth + 4) };
+    };
+    hud.anchor(bubble, besideNeighbors, { spread: true });
+    fillBubble(bubble, slot);
     bubble.classList.add('on');
   }
 
@@ -304,7 +319,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   let finished = false;
 
   function refreshBubble(slot: number): void {
-    for (const c of customers.values()) if (c.slot === slot && !c.leaving && c.bubble.classList.contains('on')) c.bubble.innerHTML = orderHtml(sim.state, slot);
+    for (const c of customers.values()) if (c.slot === slot && !c.leaving && c.bubble.classList.contains('on')) fillBubble(c.bubble, slot);
   }
 
   function handle(ev: PotionRushEvent): void {

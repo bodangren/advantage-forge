@@ -69,6 +69,8 @@
 }
 .banner {
   position: absolute;
+  /* The word tags come later in the HUD: the message stays whole over them for its short time. */
+  z-index: 2;
   left: 50%;
   top: 22%;
   transform: translate(-50%, -50%);
@@ -316,6 +318,26 @@
   font-size: 14px;
   box-shadow: 0 3px 0 #b8841a;
 }
+/* A narrow phone: a smaller status bar, so a long place name stays above the sentence panel. */
+@media (max-width: 380px) {
+  .apk3d-hud .status {
+    gap: 5px;
+  }
+  .apk3d-hud .place {
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .apk3d-hud .place small {
+    font-size: 11px;
+  }
+  .apk3d-hud .meter {
+    padding: 4px 6px;
+  }
+  .apk3d-hud .meter b {
+    font-size: 15px;
+  }
+}
 
 /* The joystick of arena games (joystick.ts): a touch area under the other controls, and a
    joystick that rests at the bottom left and jumps under the finger. */
@@ -393,14 +415,25 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
-.sentence-bar .found {
+.sentence-bar:empty {
+  display: none;
+}
+/* The panel content, on the bar or in a slot of a card or bubble; it takes the slot's font size. */
+[data-sentence-panel] .sentence-meaning {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+[data-sentence-panel] .sentence-meaning.th {
+  font-size: 1.1em;
+}
+[data-sentence-panel] .found {
   color: var(--green);
 }
-.sentence-bar .blank {
+[data-sentence-panel] .blank {
   color: #b9a9cc;
   letter-spacing: 1px;
 }
-.sentence-bar .blank.next {
+[data-sentence-panel] .blank.next {
   color: var(--purple);
   text-decoration: underline;
 }

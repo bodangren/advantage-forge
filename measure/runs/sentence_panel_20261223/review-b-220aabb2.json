@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "audited_head_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "status": "pass",
+  "security_applicability": "applicable",
+  "summary": "Re-review of fix_base_sha 05c998e9..audited_head_sha 220aabb2 (HEAD is current at 220aabb2, git rev-parse HEAD matches). Four commits in the range: 4d801fec (two comments), ee028833 (preset pin), 515d69d0 and 220aabb2 (measure records). The src and tests diff is exactly three files: two added comment lines in src/games/spellweavers-run/view/game.ts, one added comment line in src/games/spellweavers-run/view2d/game.ts, and 114 added lines (0 removed) in tests/fixtures/preset-pin.json. The comments change no code path, no input handling, and no data flow; they only restore the source line numbers that tests/old-browser/index-math.test.ts pins (view/game.ts:216, view2d/game.ts:319 and :437 each still hold atIndex([...rows.values()], -1) at this HEAD). The fixture additions are two new asset entries (science-p3-ben, science-p3-lily) of hex color presets with no secret, token, or personal data, and no existing value changed (numstat: 114 added, 0 deleted). The fourth changed file is a measure/runs log record. Proof on this HEAD: heavy-run.sh vitest run of index-math and preset-colour tests -> 2 files, 20 tests passed. No A2 or A6 trigger. No blocking or nonblocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "SECURITY APPLICABLE: the phase_base_sha..audited_head_sha range contains the panel code audited at f9d3c212; this fix range itself adds only comments and a color-preset fixture, so no new data flow exists.",
+    "git rev-parse HEAD -> 220aabb231ffa2d07aabc5e9115e48f02158eaff, so the audited head is current.",
+    "git diff --name-only 05c998e9..220aabb2 -> measure/runs/sentence_panel_20261223/jr-green-full-suite.log, src/games/spellweavers-run/view/game.ts, src/games/spellweavers-run/view2d/game.ts, tests/fixtures/preset-pin.json.",
+    "git diff 05c998e9..220aabb2 -- src tests shows only added comment lines: view/game.ts:96-97 and view2d/game.ts:196; no executable statement changed (numstat 2/0 and 1/0).",
+    "src/games/spellweavers-run/view/game.ts:216, src/games/spellweavers-run/view2d/game.ts:319 and :437 each contain 'atIndex([...rows.values()], -1)' at this HEAD, which is what tests/old-browser/index-math.test.ts SITES pins at those exact lines.",
+    "tests/fixtures/preset-pin.json gains 'science-p3-ben' (line 17991) and 'science-p3-lily' (line 18048) only; git diff --numstat for the file is 114 added, 0 deleted, so no existing pin value changed.",
+    "The added fixture values are hex color strings and option names (for example '#f2c7a4', 'lightBrown') inside presets; no secret, token, credential, or personal data appears in the diff.",
+    "The fourth changed file is measure/runs/sentence_panel_20261223/jr-green-full-suite.log, a measure record inside measure/runs/, which is in scope for this role's write path.",
+    "Proof on this HEAD: HEAVY_PRIORITY=p1 heavy-run.sh vitest run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts -> 2 files passed, 20 tests passed.",
+    "No A2 trigger: no draft/published status flip in the range. No A6 trigger: measure/tracks.md makes no security 'resolved' claim in the range."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline 05c998e9..220aabb2",
+    "git diff --stat 05c998e9..220aabb2",
+    "git diff 05c998e9..220aabb2",
+    "git diff --name-only 05c998e9..220aabb2",
+    "git diff --name-only 05c998e9..220aabb2 -- src tests",
+    "git diff --numstat 05c998e9..220aabb2",
+    "sed -n '216p' src/games/spellweavers-run/view/game.ts",
+    "sed -n '319p;437p' src/games/spellweavers-run/view2d/game.ts",
+    "grep -n 'science-p3-ben\\|science-p3-lily' tests/fixtures/preset-pin.json",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts --maxWorkers=1'"
+  ],
+  "changed_files": [
+    "src/games/spellweavers-run/view/game.ts",
+    "src/games/spellweavers-run/view2d/game.ts",
+    "tests/fixtures/preset-pin.json",
+    "measure/runs/sentence_panel_20261223/jr-green-full-suite.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The three pinned lines (spellweavers view/game.ts:216, view2d/game.ts:319 and :437) hold the expected atIndex call at 220aabb2, and index-math plus preset-colour pass with 20 tests."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The line-pin test fails first when the panel removed lines and passes now that the comments restore them (jr-green-full-suite.log records the failure at 05c998e9 and the pass at 4d801fec), but I did not re-run the mutation myself."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 05c998e9..220aabb2 lists two comment-only src files, one test fixture with additions only, and one measure/runs log."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim names a file:line (spellweavers view/game.ts:216, preset-pin.json:17991) or a command result recorded in evidence, including the heavy-run test output."
+    }
+  ]
+}

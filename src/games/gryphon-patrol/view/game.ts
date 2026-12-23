@@ -108,9 +108,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   status.querySelector('[data-story]')?.addEventListener('click', () => ctx.host.openStory?.());
   const mute = status.querySelector<HTMLButtonElement>('[data-mute]');
   mute?.addEventListener('click', () => (mute.textContent = ctx.host.toggleMute?.() ? '🔇' : '🔊'));
-  const promptBox = document.createElement('div');
-  promptBox.className = 'patrol-prompt hud-top';
-  hud.el.append(promptBox);
+  const bar = document.createElement('div');
+  bar.className = 'sentence-bar';
+  hud.el.append(bar);
   const sentenceEl = status.querySelector<HTMLElement>('[data-sentence]')!;
   const courageEl = status.querySelector<HTMLElement>('[data-courage]')!;
 
@@ -120,9 +120,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     sentenceEl.textContent = t('sentence', { index: Math.min(s.sentence + 1, s.sentences.length), total: s.sentences.length });
     pips(courageEl, s.courage, TUNING.courage);
     if (!sentence) return;
-    const prompt = sentence.translation ?? t('build');
-    promptBox.innerHTML = `<small>${esc(t('next'))}</small><b class="${hasThai(prompt) ? 'th' : ''}">${esc(prompt)}</b><div class="sentence-bar" data-bar></div>`;
-    sentenceBar(promptBox.querySelector<HTMLElement>('[data-bar]')!, sentence.words, s.word, s.helper);
+    sentenceBar(bar, sentence.words, s.word, s.helper, sentence.translation);
   }
 
   // ---------------------------------------------------------------- sound
@@ -365,7 +363,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       shotMesh?.removeFromParent();
       orbMesh?.removeFromParent();
       status.remove();
-      promptBox.remove();
+      bar.remove();
     },
     test: {
       state: () => sim.state,

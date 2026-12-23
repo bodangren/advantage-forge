@@ -1,0 +1,36 @@
+# Spec review: sentence_panel_20261223
+
+Reviewer: spec-review subagent (kimi-code-plan-cn/kimi-for-coding)
+Round: 1. HEAD audited: ac1ee92d936060309cef44edbda893c83512f42d (master), confirmed equal to HEAD.
+
+### What this track proposes
+
+One shared sentence panel lives in the 3D kit (`src/apk3d/`). The Thai meaning sits on top, blanks stand for unfound words, and the panel looks and behaves the same in the 3D and 2D views. All 18 sentence games adopt it; the four copies of the gryphon-patrol 2D prompt pattern move into the kit and the copies are removed. potion-rush keeps its full word order and shows only the meaning; the meaning line hides when an item has no translation; Sorcerer Ziggurat 2D no longer has the panel covering the word cards; and, only if the change is small, the 2D round buttons grow to 44 px. The meaning comes from the existing `translation` field, the track adds no Thai text, and it is done when a loop test over the 18 games in both views proves the meaning shows and no answer word shows early, plus the PM gets one 390 x 844 phone picture per game.
+
+### How the current system works, per this spec
+
+Today the 3D view of ten sentence games shows only blanks: the kit's `sentenceBar` (src/apk3d/hud/widgets.ts:182) takes words, a found count, and a mark, with no meaning parameter. In 2D, the kit's `WordPanel2D.sentence` (src/apk3d/view2d/hud2d.ts:204) prints the full English sentence from the start, so a weak phone gives a copy exercise. The Thai meaning already exists in the story data as the `translation` field (for example src/games/astral-mage/core/content.ts:39) but no view of those ten games shows it. One game, gryphon-patrol, already draws meaning plus blanks in its own 2D prompt panel (src/games/gryphon-patrol/view2d/prompt.ts), three games hold copies of that file, and eight games draw the meaning in their own view code. The panel pattern is 2D-only today; the 3D side has the sentence bar and no meaning line.
+
+### Findings
+
+- F1 [Major] spec.md Requirements 7: The condition "only when the change is small" is undefined, so the go/no-go decision for the 44 px buttons was left to the implementer, and the requirement silently narrows order item 10, which covers all games and also the 3D sound button padding. Rationale: The zero-decision check leaves no design choice open; the plan resolved it by making the change (commit 1a312300), but the spec text alone would let a builder skip or widen it without a record. If requirement 7 were dropped as "not small", the 44 px assertions in tests/games/shared/sentence-panel-geometry-2d.test.ts on branch sentence-panel would have to change.
+- F2 [Nit] spec.md Done when: The criterion "one phone picture (390 x 844) of each of the 18 games" does not name the view, and the 2D view is where 11 games printed the full answer. Rationale: Read as written, a 3D-only picture set satisfies the letter of the criterion (as test-strategy.md section 7 reads it) and does not prove the 2D fix; if the spec named both views, tests/host/sentence-panel-shots.browser.test.ts on branch sentence-panel would need a 2D pass per game.
+- F3 [Nit] spec.md Risk to check: The taller-panel risk has no acceptance bound, such as a maximum meaning wrap at 390 x 844. Rationale: Only the per-game phone picture step would reveal a 3-line meaning pushing the play area away; a wrap bound in the spec would make the risk testable instead of observational.
+- F4 [Nit] spec.md Date and priority: "directly after the redraws of 26 December" conflicts with the PM order of 2026-12-23 that started this track three days earlier. Rationale: The plan records the earlier start, but spec.md still states the old ordering, which misleads a future reader about when the panel was due.
+
+Verdict: pass. No blocking findings. The specification is coherent against the order (review.md section 2.1), the 18-game list matches the review matrix, reuse is cited to files and symbols, and the plan plus test-strategy name file locations and normal and edge test cases.
+
+MEASURE_AGENT_RESULT
+run_id: 15786
+role: spec-review
+status: pass
+track: sentence_panel_20261223
+phase: track setup
+baseline_sha: ac1ee92d936060309cef44edbda893c83512f42d
+commits: none
+tests_run: none (report-only review; read, grep, and git inspection only)
+files: measure/runs/sentence_panel_20261223/spec-review-r1.json; measure/runs/sentence_panel_20261223/spec-review-r1.log
+plan_updates: none
+known_failures: none
+handoff: Spec review passes with 4 nonblocking findings (F1 Major, F2-F4 Nit). F1: define "only when the change is small" in requirement 7 or record the decision; dropping it would change tests/games/shared/sentence-panel-geometry-2d.test.ts on branch sentence-panel. F2: name the view in the phone-picture criterion; both views would change tests/host/sentence-panel-shots.browser.test.ts. F3 and F4 are wording bounds. No blocking findings; the merge gate can proceed.
+END_MEASURE_AGENT_RESULT

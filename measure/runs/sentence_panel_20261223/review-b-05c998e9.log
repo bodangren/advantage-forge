@@ -1,0 +1,36 @@
+# Review B re-review — sentence_panel_20261223 — head 05c998e9
+
+Run id: 15672
+Route: opencode-go/mimo-v2.6-flash
+Role: Measure Review B (security and data handling), re-review
+fix_base_sha: f9d3c2125f7deb7f0b4e927c90ee174e045c96e6
+audited_head_sha: 05c998e9e631ad38ba285c82578eef57be2dd8f9
+Scope: `git diff f9d3c212..05c998e9` only, plus the routed findings of the earlier review.
+Routed findings: none (review-b-f9d3c212 passed with no findings, so no CONTEST items).
+
+## What I checked
+
+- `git rev-parse HEAD` -> `05c998e9e631ad38ba285c82578eef57be2dd8f9`. The audited head is current.
+- `git log --oneline f9d3c212..05c998e9` -> one commit, `05c998e9 docs: state the drawn sizes of the 2D round buttons (track_id: sentence_panel_20261223)`.
+- `git diff --name-only f9d3c212..05c998e9` -> `docs/apk3d-cartridge.md`, `measure/tracks/sentence_panel_20261223/plan.md`.
+- `git diff --name-only f9d3c212..05c998e9 -- src tests` -> empty. No code, test, or configuration changed outside measure/ records.
+- The doc hunk sits in section 9.3 (`### 9.3 Tap areas of the 2D round buttons`, docs/apk3d-cartridge.md:672).
+- Numbers in the new prose match `src/apk3d/view2d/hud2d.ts:160-166` (button pill 48 high, at least 80 wide, 55 game px tap area) and `:207-208` (icon radius 22 default, tap = max(55, 2r)).
+- `git log -S 'radius ?? 22'` -> only `f7075e1a`, so the plan.md attribution is correct.
+- The changed lines carry no code, input, storage, network, or secret text. A2 (publish gate) and A6 (registry overstatement) do not fire: no status flip, `measure/tracks.md` not in range.
+- No tests were run: the range changes no code, so the 64-test proof at f9d3c212 carries (src and tests trees identical).
+
+Result: pass, no findings. Audit JSON: measure/runs/sentence_panel_20261223/review-b-05c998e9.json
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: sentence_panel_20261223
+phase: ## Phase 1: Panel
+commits: 05c998e9
+tests_run: none (doc-only range; src and tests trees identical to f9d3c212 where 4 files, 64 tests passed) -> pass by carried proof
+files_changed: docs/apk3d-cartridge.md (section 9.3), measure/tracks/sentence_panel_20261223/plan.md (task result line)
+plan_updates: none by this role (audit only); plan.md task [~] Run the reviews stays with the orchestrator
+known_failures: none
+handoff: re-review of f9d3c212..05c998e9 passed with no findings; only Markdown changed (docs + track plan), every doc number matches src/apk3d/view2d/hud2d.ts:160-166 and :207-208; no code, test, or configuration changed outside measure/ records; retry_recommendation none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "sentence_panel_20261223",
+  "phase": "## Phase 1: Panel",
+  "baseline_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "fix_base_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "role_base_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "audited_head_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "head_confirmed_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The range adds two comments in the Spellweaver's Run views and 114 lines to tests/fixtures/preset-pin.json. The comments match section 9.2 of the cartridge document and restore the three pinned helper call lines. The fixture gains only the two science-p3 assets, and both asset files exist. No API, user-flow, or documentation change sits in this range.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is current: git rev-parse HEAD returns 220aabb231ffa2d07aabc5e9115e48f02158eaff, which equals audited_head_sha and role_base_sha; the worktree holds only untracked review logs of other roles.",
+    "Scope of the diff: 3 files, 117 insertions, 0 deletions (git diff --stat 05c998e9..220aabb2 -- src tests): src/games/spellweavers-run/view/game.ts +2, view2d/game.ts +1, tests/fixtures/preset-pin.json +114.",
+    "The 3D comment at src/games/spellweavers-run/view/game.ts:96-97 restates docs/apk3d-cartridge.md:651-652 and :664: the meaning on top, one blank per unfound word, translation passed as it is; the 2D comment at view2d/game.ts:196 restates the panel position under the status bar (WordPanel2D y = 66).",
+    "The comments hold no behaviour: both lines are comments above the unchanged calls sentenceBar(...) and new WordPanel2D(scene, 66), and the range touches no other line of either view.",
+    "The pinned lines are restored: src/games/spellweavers-run/view/game.ts:216, view2d/game.ts:319 and view2d/game.ts:437 each contain the expected 'atIndex([...rows.values()], -1)' that tests/old-browser/index-math.test.ts:261-274 pins, and that test passes at HEAD.",
+    "The fixture adds exactly two entries, science-p3-ben and science-p3-lily, with the option, ratio, default and shade shape of the neighbouring entries; both asset files exist (assets/science-p3-ben.ts, assets/science-p3-lily.ts) and no other entry changes.",
+    "Failing-first proof for both halves: at 05c998e9 index-math failed 2 tests (recorded in measure/runs/sentence_panel_20261223/jr-green-full-suite.log) and preset-colour failed the pin test; both pass at HEAD.",
+    "Class (a) context: the track's own Spellweaver's Run edit had removed lines above the pinned calls, so the pin test failed; commit 4d801fec repairs it with comments and leaves the test unchanged. The repair is in this range, so no finding stays open.",
+    "Class (b) context: the two missing science-p3 pin entries predate the track; commit ee028833 completes them under the orchestrator's option A and is tagged to this track.",
+    "Contract impact: none. No signature, export, route, or cartridge section changes in this range, so sections 9.2 and 9.3 still match the code as verified at 05c998e9."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel log --oneline 05c998e9..220aabb2: 4 commits (4d801fec comments, 515d69d0 and 220aabb2 measure logs, ee028833 preset pin), all tagged (track_id: sentence_panel_20261223)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff 05c998e9..220aabb2 -- src tests: 3 files, 117 insertions, 0 deletions",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD and status --porcelain: HEAD is 220aabb231ffa2d07aabc5e9115e48f02158eaff, clean except untracked review logs",
+    "sed -n '245,300p' tests/old-browser/index-math.test.ts and sed -n '216p' src/games/spellweavers-run/view/game.ts, '319p;437p' view2d/game.ts: the three pinned lines hold the expected atIndex call",
+    "ls assets/science-p3-ben.ts assets/science-p3-lily.ts: both fixture targets exist",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-panel && npx vitest run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/games/shared/sentence-panel-loop.test.ts': 6 files passed, 84 tests passed at HEAD"
+  ],
+  "changed_files": [
+    "src/games/spellweavers-run/view/game.ts (2 comment lines)",
+    "src/games/spellweavers-run/view2d/game.ts (1 comment line)",
+    "tests/fixtures/preset-pin.json (114 added lines, two asset entries)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The three pinned lines match their expected calls at HEAD (src/games/spellweavers-run/view/game.ts:216, view2d/game.ts:319 and :437) and the two comments match docs/apk3d-cartridge.md:651-664."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Both changed artifacts have failing-first proof in this range: index-math failed 2 tests at 05c998e9 and preset-colour failed the pin test, and both pass at HEAD in one run of 84 tests."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 05c998e9..220aabb2 -- src tests names only the 3 briefed files with 117 insertions and no deletion."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command or a file line, from the pinned line contents to the 6 passing test files at this HEAD."
+    }
+  ]
+}

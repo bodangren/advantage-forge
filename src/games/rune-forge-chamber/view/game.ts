@@ -174,7 +174,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawHud(): void {
     const s = sim.state;
     const blade = s.forge[s.sentence];
-    if (blade) sentenceBar(bar, blade.words, s.next, s.helper);
+    if (blade) sentenceBar(bar, blade.words, s.next, s.helper, blade.translation);
     bladeEl.textContent = t('blade', { blade: Math.min(s.sentence + 1, s.sentences), blades: s.sentences });
     const right = s.runes.find((r) => isRight(s, r))?.id;
     for (const rune of s.runes) {

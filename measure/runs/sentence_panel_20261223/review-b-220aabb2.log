@@ -1,0 +1,35 @@
+# Review B re-review — sentence_panel_20261223 — head 220aabb2
+
+Run id: 15737
+Route: opencode-go/mimo-v2.6-flash
+Role: Measure Review B (security and data handling), re-review
+fix_base_sha: 05c998e9e631ad38ba285c82578eef57be2dd8f9
+audited_head_sha: 220aabb231ffa2d07aabc5e9115e48f02158eaff
+Scope: `git diff 05c998e9..220aabb2 -- src tests` plus the routed findings of earlier reviews.
+Routed findings: none (review-b-f9d3c212 and review-b-05c998e9 passed with no findings).
+
+## What I checked
+
+- `git rev-parse HEAD` -> `220aabb231ffa2d07aabc5e9115e48f02158eaff`. The audited head is current.
+- `git log --oneline 05c998e9..220aabb2` -> 4d801fec (comments), ee028833 (preset pin), 515d69d0 and 220aabb2 (measure records).
+- `git diff --name-only 05c998e9..220aabb2` -> the two spellweavers views, `tests/fixtures/preset-pin.json`, and `measure/runs/.../jr-green-full-suite.log`. Nothing else.
+- src diff is comment lines only: view/game.ts:96-97, view2d/game.ts:196 (numstat 2/0 and 1/0). No executable statement changed.
+- The comments restore the line pins of `tests/old-browser/index-math.test.ts`: view/game.ts:216, view2d/game.ts:319 and :437 each hold `atIndex([...rows.values()], -1)` at this HEAD.
+- `tests/fixtures/preset-pin.json` gains `science-p3-ben` (line 17991) and `science-p3-lily` (line 18048), 114 added lines and 0 deleted; no existing value changed. Values are hex colors and option names only, no secret or personal data.
+- No A2 trigger (no status flip). No A6 trigger (no security claim in `measure/tracks.md`).
+- Proof on this HEAD: `HEAVY_PRIORITY=p1 heavy-run.sh vitest run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts` -> 2 files passed, 20 tests passed.
+
+Result: pass, no findings. Audit JSON: measure/runs/sentence_panel_20261223/review-b-220aabb2.json
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: sentence_panel_20261223
+phase: ## Phase 1: Panel
+commits: 4d801fec, ee028833, 515d69d0, 220aabb2
+tests_run: HEAVY_PRIORITY=p1 heavy-run.sh vitest run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts -> 2 files, 20 tests passed on 220aabb2
+files_changed: src/games/spellweavers-run/view/game.ts (comments), src/games/spellweavers-run/view2d/game.ts (comment), tests/fixtures/preset-pin.json (two added presets), measure/runs/sentence_panel_20261223/jr-green-full-suite.log (record)
+plan_updates: none by this role (audit only)
+known_failures: none
+handoff: re-review of 05c998e9..220aabb2 passed with no findings; src diff is comment lines only, fixture diff is additions only (114/0), line pins hold, index-math and preset-colour pass on this HEAD; retry_recommendation none.
+END_MEASURE_AGENT_RESULT

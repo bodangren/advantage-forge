@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "track_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "32522a9a58d60844343778a4c2e478c39798264e",
+  "audited_head_sha": "32522a9a58d60844343778a4c2e478c39798264e",
+  "status": "pass",
+  "summary": "Final acceptance passes. FA-1 is withdrawn: the recorded strategy accepts phone-browser touch evidence, and every required tap passes in both views. All configured gates and 64 focused tests pass. The raw tap report remains false only for one extra 3D edge tap. That defect, the other HUD touch follow-ups, the narrower overlap coverage gap, and the stale priority sentence are nonblocking.",
+  "criteria_all_pass": true,
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "FA-2 [Nit] final-acceptance: tap-check.json proves no overlap among the four Haunted Library controls in each view, but no automated test checks tap-area overlap across all 18 games. tests/games/shared/sentence-panel-geometry-2d.test.ts:96-111 checks diameters only. Rationale: Browser evidence now covers the game with the most round buttons; the remaining all-game automation gap does not break a current criterion or user step.",
+    "FA-3 [Nit] final-acceptance: spec.md:14 places the track directly after the redraws of 26 December, but the PM order and work started on 2026-12-23. Rationale: The internal priority history is stale; no acceptance criterion, user function, data, security, or test proof breaks.",
+    "FA-4 [Nit] final-acceptance: tap-check.json records pass=false because the extra 3D Down tap two pixels inside the top edge of its full tap area gets no answer. The centre and 44 px edge taps pass 16 of 16, and src/games/haunted-library/view/haunted-library.css:40-42 moves the pressed button down three pixels. Rationale: The failed point is outside the required tap set, and the user can complete the Down step through the passing target area. The planned hud_touch_followups_20261223 card owns the repair.",
+    "FA-5 [Nit] final-acceptance: the 3D sound and story buttons are 33 CSS px high, and touches on the panel start the joystick in both views. tap-check.json records no hero movement or control change from panel taps. Rationale: The 44 px requirement covers the 2D round buttons, which all pass. These HUD issues do not prevent a sentence step and are tasks in the planned hud_touch_followups_20261223 card."
+  ],
+  "evidence": [
+    "FA-1 withdrawn: test-strategy.md:63 now records the orchestrator decision of 2026-12-23. A touch tap in a 390 x 844 browser context with hasTouch and isMobile replaces the real-phone tap for this track. The real-phone check moves to the Monorepo port as a follow-up.",
+    "PREREQ PASS out/prereq-final.json: head and role_base_sha are 32522a9a58d60844343778a4c2e478c39798264e; current HEAD matches. track_base_sha remains 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe, and audited_head_sha is 32522a9a58d60844343778a4c2e478c39798264e.",
+    "Prerequisite bindings: review-a-8f44db18.json, review-b-8f44db18.json, and review-c-8f44db18.json each audited 8f44db183c5c0f07361532163222036c87e94565 and bind by ancestor-ok to 32522a9a because the later range changes no file that the results read and adds no other card change.",
+    "Prerequisite coverage: Phase 1: Panel, standard code lane, reviews A/B/C required and passing, no carried findings, and final_acceptance required. Covered evidence includes spec.md, plan.md, test-strategy.md, the kit and game views, sentence-panel tests, prior review results, tap-check.mjs, and tap-check.json.",
+    "Machine bindings in out/prereq-final.json: PROJECT_LINT and PROJECT_CHECKS passed at HEAD 32522a9a; PROJECT_TESTS passed by reuse from 8f44db183c5c0f07361532163222036c87e94565 because only measure/ changed since.",
+    "git diff --stat 2ec07734..32522a9a lists only tap-check.json, tap-check.mjs, and test-strategy.md. No src/, tests/, or docs/ file changed from 8f44db18 to 32522a9a.",
+    "card-type returned CARD: code card, so the full configured gates were required and run.",
+    "tap-check.json contains six passing panel taps, 16 passing centre or 44 px edge button taps, and no overlapping tap areas or page errors in either view. All four 2D controls have atLeast44=true.",
+    "The tap report also contains four extra full-tap-area edge taps. Three pass and the 3D Down top-edge tap fails. This is the only entry in its failures array and the sole reason for pass=false.",
+    "The follow-up ownership is real: master measure/tracks.md:32-34 lists hud_touch_followups_20261223 as planned. Its plan.md:11-14 covers the 3D pressed-edge response, 44 px 3D status targets, and joystick starts on the sentence panel.",
+    "All 36 phone-emulation PNG files and both PM contact sheets open. out/sentence-panel/report.json holds 36 3D layout reports with overflow false and overlaps empty.",
+    "The focused suite passed 64 tests in four files at current HEAD: 36 loop cases, 20 geometry cases, four strategy kit cases, and four additional kit cases.",
+    "A5: plan.md:18 claims 60 loop, kit, and geometry cases pass; the current focused run includes those 60 passing cases. plan.md:25 claims the full gate passes at 8f44db18; the prerequisite and current project-tests reuse support it. This audit does not call tap-check.json a full pass.",
+    "A6: the sentence-panel registry entry stays in progress. The HUD follow-up registry entry stays planned, matching the open touch findings and the raw tap report.",
+    "A9: no tests/*.sh files exist, so no shell test references an archived track path.",
+    "Closeout readiness: every other non-deferred plan task is complete with commit or file evidence. Plan claims match the runs, bash measure/doctor.sh exits 0, and all configured project gates pass. The orchestrator can mark final acceptance complete and route to measure-closeout."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 32522a9a58d60844343778a4c2e478c39798264e; git diff --stat 2ec07734..32522a9a -> three measure files only.",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py card-type --repo . --track sentence_panel_20261223 -> CARD: code card.",
+    "PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py project-tests --repo . -> PASS reused from 8f44db183c5c0f07361532163222036c87e94565; PASS: project tests gate passed.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c './measure/doctor.sh --structural-only' -> exit 0; Measure doctor found no structural errors.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/tools/generate.mjs --check' -> exit 0; Measure facts are current (4 files).",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export XAUTHORITY=\"$(ls /run/user/1001/.mutter-Xwaylandauth.*)\"; export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\"; node node_modules/vitest/vitest.mjs run tests/games/shared/sentence-panel-loop.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/apk3d/sentence-panel.test.ts --maxWorkers=1' -> exit 0; 4 files and 64 tests passed.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh' -> exit 0; boundary test 4 passed and no structural errors.",
+    "Python tap evidence check -> panel 6/6; all button taps 19/20; required centre and 44 px edge taps 16/16; extra full-area edge taps 3/4; zero overlaps and zero page errors in both views.",
+    "Python Pillow verification -> 36 phone-emulation PNG files and both PM contact sheets open. Python report verification -> all 36 3D layout reports have overflow false and overlaps empty."
+  ],
+  "changed_files": [
+    "measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.json",
+    "measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 36 callers use the kit contract and 64 focused tests pass; the required touch interactions also pass in both views."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "mid-red-6a16a55f.log proves failing-first behavior and tap-check.json proves the required live interactions; all-game tap-overlap automation remains a gap."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The new range changes only the strategy and its two touch-evidence files; product code and tests are unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Current commands prove every gate and the focused suite, while committed tap evidence records each point, handler, game effect, overlap, and page error."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-1f49f615.json: the full caller and test verdict matches the unchanged product diff and the current 64-test run."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-05c998e9.json: docs/apk3d-cartridge.md:672-680 matches hud2d.ts:140-216."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-220aabb2.json: the re-check correctly limits the change to comments, fixture data, and records."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-8f44db18.json: the generated-only re-check agrees with the current generate.mjs --check gate."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openkodo/deepseek-v4.1-flash-1214#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-f9d3c212.json: sentenceBar escapes DOM values and sentenceBlock uses Phaser Text; no new storage or network path appears."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-05c998e9.json: the documentation-only range and size claims match the source."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-220aabb2.json: the comment and fixture changes add no data flow, and the pinned-line evidence matches the source."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-8f44db18.json: the generated counts and paths match the tree and the current generation check."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-f9d3c212.json: all 36 callers use the expected argument order and the count-reset assessment matches the unchanged views."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-05c998e9.json: the former drawn-disc documentation finding is withdrawn correctly after the text fix."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-220aabb2.json: the restored pinned lines and two added preset entries match the exact range."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-8f44db18.json: the generated-only change has no API or user-flow impact."
+    }
+  ]
+}

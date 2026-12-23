@@ -646,6 +646,39 @@ prevents them for every game:
 | Rune Match tiles cut long words at every size (owner test, 19 October 2026) | The board measures a tile only after the tile is in the page: a detached tile has no computed font, so the canvas measured in a 10 px default font and no word shrank. The fit measures again after each font load. A label with a space takes two lines when one line would shrink (`--lines`); a word without a space stays on one line and shrinks, also in Thai. |
 | A portrait game had no room on a phone on its side | `createCartridgeMounter` covers a game whose manifest says `portrait` on a screen in landscape that is 500 px high or less: a phone and a turn arrow, no words. The game pauses under the cover and resumes when the student turns the device. Rune Match, Potion Rush, Alchemist's Synthesis, and Rune Forge Chamber say `portrait`. |
 
+### 9.2 The sentence panel
+
+Every sentence game shows one panel in both views: the meaning of the sentence (its
+`translation`) on top, then one blank for each word that the student has not found.
+
+| Where | Call |
+| --- | --- |
+| 3D, on the HUD | `sentenceBar(bar, words, found, helper, translation)`; `bar` is a `div.sentence-bar` in `hud.el` |
+| 3D, in a card or a bubble | `sentenceBar(slot, words, found, helper, translation)`; `slot` is an element of the card |
+| 2D, under the status bar | `new WordPanel2D(scene, 66).sentence(words, found, helper, translation)`, then `panel.bottom` |
+| 2D, in a `Card2D` | `card.sentence(words, found, helper, translation)` |
+| 2D, on a game's own paper | `sentenceBlock(scene, words, found, helper, translation, maxWidth, size)` gives `{ box, width, height }` |
+
+- Pass `words` as the sentence words and `found` as the count of found words. The panel makes
+  the blanks.
+- Pass `translation` as it is. An empty or missing value leaves the meaning line out. Do not pass
+  a stand-in text.
+- Pass `[]` as `words` for the meaning only (a game that shows its word order elsewhere).
+- The panel holds no label. It takes one line more than a sentence alone, so check the free area
+  of the arena on a short phone.
+- The panel marks are `data-sentence-panel` and `data-sentence-meaning` (3D), and the object names
+  `sentence-panel` and `sentence-meaning` (2D). Tests read them.
+
+### 9.3 Tap areas of the 2D round buttons
+
+A 390 px phone shows the 480 px game, so a button of 44 game px is about 36 px on the screen.
+`button` and `StatusBar2D.icon` therefore take a tap area of at least `TAP_MIN` (55 game px,
+44 px on that phone). `button` draws a pill 48 game px high and at least 80 game px wide, as
+before; only its tap area is higher. `StatusBar2D.icon` draws a disc 44 game px across by default
+(radius 22; it was 36 game px, radius 18), and its tap area is 55 game px square, or the disc when
+a `radius` makes it larger. The icons stand apart, so two tap areas do not overlap. A view that
+stacks `button`s keeps their centers 55 game px or more apart.
+
 ## 10. Simulation and testing (decision i)
 
 One pattern for turn-based and real-time games:

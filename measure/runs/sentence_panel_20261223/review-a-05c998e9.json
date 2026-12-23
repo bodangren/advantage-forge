@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "audited_head_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "status": "pass",
+  "summary": "The re-check covered only the non-record change in 1f49f615..05c998e9: docs/apk3d-cartridge.md section 9.3. The new button-size text matches src/apk3d/view2d/hud2d.ts (TAP_MIN 55, button pill 48x>=80 with larger tap area, StatusBar2D.icon default radius 22 with 55 px square tap area, and tapEdge spacing that prevents overlap).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: Tap-area overlap has no automated test. StatusBar2D.icon now computes tap positions with tapEdge and TAP_MIN (src/apk3d/view2d/hud2d.ts:202-225), which prevents overlap by construction, but only button size (>=44 px) is asserted in tests/games/shared/sentence-panel-geometry-2d.test.ts:95-111. Rationale: The code evidence shows the fix, but a future change could reintroduce overlap without a test failure."
+  ],
+  "evidence": [
+    "HEAD equals audited_head_sha 05c998e9e631ad38ba285c82578eef57be2dd8f9 (git rev-parse HEAD).",
+    "git diff --name-only 1f49f615..05c998e9 shows docs/apk3d-cartridge.md plus measure record files; the only non-record product/doc change is docs/apk3d-cartridge.md section 9.3.",
+    "Doc claim matches code: TAP_MIN=55 (src/apk3d/view2d/hud2d.ts:140-145), button draws 48 px high and >=80 px wide with tap area height TAP_MIN (src/apk3d/view2d/hud2d.ts:161-176), icon default radius 22 and tap area max(TAP_MIN,2*r) (src/apk3d/view2d/hud2d.ts:202-225), and tapEdge spacing keeps icon tap areas apart (src/apk3d/view2d/hud2d.ts:212-225).",
+    "Prior review-a-1f49f615.json remains unchanged and recorded the full phase audit pass."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD (pass: HEAD=05c998e9e631ad38ba285c82578eef57be2dd8f9 matches audited_head_sha)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff --name-only 1f49f615..05c998e9 (pass: only docs/apk3d-cartridge.md and measure record files changed)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff 1f49f615..05c998e9 -- docs/apk3d-cartridge.md (pass: reviewed 9.3 button-size doc change)"
+  ],
+  "changed_files": [
+    "docs/apk3d-cartridge.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/iceman-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 9.3 doc text matches hud2d.ts constants and layout (TAP_MIN=55, button 48x>=80, icon default radius 22, tapEdge spacing) in src/apk3d/view2d/hud2d.ts:140-225."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "No new tests were needed for this doc-only re-check; the prior 60 sentence-panel tests passed and the carried nit about overlap automation remains."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Only the 1f49f615..05c998e9 doc section was re-checked; measure record files were not treated as product changes."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "HEAD and the exact diff were confirmed by git commands, and the doc claims were compared directly to src/apk3d/view2d/hud2d.ts:140-225."
+    }
+  ]
+}

@@ -24,8 +24,6 @@ export default {
       sentence: 'Sentence {index}/{total}',
       courage: 'Courage',
       story: '📖 Story',
-      build: 'Build the sentence in order.',
-      next: 'Which gate has the next word?',
       collected: 'Word!',
       again: 'Not that gate. Try this word again.',
       stormed: 'A storm! Fly around it next time.',

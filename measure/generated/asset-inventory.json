@@ -20498,6 +20498,10 @@
       "source_present": true
     },
     {
+      "source_path": "src/apk3d/sim/blank.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/apk3d/sim/copy.ts",
       "source_present": true
     },
@@ -21274,10 +21278,6 @@
       "source_present": true
     },
     {
-      "source_path": "src/games/griffin-riders-escape/view2d/prompt.ts",
-      "source_present": true
-    },
-    {
       "source_path": "src/games/griffin-sky-joust/briefing.ts",
       "source_present": true
     },
@@ -21327,10 +21327,6 @@
     },
     {
       "source_path": "src/games/griffin-sky-joust/view2d/game.ts",
-      "source_present": true
-    },
-    {
-      "source_path": "src/games/griffin-sky-joust/view2d/prompt.ts",
       "source_present": true
     },
     {
@@ -21387,10 +21383,6 @@
     },
     {
       "source_path": "src/games/gryphon-patrol/view2d/game.ts",
-      "source_present": true
-    },
-    {
-      "source_path": "src/games/gryphon-patrol/view2d/prompt.ts",
       "source_present": true
     },
     {
@@ -22275,10 +22267,6 @@
     },
     {
       "source_path": "src/games/spellweavers-run/view2d/game.ts",
-      "source_present": true
-    },
-    {
-      "source_path": "src/games/spellweavers-run/view2d/prompt.ts",
       "source_present": true
     },
     {

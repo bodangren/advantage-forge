@@ -61,7 +61,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const powerFrame = document.createElement('div');
   powerFrame.className = 'power-frame';
   const powerBadge = document.createElement('div');
-  powerBadge.className = 'power-badge';
+  powerBadge.className = 'power-badge banner-below';
   powerBadge.innerHTML = '<span data-power-text></span><span class="bar"><i></i></span>';
   hud.el.append(powerFrame, powerBadge);
   status.querySelector('[data-story]')?.addEventListener('click', () => ctx.host.openStory?.());
@@ -128,7 +128,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const sentence = s.shift[s.sentence];
-    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
+    // The panel height changes with the meaning and the wrap, so the power badge starts under it.
+    powerBadge.style.top = `${bar.offsetTop + bar.offsetHeight + 14}px`;
     for (const b of s.bubbles) {
       const view = bubbles.get(b.id);
       if (!view) continue;
@@ -217,6 +219,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       }
       case 'powerStarted': {
         audio.play('victory');
+        // The badge takes its size first: the banner goes under it.
+        drawPower();
         void hud.banner.show(t('powerBannerTitle'), t('powerBannerText'), 2.4);
         stage.shake(0.07, 0.4);
         slime.play('attack', 1.2);

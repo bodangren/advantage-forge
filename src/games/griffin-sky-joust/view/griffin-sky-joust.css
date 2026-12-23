@@ -1,43 +1,4 @@
-/* Griffin Sky-Joust HUD: the prompt, the word tags over the riders, and the courage pips. */
-.joust-prompt {
-  position: absolute;
-  left: 50%;
-  top: calc(78px + env(safe-area-inset-top, 0px));
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  padding: 8px 18px 10px;
-  border-radius: 20px;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-}
-.joust-prompt small {
-  display: block;
-  color: #7a6a8a;
-  font-size: 13px;
-  font-weight: 600;
-}
-.joust-prompt b {
-  display: block;
-  font-size: 24px;
-  line-height: 1.2;
-}
-.joust-prompt b.th {
-  font-size: 26px;
-}
-.joust-prompt .sentence-bar {
-  position: static;
-  transform: none;
-  margin-top: 6px;
-  padding: 4px 8px;
-  max-width: none;
-  box-shadow: none;
-  background: transparent;
-  font-size: 22px;
-}
+/* Griffin Sky-Joust HUD: the word tags over the riders, and the courage pips. */
 .rider-tag {
   position: absolute;
   transform: translate(-50%, -100%);

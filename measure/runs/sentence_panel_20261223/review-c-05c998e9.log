@@ -1,0 +1,18 @@
+review-c re-review, run 15673, track sentence_panel_20261223, phase "## Phase 1: Panel".
+Scope: only the fix of F1. Range f9d3c212..05c998e9 (docs/apk3d-cartridge.md section 9.3 against src/apk3d/view2d/hud2d.ts). HEAD 05c998e9 confirmed current.
+F1 withdrawn: the false sentence is replaced with the drawn sizes, and each size matches the code.
+Result JSON: measure/runs/sentence_panel_20261223/review-c-05c998e9.json
+MEASURE_AGENT_RESULT
+run_id: 15673
+role: review-c
+status: pass
+track: sentence_panel_20261223
+phase: ## Phase 1: Panel
+commits: f9d3c212..05c998e9, audited head 05c998e9 (confirmed current, equals role_base_sha); one fix commit 05c998e9 docs: state the drawn sizes of the 2D round buttons
+tests_run: heavy-run.sh -c 'npx vitest run tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/games/shared/sentence-panel-loop.test.ts' -> 4 files passed, 64 tests passed at HEAD
+files: measure/runs/sentence_panel_20261223/review-c-05c998e9.json and review-c-05c998e9.log written; fix changes docs/apk3d-cartridge.md section 9.3 (lines 676-680) and one plan.md task result line
+plan_updates: none (audit-only role); the fix already updated the plan task result line for the drawn sizes
+known_failures: none; pnpm typecheck still exits 2 on the pre-existing errors outside this range, unchanged by the fix
+handoff: F1 withdrawn. Section 9.3 now states button 48 game px high and at least 80 wide, icon disc 44 game px by default (was 36, radius 18), tap area 55 game px square or the disc, all matching hud2d.ts:144,160-161,207-208. No new defect in the changed lines; 64 panel tests pass at this HEAD.
+dispositions: none
+END_MEASURE_AGENT_RESULT

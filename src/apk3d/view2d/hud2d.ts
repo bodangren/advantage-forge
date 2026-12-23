@@ -4,7 +4,7 @@
  * round buttons. Every text comes from the caller (the game's catalog), as in the 3D HUD.
  */
 import type * as Phaser from 'phaser';
-import { spreadBoxes } from '../sim/index.js';
+import { blankOf, spreadBoxes } from '../sim/index.js';
 
 export const FONT = "'Fredoka', 'Mitr', 'Noto Sans Thai', system-ui, sans-serif";
 export const COLORS = { ink: '#2b1d3a', paper: 0xfffdf7, night: 0x121a2c, gold: 0xffd84a, green: 0x2fa84f, red: 0xe0452f, purple: 0x6a3fd1, tagFill: 0x2b1d3a };
@@ -114,8 +114,14 @@ export function popup(scene: Phaser.Scene, x: number, y: number, value: string, 
   scene.tweens.add({ targets: t, y: y - 60, alpha: { from: 1, to: 0 }, scale: { from: 0.7, to: 1.05 }, duration: 1000, ease: 'Cubic.Out', onComplete: () => t.destroy() });
 }
 
-/** A message across the top ("Rush hour!", "Shop closed!"); resolves after it fades. */
-export function banner(scene: Phaser.Scene, title: string, body: string, seconds = 2.2): Promise<void> {
+/** The screen y under the word panel that a scene shows now. */
+const panelBottoms = new WeakMap<Phaser.Scene, number>();
+
+/**
+ * A message across the top ("Rush hour!", "Shop closed!"); resolves after it fades. It stays under
+ * the word panel, and under `below` (the screen y of a badge the game shows there).
+ */
+export function banner(scene: Phaser.Scene, title: string, body: string, seconds = 2.2, below = 0): Promise<void> {
   const { width } = scene.scale;
   const w = Math.min(width - 32, 480);
   const box = scene.add.graphics().setScrollFactor(0);
@@ -123,9 +129,28 @@ export function banner(scene: Phaser.Scene, title: string, body: string, seconds
   const t1 = text(scene, 0, body ? -22 : -14, title, 26, '#6a3fd1').setOrigin(0.5);
   const t2 = text(scene, 0, 16, body, 16, COLORS.ink, false).setOrigin(0.5);
   // Under the status bar and a word panel (a tall screen has room for it lower down).
-  const c = scene.add.container(width / 2, Math.max(150, scene.scale.height * 0.3), [box, t1, t2]).setDepth(20_000).setScrollFactor(0).setAlpha(0);
+  const under = Math.max(below, panelBottoms.get(scene) ?? 0);
+  const y = Math.max(150, scene.scale.height * 0.3, under ? under + 52 : 0);
+  const c = scene.add.container(width / 2, y, [box, t1, t2]).setDepth(20_000).setScrollFactor(0).setAlpha(0);
   return new Promise((resolve) => {
     scene.tweens.add({ targets: c, alpha: 1, duration: 300, hold: seconds * 1000, yoyo: true, onComplete: () => (c.destroy(), resolve()) });
+  });
+}
+
+/**
+ * The smallest tap area of a round button, in game px: a 390 px phone shows the 480 px game, so
+ * 55 game px are 44 px on its screen. The drawn button can be smaller than its tap area.
+ */
+export const TAP_MIN = 55;
+
+type TapBox = { x: number; y: number; width: number; height: number };
+
+/** Makes a box in the local coordinates of an object its tap area. */
+function tapArea(target: Phaser.GameObjects.GameObject, box: TapBox): void {
+  target.setInteractive({
+    hitArea: box,
+    hitAreaCallback: (a: TapBox, x: number, y: number) => x >= a.x && x <= a.x + a.width && y >= a.y && y <= a.y + a.height,
+    useHandCursor: true,
   });
 }
 
@@ -138,7 +163,8 @@ export function button(scene: Phaser.Scene, x: number, y: number, value: string,
   box.fillStyle(0x000000, 0.3).fillRoundedRect(-w / 2, -h / 2 + 5, w, h, 24);
   box.fillStyle(fill, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 24);
   const c = scene.add.container(x, y, [box, label]).setSize(w, h).setScrollFactor(0);
-  c.setInteractive({ useHandCursor: true }).on('pointerup', onTap);
+  tapArea(c, { x: 0, y: (h - TAP_MIN) / 2, width: w, height: TAP_MIN });
+  c.on('pointerup', onTap);
   return c;
 }
 
@@ -149,6 +175,8 @@ export class StatusBar2D {
   private readonly right: Phaser.GameObjects.Text;
   /** The x where the next icon ends (icons fill from the right edge). */
   private edge: number;
+  /** The left end of the last tap area: the next one ends there, so two never overlap. */
+  private tapEdge = Number.POSITIVE_INFINITY;
 
   constructor(private readonly scene: Phaser.Scene, placeLabel: string) {
     const { width } = scene.scale;
@@ -162,33 +190,117 @@ export class StatusBar2D {
 
   set(value: string, right: string): void {
     this.value.setText(value).setScale(1);
+    this.place.setScale(1);
     this.right.setText(right);
-    // A long value (a phone, many meters) shrinks into the room left of the right text.
+    // A long value (a phone, many meters) or place name shrinks into the room left of the right text.
     const room = this.right.x - this.right.width - 12 - this.value.x;
-    if (room > 0 && this.value.width > room) this.value.setScale(room / this.value.width);
+    for (const line of [this.value, this.place]) if (room > 0 && line.width > room) line.setScale(room / line.width);
   }
 
   /**
    * A round button at the right end (the story book, the sound); returns its label object.
    * `label` is the accessible name from the game's catalog; `glyph` is the visible character.
-   * `radius` lets a view meet its composition's minimum touch target.
+   * `radius` lets a view meet its composition's minimum touch target; the default draws a disc
+   * of 44 game px. The tap area is `TAP_MIN` or the disc, whichever is larger.
    */
   icon(label: string, onTap: () => void, options: { glyph?: string; radius?: number } = {}): Phaser.GameObjects.Text {
-    const r = options.radius ?? 18;
-    const x = this.edge - r;
+    const r = options.radius ?? 22;
+    const tap = Math.max(TAP_MIN, 2 * r);
+    const x = Math.min(this.edge - r, this.tapEdge - tap / 2);
     const disc = this.scene.add.circle(x, 34, r, 0xffffff, 0.14).setScrollFactor(0).setDepth(19_001).setName(label);
     const t = text(this.scene, x, 34, options.glyph ?? label, 18).setOrigin(0.5).setScrollFactor(0).setDepth(19_002).setName(label);
-    disc.setInteractive({ useHandCursor: true }).on('pointerup', onTap);
-    this.edge -= 2 * r + 6;
+    // The hit box is in the local coordinates of the disc: its center is at (r, r).
+    tapArea(disc, { x: r - tap / 2, y: r - tap / 2, width: tap, height: tap });
+    disc.on('pointerup', onTap);
+    this.tapEdge = x - tap / 2;
+    this.edge = x - r - 6;
     this.right.setX(this.edge - 8);
     return t;
   }
 }
 
+type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string }> };
+const Segmenter = (Intl as unknown as { Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter }).Segmenter;
+
+/** Breaks a too wide Thai line between words: Thai has no spaces, so Phaser would break inside a word. */
+function wrapThai(label: Phaser.GameObjects.Text, value: string, maxWidth: number): void {
+  if (!Segmenter || !thai(value) || label.width <= maxWidth) return;
+  const lines = [''];
+  for (const { segment } of new Segmenter('th', { granularity: 'word' }).segment(value)) {
+    const line = lines[lines.length - 1]!;
+    label.setText(line + segment);
+    if (line && label.width > maxWidth) lines.push(segment);
+    else lines[lines.length - 1] = line + segment;
+  }
+  label.setText(lines.join('\n'));
+}
+
 /**
- * A word panel under the status bar, in screen space: a sentence to build (done words green, the
- * next word highlighted in Helper mode) or a label over one big word ("Find the meaning of" /
- * "brave"). `bottom` is the screen y under the panel, for the arena's free area.
+ * The content of the sentence panel (the 2D twin of `sentenceBar`): the meaning of the sentence
+ * on top, then the words as blanks that fill in word by word. The first `found` words show, the
+ * others are blanks; `helper` marks the next blank. An empty or missing `meaning` leaves the
+ * meaning line out; `words = []` gives the meaning only.
+ *
+ * `box` is centered on its x = 0 and starts at its y = 0. It has no background: the caller puts
+ * it on its own paper (a card, an order card) and places it. `WordPanel2D.sentence` and
+ * `Card2D.sentence` draw it for you.
+ */
+export function sentenceBlock(
+  scene: Phaser.Scene,
+  words: readonly string[],
+  found: number,
+  helper: boolean,
+  meaning: string | undefined,
+  maxWidth: number,
+  size = 20,
+): { box: Phaser.GameObjects.Container; width: number; height: number } {
+  const children: Phaser.GameObjects.Text[] = [];
+  let width = 0;
+  let height = 0;
+  if (meaning) {
+    const top = text(scene, 0, 0, meaning, size, COLORS.ink).setOrigin(0.5, 0).setPadding(2, 2, 2, 1).setName('sentence-meaning');
+    wrapThai(top, meaning, maxWidth);
+    top.setWordWrapWidth(maxWidth, true);
+    children.push(top);
+    width = top.width;
+    height = top.height;
+  }
+  const labels = words.map((w, k) => {
+    const done = k < found;
+    const t = text(scene, 0, 0, done ? w : blankOf(w), size, done ? '#2fa84f' : '#b9a9cc').setOrigin(0, 0).setPadding(3, 1, 3, 1);
+    if (!done && k === found && helper) t.setBackgroundColor('#ffe98a');
+    return t;
+  });
+  // Lines of words, each line centered.
+  const lines: Phaser.GameObjects.Text[][] = [];
+  let x = 0;
+  for (const t of labels) {
+    if (!lines.length || (x + t.width > maxWidth && lines[lines.length - 1]!.length)) {
+      lines.push([]);
+      x = 0;
+    }
+    lines[lines.length - 1]!.push(t);
+    x += t.width + 6;
+  }
+  if (height && lines.length) height += 2;
+  for (const line of lines) {
+    const lineW = line.reduce((sum, t) => sum + t.width + 6, -6);
+    width = Math.max(width, lineW);
+    let lx = -lineW / 2;
+    for (const t of line) {
+      t.setPosition(lx, height);
+      lx += t.width + 6;
+    }
+    height += size + 10;
+  }
+  children.push(...labels);
+  return { box: scene.add.container(0, 0, children).setName('sentence-panel'), width, height };
+}
+
+/**
+ * A word panel under the status bar, in screen space: the sentence panel (the meaning over a
+ * sentence to build) or a label over one big word ("Find the meaning of" / "brave"). `bottom` is
+ * the screen y under the panel, for the arena's free area.
  */
 export class WordPanel2D {
   private box: Phaser.GameObjects.Container | null = null;
@@ -201,36 +313,12 @@ export class WordPanel2D {
     this.bottom = y;
   }
 
-  sentence(words: readonly string[], next: number, helper: boolean): void {
-    const size = 20;
-    const maxW = Math.min(this.scene.scale.width - 40, 640);
-    const labels = words.map((w, k) => {
-      const done = k < next;
-      const t = text(this.scene, 0, 0, w, size, done ? '#2fa84f' : COLORS.ink).setOrigin(0, 0).setPadding(3, 1, 3, 1);
-      if (!done && k === next && helper) t.setBackgroundColor('#ffe98a');
-      return t;
-    });
-    // Lines of words, each line centered.
-    const lines: Phaser.GameObjects.Text[][] = [[]];
-    let x = 0;
-    for (const t of labels) {
-      if (x + t.width > maxW && lines[lines.length - 1]!.length) {
-        lines.push([]);
-        x = 0;
-      }
-      lines[lines.length - 1]!.push(t);
-      x += t.width + 6;
-    }
-    const lineH = size + 12;
-    const width = Math.max(...lines.map((l) => l.reduce((sum, t) => sum + t.width + 6, -6))) + 28;
-    lines.forEach((line, i) => {
-      let lx = -line.reduce((sum, t) => sum + t.width + 6, -6) / 2;
-      for (const t of line) {
-        t.setPosition(lx, 10 + i * lineH);
-        lx += t.width + 6;
-      }
-    });
-    this.show(labels, width, lines.length * lineH + 12);
+  /** The sentence panel: see `sentenceBlock` for the arguments. Nothing to show hides the panel. */
+  sentence(words: readonly string[], found: number, helper: boolean, meaning?: string): void {
+    if (!meaning && !words.length) return this.hide();
+    const block = sentenceBlock(this.scene, words, found, helper, meaning, Math.min(this.scene.scale.width - 40, 640));
+    block.box.setPosition(0, 8);
+    this.show([block.box], block.width + 28, block.height + 14);
   }
 
   target(label: string, value: string): void {
@@ -243,6 +331,7 @@ export class WordPanel2D {
     this.box?.destroy();
     this.box = null;
     this.bottom = this.y;
+    panelBottoms.delete(this.scene);
   }
 
   private show(children: Phaser.GameObjects.GameObject[], width: number, height: number): void {
@@ -252,5 +341,6 @@ export class WordPanel2D {
     bg.fillStyle(COLORS.paper, 0.97).fillRoundedRect(-width / 2, 0, width, height, 14);
     this.box = this.scene.add.container(this.scene.scale.width / 2, this.y, [bg, ...children]).setScrollFactor(0).setDepth(18_500);
     this.bottom = this.y + height + 8;
+    panelBottoms.set(this.scene, this.bottom);
   }
 }

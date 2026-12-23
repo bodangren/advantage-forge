@@ -7,7 +7,7 @@
 import type { ScopedI18n } from '../../../apk3d/contracts/index.js';
 import type { AudioBus } from '../../../apk3d/audio/index.js';
 import type { HostServices } from '../../../apk3d/factory/index.js';
-import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
+import { esc, feedback, sentenceBar, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
 import type { BattleStage } from '../../shared/battle/stage3d.js';
 import type { Spot } from '../core/index.js';
 import type { StepShown } from './driver.js';
@@ -91,13 +91,13 @@ export class CastleHud {
   /** The meaning, the sentence so far, and one button per word. */
   showStep(shown: StepShown, pick: (choice: number) => void): void {
     const t = this.t;
-    const line = [...shown.built, ...Array.from({ length: shown.total - shown.built.length }, () => t('blank'))].join(' ');
-    const meaning = shown.translation ? `<div class="prompt ${hasThai(shown.translation) ? 'th' : ''}">${esc(shown.translation)}</div>` : '';
+    const words = [...shown.built, ...Array.from({ length: shown.total - shown.built.length }, () => t('blank'))];
     const buttons = shown.step.choices
       .map((c) => `<button class="opt cd-word" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.word)}</button>`)
       .join('');
     const card = this.root.card;
-    card.show(`<div class="ask">${esc(t('buildThe'))}</div>${meaning}<div class="cd-sentence">${esc(line)}</div><div class="options cd-words">${buttons}</div>`);
+    card.show(`<div class="ask">${esc(t('buildThe'))}</div><div class="cd-sentence"></div><div class="options cd-words">${buttons}</div>`);
+    sentenceBar(card.el.querySelector<HTMLElement>('.cd-sentence')!, words, shown.built.length, false, shown.translation);
     card.el.onclick = (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
       if (!b || b.disabled) return;

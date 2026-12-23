@@ -1,0 +1,95 @@
+Sentence panel, Green part 1 of 3: the shared kit (track_id: sentence_panel_20261223)
+
+RESULT OF THE PART
+The kit panel is built and committed (f7075e1a). One Red case cannot pass as written, so the part
+is blocked on a Mid Red retry. No game is wired in this part.
+
+RED TEST DEFECT
+File: tests/games/shared/sentence-panel-kit.test.ts, '2D kit panel', 'fills in the found words
+from 1 to n and blanks the rest'.
+At found = 1 the test asks that slotTexts.slice(0, 1) equals ['the']. It then asks that no text in
+slotTexts is a sentence word. Both cannot hold. The 3D twin filters panel.slots.slice(found).
+Fix: in the 2D case, change `read.slotTexts.filter(` to `read.slotTexts.slice(found).filter(`.
+Green did not edit the test. tests/apk3d/sentence-panel.test.ts covers the 2D found and blank
+behavior and passes.
+
+API FOR PARTS 2 AND 3 (also in docs/apk3d-cartridge.md, section 9.2)
+3D (apk3d/hud/index.js):
+  sentenceBar(el, words, found, helper, translation?)
+  Example: sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
+  `bar` is a div.sentence-bar in hud.el, or a slot element in a card or a bubble.
+2D (apk3d/view2d/index.js):
+  new WordPanel2D(scene, 66).sentence(words, found, helper, translation?); then panel.bottom
+  Example: panel.sentence(sentence.words, s.next, s.helper, sentence.translation); arena.top = panel.bottom;
+  card.sentence(words, found, helper, translation?, size = 22)          (Card2D)
+  sentenceBlock(scene, words, found, helper, translation, maxWidth, size = 20) -> { box, width, height }
+    (box is centered on x = 0, starts at y = 0, has no background)
+Rules: pass the translation as it is (no `?? t('build')` stand-in). words = [] gives the meaning
+only. The panel makes the blanks and holds no label.
+
+WIRING NOTES
+- Unwired 2D games already show blanks for unfound words, and no meaning yet.
+- labyrinth 2D: pass sentence.words; its own blank mapping is not needed.
+- gryphon-patrol, griffin-riders-escape, griffin-sky-joust, spellweavers-run: delete view2d/prompt.ts
+  and use WordPanel2D. WordPanel2D.bottom is 8 px below the panel edge; PromptPanel2D.bottom was the
+  edge itself, so check offsets such as `panel.bottom + 26`. In 3D, replace the prompt box and its
+  label with one div.sentence-bar; drop unused CSS.
+- abyssal-well (.well-translation), sorcerer-ziggurat (.zig-prompt, promptText), storm-castle-tower
+  (.tower-gloss, gloss): remove the second meaning text. The sorcerer landscape overlap comes from
+  the 2D promptText.
+- castle-defense 3D: keep div.cd-sentence, then after card.show call
+  sentenceBar(slot, [...shown.built, ...blanks], shown.built.length, false, shown.translation),
+  and remove the .prompt meaning. 2D: one card.sentence call replaces the two card.line calls.
+- potion-rush 3D: add an element in orderHtml, then sentenceBar(element, [], 0, false, order.translation).
+  2D: sentenceBlock(scene, [], 0, false, order.translation, cardWidth - 16, 14), add block.box to the
+  order card, and add block.height to the card height.
+- The panel is one line taller. Check the arena free area and fixed `top:` values under the bar.
+
+OPEN ITEM: BUTTON SIZE
+The default radius is 22: 44 game px. At 390 CSS px the game is 480 px wide, so a button is about
+36 CSS px on screen. Radius 28 gives 44 CSS px, but the disc is then taller than the 52 px bar.
+
+TESTS
+Every run used heavy-run.sh.
+1. The three Red files before the change: 57 failed, 3 passed.
+2. The three Red files after the change: 38 failed, 22 passed. Failures: 36 loop cases (expected),
+   the sorcerer landscape overlap (expected), the defective 2D kit case. 3D kit, 2D hide, the
+   portrait overlap, and the 18 button cases pass.
+3. tests/apk3d: 48 files passed; 846 passed, 9 expected fail, 2 skipped.
+4. Non-browser, one command, 11 files passed, 125 tests: labyrinth/view; castle-defense,
+   archers-revenge, rune-match, rpg-battle driver; magic-defense scene, views-access,
+   views-adversarial, views-overlay, views-regress, views-review.
+5. tests/host card2d-overtall and card2d-overtall-adversarial (vitest.browser.config.ts): 26 passed,
+   1 expected fail.
+6. Magic Defense browser files that render 2D: views-layout-spec, views-rail-2d,
+   views-live-2d-narrowing, views-live-2d-rotation, views-rail-scene, views-rail-tall-card,
+   views-live-2d-answer-geometry, views-adversarial-r26, views-browser-teardown.
+   17 cases fail and the same 17 case names fail on unchanged code (master, whose src equals the
+   base). Those runs print WebGL context errors and time limits. These files give no evidence for
+   or against the change.
+7. Not run: the other Magic Defense browser files (they name no 2D view); Paladins and Typing Duel
+   (they use no changed symbol); the full suite.
+8. One run of the whole tests/games folder (2 workers) was stopped after 15 minutes on a PM fault
+   report about machine load. It gave no result.
+
+typecheck: errors remain in assets/ and in other test files; none is in a file of this part.
+measure/doctor.sh: fails with one broken link in an archived track and three stale generated facts.
+No file of this part is named. Not regenerated.
+Not checked: no real-browser look at the panel. Thai wrap is tested with fake text widths only.
+
+MEASURE_AGENT_RESULT
+run_id: 15549
+role: measure-jr-green
+status: blocked
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: 57bf65d877596ec7e8868a615d976bc52eca2987
+resulting_head: f7075e1a02e45515af17c2cfa5c6437b90fb3c63
+commits: f7075e1a (kit, test, doc); this log follows it on branch sentence-panel; 10ad36d3 (plan [~], master)
+tests_run: Red files exit 1 (38 failed, 22 passed); tests/apk3d exit 0; details above
+files_changed: src/apk3d/sim/blank.ts, src/apk3d/sim/index.ts, src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css, src/apk3d/view2d/hud2d.ts, src/apk3d/view2d/card2d.ts, src/apk3d/view2d/index.ts, tests/apk3d/sentence-panel.test.ts, docs/apk3d-cartridge.md
+plan_updates: main checkout plan.md build task [~] (10ad36d3); it stays [~] for parts 2 and 3
+known_failures: 36 loop cases and the sorcerer landscape overlap (parts 2 and 3); the defective 2D kit case
+handoff: Mid Red retry needed. Question: may Mid Red change `read.slotTexts.filter(` to `read.slotTexts.slice(found).filter(` in the 2D fill-in case of sentence-panel-kit.test.ts? Options: (A) yes, recommended: it matches the 3D twin and the specification; (B) no, then the case stays red. Parts 2 and 3 can start now with the API above.
+END_MEASURE_AGENT_RESULT
