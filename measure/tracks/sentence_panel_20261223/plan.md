@@ -14,7 +14,7 @@ Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2
   Result: `measure/tracks/sentence_panel_20261223/test-strategy.md`, commit `0ce74a33`.
 - [x] Task: Write the failing loop test.
   Result: tests/games/shared/sentence-panel-harness.ts, sentence-panel-loop.test.ts, sentence-panel-kit.test.ts, sentence-panel-geometry-2d.test.ts and measure/runs/sentence_panel_20261223/mid-red-6a16a55f.log, commit `0b464256`; RED_TEST_COMMAND exits 1 (57 failed, 3 passed of 60).
-- [ ] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
+- [~] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
 - [ ] Task: Make the 2D round buttons 44 px or more, when the change is small.
 - [ ] Task: Run the reviews.
 - [ ] Task: Send the 18 phone pictures to the PM.
