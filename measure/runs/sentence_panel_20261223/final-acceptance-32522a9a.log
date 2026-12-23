@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 15861
+role: measure-final-acceptance
+status: pass
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+commits: none (gate-only role)
+tests_run: PROJECT_LINT pass; PROJECT_CHECKS pass; PROJECT_TESTS PASS reused from 8f44db183c5c0f07361532163222036c87e94565; focused panel suite 4 files and 64 tests passed at 32522a9a; bash measure/doctor.sh pass; tap evidence inspected: required panel taps 6/6 and button taps 16/16, zero overlaps
+files: measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.json, measure/runs/sentence_panel_20261223/final-acceptance-32522a9a.log
+plan_updates: none
+known_failures: no blocking failures. FA-2: all-game overlap automation remains a Nit. FA-3: stale priority text remains a Nit. FA-4: one extra 3D Down edge tap fails and remains a Nit. FA-5: 3D status target size and panel joystick starts remain Nits owned by hud_touch_followups_20261223.
+handoff: FA-1 withdrawn. Orchestrator marks final acceptance complete and routes to measure-closeout. Keep the Monorepo real-phone check and hud_touch_followups_20261223 as follow-ups.
+END_MEASURE_AGENT_RESULT

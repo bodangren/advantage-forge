@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "track_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "2ec077343f3c8256b94cf5db5a2e678c2cd3aecc",
+  "audited_head_sha": "2ec077343f3c8256b94cf5db5a2e678c2cd3aecc",
+  "status": "fail",
+  "summary": "The shared panel, all 36 game callers, the 36 phone-emulation pictures, and every configured machine gate pass. Final acceptance fails because test-strategy.md:63 requires one real phone tap per view and no real phone was available. The missing automated tap-overlap test and the stale priority sentence are nonblocking.",
+  "criteria_all_pass": false,
+  "blocking_findings": [
+    "FA-1 [Blocker] final-acceptance: test-strategy.md:63 requires one real phone tap per view on the panel and states that a green unit result alone does not close the phase. No real phone was available. The 36 phone-emulation pictures and 64 passing focused tests do not meet this live-proof requirement. Rationale: This breaks the required test proof for Phase 1, so the track cannot close."
+  ],
+  "nonblocking_findings": [
+    "FA-2 [Nit] final-acceptance: tests/games/shared/sentence-panel-geometry-2d.test.ts:96-111 checks button diameters but no automated test proves that the 2D tap areas do not overlap. src/apk3d/view2d/hud2d.ts:178-216 separates StatusBar2D.icon tap areas by construction. Rationale: This is a regression-coverage gap; it does not break a current acceptance criterion or user step.",
+    "FA-3 [Nit] final-acceptance: spec.md:14 places the track directly after the redraws of 26 December, but the PM order and work started on 2026-12-23. Rationale: The internal priority history is stale; no acceptance criterion, user function, data, security, or test proof breaks."
+  ],
+  "evidence": [
+    "PREREQ PASS out/prereq-final.json: head and role_base_sha are 2ec077343f3c8256b94cf5db5a2e678c2cd3aecc; current HEAD matches. The brief supplies track_base_sha 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe and audited_head_sha 2ec077343f3c8256b94cf5db5a2e678c2cd3aecc.",
+    "Prerequisite bindings: review-a-8f44db18.json, review-b-8f44db18.json, and review-c-8f44db18.json each audited 8f44db183c5c0f07361532163222036c87e94565 and bind by ancestor-ok to 2ec07734 because the later range changes no file that the result read and adds no other card change.",
+    "Prerequisite coverage: Phase 1: Panel, standard code lane, reviews A/B/C required and passing, no carried findings, and final_acceptance required. Covered track files include measure/tracks/sentence_panel_20261223/spec.md, plan.md, test-strategy.md, metadata.json, the kit and 18 game views, and the sentence-panel tests and run evidence listed in out/prereq-final.json.",
+    "Machine bindings in out/prereq-final.json: PROJECT_LINT and PROJECT_CHECKS passed at HEAD 2ec07734; PROJECT_TESTS passed by reuse from 8f44db183c5c0f07361532163222036c87e94565 because only measure/ changed since.",
+    "card-type returned CARD: code card, so the full configured gates were required and run.",
+    "The exact track diff was read from 6a16a55f to 2ec07734. Commits 88fca9b6 and 1ae9a4cb belong to browser_test_teardown_20261222 and were excluded from this acceptance as briefed.",
+    "All 18 games call the shared panel in both views. The four view2d/prompt.ts copies are gone. potion-rush passes no words to the kit panel, and castle-defense keeps its answer controls.",
+    "The focused suite passed 64 tests in four files at current HEAD: 36 loop cases, 20 geometry cases, four strategy kit cases, and four additional kit cases.",
+    "All 36 phone-emulation PNG files open. Each is 780 x 1688 physical pixels at deviceScaleFactor 2, which is a 390 x 844 CSS viewport. The two contact sheets open and show all 18 games in each view.",
+    "out/sentence-panel/report.json holds 18 phone and 18 short 3D layout entries. Every entry has overflow false and an empty overlaps list.",
+    "tests/host/sentence-panel-shots.browser.test.ts:153-197 uses a Playwright browser context and takes screenshots. It contains no real-device interaction. The supplied fact confirms that no real phone was available.",
+    "A5: plan.md:18 claims 60 loop, kit, and geometry cases pass; the current focused run includes those 60 passing cases. plan.md:25 claims the full gate passes at 8f44db18; the prerequisite records and current project-tests reuse support it.",
+    "A6: measure/tracks.md:28-30 says the track is in progress and makes no resolved adversarial-test claim.",
+    "A9: no tests/*.sh files exist, so no shell test references an archived track path.",
+    "Closeout readiness: completed tasks carry commit or file evidence, the plan claims match the runs, and bash measure/doctor.sh exits 0. Final acceptance remains open and the required real-phone evidence is absent, so closeout is not ready.",
+    "The specification review ran after the build under the manager's order and passed. This acceptance raises no process finding about that order."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 2ec077343f3c8256b94cf5db5a2e678c2cd3aecc; git status --short -> clean before writing the result artifacts.",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py card-type --repo . --track sentence_panel_20261223 -> CARD: code card.",
+    "PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py project-tests --repo . -> PASS reused from 8f44db183c5c0f07361532163222036c87e94565; PASS: project tests gate passed.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c './measure/doctor.sh --structural-only' -> exit 0; Measure doctor found no structural errors.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/tools/generate.mjs --check' -> exit 0; Measure facts are current (4 files).",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export XAUTHORITY=\"$(ls /run/user/1001/.mutter-Xwaylandauth.*)\"; export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\"; node node_modules/vitest/vitest.mjs run tests/games/shared/sentence-panel-loop.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/apk3d/sentence-panel.test.ts --maxWorkers=1' -> exit 0; 4 files and 64 tests passed.",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh' -> exit 0; boundary test 4 passed and no structural errors.",
+    "Python Pillow verification -> 36 phone-emulation PNG files open at 780 x 1688 physical pixels; both PM contact sheets open at 2452 x 2716 pixels.",
+    "Python report verification -> 18 phone and 18 short 3D entries; all 36 have overflow false and overlaps empty."
+  ],
+  "changed_files": [
+    "measure/runs/sentence_panel_20261223/final-acceptance-2ec07734.json",
+    "measure/runs/sentence_panel_20261223/final-acceptance-2ec07734.log"
+  ],
+  "test_strategy_violations": [
+    "FA-1: test-strategy.md:63 real phone tap per view was not run on either view. Browser emulation does not satisfy this requirement."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 36 callers use the kit contract and the focused suite passes 64 tests at HEAD, including meaning, blanks, empty meaning, geometry, and button size."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "mid-red-6a16a55f.log records 57 failing and three passing cases before implementation, but test-strategy.md:63 has no real-phone result and tap overlap has no automated test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact track diff changes the shared panel, its 18 game callers, tests, documentation, and required generated facts; the two browser-teardown commits are separately tagged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Commands prove the gates and 64 focused tests, while Pillow and report checks prove the emulation artifacts; the required real-device evidence is absent."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-1f49f615.json: the full caller and test verdict matches the exact diff and the 64-test run; its overlap Nit remains valid."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-05c998e9.json: docs/apk3d-cartridge.md:672-680 matches hud2d.ts:140-216."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-220aabb2.json: the re-check correctly limits the change to comments, fixture data, and records."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/iceman-free",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-8f44db18.json: the generated-only re-check agrees with the passing generate.mjs --check gate."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openkodo/deepseek-v4.1-flash-1214#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-f9d3c212.json: sentenceBar escapes DOM values and sentenceBlock uses Phaser Text; no new storage or network path appears in the track diff."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-05c998e9.json: the documentation-only range and size claims match the source."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-220aabb2.json: the comment and fixture changes add no data flow, and the pinned-line evidence matches the source."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-8f44db18.json: the generated counts and paths match the tree and the current generation check."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-f9d3c212.json: all 36 callers use the expected argument order and the count-reset assessment matches the views."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-05c998e9.json: the former drawn-disc documentation finding is withdrawn correctly after the text fix."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-220aabb2.json: the restored pinned lines and two added preset entries match the exact range."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-8f44db18.json: the generated-only change has no API or user-flow impact."
+    }
+  ]
+}
