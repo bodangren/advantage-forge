@@ -12,7 +12,7 @@ import { golemAsset } from './parts/golem-kind.js';
  * the knees, and the feet.
  * Role: a boss of the giant family; the glowing veins and eyes on the dark stone read at 128 px.
  * Palette (60/30/10): charcoal stone #4a4e54; a darker core #3a3e44; cyan glow #2ee6ff (eyes,
- *   rune, veins) as the accent.
+ *   chest ring, veins) as the accent.
  * Bodies added: veins (on the mantle, rigid on the chest), limb-veins (on the limb blocks, tagged).
  */
 
@@ -53,7 +53,7 @@ const veins = (shape: sdf.Shape, centers: readonly Vein[], seed: number) =>
 export default golemAsset({
   name: 'colossal-golem',
   description:
-    'Chibi colossal golem monster: an ancient war golem of dark faceted charcoal stone with glowing cyan veins over its huge boulder shoulders, fists, knees, and feet, glowing cyan eyes, and a glowing chest rune.',
+    'Chibi colossal golem monster: an ancient war golem of dark faceted charcoal stone with glowing cyan veins over its huge boulder shoulders, fists, knees, and feet, glowing cyan eyes, and a glowing ring with a dot on the chest.',
   reference: 'docs/monster-mockups/colossal-golem_001.jpg',
   variants: {
     stone: { charcoal: '#4a4e54', obsidian: '#2e3036', slate: '#5e646c' },
