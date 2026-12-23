@@ -1247,14 +1247,26 @@ export class FakeScene {
       dragDistanceThreshold: 0,
     };
     this.tweens = {
-      add: (): any => ({ stop: (): void => undefined, remove: (): void => undefined }),
-      addCounter: (): any => ({ getValue: (): number => 0 }),
+      add: (config: { onComplete?: () => void } = {}): any => {
+        // A fake tween completes once, in a microtask: the mount drains the queue with a bound,
+        // so a repeating tween (repeat: -1) cannot spin for ever.
+        this.schedule(() => config.onComplete?.());
+        return { stop: (): void => undefined, remove: (): void => undefined };
+      },
+      addCounter: (config: { onComplete?: () => void } = {}): any => {
+        this.schedule(() => config.onComplete?.());
+        return { getValue: (): number => 1 };
+      },
       killTweensOf: (): void => undefined,
       isTweening: (): boolean => false,
     };
     this.time = {
       now: 0,
-      delayedCall: (): any => ({ remove: (): void => undefined }),
+      delayedCall: (_ms: number, fn: () => void): any => {
+        // One call, in a microtask; the mount's bounded drain cannot loop on a repeating timer.
+        this.schedule(fn);
+        return { remove: (): void => undefined };
+      },
     };
     this.anims = {
       get: (): undefined => undefined,
@@ -1277,6 +1289,28 @@ export class FakeScene {
     canvas.measuredHeight = height;
     this.game = { canvas, events: this.gameEvents };
     this.sys = { game: this.game };
+  }
+
+  /** The tween and timer callbacks that the mount drains, one microtask each, with a bound. */
+  private readonly pendingSteps: (() => void)[] = [];
+
+  /** Queues one tween or timer callback. */
+  private schedule(step: () => void): void {
+    this.pendingSteps.push(step);
+  }
+
+  /**
+   * Runs the queued tween and timer callbacks in order, one microtask each, up to `limit` steps.
+   * The bound is what keeps a repeating timer from spinning: the rest waits for the next drain.
+   */
+  async drain(limit = 200): Promise<void> {
+    let steps = 0;
+    while (this.pendingSteps.length > 0 && steps < limit) {
+      const step = this.pendingSteps.shift()!;
+      steps++;
+      step();
+      await Promise.resolve();
+    }
   }
 
   update(time: number): void {
@@ -1601,9 +1635,12 @@ export async function mount2d(
     const config = module.createGameConfig(context2d(translation));
     config.scene.preload.call(scene);
     config.scene.create.call(scene);
+    // The mount waits for the tweens and timers the view queued (bounded by the drain limit).
+    await scene.drain();
     for (let frame = 1; frame <= 20; frame++) {
       config.scene.update?.call(scene, frame * 16);
       await flush();
+      await scene.drain();
     }
     return {
       scene,
