@@ -1,0 +1,240 @@
+{
+  "run_id": 16297,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch13",
+  "review": 1,
+  "state": "final",
+  "images": [
+    "measure/runs/riven_game_set_20261009/world-batch13-a.png",
+    "measure/runs/riven_game_set_20261009/world-batch13-b.png"
+  ],
+  "pass_bar": 7.0,
+  "result": "fail",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "assets": [
+    {
+      "name": "mushroom",
+      "score": 7.1,
+      "pass": true,
+      "triangles": 2456,
+      "budget": 2456,
+      "faults": [
+        {
+          "fault": "The caps are smooth and shiny, and the pale spots are flat ovals that look like highlights. The reference caps are matte with raised warts.",
+          "fix": "Raise the cap roughness to about 0.9. Replace the ovals with 8 to 12 small raised bumps per large cap, in a slightly lighter tan.",
+          "blocks": false
+        },
+        {
+          "fault": "The stems are very short. The small front mushroom has almost no stem, and its cap sits on the moss.",
+          "fix": "Make the four side stems about 50 percent longer, and lean them outward from one root as in the reference.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "oak-tree",
+      "score": 6.3,
+      "pass": false,
+      "triangles": 12028,
+      "budget": 13656,
+      "faults": [
+        {
+          "fault": "The crown is a pile of round balls with a pebbled skin. It reads as broccoli, not as oak foliage, and it does not match the leafy bush of batch 12.",
+          "fix": "Flatten the crown to a wide, uneven dome. Replace the balls with 12 to 16 overlapping clumps, and put solid lobed leaves from the bush on their outer faces, as far as the budget allows.",
+          "blocks": true
+        },
+        {
+          "fault": "The top is painted yellow, and dark grey flat patches show between the balls. The patches read as holes in the crown.",
+          "fix": "Paint the gaps deep-forest green and fill them with small clumps. Keep the lighter tips to a muted olive.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "pine-tree",
+      "score": 6.0,
+      "pass": false,
+      "triangles": 28752,
+      "budget": 33660,
+      "faults": [
+        {
+          "fault": "The tree is three smooth bells with a beaded rim. It reads as a toy tree, and it has no branches or needles.",
+          "fix": "Build 7 to 9 thin tiers. Make each tier from 8 to 12 separate drooping boughs with ragged, pointed ends and gaps between them.",
+          "blocks": true
+        },
+        {
+          "fault": "The shape is wide and rounded with a thick trunk and a yellow top. The reference is narrow and dark with a sharp tip.",
+          "fix": "Reduce the lowest tier to about half the tree height in width, and end in a thin tip. Use deep-forest green with bronze only on the bough ends.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "rock-cluster",
+      "score": 7.1,
+      "pass": true,
+      "triangles": 5594,
+      "budget": 5594,
+      "faults": [
+        {
+          "fault": "A soft green wash covers almost every rock, so the stone color is lost. The reference is grey stone with two or three clear moss patches.",
+          "fix": "Paint the rocks stone-grey. Limit the moss to about 20 percent of the surface, in three patches with clear, uneven edges.",
+          "blocks": false
+        },
+        {
+          "fault": "The group is low and wide, and the ground piece is a smooth flat slab.",
+          "fix": "Raise the main rock by about 40 percent, and rest it on two smaller rocks. Break up the edge of the soil and add small bumps.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "tall-grass",
+      "score": 5.8,
+      "pass": false,
+      "triangles": 2290,
+      "budget": 2292,
+      "faults": [
+        {
+          "fault": "The blades are thick, lumpy tubes with sharp kinks and torn tips. They read as leek stems, not as grass.",
+          "fix": "Build 25 to 35 flat, tapered blades as light hand-built geometry with k.add, about 40 triangles each. Give each blade one smooth arch and a pointed tip.",
+          "blocks": true
+        },
+        {
+          "fault": "The seed heads are ringed cones that lean at a different angle from their stems. They read as sea shells, and some touch the stem only at one edge.",
+          "fix": "Put each head on its own thin, straight stem above the blades, and align it with the stem. Use a narrow spindle with small grain bumps, not rings.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "wildflowers",
+      "score": 5.7,
+      "pass": false,
+      "triangles": 28780,
+      "budget": 28780,
+      "faults": [
+        {
+          "fault": "The flowers are thick, flat discs with round lobes, and all face the front. They read as cookies, and they almost disappear in the side view.",
+          "fix": "Make each head from 10 to 14 separate thin petals around a small raised center. Tilt each head up by 40 to 70 degrees, and turn the heads in different directions.",
+          "blocks": true
+        },
+        {
+          "fault": "The base is a smooth yellow dome with dots. It reads as a sand mound or a bun, and it takes more attention than the flowers.",
+          "fix": "Replace the dome with a small, low clump of dry grass in earth-brown and dried-grass, about half as wide. Use thin stems and toothed leaves in place of the thick spikes.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "ancient-oak",
+      "score": 6.3,
+      "pass": false,
+      "triangles": 12200,
+      "budget": 12200,
+      "faults": [
+        {
+          "fault": "The crown is a few large, smooth blobs with hard creases and yellow patches. It reads as clay or a cloud, with no sign of leaves.",
+          "fix": "Use 15 to 20 smaller clumps in a wide crown with a ragged outline, and put solid leaves on the outer faces. Replace the yellow patches with a soft bronze tint on the upper leaves.",
+          "blocks": true
+        },
+        {
+          "fault": "The trunk goes straight into the crown, and no branches show. The tree lacks the twisted age of the reference.",
+          "fix": "Split the trunk into four or five thick, bent limbs that show below the crown. Twist the bark ridges around the trunk and into the roots.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "moss-tuft",
+      "score": 4.4,
+      "pass": false,
+      "triangles": 1800,
+      "budget": 1800,
+      "judged_against": "The brief and what a moss tuft must read as. The mockup is a crop of the asset's own render, so it is not evidence.",
+      "faults": [
+        {
+          "fault": "The mound is smooth, dark grey, and hard. It reads as a stone. Nothing says that it is moss.",
+          "fix": "Make the mound from 6 to 10 small, soft cushions with a fine, fuzzy bump. Use moss-green for the body, deep-forest in the gaps, and olive on the tops.",
+          "blocks": true
+        },
+        {
+          "fault": "Four groups of stiff grey spikes stand on the mound. They read as thorns or crystals.",
+          "fix": "Remove the spikes. Add many short, thin stalks with small round spore heads, or short, soft green sprigs that follow the mound surface.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "mushroom-cluster",
+      "score": 7.0,
+      "pass": true,
+      "triangles": 2850,
+      "budget": 2850,
+      "faults": [
+        {
+          "fault": "The base has a hard two-tone pattern that reads as camouflage cloth, not as moss.",
+          "fix": "Lower the contrast of the two greens, use a finer pattern, and add a few short moss sprigs at the rim.",
+          "blocks": false
+        },
+        {
+          "fault": "The caps are small balls on thick stems, with a ragged lower edge. The backs of the caps have no spots.",
+          "fix": "Make the caps about 30 percent wider with a flat underside, make the stems thinner, and put spots around the full cap.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "tree-stump",
+      "score": 5.9,
+      "pass": false,
+      "triangles": 3978,
+      "budget": 3978,
+      "faults": [
+        {
+          "fault": "The bark is a smooth surface with blurred stains, and only two roots show, both at the front. The side and back views read as a plain drum.",
+          "fix": "Cut 14 to 18 deep vertical ridges into the bark. Add six to eight roots around the full base, and make the stump taller and narrower.",
+          "blocks": true
+        },
+        {
+          "fault": "The dark round spot, the pink fungus, and the pale drip form an eye and a mouth with a tooth. The stump reads as an animal face.",
+          "fix": "Remove the round spot and the drip. Make the fungus two or three thin, flat brown shelves, and move it to the side of a root.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "lantern",
+      "score": 7.8,
+      "pass": true,
+      "triangles": 6702,
+      "budget": 6702,
+      "faults": [
+        {
+          "fault": "The light looks off. The glass is a flat cream color, and the flame is pale pink with no glow.",
+          "fix": "Make the flame a bright warm yellow with emissive color. Give the glass a soft amber emissive tint that is strongest near the flame.",
+          "blocks": false
+        },
+        {
+          "fault": "The lamp head is a plain square box, and the surfaces are clean. The reference head tapers down and has worn metal.",
+          "fix": "Taper the head toward the base by about 20 percent, and add light bronze wear on the edges of the roof and the rings.",
+          "blocks": false
+        }
+      ]
+    }
+  ],
+  "passed": ["mushroom", "rock-cluster", "mushroom-cluster", "lantern"],
+  "failed": ["oak-tree", "pine-tree", "tall-grass", "wildflowers", "ancient-oak", "moss-tuft", "tree-stump"],
+  "brief_issue": {
+    "asset": "moss-tuft",
+    "issue": "The brief palette for moss-tuft is stone-grey, bone, dark-cloth, and deep-water. It has no green, so the source follows the brief and still fails to read as moss. The recount script made this palette by nearest color.",
+    "recommendation": "Change the palette in the brief to moss-green, deep-forest, and olive, with bone for small tips only. Replace the mockup with an independent picture when the generator has quota."
+  },
+  "notes": "Four of eleven pass. The seven failures share one cause: smooth, rounded, toy-like forms where the reference has leaves, needles, petals, or bark. The rebuilt bush of batch 12 shows a method that works for leaves. Every triangle count is at or below its budget. The scores come from the two pictures. For tall-grass, rock-cluster, tree-stump, mushroom, and mushroom-cluster, the review also used the larger render.png in the riven-set worktree to confirm details. The triangle counts come from the stats.json files there."
+}

@@ -115,7 +115,7 @@ PM decision (2026-12-23): the 13 extra models and the 23 extra avatar rows join 
 | tall-grass | nature | `assets/tall-grass.ts` | own shapes | moss-green, bone, muted-gold, dark-cloth | 2,292 | none |
 | wildflowers | nature | `assets/wildflowers.ts` | own shapes | bone, muted-gold, clay, deep-forest, moss-green, dried-grass | 28,780 | `docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)` |
 | ancient-oak | nature | `assets/ancient-oak.ts` | own shapes | moss-green, bone, clay, stone-grey, dark-bronze, deep-forest | 12,200 | none |
-| moss-tuft | nature | `assets/moss-tuft.ts` | own shapes | stone-grey, bone, dark-cloth, deep-water | 1,800 | none |
+| moss-tuft | nature | `assets/moss-tuft.ts` | own shapes | moss-green, deep-forest, olive, stone-grey | 1,800 | none |
 | mushroom-cluster | nature | `assets/mushroom-cluster.ts` | own shapes | slate-blue, stone-grey, deep-forest, pale-linen, bone, dark-slate | 2,850 | none |
 | tree-stump | nature | `assets/tree-stump.ts` | own shapes | bone, bronze, clay, dark-bronze, moss-green, dried-grass | 3,978 | none |
 | lantern (catalog: equipment/tools and props/furniture) | equipment | `assets/lantern.ts` | own shapes | bone, muted-gold, dark-slate | 6,702 | `docs/hamlet-mockups/riven-lands-v2.png (shared hamlet mockup)` |

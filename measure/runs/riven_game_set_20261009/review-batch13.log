@@ -1,0 +1,34 @@
+Batch 13 art review, review 1, run 16297, route claude-agent/opus#high
+Source images: measure/runs/riven_game_set_20261009/world-batch13-a.png and world-batch13-b.png
+Method: art review of eleven world assets from the two pictures. The larger render.png of five assets (tall-grass, rock-cluster, tree-stump, mushroom, mushroom-cluster) confirmed details.
+Pass bar: 7.0.
+
+Scores
+- mushroom: 7.1, pass. Nonblocking: shiny caps with flat spots; stems too short.
+- oak-tree: 6.3, fail. Blocking: ball crown reads as broccoli; yellow top and dark patches that read as holes.
+- pine-tree: 6.0, fail. Blocking: three smooth bells with no boughs; wide, rounded shape.
+- rock-cluster: 7.1, pass. Nonblocking: green wash hides the stone; low group on a smooth slab.
+- tall-grass: 5.8, fail. Blocking: blades are thick, kinked tubes; seed heads read as sea shells.
+- wildflowers: 5.7, fail. Blocking: flat cookie flowers that all face the front; yellow dome base.
+- ancient-oak: 6.3, fail. Blocking: smooth blob crown with hard creases. Nonblocking: no visible branches.
+- moss-tuft: 4.4, fail. Blocking: mound reads as a stone; spikes read as thorns. Judged against the brief, not against the mockup crop.
+- mushroom-cluster: 7.0, pass. Nonblocking: base reads as camouflage; caps small and stems thick.
+- tree-stump: 5.9, fail. Blocking: smooth bark with only two roots; spot, fungus, and drip form a face.
+- lantern: 7.8, pass. Nonblocking: light looks off; plain square head.
+
+Signs check: clean on the references and the renders. No runes, religious or political signs, inverted cross, star in a circle, logo, or watermark.
+Triangle counts: all eleven are at or below the budget (stats.json in the riven-set worktree).
+Brief issue: the moss-tuft palette in the brief has no green. Change it to moss-green, deep-forest, and olive before the repair.
+
+Evidence file: measure/runs/riven_game_set_20261009/review-batch13.json
+
+MEASURE_AGENT_RESULT
+run_id: 16297
+role: art-review (batch picture review)
+status: fail
+track: riven_game_set_20261009
+phase: build (batch 13 nature and lantern, review 1)
+files: measure/runs/riven_game_set_20261009/review-batch13.json, measure/runs/riven_game_set_20261009/review-batch13.log
+known_failures: oak-tree 6.3, pine-tree 6.0, tall-grass 5.8, wildflowers 5.7, ancient-oak 6.3, moss-tuft 4.4, tree-stump 5.9 are below the 7.0 bar
+handoff: the orchestrator corrects the moss-tuft palette in the brief, Green repairs the blocking faults of the seven failed pieces, then the orchestrator sends new renders to review; mushroom, rock-cluster, mushroom-cluster, and lantern pass
+END_MEASURE_AGENT_RESULT

@@ -73,11 +73,19 @@ Track: `redrawn_marks_release_20261223`.
   - PM decision (2026-12-24): the earlier reference pictures and review text in `docs/` stay as they are.
   - Limits: the check found the candidates by keyword, and it used mostly front views.
   - Evidence: `measure/runs/redrawn_marks_release_20261223/source-check.json` (local file, not committed), checked at commit `55c06434`.
-- [~] Task: Redraw of marks in 14 Forge-only sources.
+  - Correction (2026-12-24): Primary does ship one of the 14 sources. `scripts/rpg-skin.ts` builds `kit/icons/coin.webp` from `gold-coin`.
+- [x] Task: Redraw of marks in 14 Forge-only sources. (`d3085127`)
   - Started 2026-12-24.
+  - Result: merged to `master` as `d3085127`.
+  - Commits: `87ae8316`, `99879c7c`, `f4b4b541`, `226fb2f6`, `01fd1c11`, `5054a2a6`, `0b7da31f`, `fd0d34c5`, `ba4689d6`, `90c9caff`, `7867cf8c`, `eb2a1eea`, `74807872`, `b2262716`, `6358f045`.
+  - Evidence: textured builds with no warning, `forge check` findings unchanged, and a clean asset type check.
+  - Evidence: the `preset-colour`, `storytime-school-health`, and `cast-isolation` tests pass. The full suite was not run.
+  - Evidence: picture `measure/runs/redrawn_marks_release_20261223/source-redraw.png` (local file).
   - Assets: `king`, `general`, `gold-coin`, `death-knight`, `bandage`, `storytime-nurse-cap`, `shrine-keeper`, `familiar-cat`, `clay-golem`, `guild-member`, `warrior`, `treasure-map`, `spear-warden`.
   - Also `stone-golem` and `colossal-golem`, which change through one shared part.
   - Reference pictures and review text in `docs/` that show earlier marks stay as they are (PM decision, 2026-12-24).
+- [~] Task: Rebuild the Primary skin coin icon from the redrawn `gold-coin` and hand it to the monorepo project.
+  - The Primary app release is 28 December.
 - [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.

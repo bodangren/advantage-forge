@@ -23,15 +23,15 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [~] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: in progress; the Forge-only marks task for audit findings N1 to N5 is done (merge `53e073ac`), the check of the other Forge sources that Primary does not ship is done, and the redraw of marks in 14 Forge-only sources is in work since 2026-12-24. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo `origin/master` commit of the website files and the new landing screenshots in Primary.*
-
-- [ ] **Track: HUD touch follow-ups**
-  *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
-  *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: in progress; the Forge-only marks task for audit findings N1 to N5 is done (merge `53e073ac`), the check of the other Forge sources is done, and the redraw of marks in 14 sources is done (merge `d3085127`). Primary ships the coin icon from one of the 14, so the rebuild of that icon and its handoff are in work. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo `origin/master` commit of the website files and the new landing screenshots in Primary.*
 
 - [ ] **Track: SDF union interior values**
   *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
   *Light card. Status: planned. `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
+
+- [ ] **Track: HUD touch follow-ups**
+  *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
+  *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*

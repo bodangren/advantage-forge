@@ -17,7 +17,7 @@ PM order (2026-12-23):
 
 ## Phase 1: Contract and scope
 
-- [x] Task: Confirm that `riven_base_character_20261009` is accepted; read `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`.
+- [x] Task: Confirm that `riven_base_character_20261009` is accepted; read `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`. (`7d053852`)
   - Result: PM decision (2026-12-23): the base is accepted.
   - Evidence: `measure/archive/riven_base_character_20261009/plan.md` (status done, archived 2026-12-22, closeout commit `7d053852`).
   - Evidence: final acceptance passed at `8dfa3db5` (`measure/runs/riven_base_character_20261009/final-acceptance-8dfa3db.json`).
@@ -25,19 +25,19 @@ PM order (2026-12-23):
   - Later art rounds: body 7.8 and stance 7.7 pass (`measure/runs/riven_game_set_20261009/review-art-round-4.json`). The leather armor fit passes at 7.6 (`review-recheck-hem-shield.json`).
   - The avatar face (7.0) and the goblin warrior (7.4) stay below the bar.
   - Read on 2026-12-23: `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`.
-- [x] Task: Recount the game rows, the 2D actors and presets, and the ready avatar pieces from their sources; record any change in the scope table.
+- [x] Task: Recount the game rows, the 2D actors and presets, and the ready avatar pieces from their sources; record any change in the scope table. (`3d743291`)
   - Evidence: `measure/runs/riven_game_set_20261009/game-set-draft.md` and `recount-report.md` (recount of 2026-12-22, commit `3d743291`).
   - Game rows: 89 in the spec. The 30 game manifests load 99 distinct models: 86 are in the spec, and 13 are not.
   - The spec says 28 games. The other 3 rows of the 89 are heroes for the 2D pack only.
   - 2D pack: 435 files, 32 actor names, 21 presets on 7 actors.
   - Avatar catalog: 165 ready rows. The spec slot table holds 142. The extra 23 are accessory (10) and tool (13) rows.
   - PM decision (2026-12-23): the 13 extra models and the 23 extra avatar rows join after the 68 world assets. The note is under the scope table of `spec.md`.
-- [x] Task: Write `packs/riven-lands/briefs/game-set.md`: each row with its Chibi Quest source path, its kind, its palette, and its triangle budget; the kinds to port and their order.
+- [x] Task: Write `packs/riven-lands/briefs/game-set.md`: each row with its Chibi Quest source path, its kind, its palette, and its triangle budget; the kinds to port and their order. (`c70b032b`)
   - Evidence: `packs/riven-lands/briefs/game-set.md` (21 characters, 68 world assets, 13 extra models, 165 avatar rows by slot).
 
 ## Phase 2: Characters (21 rows)
 
-- [x] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22).
+- [x] Task: Art round on the base figure and the goblin warrior against the reference pictures, before any character or avatar piece (PM, 2026-12-22). (`a9a3f604`)
   - Carried from the closeout of `riven_base_character_20261009`: rows (a), (b), and (g) of its [follow-up list](../../archive/riven_base_character_20261009/plan.md). Base 6.5 and goblin warrior 5.0 are below the bar of 7.5. The independent judge is not from the claude family and not from a builder family.
   - Result: the art round did not pass. It had three independent reviews, and both figures are below the bar of 7.5. The `spec.md` stop rule ends the reviews.
   - Avatar base scores for rounds 1, 2, and 3: 6.0, 7.0, 7.2.
@@ -142,6 +142,9 @@ PM order (2026-12-23):
   - Evidence: last commits `b7e82afe` (`boulder`), `1480355f` (`dead-tree`), `c3afee3a` (`crystal-cluster`), `290303d5` (`fern`), and `efc10207` (`bush`) on the same branch.
   - The `reviews.json` rows of batch 12 are added when branch `riven-game-set` is merged.
   - Follow-up (nonblocking): the four review files of batch 12 list the open nonblocking items of each asset.
+  - Batch 13, art review 1 (run 16297, bar 7.0): 4 of 11 pass: `mushroom`, `rock-cluster`, `mushroom-cluster`, and `lantern`.
+  - Below 7.0 after review 1: `oak-tree`, `pine-tree`, `ancient-oak`, `tall-grass`, `wildflowers`, `moss-tuft`, and `tree-stump`.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch13.json`; builder commits `d910519a`, `400b2b05`, `ce641f9e`, `20a2e7d3` on branch `riven-game-set`.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
