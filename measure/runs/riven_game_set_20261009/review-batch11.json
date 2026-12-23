@@ -1,0 +1,97 @@
+{
+  "run_id": 15882,
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "batch": "world-batch11",
+  "image": "measure/runs/riven_game_set_20261009/world-batch11.png",
+  "pass_bar": 7.0,
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_renders": false
+  },
+  "assets": [
+    {
+      "name": "stairs",
+      "score": 7.4,
+      "pass": true,
+      "blocking_faults": [],
+      "nonblocking_faults": [
+        {
+          "fault": "Triangle count 3282 exceeds the Chibi Quest budget 2984.",
+          "fix": "Raise the mesh cell size (detail) on the step blocks or merge the two side walls into fewer bodies."
+        },
+        {
+          "fault": "Moss paint stops abruptly mid-block on the front risers.",
+          "fix": "Extend the moss paint region to block edges, or fade it with a soft mask."
+        }
+      ]
+    },
+    {
+      "name": "wall-corner",
+      "score": 7.5,
+      "pass": true,
+      "blocking_faults": [],
+      "nonblocking_faults": [
+        {
+          "fault": "Triangle count 2656 exceeds the Chibi Quest budget 2558.",
+          "fix": "Raise the mesh cell size on the cap stones and the long faces."
+        },
+        {
+          "fault": "The inner corner seam shows a thin shadow gap in the top view.",
+          "fix": "Widen the blend at the inner corner joint or add a small corner filler block."
+        }
+      ]
+    },
+    {
+      "name": "wall",
+      "score": 7.4,
+      "pass": true,
+      "blocking_faults": [],
+      "nonblocking_faults": [
+        {
+          "fault": "Triangle count 3124 exceeds the Chibi Quest budget 2626.",
+          "fix": "Raise the mesh cell size on the cap row and the long faces."
+        },
+        {
+          "fault": "The top cap row is slightly uneven in height along the run.",
+          "fix": "Snap cap stones to a shared top height in the source."
+        }
+      ]
+    },
+    {
+      "name": "well",
+      "score": 7.8,
+      "pass": true,
+      "blocking_faults": [],
+      "nonblocking_faults": [
+        {
+          "fault": "In the side view the left roof support is a single angled leg, so the roof reads as cantilevered.",
+          "fix": "Add a second angled leg on the far side, matching the reference A-frame."
+        },
+        {
+          "fault": "The rope is thin and nearly invisible at this size.",
+          "fix": "Thicken the rope radius so the bucket hangs visibly."
+        }
+      ]
+    },
+    {
+      "name": "cottage",
+      "score": 8.0,
+      "pass": true,
+      "blocking_faults": [],
+      "nonblocking_faults": [
+        {
+          "fault": "Triangle count 12344 exceeds the Chibi Quest budget 10734.",
+          "fix": "Raise the mesh cell size on the thatch and the stone base."
+        },
+        {
+          "fault": "The thatch ridge reads flat from the top view.",
+          "fix": "Raise the ridge profile and add an overlap row along the crest."
+        }
+      ]
+    }
+  ],
+  "notes": "All five assets read at once as the named thing in the reference style. No blocked faults. Every stone piece is over the Chibi Quest triangle budget; treat as a follow-up card, not a hold. No forbidden signs or watermarks on the renders."
+}

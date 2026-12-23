@@ -1,0 +1,27 @@
+Batch 11 art review — run 15882 — route kimi-code-plan-cn/kimi-for-coding
+Source image: measure/runs/riven_game_set_20261009/world-batch11.png
+Method: one-picture art review of five world assets: stairs, wall-corner, wall, well, cottage.
+Pass bar: 7.0. The asset reads at once as the named thing in the reference style, and no fault draws the eye.
+
+Scores and verdicts
+- stairs: 7.4, pass. Reads as stone stairs between low walls; joints align in side-by-side views. Faults (nonblocking): 3282 tris over budget 2984; moss paint stops mid-block on front risers.
+- wall-corner: 7.5, pass. Reads as a wall corner; four corners close into a clean ring. Faults (nonblocking): 2656 tris over budget 2558; thin shadow gap at the inner corner in top view.
+- wall: 7.4, pass. Reads as a dry stone wall; three-in-a-row joints stay even. Faults (nonblocking): 3124 tris over budget 2626; cap row uneven in height.
+- well: 7.8, pass. Reads as a roofed well with windlass and bucket. Faults (nonblocking): single angled leg in side view reads cantilevered; rope too thin to see.
+- cottage: 8.0, pass. Reads at once as the half-timbered thatch cottage; frame, base, chimney, door, windows match. Faults (nonblocking): 12344 tris over budget 10734; thatch ridge flat from top.
+
+Signs check: no real runes, no religious or political signs, no inverted cross, no five-point star in a circle, no brand logo or watermark on the model renders. Clean.
+
+Result: all five pass at the 7.0 bar. No blocking faults. Follow-up card: every stone piece exceeds the Chibi Quest triangle budget; fix with a larger mesh cell size or fewer bodies.
+Evidence file: measure/runs/riven_game_set_20261009/review-batch11.json
+
+MEASURE_AGENT_RESULT
+run_id: 15882
+role: art-review (batch picture review)
+status: pass
+track: riven_game_set_20261009
+phase: build (batch 11 props/architecture)
+files: measure/runs/riven_game_set_20261009/review-batch11.json, measure/runs/riven_game_set_20261009/review-batch11.log
+known_failures: none blocking; all four stone pieces exceed the Chibi Quest triangle budget (nonblocking follow-up card); well side support is a single leg and the rope is thin
+handoff: batch 11 accepted at the 7.0 bar; next builder batch is owned by the Green role of the active track
+END_MEASURE_AGENT_RESULT

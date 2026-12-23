@@ -107,9 +107,8 @@ PM order (2026-12-23):
 - [ ] Task: Make the mmx mockups for the world rows.
 - [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
-  - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` is unfinished. The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
+  - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` was not part of this result (see batch 11). The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
   - Note: commit `6f8deed1` (branch `duel/d-15394-b`) is the other record of the batch 9 step. It was not merged.
-  - Open: `cottage` is unfinished. Its stone base fails the textured build.
   - Follow-up: 3 assets (`brazier`, `cauldron`, `fireplace`).
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch6.json`; `packs/riven-lands/reviews.json` on branch `riven-game-set` for the earlier batches.
   - Result: batches 6 and 7 are reviewed (`measure/runs/riven_game_set_20261009/review-batch6.json` and `review-batch7.json`). 24 of 68 assets passed.
@@ -127,8 +126,11 @@ PM order (2026-12-23):
   - The `reviews.json` rows of batch 10 are added when branch `riven-game-set` is merged.
   - Follow-up (nonblocking): three tiles print a surface-check warning on the vertex-color `check` mesh only.
   - Follow-up (nonblocking): `floor-cracked` no longer has the broken corner of its reference.
-  - Result (2026-12-23): `stairs`, `wall-corner`, `wall`, and `well` are built on branch `riven-game-set` (`256d5253`). The image review is open.
-  - Follow-up: `stairs`, `wall-corner`, and `well` need a textured rebuild before the review.
+  - Result of batch 11 (2026-12-23, bar 7.0): `stairs` 7.4, `wall-corner` 7.5, `wall` 7.4, `well` 7.8, and `cottage` 8.0 pass the independent review. 46 of 68 assets passed.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch11.json`; commits `dccb3dab`, `d4d282f6`, `5d6441d3`, `98e8d521`, `3dbfbd92` on branch `riven-game-set`.
+  - The `reviews.json` rows of batch 11 are added when branch `riven-game-set` is merged.
+  - Follow-up (nonblocking): the stone pieces and `cottage` are above the Chibi Quest triangle counts. They are within the 1.2 times limit of this track.
+  - Follow-up (nonblocking): `well` side support and rope.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.

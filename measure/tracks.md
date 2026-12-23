@@ -29,6 +29,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
   *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
 
+- [ ] **Track: SDF union interior values**
+  *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
+  *Light card. Status: planned. `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
+
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -54,7 +58,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: build since 2026-12-22; 41 of 68 world assets passed review, 3 on follow-up; body, stance, leather armor fit, and the first two faces pass. PM order (2026-12-23): no new batch before the sentence panel is built, then one batch at a time: the two faces, the cleric, the world assets.*
+  *Status: build since 2026-12-22; 46 of 68 world assets passed review, 3 on follow-up; body, stance, leather armor fit, and the first two faces pass. PM order (2026-12-23): no new batch before the sentence panel is built, then one batch at a time: the two faces, the cleric, the world assets.*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*
