@@ -59,8 +59,11 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
   - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
-- [b] Task: Website files of the two handoffs on monorepo `origin/master`. (deferred:monorepo)
-  - `origin/master` at `346bb8eec` has the old website files: none of the handoff website files match.
+- [ ] Task: Record the monorepo `origin/master` commit of the website files.
+  - The monorepo project merges the website files.
+  - Today, branch `track/www-art-after-20261228` has `ae8636c9d` (marks) and `6d760d1d7` (cleric).
+  - Today, branch `www-round-20261228` has `b5dcb6a9f` (both handoffs).
+  - `origin/master` at `346bb8eec` has none of the handoff website files.
   - No remote ref contains `ae8636c9d`, `6d760d1d7`, or `b5dcb6a9f` (local refs, no fetch).
   - Not checked: monorepo tests, app rebuild, and the live sites.
 - [ ] Task: Record the new landing screenshots in Primary.
