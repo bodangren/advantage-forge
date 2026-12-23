@@ -46,12 +46,27 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: commits caf1a7cd, 08170708
   - Evidence: handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` (100 files), applied after `handoff-marks-cb32fdcc.md`.
   - Versions: heroes 1.0.2, primary-chibi-2d 1.6.5.
-- [~] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
+- [x] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
   - Started 2026-12-23.
   - Scope: audit findings N1 to N5 in `measure/runs/riven_game_set_20261009/marks-audit.json`.
+  - Result: commits `6d67e20e` and `6a3b3457`, merged to `master` as `53e073ac`.
+  - Six assets changed: `priest`, `gravestone`, `rune-smith`, `portal-frame`, `deserter`, `urn`.
+  - The evil priest already had dot rows from commit `c5665f68`.
+  - The belt charm of the rune smith is now a flat anvil badge.
+  - Evidence: asset type check with 0 errors, textured builds with no warning, and `forge check` passed.
+  - Evidence: `vitest run --changed 0771c7af` found no affected test files.
+  - Evidence: duels d-16013 and d-16123. Both sides passed, and side a shipped.
+  - Unmerged side b heads: `8413333e` (`duel/d-16013-b`) and `c1cadf74` (`duel/d-16123-b`).
+  - Evidence: pictures `measure/runs/redrawn_marks_release_20261223/marks-forge-only.png` and `charm.png` (local files).
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
+- [ ] Task: Check the other Forge sources that Primary does not ship against the art rule.
+  - The audit covered the sources that Primary ships, plus five incidental findings. The other sources are not checked as a set.
+  - First item: the orb on the king (`assets/king.ts`, about line 296).
+  - First item: the chest glow of the stone golem and the colossal golem (`assets/parts/golem-kind.ts`, about line 314).
+  - Also: `docs/character-reviews.json` and some reference pictures in `docs/` describe or show earlier marks.
+  - PM decisions G1 to G6 and D1 to D8 stay as decided.
 - [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.
