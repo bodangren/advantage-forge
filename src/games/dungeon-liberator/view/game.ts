@@ -109,7 +109,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const sentence = s.shift[s.room];
-    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
     for (const v of s.villagers) {
       const view = villagers.get(v.id);
       if (!view) continue;

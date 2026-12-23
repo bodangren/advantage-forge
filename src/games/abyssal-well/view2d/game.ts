@@ -11,7 +11,7 @@ import { preloadAssetBindings, spriteSheetId, type PracticeInput } from '../../.
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
-import { Actor2D, Arena2D, banner, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, text, WordPanel2D } from '../../../apk3d/view2d/index.js';
+import { Actor2D, Arena2D, banner, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, WordPanel2D } from '../../../apk3d/view2d/index.js';
 import {
   angleDelta,
   archerPoint,
@@ -101,7 +101,6 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
     }
     if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
-    const translation = text(scene, W / 2, 0, '', 15).setOrigin(0.5, 0).setScrollFactor(0).setDepth(19_001).setStroke('#05060d', 4);
     let hearts = '';
     let descentLabel = '';
     const drawStatus = (): void => status.set(descentLabel, hearts);
@@ -127,6 +126,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // ---------------------------------------------------------------- the creatures
     const enemies = new Map<string, EnemyView>();
     let words: string[] = [];
+    let meaning: string | undefined;
 
     function addEnemy(data: EnemyShown): void {
       const actor = new Actor2D(scene, edition, data.creature, PROJECTION, { dirs: 4, clips: clips(data.creature, CREATURE_CLIPS_2D[data.creature] ?? []), stiffness: 30 }, arena.world);
@@ -153,9 +153,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     function drawHud(): void {
       const s = sim.state;
-      if (s.descents[s.descent]) panel.sentence(words, s.next, s.helper);
-      translation.setY(panel.bottom + 2);
-      arena.top = panel.bottom + (translation.text ? 22 : 0);
+      if (s.descents[s.descent]) panel.sentence(words, s.next, s.helper, meaning);
+      arena.top = panel.bottom;
       descentLabel = t('descent', { descent: Math.min(s.descent + 1, s.descentCount), descents: s.descentCount });
       drawStatus();
       const nextEnemy = nextEnemyOf(s);
@@ -192,7 +191,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         case 'descentStarted':
           clearEnemies();
           words = ev.words;
-          translation.setText(ev.translation ?? '');
+          meaning = ev.translation;
           for (const e of ev.enemies) addEnemy(e);
           drawHud();
           await wait(0.7);

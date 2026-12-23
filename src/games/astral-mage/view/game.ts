@@ -166,7 +166,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const ritual = s.casting[s.ritual];
-    if (ritual) sentenceBar(bar, ritual.words, s.next, s.helper);
+    if (ritual) sentenceBar(bar, ritual.words, s.next, s.helper, ritual.translation);
     ritualEl.textContent = t('ritual', { ritual: Math.min(s.ritual + 1, s.rituals), rituals: s.rituals });
     const nextCrystal = s.crystals.find((c) => c.kind === 'word' && c.index === s.next && !c.struck);
     for (const c of s.crystals) {

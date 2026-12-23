@@ -128,7 +128,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const sentence = s.shift[s.sentence];
-    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
+    // The panel height changes with the meaning and the wrap, so the power badge starts under it.
+    powerBadge.style.top = `${bar.offsetTop + bar.offsetHeight + 14}px`;
     for (const b of s.bubbles) {
       const view = bubbles.get(b.id);
       if (!view) continue;

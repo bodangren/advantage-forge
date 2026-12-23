@@ -157,7 +157,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const sentence = s.shift[s.room];
-      if (sentence) panel.sentence(sentence.words, s.next, s.helper);
+      if (sentence) panel.sentence(sentence.words, s.next, s.helper, sentence.translation);
       arena.top = panel.bottom;
       const right = new Set(s.helper ? rightCrystalsOf(s).map((c) => c.id) : []);
       for (const [id, view] of crystals) {

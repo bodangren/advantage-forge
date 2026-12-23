@@ -88,15 +88,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   status.querySelector('[data-story]')?.addEventListener('click', () => ctx.host.openStory?.());
   const mute = status.querySelector<HTMLButtonElement>('[data-mute]');
   mute?.addEventListener('click', () => (mute.textContent = ctx.host.toggleMute?.() ? '🔇' : '🔊'));
-  // The sentence with its translation under it, in one column at the top middle.
-  const top = document.createElement('div');
-  top.className = 'well-top hud-top';
   const bar = document.createElement('div');
   bar.className = 'sentence-bar';
-  const translation = document.createElement('div');
-  translation.className = 'well-translation';
-  top.append(bar, translation);
-  hud.el.append(top);
+  hud.el.append(bar);
   const hint = document.createElement('div');
   hint.className = 'well-hint';
   hint.textContent = t('aim');
@@ -115,6 +109,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   // ---------------------------------------------------------------- the creatures
   const enemies = new Map<string, EnemyView>();
   let words: string[] = [];
+  let meaning: string | undefined;
 
   const positionOf = (v: EnemyView): THREE.Vector3 => {
     const p = lanePoint(v.data.lane, v.depth);
@@ -159,7 +154,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const d = s.descents[s.descent];
-    if (d) sentenceBar(bar, words, s.next, s.helper);
+    if (d) sentenceBar(bar, words, s.next, s.helper, meaning);
     descentEl.textContent = t('descent', { descent: Math.min(s.descent + 1, s.descentCount), descents: s.descentCount });
     const nextEnemy = nextEnemyOf(s);
     for (const v of enemies.values()) {
@@ -184,7 +179,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       case 'descentStarted': {
         clearEnemies();
         words = ev.words;
-        translation.textContent = ev.translation ?? '';
+        meaning = ev.translation;
         for (const e of ev.enemies) addEnemy(e);
         audio.play('spawn');
         drawBar();
@@ -355,7 +350,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       window.removeEventListener('keydown', onKey);
       clearEnemies();
       status.remove();
-      top.remove();
+      bar.remove();
       hint.remove();
       delete (window as unknown as { __apk3dGame?: unknown }).__apk3dGame;
     },
