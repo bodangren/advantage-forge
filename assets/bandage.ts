@@ -3,9 +3,9 @@ import { defineAsset, mixRgb, noise, rgb, sdf } from '../src/index.js';
 /**
  * Design note - bandage roll (catalog `items/consumables/bandage`).
  * Role: consumable pickup icon. Size: 0.2 m wide, lies on y = 0, front toward +Z.
- * One idea: a fat white roll with a loose tail and a red cross.
- * Shape language: round. Palette: cloth #f4f0e6, edge #d8d0c0, cross #cc3a2a.
- * Materials: cloth (rough 0.9). Focal point: the red cross.
+ * One idea: a fat white roll with a loose tail and a red heart.
+ * Shape language: round. Palette: cloth #f4f0e6, edge #d8d0c0, heart #cc3a2a.
+ * Materials: cloth (rough 0.9). Focal point: the red heart.
  */
 const CLOTH = rgb('#f4f0e6');
 const EDGE = rgb('#d8d0c0');
@@ -13,7 +13,7 @@ const RED = rgb('#cc3a2a');
 
 export default defineAsset({
   name: 'bandage',
-  description: 'White bandage roll with a loose tail and a red cross.',
+  description: 'White bandage roll with a loose tail and a red heart.',
   reference: 'docs/item-mockups/bandage-mock.jpg',
   detail: 0.004,
   texture: { size: 1024 },
@@ -26,11 +26,10 @@ export default defineAsset({
       const spiral = Math.pow(0.5 + 0.5 * Math.cos((ang * 2 + x * 55) * 2), 10);
       const ring = Math.pow(0.5 + 0.5 * Math.cos((x + 0.03) * 110), 12);
       if (Math.hypot(y - 0.06, z + 0.02) > 0.045) c = mixRgb(c, EDGE, Math.max(spiral, ring * 0.5) * 0.8);
-      const cx = x - 0.03;
-      const cz = z - 0.12;
-      const arm = 0.028;
-      const th = 0.011;
-      if (y < 0.02 && ((Math.abs(cx) < th && Math.abs(cz) < arm) || (Math.abs(cz) < th && Math.abs(cx) < arm))) c = RED;
+      // A heart on the tail, its point toward the front (+Z).
+      const u = (x - 0.03) / 0.025;
+      const v = (0.12 - z) / 0.025 + 0.12;
+      if (y < 0.02 && (u * u + v * v - 1) ** 3 - u * u * v ** 3 < 0) c = RED;
       return c;
     });
     k.body('cloth', shape, {
