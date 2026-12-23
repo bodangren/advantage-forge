@@ -317,7 +317,8 @@ export default defineAsset({
     const pecY = 0.362;
     const pecZ = torsoZ(pecX, pecY) - 0.004;
     const pec = (sx: number) => sdf.ellipsoid([0.058, 0.043, 0.032]).at(sx * pecX, pecY, pecZ);
-    const sternum = sdf.capsule([0, 0.41, torsoZ(0, 0.41) + 0.006], [0, 0.318, torsoZ(0, 0.318) + 0.008], 0.011);
+    // A short ridge that stays between the two pectorals and crosses no bronze row.
+    const sternum = sdf.capsule([0, 0.366, torsoZ(0, 0.366) + 0.007], [0, 0.352, torsoZ(0, 0.352) + 0.007], 0.011);
     const abdomen = torso.round(0.021).smoothIntersect(0.004, sdf.box([0.6, 0.03, 0.6], 0.005).at(0, 0.3, 0));
     k.body('chest-plate', sdf.smoothUnion(0.012, pec(1), pec(-1), sternum, abdomen), {
       color: C.bronze,
