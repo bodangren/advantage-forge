@@ -29,6 +29,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/sentence_panel_20261223/](./tracks/sentence_panel_20261223/)*
   *Standard card. PM order (2026-12-23): ready in Forge by 2027-01-05, so that the monorepo project can port it. Priority: directly after the redraws of 26 December and before the next Riven Lands set. Status: in progress.*
 
+- [ ] **Track: HUD touch follow-ups**
+  *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
+  *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
+
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*

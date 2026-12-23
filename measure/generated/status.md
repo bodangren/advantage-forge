@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 84.
-Tracks by status: new: 32; in_progress: 50; completed: 2.
-Tracks by workstream: assets: 35; games: 46; foundation: 3.
+Tracks: 85.
+Tracks by status: new: 33; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 35; games: 47; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -64,6 +64,7 @@ Tracks by workstream: assets: 35; games: 46; foundation: 3.
 | [game_storm_castle_tower_20260928](../tracks/game_storm_castle_tower_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_stuck_help_20261223](../tracks/game_stuck_help_20261223/) | new | games | 0/3 | 3 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [hud_touch_followups_20261223](../tracks/hud_touch_followups_20261223/) | new | games | 0/3 | 3 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
