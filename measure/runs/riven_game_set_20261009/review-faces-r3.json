@@ -1,0 +1,21 @@
+{
+  "run_id": 15787,
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "villager": {
+    "score": 7.6,
+    "faults": [
+      "Eyebrows are almost invisible: the reference has defined dark brows that frame the eyes. Fix: paint two thin dark brow strokes above each eye in the face texture.",
+      "The mouth is a single thin line with no lip color: the reference has natural, slightly full lips. Fix: add a soft mauve lip paint with a subtle lower-lip highlight.",
+      "The two side braids are very thin and sit far back; the reference has thicker braids and hair strands framing the face under the hood. Fix: thicken the braid chain radius and add two short framing locks at the hairline."
+    ]
+  },
+  "goblin_warrior": {
+    "score": 8.1,
+    "faults": [
+      "The nose tip is rounded and bulbous in front view; the reference nose is long, hooked, and sharp. Fix: extend the nose cone downward and curve the tip with a stronger hook in the profile.",
+      "The brow is smooth: the reference has deep furrow creases between and above the eyes that carry the scowl. Fix: add two vertical furrow grooves plus a horizontal crease above the brow ridge, baked as paint or slight displacement.",
+      "The ears lack inner detail: the reference shows a clear inner ear fold. Fix: paint a darker inner-ear ridge shape on each ear in the texture."
+    ]
+  },
+  "art_rule": "pass: no real runes, no religious or political signs, no inverted cross, no five-point star in a circle on either face"
+}

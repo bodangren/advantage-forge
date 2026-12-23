@@ -1,0 +1,24 @@
+Run 15787 - face review r3 (kimi-code-plan-cn/kimi-for-coding)
+
+Villager face: 7.6/10. The after face reads as the hooded village woman at once.
+Faults: (1) eyebrows nearly invisible - paint thin dark brow strokes;
+(2) mouth is a thin line, no lip color - add soft mauve lips;
+(3) side braids too thin and set back, no framing hair - thicken braids and add hairline locks.
+
+Goblin warrior face: 8.1/10. The after face clearly matches the reference goblin in all views.
+Faults: (1) nose tip rounded, reference is long and hooked - extend and hook the nose;
+(2) brow smooth, reference scowl has furrow creases - add furrow grooves;
+(3) ears have no inner fold - paint an inner-ear ridge.
+
+Art rule: pass. No runes, religious or political signs, inverted cross, or five-point star in a circle.
+
+MEASURE_AGENT_RESULT
+run_id: 15787
+role: ux-browser-review (face art review, r3 re-review)
+status: pass
+track: riven_game_set_20261009
+phase: build heroes, enemies, NPCs, monsters
+files: measure/runs/riven_game_set_20261009/review-faces-r3.json; measure/runs/riven_game_set_20261009/review-faces-r3.log
+known_failures: villager face 7.6 (brows, lips, thin braids); goblin warrior face 8.1 (nose hook, brow furrows, inner ear)
+handoff: face review done; scores at or above the 7.5 bar; faults are nonblocking fixes for the next render round. Owner: Green track.
+END_MEASURE_AGENT_RESULT

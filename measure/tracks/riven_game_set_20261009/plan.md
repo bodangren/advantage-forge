@@ -85,14 +85,20 @@ PM order (2026-12-23):
   - The avatar face (7.0) and the goblin warrior (7.4) stay on the follow-up list.
 - [ ] Task: Make the mmx mockups for the character rows.
 - [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
-- [~] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
+- [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
   - PM decision (2026-12-23): the 21 characters start on the same gate as equipment. The gate is a pass for the body, the stance, and the fit.
   - PM decision (2026-12-23): one human and one creature start first. They are the villager and the goblin warrior face.
   - PM decision (2026-12-23): send the PM the picture next to the reference.
   - PM decision (2026-12-23): the other characters start only when the faces of these two reach the bar.
   - Result (2026-12-23): the villager face is 7.0, below the bar of 7.5. The goblin warrior face is 7.5, a borderline value. These are builder ratings only.
   - Evidence: commits `03da1dfd` and `d6791d37` on branch `riven-characters`.
-  - Next: one more pass and one independent picture review come after the sentence panel.
+  - Result (2026-12-23): the independent face review passes. The villager scored 7.6 and the goblin warrior 8.1, against a bar of 7.5.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-faces-r3.json`.
+  - Evidence: commits `e72bf5cb` and `cf76283b` on branch `riven-characters` (not merged).
+  - Evidence: picture `measure/runs/riven_game_set_20261009/characters-first-two-r3.png` (local).
+  - Suggested nonblocking fixes, villager: brows, lip colour, braids.
+  - Suggested nonblocking fixes, goblin warrior: nose hook, brow furrows, inner ear.
+  - The other characters wait by PM order: equipment and characters come after the world assets.
 - [ ] Task: Independent review of the characters (bar 7.5); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` and `./forge check <name> --pack riven-lands` for each accepted row; record the evidence.
 
@@ -114,6 +120,7 @@ PM order (2026-12-23):
   - Result of batch 8 (`measure/runs/riven_game_set_20261009/review-batch8.json`): `hanging-cage` and `altar` pass. 26 of 68 assets passed.
   - Batch 8 failures: `dirt-ground`, `forest-ground`, and `fence` failed on the joint. The fix is done and the joint re-checks passed in batch 9.
   - Result (2026-12-23): six flat tiles are built on branch `riven-game-set` (`0650440a` to `48dce976`). The image review is open.
+  - Progress (2026-12-23): the picture review of the six flat tiles started.
   - Result (2026-12-23): `stairs`, `wall-corner`, `wall`, and `well` are built on branch `riven-game-set` (`256d5253`). The image review is open.
   - Follow-up: `stairs`, `wall-corner`, and `well` need a textured rebuild before the review.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
@@ -124,7 +131,7 @@ PM order (2026-12-23):
 
 ## Phase 4: Avatar pieces (142 pieces)
 
-- [~] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
+- [ ] Task: Port the pieces by slot in the order of the avatar catalog (head 25, mainhand 72, offhand 26, chest 5, hair 4, hands 3, back 3, feet 2, waist 1, shoulders 1); each fits the Riven Lands base.
   - PM decision (2026-12-23): pieces that do not touch the shoulders start now (weapons, shields, helmets, belts, boots, items).
   - PM decision (2026-12-23): body armor and capes start when the caps pass the fit check.
   - Result: the first six pieces are built on branch `riven-game-set`:
