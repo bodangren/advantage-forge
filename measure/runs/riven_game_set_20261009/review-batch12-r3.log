@@ -1,0 +1,26 @@
+Batch 12 art review, round 3, run 16091, route claude-agent/opus#high
+Source image: measure/runs/riven_game_set_20261009/world-batch12-r3.png
+Method: art review of three changed assets from one picture, at its supplied size, with no zoom.
+Pass bar: 7.0. Round 2 was run 15981.
+
+Scores
+- bush: 5.4 (was 6.4), fail. Blocking: leaves float above a bare dark dome; leaves have torn edges and holes.
+- crystal-cluster: 7.4 (was 6.8), pass. Nonblocking: foot of the left crystal shows over the rock edge; ground shards dark and lumpy.
+- fern: 7.2 (was 6.6), pass. Nonblocking: brown base lump; outer fronds thin from the side.
+
+Note: the round 2 review asked for thinner bush leaves with lifted tips. The torn, floating leaves probably come from that change.
+Signs check: clean on the references and the renders. No runes, religious or political signs, inverted cross, star in a circle, logo, or watermark.
+Triangle counts: the reference label hides them, so this review does not judge them.
+
+Evidence file: measure/runs/riven_game_set_20261009/review-batch12-r3.json
+
+MEASURE_AGENT_RESULT
+run_id: 16091
+role: art-review (batch picture review)
+status: fail
+track: riven_game_set_20261009
+phase: build (batch 12 nature, round 3)
+files: measure/runs/riven_game_set_20261009/review-batch12-r3.json, measure/runs/riven_game_set_20261009/review-batch12-r3.log
+known_failures: bush 5.4 is below the 7.0 bar
+handoff: Green repairs the two blocking faults of the bush, then the orchestrator sends new renders to review; crystal-cluster and fern pass
+END_MEASURE_AGENT_RESULT

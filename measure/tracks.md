@@ -58,7 +58,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: build since 2026-12-22; 46 of 68 world assets passed review, 3 on follow-up; body, stance, leather armor fit, and the first two faces pass. PM order (2026-12-23): no new batch before the sentence panel is built, then one batch at a time: the two faces, the cleric, the world assets.*
+  *Status: build since 2026-12-22; 54 of 68 world assets passed review, 3 on follow-up; body, stance, leather armor fit, and the first two faces pass. PM order (2026-12-23): no new batch before the sentence panel is built, then one batch at a time: the two faces, the cleric, the world assets.*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*

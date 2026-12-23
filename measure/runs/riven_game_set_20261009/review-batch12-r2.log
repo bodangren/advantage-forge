@@ -1,0 +1,27 @@
+Batch 12 art review, round 2, run 15981, route claude-agent/opus#high
+Source image: measure/runs/riven_game_set_20261009/world-batch12-r2.png
+Method: art review of five changed assets from one picture, at its supplied size, with no zoom.
+Pass bar: 7.0. Round 1 was run 15953.
+
+Scores
+- boulder: 7.2 (was 6.7), pass. Nonblocking: soft edges; moss almost absent from the front.
+- bush: 6.4 (was 6.2), fail. Blocking: bare dark ball shows between and below the leaves; leaves read as armor scales in rows.
+- crystal-cluster: 6.8 (was 6.7), fail. Blocking: small side crystals hang above the ground. Nonblocking: base surface still smooth.
+- dead-tree: 7.6 (was 5.6), pass. Nonblocking: moss lump on the back; main branches almost straight.
+- fern: 6.6 (was 6.5), fail. Blocking: leaflets merge into broad leaves, so the fern outline is lost. Nonblocking: blunt tips and brown base lump.
+
+Signs check: clean on the references and the renders. No runes, religious or political signs, inverted cross, star in a circle, logo, or watermark.
+Triangle counts: the reference label hides them, so this review does not judge them.
+
+Evidence file: measure/runs/riven_game_set_20261009/review-batch12-r2.json
+
+MEASURE_AGENT_RESULT
+run_id: 15981
+role: art-review (batch picture review)
+status: fail
+track: riven_game_set_20261009
+phase: build (batch 12 nature, round 2)
+files: measure/runs/riven_game_set_20261009/review-batch12-r2.json, measure/runs/riven_game_set_20261009/review-batch12-r2.log
+known_failures: bush 6.4, crystal-cluster 6.8, fern 6.6 are below the 7.0 bar
+handoff: Green repairs the blocking faults of bush, crystal-cluster, and fern, then the orchestrator sends new renders to review; boulder and dead-tree pass
+END_MEASURE_AGENT_RESULT

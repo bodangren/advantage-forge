@@ -1,0 +1,111 @@
+{
+  "run_id": 15981,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch12-r2",
+  "previous_run_id": 15953,
+  "image": "measure/runs/riven_game_set_20261009/world-batch12-r2.png",
+  "pass_bar": 7.0,
+  "result": "fail",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "assets": [
+    {
+      "name": "boulder",
+      "previous_score": 6.7,
+      "score": 7.2,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The edges stay soft and the faces are plain, so the two front stones read as pebbles. The reference has sharp breaks and cracks.",
+          "fix": "Reduce the edge blend on the main rock and the right stone. Add two or three shallow chips along the main ridge.",
+          "blocks": false
+        },
+        {
+          "fault": "The moss is almost absent from the front, but it covers the full back face of the small stone.",
+          "fix": "Move the moss to one thin olive patch on the main rock face, and reduce the patch on the back of the small stone.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "bush",
+      "previous_score": 6.2,
+      "score": 6.4,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "A smooth dark ball shows between the leaves and as a bare band at the bottom. The asset reads as a ball with leaves attached, not as a bush.",
+          "fix": "Add a second leaf layer over the gaps and down to the ground. Make the core smaller and uneven, so that only leaves form the outline.",
+          "blocks": true
+        },
+        {
+          "fault": "The leaves are thick, flat shields in horizontal rows, and all point down. The pattern reads as armor scales.",
+          "fix": "Offset the rows, turn each leaf by a random angle, and lift the tips outward. Make the leaves thinner, with a center crease and two or three sizes.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "crystal-cluster",
+      "previous_score": 6.7,
+      "score": 6.8,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The small crystals hang on the outer side of the rock, above the ground. The left one appears to float in the three-quarter and front views.",
+          "fix": "Remove the side crystals, or lay them flat on the ground at y = 0 against the foot of the rock.",
+          "blocks": true
+        },
+        {
+          "fault": "The base has the correct dark color, but its surface is still smooth and rounded. It contrasts with the sharp crystals.",
+          "fix": "Cut the base with six to eight tilted planes and use hard edges, as on the reference rock.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "dead-tree",
+      "previous_score": 5.6,
+      "score": 7.6,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The green moss on the back is one raised oval lump with a blurred halo. It reads as an object attached to the trunk.",
+          "fix": "Remove the raised lump. Paint a thin, uneven moss patch that starts at the roots.",
+          "blocks": false
+        },
+        {
+          "fault": "The main branches are almost straight. The reference branches bend several times.",
+          "fix": "Add one or two bends of 20 to 30 degrees to each main branch.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "fern",
+      "previous_score": 6.5,
+      "score": 6.6,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The leaflets now touch and merge into broad, solid leaves. From all four views the plant reads as a leafy vegetable, not as a fern.",
+          "fix": "Keep the leaflet length, but make each leaflet narrower. Leave a clear gap of about half a leaflet width along the stem, so that the comb outline shows.",
+          "blocks": true
+        },
+        {
+          "fault": "The frond tips end in thick, blunt lobes, and the plant stands on a smooth brown lump that reads as a potato.",
+          "fix": "Decrease the leaflet size evenly to a thin point at each tip. Replace the lump with a low, dark green crown of short fronds.",
+          "blocks": false
+        }
+      ]
+    }
+  ],
+  "passed": ["boulder", "dead-tree"],
+  "failed": ["bush", "crystal-cluster", "fern"],
+  "notes": "The dead tree and the boulder now pass. The fern is green and full now, but the longer leaflets lost their gaps. The crystal cluster has one blocking fault left: the side crystals. The reference label hides the triangle counts, so this review does not judge them. The review used the picture at its supplied size, with no zoom."
+}

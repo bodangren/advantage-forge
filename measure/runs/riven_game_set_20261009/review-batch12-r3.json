@@ -1,0 +1,75 @@
+{
+  "run_id": 16091,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch12-r3",
+  "previous_run_id": 15981,
+  "image": "measure/runs/riven_game_set_20261009/world-batch12-r3.png",
+  "pass_bar": 7.0,
+  "result": "fail",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "assets": [
+    {
+      "name": "bush",
+      "previous_score": 6.4,
+      "score": 5.4,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The leaves float off the core. At the top, a ring of leaves hangs in the air with a clear gap above a bare dark dome, in all four views.",
+          "fix": "Sink the root of each leaf into the core by about a quarter of its length. Replace the smooth dome with 8 to 12 overlapping leafy clumps, so that no bare ball can show.",
+          "blocks": true
+        },
+        {
+          "fault": "Many leaves have torn edges and rows of small holes. They read as broken mesh, not as foliage.",
+          "fix": "Make each leaf at least two to three mesh cells thick, or reduce the detail size of the leaf body. As an alternative, add the leaves as hand-built geometry with k.add.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "crystal-cluster",
+      "previous_score": 6.8,
+      "score": 7.4,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The foot of the left crystal shows as a cut end over the rock edge in the front and three-quarter views.",
+          "fix": "Move the left crystal a little toward the center, or sink its foot deeper into the rock.",
+          "blocks": false
+        },
+        {
+          "fault": "The loose shards on the ground are dark and lumpy, with noisy highlights. They read less clearly as crystal than the main group.",
+          "fix": "Use a smaller mesh cell size on the shards, flat facets, and the light blue of the main tip.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "fern",
+      "previous_score": 6.6,
+      "score": 7.2,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The plant still stands on a smooth brown lump, which reads as a potato. The reference has a dark green crown.",
+          "fix": "Make the lump smaller and paint it dark green, or cover it with short, low fronds.",
+          "blocks": false
+        },
+        {
+          "fault": "The outer fronds look thin and ragged from the side, because their leaflets lie edge-on.",
+          "fix": "Tilt the leaflets of the outer fronds about 20 to 30 degrees into a shallow V, and make the middle leaflets a little wider.",
+          "blocks": false
+        }
+      ]
+    }
+  ],
+  "passed": ["crystal-cluster", "fern"],
+  "failed": ["bush"],
+  "notes": "The crystal cluster and the fern now pass. The bush is worse than in round 2. The round 2 review asked for thinner leaves with lifted tips, and the torn, floating leaves probably come from that change. The next bush version needs thicker leaves that join the core. The reference label hides the triangle counts, so this review does not judge them. The review used the picture at its supplied size, with no zoom."
+}

@@ -131,6 +131,13 @@ PM order (2026-12-23):
   - The `reviews.json` rows of batch 11 are added when branch `riven-game-set` is merged.
   - Follow-up (nonblocking): the stone pieces and `cottage` are above the Chibi Quest triangle counts. They are within the 1.2 times limit of this track.
   - Follow-up (nonblocking): `well` side support and rope.
+  - Result of batch 12 (2026-12-23 to 24, bar 7.0): `cell-bars` 7.6, `plaster-wall-door` 7.4, `plaster-wall-window` 7.5, `boulder` 7.2, `dead-tree` 7.6, `crystal-cluster` 7.4, `fern` 7.2, and `bush` 7.8 pass the independent review. 54 of 68 assets passed.
+  - The three wall pieces passed review 1, `boulder` and `dead-tree` review 2, `crystal-cluster` and `fern` review 3, and `bush` review 4.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch12.json`, `review-batch12-r2.json`, `review-batch12-r3.json`, and `review-batch12-r4.json`.
+  - Evidence: commits `0b13ffc5` (`cell-bars`), `30196072` (`plaster-wall-door`), and `1b5915e2` (`plaster-wall-window`) on branch `riven-game-set`.
+  - Evidence: last commits `b7e82afe` (`boulder`), `1480355f` (`dead-tree`), `c3afee3a` (`crystal-cluster`), `290303d5` (`fern`), and `efc10207` (`bush`) on the same branch.
+  - The `reviews.json` rows of batch 12 are added when branch `riven-game-set` is merged.
+  - Follow-up (nonblocking): the four review files of batch 12 list the open nonblocking items of each asset.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.

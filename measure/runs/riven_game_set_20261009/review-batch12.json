@@ -1,0 +1,160 @@
+{
+  "run_id": 15953,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch12",
+  "image": "measure/runs/riven_game_set_20261009/world-batch12.png",
+  "pass_bar": 7.0,
+  "result": "fail",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "plaster_wall_match": {
+    "match": true,
+    "reason": "The window wall and the door wall have the same timber brown, frame width, corner pegs, cream plaster, and exposed patches. The painted seams do not stand out beside the cut seams. Only small differences show: the window wall has no dark plaster holes and no foot stones."
+  },
+  "assets": [
+    {
+      "name": "cell-bars",
+      "score": 7.6,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "A straight brown strip splits the lintel and the sill at the center. It reads as a gap between two halves, not as a mortar joint.",
+          "fix": "Paint the strip in the dark grey of the other joints and make it narrower. As an alternative, move the two joints off center.",
+          "blocks": false
+        },
+        {
+          "fault": "The stones are large, even blocks. The reference has smaller, uneven stones with chipped edges.",
+          "fix": "Vary the block heights and depths in the two pillars, and chip some outer corners.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "plaster-wall-door",
+      "score": 7.4,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "A thin pale line shows along the top edge of the door, under the lintel. It reads as an open gap.",
+          "fix": "Extend the door up behind the lintel, or paint the reveal in dark brown.",
+          "blocks": false
+        },
+        {
+          "fault": "The wood grain on the lintel forms angled chevrons, so the beam reads as patched boards.",
+          "fix": "Run the grain along the length of the lintel, as on the top beam.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "plaster-wall-window",
+      "score": 7.5,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The glass is one flat, saturated blue. It is the strongest color on the wall and reads as a painted panel.",
+          "fix": "Use a darker grey-blue with a soft light gradient from the top, and lower the roughness.",
+          "blocks": false
+        },
+        {
+          "fault": "The window is a wide rectangle with shutters. The reference has a small pointed window and rough plaster over stone.",
+          "fix": "Keep the shutters, which suit the set. Add low relief and faint cracks to the plaster to match the reference surface.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "boulder",
+      "score": 6.7,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The moss is a thick, saturated green cap with a hard ragged edge. It reads as icing on the flat top and draws the eye first.",
+          "fix": "Remove the raised moss body. Paint two or three thin, muted olive patches with soft edges on the top and one side.",
+          "blocks": true
+        },
+        {
+          "fault": "The stones are round and smooth with a flat top. The reference has a tall, angular rock with a clear peak.",
+          "fix": "Cut the main rock with six to eight tilted planes, raise an off-center peak, and use a cooler blue-grey.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "bush",
+      "score": 6.2,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The leaves are large, thick, smooth discs. The surface reads as overlapping clay scales, not as foliage.",
+          "fix": "Use leaves of about half the size with a pointed or lobed outline and a center crease. Let some tips break the silhouette.",
+          "blocks": true
+        },
+        {
+          "fault": "All leaves have almost the same flat green, so the form has no depth.",
+          "fix": "Paint the inner leaves dark green and the upper tips light green, and vary the hue per leaf. Remove or repeat the one pale leaf pair.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "crystal-cluster",
+      "score": 6.7,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The outer crystals stand apart, and their feet extend past the rock edge. The left one appears to hang beside the base in the front and top views.",
+          "fix": "Move the outer crystals toward the center, sink their feet into the rock, and tilt them outward from one root as in the reference.",
+          "blocks": true
+        },
+        {
+          "fault": "The base is a smooth, pale, rounded lump. It reads as dough, not as the dark broken rock of the reference.",
+          "fix": "Cut the base with flat planes, use a dark slate color, and add small crystal shards at the foot.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "dead-tree",
+      "score": 5.6,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The tree has five short, thick branches with no twigs. The silhouette reads as a pruned stump, not as the tall, bare dead tree of the reference.",
+          "fix": "Make the trunk thinner and curved. Extend each branch with a tapered chain that bends two times and forks into two or three thin twigs.",
+          "blocks": true
+        },
+        {
+          "fault": "Each branch ends in a flat, bright yellow saw cut. These cuts are the strongest contrast and say that a person cut the tree.",
+          "fix": "Taper the branches to points. Keep at most one broken stub, with a splintered end in grey-brown, and move the bark color toward grey.",
+          "blocks": true
+        }
+      ]
+    },
+    {
+      "name": "fern",
+      "score": 6.5,
+      "pass": false,
+      "faults": [
+        {
+          "fault": "The frond tips bend down into thick yellow-brown clubs. The plant reads as wilted, and the reference is fresh green.",
+          "fix": "Taper each frond to a thin point with an even arch. Use bright green tips and keep brown on one or two low fronds at most.",
+          "blocks": true
+        },
+        {
+          "fault": "The leaflets are short and lumpy, and the plant is sparse from the side. The fern shape reads well only from the top.",
+          "fix": "Make the leaflets about two times longer at the middle of the frond, and add an inner ring of upright fronds. Cover the brown base lump.",
+          "blocks": true
+        }
+      ]
+    }
+  ],
+  "passed": ["cell-bars", "plaster-wall-door", "plaster-wall-window"],
+  "failed": ["boulder", "bush", "crystal-cluster", "dead-tree", "fern"],
+  "notes": "The three wall pieces pass and join their neighbors with no visible gap. The five nature pieces are below the bar. The captions show two triangle counts over the Chibi Quest budget: door wall 7250 of 6344, and window wall 3172 of 2766. The reference label hides the other counts, so this review does not judge them. The review used the picture at its supplied size, with no zoom."
+}

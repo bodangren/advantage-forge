@@ -1,0 +1,39 @@
+{
+  "run_id": 16140,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch12-r4",
+  "previous_run_id": 16091,
+  "image": "measure/runs/riven_game_set_20261009/world-batch12-r4.png",
+  "pass_bar": 7.0,
+  "result": "pass",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "assets": [
+    {
+      "name": "bush",
+      "previous_score": 5.4,
+      "score": 7.8,
+      "pass": true,
+      "faults": [
+        {
+          "fault": "The leaves are a yellow olive green with little hue change. The reference has a deep, cool green with light leaf centers.",
+          "fix": "Move the base color toward a cooler, darker green. Paint a small light yellow-green center on the outer leaves.",
+          "blocks": false
+        },
+        {
+          "fault": "One leaf clump sticks out near the top as a shelf, above a dark hollow. The outline looks lopsided in the side and three-quarter views.",
+          "fix": "Move that clump about a third of its radius toward the center, or add a small clump below it to fill the hollow.",
+          "blocks": false
+        }
+      ]
+    }
+  ],
+  "passed": ["bush"],
+  "failed": [],
+  "notes": "The bush reads at once as a leafy bush, and its lobed leaves match the reference. The bare dome, the floating leaves, and the torn edges of round 3 are gone. The picture shows no triangle count, so this review does not judge it. The review used the picture at its supplied size, with no zoom."
+}

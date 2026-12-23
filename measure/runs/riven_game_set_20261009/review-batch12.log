@@ -1,0 +1,31 @@
+Batch 12 art review, run 15953, route claude-agent/opus#high
+Source image: measure/runs/riven_game_set_20261009/world-batch12.png
+Method: art review of eight world assets from one picture, at its supplied size, with no zoom.
+Pass bar: 7.0.
+
+Scores
+- cell-bars: 7.6, pass. Nonblocking: brown center strip in the lintel and sill; blocks too even.
+- plaster-wall-door: 7.4, pass. Nonblocking: pale line above the door; chevron grain on the lintel.
+- plaster-wall-window: 7.5, pass. Nonblocking: flat, saturated blue glass; window shape and plaster surface differ from the reference.
+- boulder: 6.7, fail. Blocking: moss cap reads as icing; stones are round with a flat top.
+- bush: 6.2, fail. Blocking: leaves read as clay scales. Nonblocking: one flat green.
+- crystal-cluster: 6.7, fail. Blocking: outer crystals extend past the rock edge; base reads as dough.
+- dead-tree: 5.6, fail. Blocking: reads as a pruned stump with no twigs; bright yellow saw cuts.
+- fern: 6.5, fail. Blocking: tips read as wilted clubs; leaflets short and plant sparse from the side.
+
+Plaster walls: the window wall with painted seams matches the door wall. Timber, pegs, plaster, and patches agree.
+Signs check: clean on the references and the renders. No runes, religious or political signs, inverted cross, star in a circle, logo, or watermark.
+Triangle counts over the Chibi Quest budget: door wall 7250 of 6344, window wall 3172 of 2766. The reference label hides the other counts.
+
+Evidence file: measure/runs/riven_game_set_20261009/review-batch12.json
+
+MEASURE_AGENT_RESULT
+run_id: 15953
+role: art-review (batch picture review)
+status: fail
+track: riven_game_set_20261009
+phase: build (batch 12 architecture and nature)
+files: measure/runs/riven_game_set_20261009/review-batch12.json, measure/runs/riven_game_set_20261009/review-batch12.log
+known_failures: boulder 6.7, bush 6.2, crystal-cluster 6.7, dead-tree 5.6, fern 6.5 are below the 7.0 bar
+handoff: Green repairs the blocking faults of the five nature pieces, then the orchestrator sends new renders to review; the three wall pieces pass
+END_MEASURE_AGENT_RESULT
