@@ -1,0 +1,43 @@
+Sentence panel, Green part 3 of 3: nine games (track_id: sentence_panel_20261223)
+
+RESULT OF THE PART
+Nine games call the shared panel with the sentence translation, in 3D and in 2D (dbc4b6ac):
+abyssal-well, astral-mage, devourer-slime, dungeon-liberator, haunted-library, realm-carver,
+rune-forge-chamber, shadow-gate-dungeon, village-guardian.
+
+CHANGES BEYOND THE CALL
+- abyssal-well had its own meaning line in both views. The line and its CSS are gone. The 2D arena
+  now starts at panel.bottom, without the 22 px reserved for the old line.
+- devourer-slime 3D: the power badge had a fixed top of 130 px, which the taller panel reaches.
+  The view now sets the badge 14 px below the panel.
+- The kit (src/apk3d) is not changed. No kit need. No new Thai text.
+
+TESTS (every run used heavy-run.sh, --maxWorkers=1)
+The Red command was not rerun before the edits. jr-green-kit.log records the 36 loop cases as
+failing on the kit commit.
+1. sentence-panel-loop.test.ts with -t for the nine games: 18 passed, 18 skipped, exit 1. The exit
+   comes from the guard that all 36 cases ran, which a filtered run cannot meet.
+2. The nine tests/games/<game> folders: 34 files passed, 497 tests.
+3. tsc --noEmit: no error in the nine game folders.
+4. measure/doctor.sh: exit 1, one broken link in an archived track and three stale generated facts,
+   as in part 1. Not regenerated.
+Not run: browser tests, the full suite, the whole loop file, the kit and geometry files.
+Not checked: no real-browser look at the nine games. The badge position of devourer-slime and the
+height of the panel on a short phone are built, not proven.
+
+MEASURE_AGENT_RESULT
+run_id: 15581
+role: measure-jr-green
+status: pass
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+phase_base_sha: 6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe
+role_base_sha: 6b53744c23a3995b5f19db72f14bcd719929d18c
+resulting_head: dbc4b6acfcba9f890ae9213f3c686dbd79b14ea9
+commits: dbc4b6ac (nine games); this log follows it on branch sentence-panel-b
+tests_run: loop cases of the nine games 18 passed; game folders 497 passed; details above
+files_changed: view/game.ts and view2d/game.ts of the nine games; abyssal-well/view/abyssal-well.css
+plan_updates: none (the orchestrator brief excludes plan.md)
+known_failures: the loop cases of the games of the other part; measure/doctor.sh as in part 1
+handoff: no task flipped to [x] or [b]. New files: this log only. Browser review: look at devourer-slime 3D with the power badge on, and at abyssal-well in both views.
+END_MEASURE_AGENT_RESULT
