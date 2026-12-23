@@ -143,7 +143,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [ ] **Track: Browser tests close their browser when they end**
   *Link: [./tracks/browser_test_teardown_20261222/](./tracks/browser_test_teardown_20261222/)*
-  *PM request 2026-12-22. Light card. Status: planned (`[ ]`).*
+  *PM request 2026-12-22. Light card. Status: the teardown change is on `master` (`1ae9a4cb`); the full suite run is open.*
 
 - [ ] **Track: A forge render does not overwrite the Vite cache of a running test suite**
   *Link: [./tracks/forge_vite_cache_20261222/](./tracks/forge_vite_cache_20261222/)*

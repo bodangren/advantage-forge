@@ -10,11 +10,18 @@ Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2
 
 - [ ] Task: Review the specification.
   Note: waits for a review route (none open on 2026-12-23 morning; PM order: the loop test starts now, the review must pass before the panel code merges).
+  Note: no review route was open through 13:38 on 2026-12-23.
 - [x] Task: Write the test strategy.
   Result: `measure/tracks/sentence_panel_20261223/test-strategy.md`, commit `0ce74a33`.
 - [x] Task: Write the failing loop test.
   Result: tests/games/shared/sentence-panel-harness.ts, sentence-panel-loop.test.ts, sentence-panel-kit.test.ts, sentence-panel-geometry-2d.test.ts and measure/runs/sentence_panel_20261223/mid-red-6a16a55f.log, commit `0b464256`; RED_TEST_COMMAND exits 1 (57 failed, 3 passed of 60).
-- [~] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
-- [ ] Task: Make the 2D round buttons 44 px or more, when the change is small.
-- [ ] Task: Run the reviews.
-- [ ] Task: Send the 18 phone pictures to the PM.
+- [x] Task: Build the panel in the kit and call it in the 18 games, 3D and 2D.
+  Result: branch `sentence-panel`; commits `f7075e1a` (kit), `1a312300` and `dbc4b6ac` (games), `1f49f615` (phone layout). The 60 loop, kit, and geometry cases pass at `4e15bc06`. The branch is not merged.
+- [x] Task: Make the 2D round buttons 44 px or more, when the change is small.
+  Result: commit `1a312300`. The tap area is 55 game px, which is 44 px on a 390 px phone. The drawn size stays the same.
+  Note: no automated test proves that the tap areas do not overlap.
+- [~] Task: Run the reviews.
+  Note: review A passed at `1f49f615` (`measure/runs/sentence_panel_20261223/review-a-1f49f615.json`, in the worktree of branch `sentence-panel`, not committed).
+  Note: the final acceptance and the specification review are open. The specification review must pass before the merge.
+- [x] Task: Send the 18 phone pictures to the PM.
+  Result: sheets `measure/runs/sentence_panel_20261223/phones-3d.png` and `phones-2d.png` (local files). The picture test is commit `1bc22e4d`.
