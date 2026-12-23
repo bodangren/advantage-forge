@@ -4,21 +4,21 @@ import { defineAsset, sdf, profile, noise, rgb, mixRgb } from '../src/index.js';
  * Gold coin (items/quest-and-treasure/gold-coin).
  *
  * Role: quest reward pickup and treasure icon. Must read at 128 px as a warm gold
- *   disc with a centered star.
+ *   disc with a centered diamond.
  * Size: 0.12 m across, 0.022 m thick. Stands on its edge at y = 0, face toward +Z.
  * One idea: a chunky oversized gold coin — fatter and larger than realistic — with
- *   a raised rim and a bold 5-point star punched through both faces.
- * Shape language: round dominant (disc, rim ring, star). No straight lines.
+ *   a raised rim and a bold diamond punched through both faces.
+ * Shape language: round dominant (disc, rim ring) with one diamond as the accent.
  * Palette: gold #f2c14e dominant, shadow #a06b1c in low spots, sparkle #ffe9a8 worn
- *   onto the rim and star highlights.
+ *   onto the rim and diamond highlights.
  * Materials: one gold body (metalness 1, roughness 0.3).
  * Rig/animation: none (static item).
  */
 
 const R = 0.06; // coin radius
 const T = 0.022; // coin thickness
-const STAR_OUT = 0.034; // star outer radius
-const STAR_IN = 0.0145; // star inner radius
+const DIAMOND_H = 0.034; // diamond half height
+const DIAMOND_W = 0.023; // diamond half width
 const RIM_MAJ = 0.051; // rim major radius (just inside the coin edge)
 const RIM_TUBE = 0.008; // rim tube radius (chunky)
 
@@ -28,7 +28,7 @@ const SPARK = rgb('#ffe9a8');
 
 export default defineAsset({
   name: 'gold-coin',
-  description: 'Chunky gold coin with raised rim and a 5-point star on both faces.',
+  description: 'Chunky gold coin with raised rim and a raised diamond on both faces.',
   detail: 0.005,
   reference: 'docs/item-mockups/gold-coin-mock.jpg',
   texture: { size: 1024 },
@@ -39,26 +39,22 @@ export default defineAsset({
     // the cylindrical edge bottom sits on y = 0.
     const coinBody = sdf.cylinder(R, T, 0.004).rotateX(90).at(0, R, 0);
 
-    // ------------------------------------------------------------- 5-point star
-    // Alternating outer/inner points, top point at +Y. Polygon order is clockwise
-    // from the top point; SDF polygon takes either winding.
-    const pts: [number, number][] = [];
-    for (let i = 0; i < 5; i++) {
-      const outerA = ((90 - i * 72) * Math.PI) / 180;
-      const innerA = ((90 - i * 72 - 36) * Math.PI) / 180;
-      pts.push([STAR_OUT * Math.cos(outerA), STAR_OUT * Math.sin(outerA)]);
-      pts.push([STAR_IN * Math.cos(innerA), STAR_IN * Math.sin(innerA)]);
-    }
-    const starProfile = profile.polygon(pts);
+    // ------------------------------------------------------------- diamond
+    const diamondProfile = profile.polygon([
+      [0, DIAMOND_H],
+      [DIAMOND_W, 0],
+      [0, -DIAMOND_H],
+      [-DIAMOND_W, 0],
+    ]);
 
-    // Extrude deeper than the coin so the star sticks out from both faces by
+    // Extrude deeper than the coin so the diamond sticks out from both faces by
     // about 6 mm each side. Co-located with the coin center so it punches through.
-    const STAR_DEPTH = T + 0.012;
-    const star = sdf.extrude(starProfile, STAR_DEPTH, 0.002).at(0, R, 0);
+    const DIAMOND_DEPTH = T + 0.012;
+    const diamond = sdf.extrude(diamondProfile, DIAMOND_DEPTH, 0.002).at(0, R, 0);
 
     // ------------------------------------------------------------- raised rim
     // Torus on each face, raised above the face plane. The outer edge of the rim
-    // hugs the coin edge; the inner edge sits well inside so the star has room.
+    // hugs the coin edge; the inner edge sits well inside so the diamond has room.
     const RIM_RAISE = 0.004;
     const rimZ = T / 2 + RIM_RAISE;
     const rimFront = sdf.torus(RIM_MAJ, RIM_TUBE).rotateX(90).at(0, R, rimZ);
@@ -95,7 +91,7 @@ export default defineAsset({
     };
 
     const coin = sdf
-      .union(coinBody, star, rimFront, rimBack, studsFrontUnion, studsBackUnion)
+      .union(coinBody, diamond, rimFront, rimBack, studsFrontUnion, studsBackUnion)
       .paintFn(goldPaint);
 
     k.body('gold', coin, {
