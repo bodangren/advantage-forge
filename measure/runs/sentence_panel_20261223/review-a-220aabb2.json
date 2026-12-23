@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "audited_head_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "status": "pass",
+  "summary": "The re-check covered only 05c998e9..220aabb2. The diff adds comments in the two Spellweaver's Run view files and adds two existing-asset entries to tests/fixtures/preset-pin.json. No production logic, panel behavior, or sentence-panel test changed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: Tap-area overlap has no automated test. StatusBar2D.icon now computes tap positions with tapEdge and TAP_MIN (src/apk3d/view2d/hud2d.ts:202-225), which prevents overlap by construction, but only button size (>=44 px) is asserted in tests/games/shared/sentence-panel-geometry-2d.test.ts:95-111. Rationale: The code evidence shows the fix, but a future change could reintroduce overlap without a test failure."
+  ],
+  "evidence": [
+    "HEAD equals audited_head_sha 220aabb231ffa2d07aabc5e9115e48f02158eaff (git rev-parse HEAD).",
+    "git diff --name-only 05c998e9..220aabb2 shows only measure/runs/sentence_panel_20261223/jr-green-full-suite.log, src/games/spellweavers-run/view/game.ts, src/games/spellweavers-run/view2d/game.ts, and tests/fixtures/preset-pin.json.",
+    "The Spellweaver's Run changes are comment-only (src/games/spellweavers-run/view/game.ts:96-98 and src/games/spellweavers-run/view2d/game.ts:196-197). No logic or panel call changed.",
+    "tests/fixtures/preset-pin.json adds data entries for science-p3-ben and science-p3-lily only; no sentence-panel test logic changed.",
+    "Prior review-a-05c998e9.json and review-a-1f49f615.json remain unchanged and recorded the phase audit pass."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD (pass: HEAD=220aabb231ffa2d07aabc5e9115e48f02158eaff matches audited_head_sha)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff --name-only 05c998e9..220aabb2 (pass: only Spellweaver comment lines, preset-pin fixture data, and one run log changed)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff 05c998e9..220aabb2 -- src tests (pass: reviewed; comment-only in src, fixture-data-only in tests)"
+  ],
+  "changed_files": [
+    "src/games/spellweavers-run/view/game.ts",
+    "src/games/spellweavers-run/view2d/game.ts",
+    "tests/fixtures/preset-pin.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/iceman-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 05c998e9..220aabb2 diff changes only comments in src/games/spellweavers-run/view/game.ts:96-98 and view2d/game.ts:196-197 and adds fixture data in tests/fixtures/preset-pin.json."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "No sentence-panel test behavior changed; the carried nit about missing overlap automation remains from prior reviews."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The re-checked diff is limited to two comment hunks and preset-pin fixture data (git diff 05c998e9..220aabb2 -- src tests)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "HEAD and the exact diff were confirmed by git commands and direct diff inspection."
+    }
+  ]
+}

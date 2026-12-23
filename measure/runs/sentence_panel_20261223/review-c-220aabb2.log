@@ -1,0 +1,17 @@
+review-c re-review, run 15738, track sentence_panel_20261223, phase "## Phase 1: Panel".
+Scope: only the diff 05c998e9..220aabb2 -- src tests (comments in the two Spellweaver's Run views, added lines in tests/fixtures/preset-pin.json). HEAD 220aabb2 confirmed current.
+No finding to keep or withdraw. The range changes no API, route, or cartridge section.
+Result JSON: measure/runs/sentence_panel_20261223/review-c-220aabb2.json
+MEASURE_AGENT_RESULT
+run_id: 15738
+role: review-c
+status: pass
+track: sentence_panel_20261223
+phase: ## Phase 1: Panel
+commits: 05c998e9..220aabb2, audited head 220aabb2 (confirmed current, equals role_base_sha); 4d801fec comments, ee028833 preset pin, 515d69d0 and 220aabb2 measure logs
+tests_run: heavy-run.sh -c 'npx vitest run tests/old-browser/index-math.test.ts tests/preset-colour.test.ts tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/games/shared/sentence-panel-loop.test.ts' -> 6 files passed, 84 tests passed at HEAD
+files: measure/runs/sentence_panel_20261223/review-c-220aabb2.json and review-c-220aabb2.log written; the range changes src/games/spellweavers-run/view/game.ts (+2 comments), view2d/game.ts (+1 comment), tests/fixtures/preset-pin.json (+114 lines)
+plan_updates: none (audit-only role)
+known_failures: none in the checked tests; the full suite was not run here, and measure/runs/sentence_panel_20261223/jr-green-full-suite.log records its 19 failing files and their two causes, both addressed under the orchestrator's option A
+handoff: no finding. The two comments match cartridge section 9.2 and restore the three pinned helper call lines (view/game.ts:216, view2d/game.ts:319 and :437); the fixture gains only science-p3-ben and science-p3-lily, whose asset files exist. index-math and preset-colour fail at the fix base and pass at this HEAD with the 64 sentence panel tests.
+END_MEASURE_AGENT_RESULT

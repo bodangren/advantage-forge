@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "sentence_panel_20261223",
+  "phase": "## Phase 1: Panel",
+  "baseline_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "fix_base_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "role_base_sha": "8f44db183c5c0f07361532163222036c87e94565",
+  "audited_head_sha": "8f44db183c5c0f07361532163222036c87e94565",
+  "head_confirmed_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The range holds one chore commit that refreshes two generated fact files. The files carry counts and file lists only, and both match the source tree. No source, test, or document changes, so no API or user flow can change.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is current: git rev-parse HEAD returns 8f44db183c5c0f07361532163222036c87e94565, which equals audited_head_sha and role_base_sha.",
+    "Scope of the diff: 2 files, 6 insertions, 18 deletions (git diff --stat 220aabb2..8f44db18), both under measure/generated/: architecture.json and asset-inventory.json.",
+    "The range holds one commit, 8f44db18 chore(measure): refresh generated facts for the sentence panel source changes, tagged (track_id: sentence_panel_20261223); no .ts, .css, .md, or test file changes, so no export, route, panel call, or user step moves.",
+    "architecture.json changes two counts only: src/apk3d typescript_files 81 to 82 and src/games 460 to 456, which is the new src/apk3d/sim/blank.ts and the four deleted view2d/prompt.ts copies of the panel work.",
+    "The counts match the tree at this HEAD: find src/apk3d -name '*.ts' returns 82 and find src/games -name '*.ts' returns 456.",
+    "asset-inventory.json adds one entry for src/apk3d/sim/blank.ts (the file exists) and removes the four view2d/prompt.ts entries (griffin-riders-escape, griffin-sky-joust, gryphon-patrol, spellweavers-run); after the change the file holds 0 prompt.ts entries and exactly 1 blank.ts entry.",
+    "No view2d/prompt.ts file remains anywhere under src, and no game imports a view2d prompt module, so the inventory lists the tree exactly.",
+    "Both files parse as JSON, and they are outputs of ./measure/generate.sh, which the repository rules require after managed facts change.",
+    "Contract impact: none. The generated facts describe file counts and paths; they hold no signature, no behaviour, and no text a player or a host reads."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD and status --porcelain: HEAD is 8f44db183c5c0f07361532163222036c87e94565, clean except untracked review logs",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel log --oneline 220aabb2..8f44db18: one commit, 8f44db18 chore(measure): refresh generated facts for the sentence panel source changes (track_id: sentence_panel_20261223)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff --stat 220aabb2..8f44db18: 2 files, 6 insertions, 18 deletions, both in measure/generated/",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff 220aabb2..8f44db18: two count lines in architecture.json, one added and four removed source entries in asset-inventory.json",
+    "find src/apk3d -name '*.ts' | wc -l -> 82; find src/games -name '*.ts' | wc -l -> 456: the regenerated counts match the tree",
+    "grep -c 'view2d/prompt.ts' measure/generated/asset-inventory.json -> 0; grep -c 'sim/blank.ts' -> 1; find src -name 'prompt.ts' -> no output",
+    "node -e \"require('./measure/generated/architecture.json'); require('./measure/generated/asset-inventory.json')\": both files parse"
+  ],
+  "changed_files": [
+    "measure/generated/architecture.json (2 count lines)",
+    "measure/generated/asset-inventory.json (1 source entry added, 4 removed)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The two regenerated counts match the tree at this HEAD (find gives 82 in src/apk3d and 456 in src/games) and the inventory entries match the files that exist."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The claim is verified by direct file counts and JSON parses rather than by a failing-first test, and generated facts carry no test of their own."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 220aabb2..8f44db18 names only the 2 briefed generated files in one chore commit."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command: the diff, the two find counts, the two grep counts, and the JSON parse."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "sentence_panel_20261223",
+  "phase": "## Phase 1: Panel",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "f9d3c2125f7deb7f0b4e927c90ee174e045c96e6",
+  "audited_head_sha": "f9d3c2125f7deb7f0b4e927c90ee174e045c96e6",
+  "head_confirmed_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The diff adds one kit sentence panel and wires all 18 sentence games in both views to it. Every caller passes words, the found count, the helper flag, and the translation in kit order. The count resets on a new sentence in each core or view, and the kit rebuilds the panel on every call. The cartridge documentation matches the code except one sentence about the drawn button.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: docs/apk3d-cartridge.md:676 states \"The drawn button does not grow\", but this range grew the default drawn disc of StatusBar2D.icon from 36 to 44 game px (src/apk3d/view2d/hud2d.ts:207, radius 18 -> 22). Rationale: documentation accuracy only; no acceptance criterion, function as its user meets it, data, security, public fact, or test proof breaks."
+  ],
+  "evidence": [
+    "HEAD is current: git rev-parse HEAD returns f9d3c2125f7deb7f0b4e927c90ee174e045c96e6, which equals audited_head_sha and role_base_sha; phase_base_sha 6a16a55f is the range start.",
+    "Caller inventory: 36 game callers, one per view of the 18 games, all in signature order (words, found, helper, translation); the card form appears in castle-defense (src/games/castle-defense/view/hud.ts:100 and view2d/game.ts:108), the bubble and meaning-only forms in potion-rush (view/game.ts:271 and view2d/game.ts:467).",
+    "Kit signatures are backward compatible: sentenceBar gained an optional 5th argument (src/apk3d/hud/widgets.ts:203), WordPanel2D.sentence an optional 4th (src/apk3d/view2d/hud2d.ts:317), banner an optional 5th (hud2d.ts:124); Card2D.sentence (card2d.ts:404), sentenceBlock (hud2d.ts:248, re-exported view2d/index.ts:28) and blankOf (sim/index.ts:2) are additions.",
+    "No caller outside the 18 sentence games uses sentenceBar, WordPanel2D.sentence, Card2D.sentence or sentenceBlock (grep over src returns only the 18 games, the kit and tests); games outside the 18 keep WordPanel2D.target, which this range does not change.",
+    "Count advance and reset: each core resets on a new sentence, for example src/games/abyssal-well/core/sim.ts:97, src/games/labyrinth/core/sim.ts:231, src/games/realm-carver/core/sim.ts:234; sorcerer-ziggurat resets shown.found on ritualStarted (view2d/game.ts:219, view/game.ts:154); castle-defense resets state.built (core/sim.ts:183); potion-rush shows no count by design (spec requirement 3).",
+    "No game in the 18 has a restart command, so a restart remounts a fresh instance with fresh closure state (for example abyssal-well words and meaning live in createGame); the kit rebuilds the whole panel on each call (hud2d.ts:337 show destroys the old box first, widgets.ts:211 replaces innerHTML), so a lower count cannot show stale slots.",
+    "Language change: the panel reads the story translation field (spec requirement 5) and draws only underscores as blanks; the range adds no Thai product text (the only new Thai string is the test fixture MEANING in tests/games/shared/sentence-panel-harness.ts:57).",
+    "Tap areas are correct against the installed Phaser 4.2.1: pointWithinHitArea adds displayOriginX/Y (node_modules/phaser/src/input/InputManager.js:966) and a Container reports width * 0.5 (Container.js:299), so the button box {x:0, y:(48-55)/2, width:w, height:55} covers the full drawn button and the disc box centered at (r,r) matches the comment at hud2d.ts:212; icon spacing min(edge - r, tapEdge - tap/2) keeps two tap areas apart.",
+    "Documentation section 9.2 (docs/apk3d-cartridge.md:649-670) matches the code: all five listed call forms exist and are used, and the marks data-sentence-panel, data-sentence-meaning, sentence-panel and sentence-meaning are set where the doc says (widgets.ts:204 and hud2d.ts:277,281).",
+    "Spec requirement 6 is tested: tests/games/shared/sentence-panel-geometry-2d.test.ts checks the sorcerer meaning against every word card in portrait and landscape, and it passes.",
+    "Existing phone evidence: out/sentence-panel/report.json holds 36 entries (18 games x phone and short) with overlaps [] and overflow false in every entry, and the 72 pictures exist; src at f9d3c212 equals src at 1f49f615 because the final merge brought only measure/ files.",
+    "Out of scope as briefed: the 8 tests/games/magic-defense files change only in commits 88fca9b6 and 1ae9a4cb of track browser_test_teardown_20261222 (git log --name-only confirms).",
+    "No test drives a game from sentence 1 to sentence 2, so per-game count advance rests on code reading above; the kit test covers counts 0 to n on the panel API (tests/games/shared/sentence-panel-kit.test.ts:24,71)."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD and status --porcelain: HEAD is f9d3c2125f7deb7f0b4e927c90ee174e045c96e6, clean except untracked review-a files of another role",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff --stat 6a16a55f..f9d3c212 -- src docs tests: 75 files, 67 in scope for this review",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel log --oneline 6a16a55f..f9d3c212: 21 commits, all tagged (track_id: sentence_panel_20261223) except 88fca9b6 and 1ae9a4cb of browser_test_teardown_20261222",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff 6a16a55f..f9d3c212 -- src docs: full read of kit, 18 games, docs sections 9.2 and 9.3",
+    "grep -rn 'sentenceBar(|.sentence(|sentenceBlock(' over src and tests: 40 src matches and 12 test matches, all in signature order",
+    "grep -rn 'new WordPanel2D' over src: 21 matches, 16 in the 18 games and 5 in games outside the 18 that call target() only",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-panel && pnpm typecheck': exit 2, every reported error sits in a file the range does not change (assets/*, tests/part.test.ts, tests/primary-covers-muse.test.ts, tests/storytime-faces-r2-guards.test.ts, tests/games/castle-defense/rules.adversarial.test.ts:195), so the range adds no type error",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-panel && npx vitest run tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts': 3 files passed, 28 tests passed",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-panel && npx vitest run tests/games/shared/sentence-panel-loop.test.ts': 1 file passed, 36 tests passed (18 games x 2 views)",
+    "cat out/sentence-panel/report.json: 36 entries, overlaps [] and overflow false for all, meaning text and blanks present, potion-rush meaning only"
+  ],
+  "changed_files": [
+    "kit src (7): src/apk3d/hud/hud.css, src/apk3d/hud/widgets.ts, src/apk3d/sim/blank.ts, src/apk3d/sim/index.ts, src/apk3d/view2d/card2d.ts, src/apk3d/view2d/hud2d.ts, src/apk3d/view2d/index.ts",
+    "game src (53): both views of all 18 sentence games, 4 deleted view2d/prompt.ts copies, 4 shortened strings.en.ts files, 6 game css files",
+    "docs (1): docs/apk3d-cartridge.md sections 9.2 and 9.3",
+    "tests (6): tests/apk3d/sentence-panel.test.ts, tests/games/shared/sentence-panel-harness.ts, sentence-panel-kit.test.ts, sentence-panel-loop.test.ts, sentence-panel-geometry-2d.test.ts, tests/host/sentence-panel-shots.browser.test.ts",
+    "excluded as other track (8): tests/games/magic-defense/*.test.ts from commits 88fca9b6 and 1ae9a4cb (browser_test_teardown_20261222)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 36 game callers pass (words, found, helper, translation) in kit order, for example src/games/labyrinth/view2d/game.ts:197, and each core resets the count, for example src/games/abyssal-well/core/sim.ts:97."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tests/games/shared/sentence-panel-loop.test.ts:22 proves meaning and no answer word in 36 cases with failing-first order (0b464256 before f7075e1a), but it reads the start state only, so per-game count advance rests on code reading."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The range changes only kit, the 18 games, docs and panel tests; the 8 magic-defense test edits come from commit 88fca9b6 of track browser_test_teardown_20261222."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command or a file: typecheck exit 2 named by file, 64 panel tests passed through heavy-run.sh, and out/sentence-panel/report.json holds 36 entries with no overlap."
+    }
+  ]
+}

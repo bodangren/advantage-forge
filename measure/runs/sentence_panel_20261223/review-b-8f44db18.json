@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "sentence_panel_20261223",
+  "phase": "Phase 1: Panel",
+  "baseline_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "phase_base_sha": "6a16a55fc37bcd3d7a412b1b6cdd052d201a2efe",
+  "role_base_sha": "220aabb231ffa2d07aabc5e9115e48f02158eaff",
+  "audited_head_sha": "8f44db183c5c0f07361532163222036c87e94565",
+  "status": "pass",
+  "security_applicability": "applicable",
+  "summary": "Re-review of fix_base_sha 220aabb2..audited_head_sha 8f44db18 (HEAD is current at 8f44db183c5c0f07361532163222036c87e94565, git rev-parse HEAD matches). One commit, 8f44db18, refreshes two generated facts files: measure/generated/architecture.json (typescript_files 81->82 for src/apk3d, 460->456 for src/games) and measure/generated/asset-inventory.json (adds src/apk3d/sim/blank.ts, removes four view2d/prompt.ts entries). Every changed line is a count or a source_path/source_present pair; the diff contains no token, secret, password, email, credential, or personal data (a keyword grep hits only the '@' of the hunk headers). The counts match the working tree: find src/apk3d -name '*.ts' gives 82 and find src/games gives 456, src/apk3d/sim/blank.ts exists, and src/games/spellweavers-run/view2d holds only game.ts, so the removed prompt.ts entries are correct. The range touches no code, test, or configuration file. No A2 or A6 trigger. No blocking or nonblocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "SECURITY APPLICABILITY: the phase_base_sha..audited_head_sha range contains the panel code audited at f9d3c212; this fix range itself holds only generated counts and file paths, so no data flow, input, or secret handling changed.",
+    "git rev-parse HEAD -> 8f44db183c5c0f07361532163222036c87e94565, so the audited head is current.",
+    "git diff --stat 220aabb2..8f44db18 -> measure/generated/architecture.json (4 lines) and measure/generated/asset-inventory.json (20 lines) only; no code, test, or configuration file changed.",
+    "measure/generated/architecture.json changes only 'typescript_files' counts: src/apk3d 81->82, src/games 460->456.",
+    "find src/apk3d -name '*.ts' | wc -l -> 82 and find src/games -name '*.ts' | wc -l -> 456 at 8f44db18, so both regenerated counts match the tree.",
+    "measure/generated/asset-inventory.json adds 'src/apk3d/sim/blank.ts' (present on disk, ls confirms) and removes four 'view2d/prompt.ts' entries; ls src/games/spellweavers-run/view2d/ returns only game.ts, so the removals match the tree.",
+    "git diff 220aabb2..8f44db18 | grep -inE 'key|token|secret|password|email|@|credential' matches only the seven '@' of the hunk headers; no sensitive value appears in the added lines.",
+    "Every added line is one of: a number (a file count), a 'source_path' string, or '\"source_present\": true' — counts and paths only.",
+    "No A2 trigger: no draft/published status flip in the range. No A6 trigger: no security 'resolved' claim in measure/tracks.md.",
+    "Proof on this HEAD: counts recomputed from the working tree with find/ls match the committed values, so the regeneration is not stale."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline 220aabb2..8f44db18",
+    "git diff --stat 220aabb2..8f44db18",
+    "git diff --numstat 220aabb2..8f44db18",
+    "git diff 220aabb2..8f44db18",
+    "find src/apk3d -name '*.ts' | wc -l",
+    "find src/games -name '*.ts' | wc -l",
+    "ls src/games/spellweavers-run/view2d/",
+    "ls src/apk3d/sim/blank.ts",
+    "git diff 220aabb2..8f44db18 | grep -inE 'key|token|secret|password|email|@|credential'",
+    "git log --format=%H -1 8f44db18"
+  ],
+  "changed_files": [
+    "measure/generated/architecture.json",
+    "measure/generated/asset-inventory.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Both regenerated counts (src/apk3d 82, src/games 456) match 'find ... -name *.ts | wc -l' at 8f44db18, and the added/removed inventory paths match ls of the tree."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "No test asserts these generated facts in this range; I verified the counts by recomputing them from the tree instead of by a failing-first test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 220aabb2..8f44db18 lists only measure/generated/architecture.json and measure/generated/asset-inventory.json."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim names a command result (find/ls/grep outputs) or a file path recorded in evidence."
+    }
+  ]
+}

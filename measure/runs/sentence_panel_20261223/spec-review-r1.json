@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "sentence_panel_20261223",
+  "phase": "track setup",
+  "baseline_sha": "ac1ee92d936060309cef44edbda893c83512f42d",
+  "audited_head_sha": "ac1ee92d936060309cef44edbda893c83512f42d",
+  "status": "pass",
+  "summary": "The specification is coherent, matches the order's section 2.1, reuses cited code, and leaves no blocking decision open. Four nonblocking findings: an undefined condition in requirement 7, an unnamed view in the phone-picture criterion, an unbounded wrap risk, and a stale priority date. HEAD equals the audited HEAD (master ac1ee92d).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] spec.md Requirements 7: The condition \"only when the change is small\" is undefined, so the go/no-go decision for the 44 px buttons was left to the implementer, and the requirement silently narrows order item 10, which covers all games and also the 3D sound button padding. Rationale: The zero-decision check leaves no design choice open; the plan resolved it by making the change (commit 1a312300), but the spec text alone would let a builder skip or widen it without a record. If requirement 7 were dropped as \"not small\", the 44 px assertions in tests/games/shared/sentence-panel-geometry-2d.test.ts on branch sentence-panel would have to change.",
+    "F2 [Nit] spec.md Done when: The criterion \"one phone picture (390 x 844) of each of the 18 games\" does not name the view, and the 2D view is where 11 games printed the full answer. Rationale: Read as written, a 3D-only picture set satisfies the letter of the criterion (as test-strategy.md section 7 reads it) and does not prove the 2D fix; if the spec named both views, tests/host/sentence-panel-shots.browser.test.ts on branch sentence-panel would need a 2D pass per game.",
+    "F3 [Nit] spec.md Risk to check: The taller-panel risk has no acceptance bound, such as a maximum meaning wrap at 390 x 844. Rationale: Only the per-game phone picture step would reveal a 3-line meaning pushing the play area away; a wrap bound in the spec would make the risk testable instead of observational.",
+    "F4 [Nit] spec.md Date and priority: \"directly after the redraws of 26 December\" conflicts with the PM order of 2026-12-23 that started this track three days earlier. Rationale: The plan records the earlier start, but spec.md still states the old ordering, which misleads a future reader about when the panel was due."
+  ],
+  "evidence": [
+    "HEAD confirmed: git rev-parse HEAD = ac1ee92d936060309cef44edbda893c83512f42d (master), equals audited_head_sha.",
+    "Pattern file exists on master: src/games/gryphon-patrol/view2d/prompt.ts (PromptPanel2D, meaning + blanks).",
+    "Exactly four prompt.ts copies exist on master: griffin-riders-escape, griffin-sky-joust, gryphon-patrol, spellweavers-run; the branch deletes all four.",
+    "3D sentence bar exists at src/apk3d/hud/widgets.ts:182 (sentenceBar(el, words, found, markNext)); 2D word panel at src/apk3d/view2d/hud2d.ts:204 (sentence(words, next, helper)); 2D icon radius at hud2d.ts:176.",
+    "translation field exists in story data, e.g. src/games/astral-mage/core/content.ts:24,39 and core/types.ts:23.",
+    "All 18 games named in spec Scope exist under src/games/ on master; the list matches review.md matrix 4.2 sentence games.",
+    "Refer sorcerer_thai_line_overlap_20261223 track folder exists under measure/tracks/.",
+    "Plan paths (src/apk3d/hud/widgets.ts, hud.css.ts, view2d/hud2d.ts, tests/games/shared/sentence-panel-*) name file locations and the test-strategy names normal and edge cases (found 0..n, empty translation, potion-rush meaning-only, sorcerer overlap, 44 px).",
+    "Branch sentence-panel (worktree /home/daniebo/Desktop/advantage-forge-panel, HEAD 220aabb2) converts all 18 games including the eight own-code games, matching spec requirement 2 read as 'all games use the kit panel'."
+  ],
+  "commands": [
+    "git rev-parse HEAD (ac1ee92d936060309cef44edbda893c83512f42d)",
+    "git log --oneline -3; git worktree list (confirms sentence-panel worktree at 220aabb2)",
+    "ls src/games/; ls src/games/gryphon-patrol/view2d/; ls measure/tracks/ | grep -i sorcerer",
+    "grep sentenceBar src/apk3d/hud/widgets.ts (line 182)",
+    "grep sentence|icon src/apk3d/view2d/hud2d.ts (lines 176, 204)",
+    "grep -rl prompt src/games/*/view2d/*.ts; ls src/games/*/view2d/prompt.ts (four copies)",
+    "grep translation src/games/astral-mage (content.ts:24,39; types.ts:23)",
+    "git log --oneline master..HEAD and git diff --stat master...HEAD in the sentence-panel worktree"
+  ],
+  "changed_files": [
+    "measure/runs/sentence_panel_20261223/spec-review-r1.json",
+    "measure/runs/sentence_panel_20261223/spec-review-r1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "One shared sentence panel lives in the 3D kit (src/apk3d/). The Thai meaning sits on top, blanks stand for unfound words, and the panel looks and behaves the same in the 3D and 2D views. All 18 sentence games adopt it; the four copies of the gryphon-patrol 2D prompt pattern move into the kit and the copies are removed. potion-rush keeps its full word order and shows only the meaning; the meaning line hides when an item has no translation; Sorcerer Ziggurat 2D no longer has the panel covering word cards; and, only if the change is small, the 2D round buttons grow to 44 px. The meaning comes from the existing translation field, the track adds no Thai text, and it is done when a loop test over the 18 games in both views proves the meaning shows and no answer word shows early, plus the PM gets one 390 x 844 phone picture per game.",
+    "current_system": "Today the 3D view of ten sentence games shows only blanks: the kit's sentenceBar (src/apk3d/hud/widgets.ts:182) takes words, a found count, and a mark, with no meaning parameter. In 2D, the kit's WordPanel2D.sentence (src/apk3d/view2d/hud2d.ts:204) prints the full English sentence from the start, so a weak phone gives a copy exercise. The Thai meaning already exists in the story data as the translation field (for example src/games/astral-mage/core/content.ts:39) but no view of those ten games shows it. One game, gryphon-patrol, already draws meaning plus blanks in its own 2D prompt panel (src/games/gryphon-patrol/view2d/prompt.ts), three games hold copies of that file, and eight games draw the meaning in their own view code. The panel pattern is 2D-only today; the 3D side has the sentence bar and no meaning line."
+  }
+}

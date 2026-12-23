@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "sentence_panel_20261223",
+  "phase": "## Phase 1: Panel",
+  "baseline_sha": "f9d3c2125f7deb7f0b4e927c90ee174e045c96e6",
+  "fix_base_sha": "f9d3c2125f7deb7f0b4e927c90ee174e045c96e6",
+  "role_base_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "audited_head_sha": "05c998e9e631ad38ba285c82578eef57be2dd8f9",
+  "head_confirmed_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Commit 05c998e9 replaces the false sentence in section 9.3 with the drawn sizes of both 2D round buttons. Every stated size matches src/apk3d/view2d/hud2d.ts, so F1 is withdrawn. No new defect sits in the changed lines.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: the sentence at docs/apk3d-cartridge.md:676 no longer claims that the drawn button does not grow; section 9.3 now states the drawn sizes, and each one matches src/apk3d/view2d/hud2d.ts.",
+    "The pill claim matches: button draws w = Math.max(80, label.width + 30) and h = 48 (src/apk3d/view2d/hud2d.ts:160-161), unchanged across the phase, so '48 game px high and at least 80 game px wide, as before' is true and 'only its tap area is higher' is true because the tap box height is TAP_MIN = 55 (hud2d.ts:144,166).",
+    "The disc claim matches: the default radius is 22 (hud2d.ts:207), so the drawn disc is 44 game px across; the fix base 6a16a55f and f9d3c212 both held radius 18, so 'it was 36 game px, radius 18' is true.",
+    "The tap claim matches: tap = Math.max(TAP_MIN, 2 * r) (hud2d.ts:208), a 55 game px square, or a square the size of the disc when a radius passes 27.5.",
+    "The two unchanged claims still hold: 55 game px is 44 px on a 390 px phone (55 * 390 / 480 = 44.5), and icon spacing min(edge - r, tapEdge - tap/2) keeps two tap areas apart.",
+    "The fix commit touches only docs/apk3d-cartridge.md and the task result line in measure/tracks/sentence_panel_20261223/plan.md; plan.md now records the disc growth with commit f7075e1a, which is the commit that changed the radius.",
+    "git rev-parse HEAD returns 05c998e9e631ad38ba285c82578eef57be2dd8f9, which equals audited_head_sha and role_base_sha; the worktree holds only untracked review logs of other roles."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/advantage-forge-panel log --oneline f9d3c212..05c998e9: one commit, 05c998e9 docs: state the drawn sizes of the 2D round buttons (track_id: sentence_panel_20261223)",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel diff f9d3c212..05c998e9: docs/apk3d-cartridge.md section 9.3 (4 lines replaced by 6) and one task result line in measure/tracks/sentence_panel_20261223/plan.md",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel rev-parse HEAD and status --porcelain: HEAD is 05c998e9e631ad38ba285c82578eef57be2dd8f9, clean except untracked review logs",
+    "grep -n 'const w = Math.max|const h = 48|options.radius ?? 22|const tap = Math.max|export const TAP_MIN' src/apk3d/view2d/hud2d.ts: lines 144, 160, 161, 207, 208 give the drawn and tap sizes the doc now states",
+    "git -C /home/daniebo/Desktop/advantage-forge-panel show f9d3c212:docs/apk3d-cartridge.md | grep -n 'The drawn button does not grow': the false sentence sat at line 676 at the fix base and is gone at HEAD",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-panel && npx vitest run tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts tests/games/shared/sentence-panel-loop.test.ts': 4 files passed, 64 tests passed at HEAD"
+  ],
+  "changed_files": [
+    "docs/apk3d-cartridge.md (section 9.3, lines 676-680)",
+    "measure/tracks/sentence_panel_20261223/plan.md (one task result line, record only)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Each drawn and tap size in docs/apk3d-cartridge.md:676-680 matches src/apk3d/view2d/hud2d.ts:144,160-161,207-208, and the old false sentence is gone."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 64 panel tests pass at HEAD through heavy-run.sh, but no test asserts the section 9.3 sizes; the fix is verified by reading the code."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The fix commit touches only docs/apk3d-cartridge.md and one plan.md result line, exactly the routed F1."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command or a file line, including git show of the false sentence at the fix base and the 64 passing tests at HEAD."
+    }
+  ]
+}

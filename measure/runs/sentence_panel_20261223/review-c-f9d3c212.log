@@ -1,0 +1,17 @@
+review-c run 15644, track sentence_panel_20261223, phase "## Phase 1: Panel".
+Scope: contract applicable. Range 6a16a55f..f9d3c212 (src, docs, tests). HEAD f9d3c212 confirmed current.
+Audit only: API wiring, count advance and reset, host and export compatibility, documentation.
+Result JSON: measure/runs/sentence_panel_20261223/review-c-f9d3c212.json
+MEASURE_AGENT_RESULT
+run_id: 15644
+role: review-c
+status: pass
+track: sentence_panel_20261223
+phase: ## Phase 1: Panel
+commits: 6a16a55f..f9d3c212, audited head f9d3c212 (confirmed current, equals role_base_sha)
+tests_run: heavy-run.sh -c 'pnpm typecheck' -> exit 2, errors only in files the range does not change; heavy-run.sh -c 'npx vitest run tests/apk3d/sentence-panel.test.ts tests/games/shared/sentence-panel-kit.test.ts tests/games/shared/sentence-panel-geometry-2d.test.ts' -> 28 passed; heavy-run.sh -c 'npx vitest run tests/games/shared/sentence-panel-loop.test.ts' -> 36 passed
+files: measure/runs/sentence_panel_20261223/review-c-f9d3c212.json and review-c-f9d3c212.log written; audited diff holds 67 in-scope files (7 kit src, 53 game src, 1 doc, 6 tests)
+plan_updates: none (audit-only role)
+known_failures: pnpm typecheck exits 2 on pre-existing errors in files the range does not change (assets/*, tests/part.test.ts, tests/primary-covers-muse.test.ts, tests/storytime-faces-r2-guards.test.ts, tests/games/castle-defense/rules.adversarial.test.ts:195); tests/host/sentence-panel-shots.browser.test.ts not run here because it writes out/ outside this role's write scope
+handoff: no blocking finding. F1 (Nit) docs/apk3d-cartridge.md:676 says the drawn button does not grow, but hud2d.ts:207 grew the default icon disc from 18 to 22 game px; route it to a follow-up card. Contract applicable, all 36 game callers wire the kit API in signature order, count resets live in the cores, phone report holds 36 entries with no overlap.
+END_MEASURE_AGENT_RESULT

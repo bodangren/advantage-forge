@@ -1,0 +1,26 @@
+# Review B: security and data handling
+
+Track: sentence_panel_20261223. Phase 1: Panel.
+Range: 6a16a55f..f9d3c212 (src, tests). HEAD is current at f9d3c212.
+Scope: story translation text and sentence words on screen in 3D (DOM) and 2D (canvas), unsafe HTML,
+empty/very long/missing meaning, new input/storage/network, and test writes or network.
+The in-range magic-defense and browser teardown edits belong to browser_test_teardown_20261222 and are out of scope.
+
+Result: no blocking or nonblocking security/data finding. The DOM path escapes with esc();
+the 2D path uses Phaser Text (canvas); empty meanings are hidden; long words cannot grow a blank
+past 6 underscores. No new input, storage, or network. Test files write only under the repo out/
+folder and reach only the local vite rig. The 36-case loop, kit, geometry and kit-unit tests pass
+on this HEAD (4 files, 64 tests).
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: sentence_panel_20261223
+phase: Phase 1: Panel
+commits: f9d3c212 (audited head; no commit by this role)
+tests_run: HEAVY_PRIORITY=p1 heavy-run.sh vitest run sentence-panel-loop + sentence-panel-kit + sentence-panel-geometry-2d + apk3d/sentence-panel -> 4 files, 64 tests passed (loop ran 36 cases)
+files_changed: measure/runs/sentence_panel_20261223/review-b-f9d3c212.json, measure/runs/sentence_panel_20261223/review-b-f9d3c212.log
+plan_updates: none
+known_failures: none
+handoff: No blocking finding. Security applicability is applicable for the new 3D DOM innerHTML sink only; the sink escapes with esc(), the 2D path is canvas text, empty/missing meanings hide, and no storage, network, or new input is added. Test artifacts write only under out/sentence-panel and reach only the local vite rig. Audit-only role; route blockers to Green if a later range adds an unescaped insertion.
+END_MEASURE_AGENT_RESULT
