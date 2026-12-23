@@ -23,5 +23,6 @@ Paths: src/apk3d/hud/widgets.ts, src/apk3d/hud/hud.css.ts, src/apk3d/view2d/hud2
 - [x] Task: Run the reviews.
   Result: reviews A, B, and C pass at `8f44db18`, after re-checks of each later commit (`review-a-8f44db18.json`, `review-b-8f44db18.json`, and `review-c-8f44db18.json` in `measure/runs/sentence_panel_20261223/`).
   Note: the full gate (lint, checks, full test suite) passes at `8f44db18`. Final acceptance is the next gate.
+- [ ] Task: Run the final acceptance.
 - [x] Task: Send the 18 phone pictures to the PM.
   Result: sheets `measure/runs/sentence_panel_20261223/phones-3d.png` and `phones-2d.png` (local files). The picture test is commit `1bc22e4d`.
