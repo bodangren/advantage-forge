@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 
 /**
  * Compact breakpoint boundary for the Magic Defense 3D status bar (A-R10-1/C-R10-1).
@@ -83,6 +83,7 @@ async function sharedPlayedPage(): Promise<Page> {
   if (sharedPage && !sharedPage.isClosed()) return sharedPage;
   sharedPage = undefined;
   const page = await browser!.newPage({ viewport: { width: 320, height: 480 }, hasTouch: true });
+  onTestFinished(() => (sharedPage === page ? undefined : page.close()));
   await page.goto(`${server!.resolvedUrls!.local[0]}?qc=1&renderer=three&stories=fixtures`);
   await page.waitForFunction('window.__apk3dReady === true');
   await page.locator('[data-helper]').uncheck();

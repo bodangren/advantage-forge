@@ -1,7 +1,7 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 import { checkRailFrame, inside, type Box, type RailSample, type Viewport } from './rail-frame-check.js';
 
 /**
@@ -343,6 +343,7 @@ async function sharedSeededPage(): Promise<Page> {
   if (sharedPage && !sharedPage.isClosed()) return sharedPage;
   sharedPage = undefined;
   const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  onTestFinished(() => (sharedPage === page ? undefined : page.close()));
   await seedPage(page);
   await mountGame(page);
   await playCorrectCasts(page, CORRECT_CASTS);

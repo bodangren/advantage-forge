@@ -1,6 +1,6 @@
 import { chromium, type Browser } from 'playwright';
 import { createServer } from 'vite';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 
 it('keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation', async () => {
   const server = await createServer({
@@ -15,6 +15,7 @@ it('keeps the sound control and the missile labels inside the 320px touch viewpo
       args: ['--use-angle=gl', '--enable-unsafe-swiftshader'],
     });
     const page = await browser.newPage({ viewport: { width: 320, height: 480 }, hasTouch: true });
+    onTestFinished(() => page.close());
     await page.goto(`${server.resolvedUrls!.local[0]}?qc=1&renderer=three&stories=fixtures`);
     await page.waitForFunction('window.__apk3dReady === true');
     await page.locator('[data-helper]').uncheck();
