@@ -161,7 +161,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const sentence = s.shift[Math.min(s.realm, s.realms - 1)];
-      if (sentence) panel.sentence(sentence.words, s.phase === 'complete' ? sentence.words.length : s.next, s.helper);
+      if (sentence) panel.sentence(sentence.words, s.phase === 'complete' ? sentence.words.length : s.next, s.helper, sentence.translation);
       arena.top = panel.bottom;
       status.set(t('realm', { realm: Math.min(s.realm + 1, s.realms), realms: s.realms }), `${t('courage')} ${'●'.repeat(s.courage)}${'○'.repeat(s.maxCourage - s.courage)}`);
     }

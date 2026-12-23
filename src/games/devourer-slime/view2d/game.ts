@@ -171,7 +171,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const sentence = s.shift[s.sentence];
-      if (sentence) panel.sentence(sentence.words, s.next, s.helper);
+      if (sentence) panel.sentence(sentence.words, s.next, s.helper, sentence.translation);
       arena.top = panel.bottom;
       for (const b of s.bubbles) {
         const view = bubbles.get(b.id);

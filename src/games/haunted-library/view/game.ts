@@ -177,7 +177,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const sentence = s.shift[s.room];
-    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
     for (const d of s.doors) {
       const view = doors.get(d.id);
       if (!view) continue;

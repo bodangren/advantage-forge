@@ -147,7 +147,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     function drawHud(): void {
       const s = sim.state;
       const blade = s.forge[s.sentence];
-      if (blade) panel.sentence(blade.words, s.next, s.helper);
+      if (blade) panel.sentence(blade.words, s.next, s.helper, blade.translation);
       arena.top = panel.bottom;
       const right = s.runes.find((r) => isRight(s, r))?.id;
       for (const rune of s.runes) {

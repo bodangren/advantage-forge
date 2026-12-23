@@ -121,7 +121,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   function drawBar(): void {
     const s = sim.state;
     const sentence = s.shift[s.room];
-    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper);
+    if (sentence) sentenceBar(bar, sentence.words, s.next, s.helper, sentence.translation);
     const right = new Set(s.helper ? rightCrystalsOf(s).map((c) => c.id) : []);
     for (const [id, view] of crystals) view.tag.classList.toggle('next', right.has(id));
     roomEl.textContent = t('room', { room: Math.min(s.room + 1, s.rooms), rooms: s.rooms });
