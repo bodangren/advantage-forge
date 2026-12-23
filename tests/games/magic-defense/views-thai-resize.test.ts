@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 
 /**
  * Meaning rail resize regression for the Magic Defense 3D HUD (DEBT-R10-THAI-RESIZE,
@@ -165,6 +165,7 @@ async function readLeftovers(page: Page): Promise<{ floating: number; leaders: n
 
 async function mountSeededAt(width: number, height: number): Promise<Page> {
   const page = await browser!.newPage({ viewport: { width, height }, hasTouch: true });
+  onTestFinished(() => page.close());
   await seedPage(page);
   await mountGame(page);
   await playCorrectCasts(page, CORRECT_CASTS);
@@ -174,6 +175,15 @@ async function mountSeededAt(width: number, height: number): Promise<Page> {
 
 function thaiItems(items: RailItemBox[]): RailItemBox[] {
   return items.filter((item) => /[ก-๙]/.test(item.text));
+}
+
+async function readFreshThaiItems(): Promise<RailItemBox[]> {
+  const fresh = await mountSeededAt(390, 844);
+  try {
+    return thaiItems(await readRail(fresh));
+  } finally {
+    await fresh.close();
+  }
 }
 
 function expectInsideViewport(items: RailItemBox[], width: number, context: string): void {
@@ -220,8 +230,8 @@ async function expectNoLeftovers(page: Page, context: string): Promise<void> {
 }
 
 it('live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount', async () => {
+  const freshItems = await readFreshThaiItems();
   const page = await mountSeededAt(360, 640);
-  const fresh = await mountSeededAt(390, 844);
   try {
     const held = thaiItems(await readRail(page));
     expect(
@@ -231,13 +241,11 @@ it('live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount', async
     await page.setViewportSize({ width: 390, height: 844 });
     await settleCard(page);
     const resized = thaiItems(await readRail(page));
-    const freshItems = thaiItems(await readRail(fresh));
     expectInsideViewport(resized, 390, 'live resize 360x640 -> 390x844');
     expectMatchesFresh(resized, freshItems, 'live resize 360x640 -> 390x844');
     await expectNoLeftovers(page, 'live resize 360x640 -> 390x844');
   } finally {
     await page.close();
-    await fresh.close();
   }
 }, 180_000);
 
@@ -290,6 +298,7 @@ it('seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no 
 it('resize storm across five sizes ends with the rail equal to the fresh mount', async () => {
   const sizes = [320, 844, 1280, 320, 360, 390] as const;
   const heights = [480, 390, 720, 480, 640, 844] as const;
+  const freshItems = await readFreshThaiItems();
   const page = await mountSeededAt(320, 480);
   try {
     const held = thaiItems(await readRail(page));
@@ -304,13 +313,7 @@ it('resize storm across five sizes ends with the rail equal to the fresh mount',
     await settleCard(page);
     const stormed = thaiItems(await readRail(page));
     expectInsideViewport(stormed, 390, 'resize storm ending at 390x844');
-    const fresh = await mountSeededAt(390, 844);
-    try {
-      const freshItems = thaiItems(await readRail(fresh));
-      expectMatchesFresh(stormed, freshItems, 'resize storm ending at 390x844');
-    } finally {
-      await fresh.close();
-    }
+    expectMatchesFresh(stormed, freshItems, 'resize storm ending at 390x844');
     await expectNoLeftovers(page, 'resize storm ending at 390x844');
   } finally {
     await page.close();

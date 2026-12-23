@@ -2,7 +2,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 import { visibleItemBox, type RailClip } from './rail-frame-check.js';
 
 /**
@@ -316,7 +316,10 @@ const sharedCrowded = new Map<boolean, Page>();
 async function sharedCrowdedPage(helperOn: boolean): Promise<Page> {
   const kept = sharedCrowded.get(helperOn);
   if (kept && !kept.isClosed()) return kept;
+  for (const other of sharedCrowded.values()) await other.close();
+  sharedCrowded.clear();
   const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  onTestFinished(() => (sharedCrowded.get(helperOn) === page ? undefined : page.close()));
   await seedPage(page);
   await mountCrowded(page, helperOn);
   await playCorrectCasts(page, CORRECT_CASTS);
@@ -326,9 +329,9 @@ async function sharedCrowdedPage(helperOn: boolean): Promise<Page> {
   return page;
 }
 
-for (const { viewport, scales } of CASES) {
-  for (const percent of scales) {
-    for (const helperOn of HELPERS) {
+for (const helperOn of HELPERS) {
+  for (const { viewport, scales } of CASES) {
+    for (const percent of scales) {
       const mode = helperOn ? 'helper-on' : 'helper-off';
       const name = `crowded rail ${viewport.width}x${viewport.height} @ ${percent}% ${mode} keeps every meaning clear`;
       it(

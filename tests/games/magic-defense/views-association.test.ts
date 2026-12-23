@@ -1,7 +1,7 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
 
 /**
  * Missile-to-meaning association through shared markers (C-R14-1, FR-10).
@@ -201,7 +201,10 @@ const sharedPages = new Map<boolean, Page>();
 async function sharedSeededPage(helperOn: boolean): Promise<Page> {
   const kept = sharedPages.get(helperOn);
   if (kept && !kept.isClosed()) return kept;
+  for (const other of sharedPages.values()) await other.close();
+  sharedPages.clear();
   const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  onTestFinished(() => (sharedPages.get(helperOn) === page ? undefined : page.close()));
   await seedPage(page);
   await mountGame(page, helperOn);
   await playCorrectCasts(page, CORRECT_CASTS);
@@ -255,9 +258,9 @@ async function sampleAssociation(page: Page): Promise<AssociationSample> {
   return (await page.evaluate(code)) as AssociationSample;
 }
 
-for (const { viewport, scales, helper } of CASES) {
-  for (const percent of scales) {
-    for (const helperOn of helper) {
+for (const helperOn of [false, true]) {
+  for (const { viewport, scales } of CASES.filter((entry) => entry.helper.includes(helperOn))) {
+    for (const percent of scales) {
       const mode = helperOn ? 'helper-on' : 'helper-off';
       const name = `marker association ${viewport.width}x${viewport.height} @ ${percent}% ${mode} links each missile to one rail item`;
       it(
