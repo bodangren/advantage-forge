@@ -21,9 +21,9 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [ ] **Track: Release of the redrawn marks**
+- [~] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: planned. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo `origin/master` commit of the website files and the new landing screenshots in Primary. The Forge-only marks task follows after 10 January.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: in progress; the Forge-only marks task is in work since 2026-12-23. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo `origin/master` commit of the website files and the new landing screenshots in Primary.*
 
 - [ ] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*

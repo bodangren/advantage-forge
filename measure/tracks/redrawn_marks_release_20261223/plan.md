@@ -46,7 +46,8 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: commits caf1a7cd, 08170708
   - Evidence: handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` (100 files), applied after `handoff-marks-cb32fdcc.md`.
   - Versions: heroes 1.0.2, primary-chibi-2d 1.6.5.
-- [ ] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
+- [~] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
+  - Started 2026-12-23.
   - Scope: audit findings N1 to N5 in `measure/runs/riven_game_set_20261009/marks-audit.json`.
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
