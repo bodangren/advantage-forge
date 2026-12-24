@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+run_id: 17006
+role: final-acceptance
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+tests_run: PROJECT_LINT pass; PROJECT_CHECKS pass; PROJECT_TESTS pass, reused from bc42d9c443fed2b67c5568944521d18aea4ca2e4; measure/doctor.sh exit 0; 5 targeted Vitest files, 101 tests pass; scoped tsc of 31 asset roots exit 0. Not run again: full suite, textured builds, forge check.
+files: measure/runs/redrawn_marks_release_20261223/final-acceptance-32afc63f.json; measure/runs/redrawn_marks_release_20261223/final-acceptance-32afc63f.log
+plan_updates: none (audit only)
+known_failures: none blocking. Nonblocking: FA-1 plan.md:3 and :154 are out of date; FA-2 spec.md:44 omits 9b17f60e and 903c39f7; FA-3 the PROJECT_TESTS command of gates.json differs from the recorded command.
+handoff: Orchestrator: route to measure-closeout. Correct FA-1 and FA-2 in the closeout edit. Audited HEAD 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90.
+END_MEASURE_AGENT_RESULT

@@ -9,7 +9,7 @@ PM order (2026-12-23):
 - No two batches and no two phases run in parallel.
 - Order after the panel:
   1. The villager face and the goblin warrior face, for the picture of 26 December.
-  2. The cleric, by 10 January. Its redraw handoff is already done: see the [redrawn marks card](../redrawn_marks_release_20261223/plan.md).
+  2. The cleric, by 10 January. Its redraw handoff is already done: see the [redrawn marks card](../../archive/redrawn_marks_release_20261223/plan.md).
   3. The world assets.
 - Other equipment and characters wait.
 - A review goes only to a model route that can read pictures. `opencode/iceman-free` cannot.
@@ -119,7 +119,10 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Full suite at `019832af` (2026-12-24): 6080 passed, 1 failed, 15 expected fail, 29 skipped. Typecheck: the 53 known errors, none in a Riven file.
   - Failed: `ADV3-22e` in `tests/riven-phase3-adversarial.test.ts`. The live hidden contact count of `iron-helmet` is 28. The text in `fit.md` states 29.
   - Cause: the union fix of `sdf_union_interior_20261223` (`src/sdf/core.ts`) changes the count. The test passes at `6f4e0e85` and fails there with the new `core.ts`.
-  - `ADV3-22c` pins the text "29 points", so a change of `fit.md` alone cannot pass. Open: change the pin and the text to 28 before the acceptance.
+  - `ADV3-22c` pinned the text "29 points", so a change of `fit.md` alone could not pass.
+  - Closed (2026-12-24): commits `b3bcb697` and `2f42c297` change the pin and the text from 29 to 28 points.
+  - Result: `./forge check iron-helmet --pack riven-lands` gives `result ok`. The test file gives 71 passed and 5 expected fail.
+  - The Red role gate failed on one item only. Red changed `packs/riven-lands/fit.md`, a non-test file that a test pins, as the brief of the orchestrator told it to.
 
 ## Phase 6: Close
 

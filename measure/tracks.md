@@ -21,10 +21,6 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Release of the redrawn marks**
-  *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *PM order (2026-12-23): before the world assets. Status: in progress since 2026-12-24; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
-
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -414,6 +410,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: planned. No work now.*
 
 ## Archived Tracks
+
+- [x] Release of the redrawn marks, completed 2026-12-24. The marks, items, backdrops, the cleric model and sprites, 14 Forge-only sources, and the Primary coin icon were redrawn and released in Forge. Review A round 2 passed (run 16856, at 9c0273dd), Review C passed (run 16805, at bd3f148b), UX browser review round 2 passed (run 16928, at ea32d2d0), and final acceptance passed (run 17006, at 32afc63f). The demo art is published on `gh-pages` (`b7c71ebd`, `ccd6fb02`, `9b17f60e`, `903c39f7`). The live step (website files, screenshots, and the live coin check) moved to the monorepo release card and is not done. No adversarial test ran. The track moves to the archive.
+  *Link: [./archive/redrawn_marks_release_20261223/](./archive/redrawn_marks_release_20261223/)*
+  *Release of the redrawn marks*
 
 - [x] HUD touch follow-ups, completed 2026-12-24. The 3D HUD buttons answer a tap at any point of the drawn face while the pressed style shows (`6dd912ab`), the sound and story buttons have a 44 px tap area, and the joystick stays still on the sentence panel in 3D and 2D (`6dd912ab`). Final acceptance passed at bc42d9c4 (run 16927); merge `cb978be5`. No adversarial test ran. Two nits are recorded: F1, the `.btn:active::before` rule in `src/apk3d/hud/hud.css:328` reaches host buttons, carried to hud_pulse_followups_20261224; F2, a stale spec sentence, fixed in closeout. The real-phone tap is `deferred:monorepo` and is not done; the live step moves as one line to the monorepo release card. The track moves to the archive.
   *Link: [./archive/hud_touch_followups_20261223/](./archive/hud_touch_followups_20261223/)*

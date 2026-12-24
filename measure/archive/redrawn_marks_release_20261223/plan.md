@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The second demo update is published. Its live site check is part of the UX review rerun. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
+Status: done. The Forge tasks are done. The reviews and the final acceptance of the lane passed. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The second demo update is published. Its live site check passed in the UX browser review rerun. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -151,7 +151,7 @@ Track: `redrawn_marks_release_20261223`.
 - [x] Task: Publish the second demo art update. Commit on `gh-pages` `903c39f708f7521f5fa45596cab3d640d9dcc68a`
   - PM decision (2026-12-24): the demo art is published.
   - Checked 2026-12-24: `origin/gh-pages` is at `903c39f7`, a fast-forward from `ccd6fb02`, with 14 files changed.
-  - The live site check is part of the UX review rerun. It is not done yet.
+  - The live site check passed in the UX browser review rerun (run 16928, at `ea32d2d0`).
   - Source branch: local `marks-demo-art`, head `903c39f7`, on `ccd6fb02`.
   - It has two commits: `9b17f60e` (the art files) and `903c39f7` (the demo `pack.json`).
   - It replaces 13 files (1,522,579 bytes) with the released bytes of `demo/public/` at `f839ca06`.
@@ -160,9 +160,10 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: each of the 13 demo blobs equals the `demo/public/` blob at `e0d1fcbf`. Each new blob equals the blob at `f839ca06`.
   - The demo `pack.json` (1.0.0, built from `1accca7`) has new `byteSize` and `sha256` fields for 8 replaced files.
   - No other field of `pack.json` changed. All 8 entries match their files at `903c39f7`.
-- [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.
-  - Results so far: Review A round 2 pass (run 16856, at `9c0273dd`). Review C pass (run 16805, at `bd3f148b`). UX browser review partial (run 16911, at `ecb6db18`), rerun open.
-  - UX browser review round 2 pass (run 16928, at `ea32d2d0`, live demo): 15 of 15 live files match `gh-pages` `903c39f7`. This closes the rerun.
-  - Evidence: `measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json` and `.log`.
-  - Nonblocking F3 is on the card `lobby_hero_aria_20261224`. Nonblocking F2 is the planned card `game_2d_phone_layout_20261224`.
-  - Open: final acceptance and archive.
+- [x] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card. Commit `32afc63f`
+  - Result: Review A round 2 pass, Review C pass, UX browser review round 2 pass, final acceptance run 17006 pass at 32afc63f.
+  - Review A round 2 pass (run 16856, at `9c0273dd`). Review C pass (run 16805, at `bd3f148b`).
+  - UX browser review round 2 pass (run 16928, at `ea32d2d0`, live demo): 15 of 15 live files match `gh-pages` `903c39f7`.
+  - Final acceptance pass (run 17006, at `32afc63f`).
+  - Evidence: `measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json`, `measure/runs/redrawn_marks_release_20261223/final-acceptance-32afc63f.json`.
+  - Nonblocking F3 is on the card `lobby_hero_aria_20261224`. Nonblocking F2 is on the card `game_2d_phone_layout_20261224`.

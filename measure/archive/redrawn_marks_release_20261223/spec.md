@@ -41,4 +41,4 @@ Other tracks have commits in the same range. Reviews audit the listed commits, n
 - Forge-only assets: `6d67e20e`, `6a3b3457`, merge `53e073ac`.
 - Fourteen Forge sources: `87ae8316`, `99879c7c`, `f4b4b541`, `226fb2f6`, `01fd1c11`, `5054a2a6`, `0b7da31f`, `fd0d34c5`, `ba4689d6`, `90c9caff`, `7867cf8c`, `eb2a1eea`, `74807872`, `b2262716`, `6358f045`, merge `d3085127`.
 - Coin icon: `ca950392`.
-- Demo publish, branch `gh-pages`: `b7c71ebd`, `ccd6fb02`.
+- Demo publish, branch `gh-pages`: `b7c71ebd`, `ccd6fb02`, `9b17f60e`, `903c39f7`.

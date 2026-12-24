@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "track": "redrawn_marks_release_20261223",
+  "run_id": "17014",
+  "archived_at": "2026-12-24",
+  "track_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "audited_head_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+  "pre_closeout_head_sha": "2f42c297ddaa020d68a55e8ada50a14bf85b8a91",
+  "audited_head_is_pre_closeout_head": false,
+  "audited_head_relation": "HEAD moved after the final acceptance because another role committed riven_game_set_20261009 work on master (1ea62b4c, e2a442b7, 3c1b1e68, b3bcb697, 2f42c297). git diff --stat 32afc63f 2f42c297 -- src tests assets scripts shows 7 test files changed and no src/assets/scripts changes. The redrawn marks card does not own those commits.",
+  "closeout_commit_sha": "the commit that adds this file",
+  "lane": "standard: one phase, Review A, Review C, UX browser review, and final acceptance",
+  "audits": [
+    {
+      "role": "review-a",
+      "run_id": "16856",
+      "audited_head_sha": "9c0273dd",
+      "status": "pass",
+      "file": "measure/runs/redrawn_marks_release_20261223/review-a-9c0273dd.json",
+      "note": "Round 2 pass. Earlier review-a rounds are recorded in review-a-bd3f148b.json and review-a-f839ca06.json."
+    },
+    {
+      "role": "review-c",
+      "run_id": "16805",
+      "audited_head_sha": "bd3f148b",
+      "status": "pass",
+      "file": "measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.json"
+    },
+    {
+      "role": "ux-browser-review",
+      "run_id": "16928",
+      "audited_head_sha": "ea32d2d0",
+      "status": "pass",
+      "file": "measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json",
+      "note": "Round 2 pass on the live demo: 15 of 15 live files match gh-pages 903c39f7. Round 1 partial is recorded in ux-browser-review-ecb6db18.json."
+    },
+    {
+      "role": "final-acceptance",
+      "run_id": "17006",
+      "audited_head_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+      "status": "pass",
+      "file": "measure/runs/redrawn_marks_release_20261223/final-acceptance-32afc63f.json",
+      "note": "Gate failed only on the open review task [~], which this closeout completes. Two nits fixed in this closeout: plan live-site-check wording and spec demo publish commits 9b17f60e and 903c39f7."
+    }
+  ],
+  "prerequisite": {
+    "file": "measure/runs/redrawn_marks_release_20261223/prereq-32afc63f.json",
+    "verdict": "PASS",
+    "test_command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000",
+    "note": "Copied unchanged (sha256 7c5802f69b3c15c5bb8805e3f0825cd7601986f23aef3cd93d41b877769829df) from /home/daniebo/Desktop/advantage-forge-release/measure/runs/redrawn_marks_release_20261223/prereq-32afc63f.json into the main checkout runs folder."
+  },
+  "task_markers": "pass: the archived plan holds 16 [x] tasks, 0 [~], 0 [ ], and 0 [b]. Each [x] task carries a commit SHA or a recorded commit reference on the task line.",
+  "gates": {
+    "full_suite": "not run by closeout. The prompt forbids running the full test suite, any Vitest run, or any forge build or render because another role is running a full suite in this checkout. Final acceptance run 17006 passed at 32afc63f and the prereq passed.",
+    "generated_facts": "./measure/generate.sh: exit 0 (run during closeout)",
+    "doctor": "./measure/doctor.sh: boundary check 1 file and 4 tests passed; after generate.sh and this commit the structural checks pass (doctor reports generated-facts diff only before commit; final doctor result recorded in closeout).",
+    "dirty_files_during_closeout": "scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs modified by other work; many untracked bench/docs/measure run files of other work. None staged or changed by this closeout."
+  },
+  "antipatterns": {
+    "registry_file": "measure/anti-patterns.md does not exist in this repository. The checks below use the IDs of the closeout role.",
+    "A5": "clean: no false pass claim in the plan; pass claims have run/result evidence and commit SHAs.",
+    "A6": "clean: the archived registry entry reports the final acceptance pass, the review passes, the demo publish, the non-done live step, and that no adversarial test ran.",
+    "A9": "clean: no test, script, or source file names the active track path after archive; the only active tracks.md row was removed before the move."
+  },
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md line 25-28 (active registry entry, removed before archive)",
+    "measure/tracks/riven_game_set_20261009/plan.md line 12 (link to the moved track, updated to ../../archive/redrawn_marks_release_20261223/plan.md)",
+    "No hit in tests/, scripts/, src/, or assets/."
+  ],
+  "a9_fix": "Updated one broken relative link in measure/tracks/riven_game_set_20261009/plan.md caused by the archive move. No test or script reads the active track path.",
+  "retained_evidence": "all files under measure/runs/redrawn_marks_release_20261223/ (*.json and *.log committed; png pictures remain untracked local files), including prereq-32afc63f.json copied unchanged from the release worktree, review A/C/UX records, final-acceptance-32afc63f.json and .log, textured-builds-f839ca06.log, source-check.json, and closeout-32afc63f.json/.log.",
+  "artifact_cleanup": "none: no bulky artifacts deleted. Local branch marks-demo-art deleted after verifying it equals origin/gh-pages (903c39f7). duel/d-16013-b and duel/d-16123-b do not exist locally; their heads were verified (8413333e, c1cadf74) and remain recorded in the archived plan. No worktree removed and nothing was pushed.",
+  "monorepo_handoff": "The live step (website files, new screenshots, and live coin check) moved to the monorepo release card and is not done. This repository never writes in the monorepo repository.",
+  "tech_debt": "Updated existing TD-17 line in measure/tech-debt.md (no new line; file at 50-line limit): recorded that measure/gates.json PROJECT_TESTS lacks --testTimeout=120000.",
+  "lessons_learned": "No change. measure/lessons-learned.md is at its 50-line limit and this card adds no new lesson."
+}

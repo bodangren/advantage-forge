@@ -1,0 +1,24 @@
+{
+  "track_id": "redrawn_marks_release_20261223",
+  "type": "chore",
+  "status": "done",
+  "lane": "standard",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "Release of the redrawn marks",
+  "estimated_tasks": 8,
+  "actual_tasks": 16,
+  "deviation_notes": "Card opened 2026-12-23 as light, with no spec review. Lane standard since 2026-12-24 by the lane check: review-a, review-c, ux-browser-review, and final acceptance. Final acceptance passed at 32afc63f (run 17006). Closed 2026-12-24 and archived. The live step (website files, screenshots, and the live coin check) moved to the monorepo release card and is not done. Nonblocking F3 is on lobby_hero_aria_20261224; nonblocking F2 is on game_2d_phone_layout_20261224.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/archive/redrawn_marks_release_20261223/plan.md",
+    "measure/runs/redrawn_marks_release_20261223/review-a-9c0273dd.json",
+    "measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.json",
+    "measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json",
+    "measure/runs/redrawn_marks_release_20261223/final-acceptance-32afc63f.json",
+    "measure/archive/redrawn_marks_release_20261223/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-24"
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "run_id": "17006",
+  "role": "final-acceptance",
+  "track": "redrawn_marks_release_20261223",
+  "phase": "Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]",
+  "track_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+  "audited_head_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+  "status": "pass",
+  "verdict": "pass",
+  "criteria_all_pass": true,
+  "summary": "All five acceptance criteria pass at 32afc63f. The project gates pass; the full test result is reused from bc42d9c4. The released files, the handoffs, and the sampled live demo files match. Three nonblocking record findings remain for closeout.",
+  "criteria": [
+    {
+      "id": 1,
+      "result": "pass",
+      "evidence": "The auditor viewed the comparison pictures or renders of all 31 changed asset roots, and read the source diff of evil-priest, giant-spider-queen, grimoire, obelisk and ritual-circle. The changed marks are diamonds, dots, rings, triangles, hearts, a moon, a flame, an anvil and similar neutral shapes. The four backdrops, two 2D backgrounds, 2D stills and cleric looks show the same."
+    },
+    {
+      "id": 2,
+      "result": "pass",
+      "evidence": "Review A round 1 compared the check findings of 31 asset pairs at e0d1fcbf and f839ca06, with no new finding. assets/ has no change from f839ca06 to 32afc63f, and src/ changed only in HUD and joystick view files. The auditor did not repeat the comparison."
+    },
+    {
+      "id": 3,
+      "result": "pass",
+      "evidence": "textured-builds-f839ca06.log records 31 of 31 builds with exit 0 and no warning: line. The asset and mesh sources are unchanged since that commit. The auditor did not rebuild, as the brief orders."
+    },
+    {
+      "id": 4,
+      "result": "pass",
+      "evidence": "The auditor ran tsc on the 31 changed asset roots with the project compiler options: exit 0, 0 errors."
+    },
+    {
+      "id": 5,
+      "result": "pass",
+      "evidence": "Five manifests match their files. The staged handoff files match their recorded sha256 values: 57 of 57, 100 of 100, and both coin files equal demo/public. Of the 15 card files on origin/gh-pages, 14 equal the HEAD release. The other is the demo pack.json 1.0.0, which has its own version by design. Five live demo files match origin/gh-pages by sha256."
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "FA-1 [Nit]: plan.md:3 and plan.md:154 say that the live site check is open. plan.md:165 records its pass (run 16928). Update both lines at closeout.",
+    "FA-2 [Nit]: spec.md:44 lists the demo publish commits b7c71ebd and ccd6fb02 only. The commits 9b17f60e and 903c39f7 are in plan.md, but not in the spec list.",
+    "FA-3 [Nit]: measure/gates.json holds PROJECT_TESTS without --testTimeout=120000. The recorded pass used that option, so the command of gates.json does not reuse the pass and starts a new full run. Record one command.",
+    "Known follow-ups are on planned cards: game_2d_phone_layout_20261224, lobby_hero_aria_20261224, glb_variant_export_20261224. The live steps of the monorepo project are on its release card."
+  ],
+  "machine_checks": {
+    "PROJECT_LINT": "pass at 32afc63f",
+    "PROJECT_CHECKS": "pass at 32afc63f",
+    "PROJECT_TESTS": "pass, reused from bc42d9c443fed2b67c5568944521d18aea4ca2e4; only measure/ changed since",
+    "doctor": "exit 0, boundary test 4 of 4",
+    "targeted_vitest": "5 files, 101 tests, all pass"
+  },
+  "anti_pattern_audit": {
+    "A5": "pass: plan.md holds no 'PASS=N FAIL=0' or 'all checks pass' claim. The 101 tests of the named and related files pass.",
+    "A6": "pass: the registry note says that the reviews are open and that the live step is not done. It claims no adversarial result, and the lane has none.",
+    "A9": "pass: the repository has no tests/*.sh file."
+  },
+  "closeout_readiness": {
+    "open_tasks": "Only the review, acceptance and archive task is open ([~]).",
+    "commit_evidence": "Each completed task has a commit sha. All listed Forge commits are ancestors of HEAD. The gh-pages commits are on origin/gh-pages.",
+    "ready": true
+  },
+  "evidence": [
+    "PREREQ PASS, head 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90, file measure/runs/redrawn_marks_release_20261223/prereq-32afc63f.json.",
+    "Binding review-a: 9c0273dda73ff25d7e05c16ca3ecb38d1786a0ba, ancestor-ok, review-a-9c0273dd.json.",
+    "Binding review-c: bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64, ancestor-ok, review-c-bd3f148b.json.",
+    "Binding ux-browser-review: ea32d2d0f843d16d698d104db1012a3d084bc5cd, ancestor-ok, ux-browser-review-ea32d2d0.json.",
+    "Plan and evidence files: plan.md, spec.md, metadata.json, source-check.json, textured-builds-f839ca06.log, jr-green-f839ca06.log, record-633336a5.log.",
+    "card-type reports a code card, so the full gates apply.",
+    "Manifests with 0 mismatches: sunken-vault 1.0.3 (23 entries), heroes 1.0.2 (6), primary-chibi-2d 1.6.5 (435, with sha256), avatar pack 1.1.0 (151), skin 1.2.3 (244).",
+    "pack-versions.ts:14, :20 and :21 match the released versions.",
+    "origin/gh-pages is at 903c39f708f7521f5fa45596cab3d640d9dcc68a by git ls-remote.",
+    "Local refs of the monorepo show 362206700, 7eeeb9585, 0834c0183, 4a42c08fc and 4e5b3907e on origin/master. b09f275f9 and b5dcb6a9f are not on it, as the plan says.",
+    "The coin.webp at monorepo 4a42c08fc has the sha256 of the released file.",
+    "measure/anti-patterns.md and a track test strategy do not exist. The auditor used the catalog of the orchestrator skill."
+  ],
+  "commands": [
+    "measure_interphase_checks.py card-type --repo . --track redrawn_marks_release_20261223",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check",
+    "heavy-run.sh -c './measure/doctor.sh; pnpm exec vitest run (preset-colour, storytime-school-health, cast-isolation, model-pack, pack-bindings) --maxWorkers=1'",
+    "measure_interphase_checks.py project-tests --repo . --runner heavy-run.sh, with PROJECT_TESTS='node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000'",
+    "heavy-run.sh -c 'tsc --ignoreConfig --noEmit (project options) (31 changed asset roots)'",
+    "git merge-base --is-ancestor for each listed commit; git ls-remote origin gh-pages",
+    "python3 read-only size and sha256 checks of manifests, handoffs and gh-pages blobs",
+    "curl and sha256sum of five live demo files"
+  ],
+  "deviations": [
+    "The first project-tests call used the command of gates.json. It found no matching record and started a new run. A 60 s limit stopped it. No process of it stayed, and it gave no result.",
+    "The permission system denied one scratch file under /tmp/opencode and one shell command. The same checks then ran with no written file.",
+    "The auditor did not run the full suite, a build, or forge check again."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 859 entries of the five manifests and all three handoffs match their files, and the viewed marks obey the art rule."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The paired 31-asset check comparison and textured-builds-f839ca06.log test the claims directly; no automatic test covers the art rule."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git log e0d1fcbf..HEAD -- assets lists only commits of the card commit list in spec.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Each task has a commit or file, but plan.md:3 and plan.md:154 are out of date."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "Round 1 (review-a-f839ca06.json) found the old demo art and the missing build receipts; the old and new hashes in jr-green-f839ca06.log confirm the demo fault."},
+    {"reviewer_role": "review-a", "reviewer_route": "opencode/iceman-free", "agreed": true, "score": 5, "evidence": "Round 2 (review-a-9c0273dd.json) is right: the auditor found the same 14 equal demo files and the separate pack.json."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/iceman-free", "agreed": true, "score": 3, "evidence": "The manifest and handoff counts match the auditor's own counts, but review-c-bd3f148b.json did not report the old cleric and sarcophagus files on the demo."}
+  ]
+}
