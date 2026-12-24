@@ -23,15 +23,15 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [ ] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: waits for the live step after the Primary release of 28 December (deferred:monorepo); the Forge tasks are done.*
+  *PM order (2026-12-23): before the world assets. Status: planned; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
 
 - [~] **Track: SDF union interior values**
   *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
   *Light card. Status: in progress since 2026-12-24 (PM order). `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
 
-- [ ] **Track: HUD touch follow-ups**
+- [~] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
-  *Light card. Status: planned. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
+  *Status: in progress since 2026-12-24. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
