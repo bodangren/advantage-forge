@@ -1,6 +1,6 @@
 # Implementation plan: SDF union interior values
 
-Status: in progress. The plan records execution state. Lane: standard. One phase.
+Status: done, archived 2026-12-24. The plan records execution state. Lane: standard. One phase.
 
 Track: `sdf_union_interior_20261223`.
 
@@ -38,7 +38,7 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
     cell inside a child).
   - Guard: the same mesh built on a plain minimum of the children has 0 such vertices, so the test
     passes once the value is correct.
-  - Run log (not in git): `measure/runs/sdf_union_interior_20261223/mid-red-86210749.log`.
+  - Run log: `measure/runs/sdf_union_interior_20261223/mid-red-86210749.log`.
 
   Green evidence (2026-12-24, role `measure-jr-green`, `claude-agent/sonnet#high`):
   - Commit: `23a7555697ac425dc4cf8712e67f359d20f6b14c` (`src/sdf/core.ts`).
@@ -100,5 +100,20 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
     storytime-low-chair, caravan-driver, knight, mage, warlock, sprout-lily, and adventurer. The
     other assets were not compared. No pack was released.
 
-- [~] Task 1.2: Review A and one final acceptance, then archive the card.
+- [x] Task 1.2: Review A and one final acceptance, then archive the card.
   - Archive: update `measure/tracks.md` and set the status in `metadata.json`. Owner: closeout steward.
+
+  Result (2026-12-24):
+  - Review A round 1 (run 16461, at `9c4dd070`): fail on F1 and F2. F3 was fixed in `a7636e1b`.
+  - Review A round 2 (run 16554, at `5803c008`): fail on F1 and F2. Both are carried to
+    `sdf_followups_20261224`, and the PM accepted the carry. Evidence:
+    `measure/runs/sdf_union_interior_20261223/review-a-5803c008.json`.
+  - Final acceptance (run 16723, at `450879bd`): pass, no new defect. Evidence:
+    `measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json`.
+  - Prerequisite check at `450879bd`: PASS
+    (`measure/runs/sdf_union_interior_20261223/prereq-450879bd-r3.json`). Its test command:
+    `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000`.
+  - The two earlier prerequisite runs failed and stay as records (`prereq-450879bd.json` and
+    `prereq-450879bd-r2.json`).
+  - Archive: closeout run 16754. Manifest:
+    `measure/archive/sdf_union_interior_20261223/automation-supervisor-closeout-manifest.json`.

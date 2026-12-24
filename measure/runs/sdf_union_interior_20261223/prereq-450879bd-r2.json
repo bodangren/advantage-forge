@@ -1,0 +1,171 @@
+{
+  "carried": [
+    {
+      "card": "sdf_followups_20261224",
+      "phase": "1",
+      "role": "review-a"
+    }
+  ],
+  "checks": [
+    {
+      "bound": {
+        "audited": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+        "detail": "5803c008 to 450879bd changes no file that the result read and adds no other change of the card",
+        "kind": "ancestor-ok"
+      },
+      "file": "measure/runs/sdf_union_interior_20261223/review-a-5803c008.json",
+      "fix": null,
+      "ok": true,
+      "phase": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+      "problem": null,
+      "role": "review-a"
+    }
+  ],
+  "closed_on_green": null,
+  "for": "final-acceptance",
+  "head": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "lane": {
+    "card_lane": "standard",
+    "code": true,
+    "files": [
+      "measure/generated/status.md",
+      "measure/runs/sdf_union_interior_20261223/jr-green-42b9bd3e.log",
+      "measure/runs/sdf_union_interior_20261223/jr-green-carry.log",
+      "measure/runs/sdf_union_interior_20261223/jr-green-r2.log",
+      "measure/runs/sdf_union_interior_20261223/mid-red-86210749.log",
+      "measure/runs/sdf_union_interior_20261223/prereq-6f22fef.json",
+      "measure/runs/sdf_union_interior_20261223/review-a-5803c008.json",
+      "measure/runs/sdf_union_interior_20261223/review-a-5803c008.log",
+      "measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.json",
+      "measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.log",
+      "measure/tracks.md",
+      "measure/tracks/redrawn_marks_release_20261223/metadata.json",
+      "measure/tracks/redrawn_marks_release_20261223/plan.md",
+      "measure/tracks/sdf_followups_20261224/index.md",
+      "measure/tracks/sdf_followups_20261224/metadata.json",
+      "measure/tracks/sdf_followups_20261224/plan.md",
+      "measure/tracks/sdf_followups_20261224/spec.md",
+      "measure/tracks/sdf_union_interior_20261223/metadata.json",
+      "measure/tracks/sdf_union_interior_20261223/plan.md",
+      "measure/tracks/sdf_union_interior_20261223/spec.md",
+      "src/sdf/core.ts",
+      "tests/sdf-union-regressions.test.ts",
+      "tests/sdf-union.test.ts"
+    ],
+    "final_acceptance": true,
+    "lane": "standard",
+    "notes": [],
+    "phase": null,
+    "phase_acceptance": false,
+    "phases": [
+      {
+        "base": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+        "code": true,
+        "end": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+        "files": [
+          "measure/generated/status.md",
+          "measure/runs/sdf_union_interior_20261223/jr-green-42b9bd3e.log",
+          "measure/runs/sdf_union_interior_20261223/jr-green-carry.log",
+          "measure/runs/sdf_union_interior_20261223/jr-green-r2.log",
+          "measure/runs/sdf_union_interior_20261223/mid-red-86210749.log",
+          "measure/runs/sdf_union_interior_20261223/prereq-6f22fef.json",
+          "measure/runs/sdf_union_interior_20261223/review-a-5803c008.json",
+          "measure/runs/sdf_union_interior_20261223/review-a-5803c008.log",
+          "measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.json",
+          "measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.log",
+          "measure/tracks.md",
+          "measure/tracks/redrawn_marks_release_20261223/metadata.json",
+          "measure/tracks/redrawn_marks_release_20261223/plan.md",
+          "measure/tracks/sdf_followups_20261224/index.md",
+          "measure/tracks/sdf_followups_20261224/metadata.json",
+          "measure/tracks/sdf_followups_20261224/plan.md",
+          "measure/tracks/sdf_followups_20261224/spec.md",
+          "measure/tracks/sdf_union_interior_20261223/metadata.json",
+          "measure/tracks/sdf_union_interior_20261223/plan.md",
+          "measure/tracks/sdf_union_interior_20261223/spec.md",
+          "src/sdf/core.ts",
+          "tests/sdf-union-regressions.test.ts",
+          "tests/sdf-union.test.ts"
+        ],
+        "fixed": [],
+        "heading": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+        "lane": "standard",
+        "phase_acceptance": false,
+        "reasons": [
+          "src/sdf/core.ts: code"
+        ],
+        "reviews": [
+          "review-a"
+        ],
+        "token": "1"
+      }
+    ],
+    "reasons": [
+      "src/sdf/core.ts: code"
+    ],
+    "reviews": [
+      "review-a"
+    ],
+    "sample": false,
+    "sample_also": [],
+    "track": "sdf_union_interior_20261223"
+  },
+  "machine_checks": {
+    "gates": {
+      "PROJECT_CHECKS": "pass",
+      "PROJECT_LINT": "pass",
+      "PROJECT_TESTS": "fail"
+    },
+    "notes": [
+      "PROJECT_LINT: pass at HEAD 450879bd",
+      "PROJECT_CHECKS: pass at HEAD 450879bd",
+      "PROJECT_TESTS failed (expected success, exit 1): node node_modules/vitest/vitest.mjs run --maxWorkers=1",
+      "  |      62|     const result = runMeasure();",
+      "  |      63|     expect(result.status, result.output).toBe(0);",
+      "  |        |                                          ^",
+      "  |      64|     const record = readRecord();",
+      "  |      65|     const mod = (await import(pathToFileURL(SCRIPT).href)) as { TABLES\u2026",
+      "  | ",
+      "  | \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[11/12]\u23af",
+      "  | ",
+      "  |  FAIL  tests/games/typing-duel/adversarial-p3.test.ts > M108 M109: the shared host mode switch > M108 (mode labels): the game mode switch holds the two modes with the catalog labels",
+      "  | TestTimeoutError: Test timed out in 5000ms.",
+      "  | If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+      "  |  \u276f tests/games/typing-duel/adversarial-p3.test.ts:754:3",
+      "  |     752|   }",
+      "  |     753|",
+      "  |     754|   it('M108 (mode labels): the game mode switch holds the two modes wit\u2026",
+      "  |        |   ^",
+      "  |     755|     const catalog = await loadStrings();",
+      "  |     756|     const i18n = createI18n([catalog as unknown as Catalog]).scope('ty\u2026",
+      "  | ",
+      "  | \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[12/12]\u23af",
+      "  | ",
+      "  | ",
+      "  |  Test Files  11 failed | 370 passed | 4 skipped (385)",
+      "  |       Tests  12 failed | 6051 passed | 17 expected fail | 29 skipped (6109)",
+      "  |    Start at  14:02:10",
+      "  |    Duration  3287.52s (tests 97%, import 2%, transform 1%)",
+      "  | ",
+      "  |     Isolate  385 workers spawned \u00b7 ~122ms startup each (spawn + environment, per file)",
+      "  |              at least ~46.87s faster with isolate: false \u2014 reuses workers across files instead of one per file",
+      "PROJECT_TESTS: fail at HEAD 450879bd"
+    ],
+    "status": "fail"
+  },
+  "phase": "",
+  "phase_base_sha": null,
+  "problems": [
+    {
+      "fix": "repair PROJECT_TESTS, then rerun prereq (no acceptor spawn)",
+      "item": "machine-check: PROJECT_TESTS failed at HEAD 450879bd"
+    }
+  ],
+  "role_base_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "schema_version": 1,
+  "strict_binding": false,
+  "track": "sdf_union_interior_20261223",
+  "tracked_tree_dirty": false,
+  "verdict": "FAIL",
+  "warnings": []
+}

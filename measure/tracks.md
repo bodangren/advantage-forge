@@ -25,10 +25,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
   *PM order (2026-12-23): before the world assets. Status: planned; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
 
-- [~] **Track: SDF union interior values**
-  *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
-  *Standard lane. Status: in progress since 2026-12-24 (PM order); the final acceptance is open. `union()` no longer skips a child whose box holds the point. Two limits (bounds of scale then round, and a face shared by two boxes) are on sdf_followups_20261224.*
-
 - [~] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
   *Status: in progress since 2026-12-24. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
@@ -388,6 +384,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] SDF union interior values, completed 2026-12-24. `union()` no longer skips a child whose box holds the point (`23a75556`), and the hard mirror keeps the reflected value on a face (`a7636e1b`). Final acceptance passed at 450879bd (run 16723). Review A failed on two limits that are carried to sdf_followups_20261224 with PM acceptance: F1, child bounds after scale then round, and F2, a face that two touching shapes share. The track moves to the archive.
+  *Link: [./archive/sdf_union_interior_20261223/](./archive/sdf_union_interior_20261223/)*
+  *SDF union interior values*
 
 - [x] Sorcerer Ziggurat 2D: the Thai line is clear of the word cards, completed 2026-12-23. `sentence_panel_20261223` covers it (merge `086c96d2`). The 2D geometry test passes at 844 x 390 and 390 x 844.
   *Link: [./archive/sorcerer_thai_line_overlap_20261223/](./archive/sorcerer_thai_line_overlap_20261223/)*
