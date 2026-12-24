@@ -21,17 +21,13 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [ ] **Track: Release of the redrawn marks**
+- [~] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: waits for the live step after the Primary release of 28 December (deferred:monorepo); the Forge tasks are done.*
-
-- [~] **Track: SDF union interior values**
-  *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
-  *Light card. Status: in progress since 2026-12-24 (PM order). `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
+  *PM order (2026-12-23): before the world assets. Status: in progress since 2026-12-24; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
 
 - [~] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
-  *Light card. Status: in progress. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
+  *Status: in progress since 2026-12-24. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
@@ -41,6 +37,14 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
   *Status: planned. The open art starts when Workbooks says that the picture list is final (after the picture placement step). No picture is bought before that. The Lesson 1 slot pictures are built; the independent vision check is not done, and their sizes can change.*
+
+- [ ] **Track: SDF follow-ups**
+  *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
+  *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
+
+- [ ] **Track: HUD pulse follow-ups**
+  *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*
+  *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush. The lane is not set.*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
@@ -380,6 +384,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] SDF union interior values, completed 2026-12-24. `union()` no longer skips a child whose box holds the point (`23a75556`), and the hard mirror keeps the reflected value on a face (`a7636e1b`). Final acceptance passed at 450879bd (run 16723). Review A failed on two limits that are carried to sdf_followups_20261224 with PM acceptance: F1, child bounds after scale then round, and F2, a face that two touching shapes share. The track moves to the archive.
+  *Link: [./archive/sdf_union_interior_20261223/](./archive/sdf_union_interior_20261223/)*
+  *SDF union interior values*
 
 - [x] Sorcerer Ziggurat 2D: the Thai line is clear of the word cards, completed 2026-12-23. `sentence_panel_20261223` covers it (merge `086c96d2`). The 2D geometry test passes at 844 x 390 and 390 x 844.
   *Link: [./archive/sorcerer_thai_line_overlap_20261223/](./archive/sorcerer_thai_line_overlap_20261223/)*

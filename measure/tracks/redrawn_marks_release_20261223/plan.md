@@ -1,10 +1,10 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: waiting on the monorepo project. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
+Status: in progress. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
-## Phase 1: Release
+## Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
 
 - [x] Task: Redraw of marks in the sources.
   - Result: commits `924fec82`, `8fae9e19`, `7e99d898`, `cb0faf34`, `dac90d3b`.
@@ -98,7 +98,10 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
   - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
-- [b] Task: Live step after the Primary release of 28 December: record the monorepo commits of the website files and the new screenshots, and the live check of the coin. deferred:monorepo
+- [x] Task: The live step moved to the release card of the monorepo project. This does not claim that the live step is done. (`4a42c08fc`)
+  - The live step is not done. It covers the website files, the new screenshots, and the live check of the coin.
+  - Decision of the orchestrator (2026-12-24), under the PM rule of 2026-12-24: a card closes at its merge, and its live step moves as one line to the release card.
+  - The monorepo project holds the live step with its Primary release of 28 December.
   - Website files: record the monorepo `origin/master` commit. The monorepo project merges these files.
   - On 2026-12-23, branch `track/www-art-after-20261228` had `ae8636c9d` (marks) and `6d760d1d7` (cleric).
   - On 2026-12-23, branch `www-round-20261228` had `b5dcb6a9f` (both handoffs).
@@ -111,10 +114,16 @@ Track: `redrawn_marks_release_20261223`.
   - Coin: check the coin on the live site on 28 December, after the release.
   - Checked on 2026-12-24: monorepo `origin/master` at `8a7c1bfe5` (remote head) has none of the website files of `ae8636c9d`, `6d760d1d7`, and `b5dcb6a9f`.
   - The monorepo answer of 2026-12-24 puts all six screenshots on its cards.
-  - No Forge action occurs before the result of the live step. The card closes, with the gates of its lane, after that result.
+  - An earlier note of 2026-12-24 kept this card open until the result of the live step. The decision above replaces that note.
   - Monorepo report of 2026-12-24: the coin icon commit `4a42c08fc2f09420b030e97ad9078abcf9dd284a` is on monorepo `master` (merge `4e5b3907e`). All checks of the pull request passed.
   - The coin icon goes live on 28 December in the evening. The monorepo project checks the live file then.
   - At `4e5b3907e`, the website experience files still differ from `b5dcb6a9f`. The website files are not on `master` yet.
+  - Monorepo correction of 2026-12-24: `ae8636c9d`, `6d760d1d7`, and `b5dcb6a9f` are older local commits. They are not on monorepo `master`.
+  - The same new website files (altar, sarcophagus, cleric) are in the website round of the monorepo project as `b09f275f9`.
+  - These website files go live on 29 December, after the Primary release. The website shows the old files until then.
+  - The monorepo project sends one message with all three results: the coin on the evening of 28 December, the website files on 29 December, and the six screenshots after the Primary release.
+  - The three live steps are on the release card of the monorepo project.
+  - Evidence: monorepo commits 4a42c08fc, 4e5b3907e, b09f275f9
 - [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. (`4a42c08fc`)
   - Monorepo answer of 2026-12-24.
   - Commit: `4a42c08fc2f09420b030e97ad9078abcf9dd284a`, branch `primary-word-practice`, pull request 33.
@@ -131,3 +140,4 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
   - The second publish of the altar model is done: gh-pages commit `ccd6fb02` (2026-12-23).
   - Evidence: the live file matched the commit by sha256 `504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427`: https://bodangren.github.io/advantage-forge/models/altar.glb
+- [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "sdf_union_interior_20261223",
+  "phase": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+  "baseline_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "track_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "phase_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "role_base_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "audited_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "current_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Final acceptance passes at 450879bd. All criteria not carried to sdf_followups_20261224 pass. Six focused tests and Measure doctor pass at this HEAD. All configured project gates pass at this HEAD. No new defect was found.",
+  "criteria_all_pass": true,
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] final-acceptance (carried review-a): plan.md:83-86 records a negative child value outside its declared bounds after non-uniform scale() and round(). src/sdf/core.ts:603-605 can then skip that child. Rationale: plan.md:11 carries this pre-existing bounds defect to sdf_followups_20261224 with PM acceptance.",
+    "F2 [Major] final-acceptance (carried review-a): plan.md:87-89 records an internal mesh face where two unit boxes touch at x=0.5. Both child values are zero there. Rationale: plan.md:11 carries this pre-existing mesher limit to sdf_followups_20261224 with PM acceptance.",
+    "F4 [Nit] final-acceptance (carried review-a): tests/sdf-union.test.ts:94-104 checks positions but not indices. An empty mesh with one deep position could satisfy the guard. Rationale: sdf_followups_20261224/plan.md:28-29 owns this test coverage gap."
+  ],
+  "evidence": [
+    "PREREQ PASS in prereq-450879bd-r3.json binds head and role_base_sha to 450879bd0cab1590357bdac69ceef902d3a7d0cb. Current HEAD matches.",
+    "The prerequisite requires review-a and final acceptance for the standard code lane. It requires no phase acceptance.",
+    "review-a-5803c008.json binds by ancestor-ok from 5803c0084ff0e79eca973fd38764974e9c60ca3f to 450879bd. The later range changes no file that the result read.",
+    "The prerequisite covers spec.md, plan.md, src/sdf/core.ts, both union test files, the Red and Green logs, both Review A results, the follow-up plan, and measure/tracks.md.",
+    "The prerequisite carries review-a to sdf_followups_20261224. Its plan.md:11-29 records F1, F2, the depth limits, and F4.",
+    "PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS pass at HEAD 450879bd. PROJECT_TESTS used node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000.",
+    "card-type returned CARD: code card. The configured gates use the prerequisite evidence and were not repeated.",
+    "src/sdf/core.ts:603-605 now evaluates every child whose box contains the point. Outside a box, the lower-bound skip remains valid.",
+    "The public signatures of union() and mirror() did not change. The exact product diff changes no caller or contract.",
+    "mid-red-86210749.log records five assertion failures before the union fix. The Green logs record the later passes and the failing-first hard-mirror regression.",
+    "The focused run passed both test files and all six tests at 450879bd. The run used the shared heavy wrapper and a 120000 ms test timeout.",
+    "A5: plan.md:46-50 and :93-96 match the Green logs and current focused run. The plan has no PASS=N, FAIL=0 or all-checks-pass claim.",
+    "A6: measure/tracks.md:28-30 names the union skip fix and both carried limits. It makes no resolved adversarial-test claim.",
+    "A9: no tests/*.sh file references measure/tracks or measure/archive. No archived track path reference exists.",
+    "bash measure/doctor.sh exited 0. Its boundary test passed four tests, and the doctor found no structural errors.",
+    "The source-and-test diff passes git diff --check. HEAD stayed at 450879bd, and only the three prerequisite JSON files remain untracked.",
+    "Closeout readiness: the implementation task has commit evidence at 23a75556 and a7636e1b. Task 1.2 remains open for the orchestrator and closeout steward.",
+    "No builder ran, and no file under out/ was written. The full test suite was not repeated."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 450879bd0cab1590357bdac69ceef902d3a7d0cb; git status --short -> three untracked prerequisite JSON files only.",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py card-type --repo . --track sdf_union_interior_20261223 -> CARD: code card.",
+    "git diff --check ca95039242cbbc73af3a4c1e086a7f5c364a42f0..450879bd0cab1590357bdac69ceef902d3a7d0cb -- src tests -> exit 0.",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-release && export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" && node node_modules/vitest/vitest.mjs run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0; 2 files and 6 tests passed.",
+    "bash measure/doctor.sh -> exit 0; 4 boundary tests passed and no structural errors.",
+    "git -c core.quotepath=off diff --no-renames -z --name-only 450879bd0cab1590357bdac69ceef902d3a7d0cb HEAD -> no output.",
+    "grep for measure/tracks/<id>/plan.md in tests/*.sh -> no matches."
+  ],
+  "changed_files": [
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json",
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "src/sdf/core.ts:603-605 implements the in-box fix and six focused tests pass; F1 and F2 remain carried limits."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "mid-red-86210749.log proves five failing-first tests and the hard-mirror regression failed first; F4 remains a mesh-guard gap."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact product diff changes only src/sdf/core.ts and two focused test files, with no API or fixture change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The prerequisite proves all gates at HEAD, while current focused tests and doctor pass; asset timings retain only Green log evidence."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-9c4dd070.json correctly identified F1 and F2; the follow-up plan and source confirm both cases."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-5803c008.json correctly kept F1 and F2, confirmed the F3 fix, and retained F4 as nonblocking."
+    }
+  ]
+}

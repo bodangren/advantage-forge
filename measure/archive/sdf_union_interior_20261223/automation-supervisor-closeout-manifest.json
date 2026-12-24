@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "track": "sdf_union_interior_20261223",
+  "run_id": "16754",
+  "archived_at": "2026-12-24",
+  "track_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "audited_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "pre_closeout_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "audited_head_is_pre_closeout_head": true,
+  "closeout_commit_sha": "the commit that adds this file",
+  "lane": "standard: one phase, Review A, and Final acceptance",
+  "audits": [
+    {
+      "role": "review-a",
+      "run_id": "16461",
+      "audited_head_sha": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+      "status": "fail",
+      "file": "measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.json",
+      "note": "F1 and F2 blockers, F3 major, F4 nit. F3 is fixed in a7636e1b."
+    },
+    {
+      "role": "review-a",
+      "run_id": "16554",
+      "audited_head_sha": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+      "status": "fail",
+      "file": "measure/runs/sdf_union_interior_20261223/review-a-5803c008.json",
+      "note": "F1 and F2 are carried to sdf_followups_20261224 with PM acceptance. F4 is on the same card."
+    },
+    {
+      "role": "final-acceptance",
+      "run_id": "16723",
+      "audited_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+      "status": "pass",
+      "file": "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json"
+    }
+  ],
+  "prerequisite": {
+    "file": "measure/runs/sdf_union_interior_20261223/prereq-450879bd-r3.json",
+    "verdict": "PASS",
+    "test_command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000",
+    "earlier_failed_runs": [
+      "measure/runs/sdf_union_interior_20261223/prereq-450879bd.json: the check worktree had no out/ folder",
+      "measure/runs/sdf_union_interior_20261223/prereq-450879bd-r2.json: out/ held hard links, and three tests passed the 5 s limit under load"
+    ]
+  },
+  "task_markers": "pass: the archived plan holds 2 [x] tasks, 0 [~], 0 [ ], and 0 [b] lines. Each [x] task carries a commit SHA or a result path.",
+  "gates": {
+    "full_suite": "after the move, in the main checkout through heavy-run.sh at HEAD 450879bd: node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000: exit 0",
+    "full_suite_summary": ["Test Files  381 passed | 4 skipped (385)", "Tests  6063 passed | 17 expected fail | 29 skipped (6109)", "Duration  3267.79s"],
+    "generated_facts": "./measure/generate.sh: exit 0",
+    "doctor": "./measure/doctor.sh: see measure/runs/sdf_union_interior_20261223/closeout-450879bd.json",
+    "dirty_files_during_suite": "scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs held uncommitted edits of other work"
+  },
+  "antipatterns": {
+    "registry_file": "measure/anti-patterns.md does not exist in this repository. The checks below use the IDs of the closeout role.",
+    "A5": "clean: each pass claim in the plan has a result file or a commit.",
+    "A6": "clean: the archived registry entry names both carried limits and claims no resolved adversarial state.",
+    "A9": "clean: no test, script, or source file names the active track path."
+  },
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md (registry link, moved to the archived section)",
+    "measure/generated/status.md (regenerated)",
+    "measure/tracks/sdf_followups_20261224/metadata.json (evidence path, repointed to the archive)",
+    "measure/runs/ (history records, not changed)"
+  ],
+  "a9_fix": "Not needed: no test or script reads the active track path.",
+  "retained_evidence": "all files under measure/runs/sdf_union_interior_20261223/, including three prerequisite results moved from the release worktree with unchanged bytes",
+  "artifact_cleanup": "none: the orchestrator named no bulky artifacts to delete. The release worktree stays.",
+  "tech_debt": "TD-17 now also records the three Forge tests that can pass the 5 s limit under load. No new row: the file is at its 50-line limit.",
+  "lessons_learned": "One sentence on real copies of out/chibi-sprouts/ in a check worktree."
+}

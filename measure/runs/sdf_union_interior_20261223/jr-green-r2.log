@@ -1,0 +1,28 @@
+MEASURE_AGENT_RESULT
+run_id: 16508
+role: measure-jr-green
+status: pass
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: a7636e1bd13a96e6507c1b551e4abdbb348094e2 (F3 fix and its test); 5803c0084ff0e79eca973fd38764974e9c60ca3f (plan record, follow-up card, registry, generated status). Final HEAD: 5803c0084ff0e79eca973fd38764974e9c60ca3f. role_base_sha: 81707569c552dc472e50a622536ec4554c07877f. fix_base_sha: 9c4dd070a024bc045069e7b782683f7f13ec997b.
+dispositions: F1=CONTEST(real fault outside the union skip rule, the round method in src/sdf/core.ts grows bounds by r only, a 2 m box scaled 3 times in x and rounded by 0.25 declares x max 3.25 and reaches 3.75, that child alone meshed with a 0.05 cell stops at x 3.45, the values are the same with src/sdf of ca950392, a correction moves mesh bounds, task 1 of sdf_followups_20261224); F2=CONTEST(both children are exactly 0 at x 0.5 on the shared plane, so no point there is inside a child and the minimum is correct under the task line, the values are the same with src/sdf of ca950392, the face does stay in the mesh with 392 vertices at a 0.0625 cell, a correction changes the mesher inside test or adds a neighbour probe, task 2 of sdf_followups_20261224); F3=FIX; F4=DECLINE
+f4_reason: The committed Red test is immutable for this role, and the Red log shows the guard fail on real mesh vertices. Task 4 of sdf_followups_20261224 holds the gap.
+tests_run:
+  - pnpm exec vitest run tests/sdf-union-regressions.test.ts, before the fix -> exit 1, 1 failed (0 instead of -0.5)
+  - pnpm exec vitest run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts, after the fix -> exit 0, 2 files passed, 6 passed
+  - pnpm exec vitest run --changed 9c4dd070a024bc045069e7b782683f7f13ec997b --testTimeout=120000 -> exit 0, 381 files passed, 4 skipped, 6063 tests passed, 17 expected fail, 29 skipped
+  - pnpm typecheck -> 53 errors, the TD-35 count; none in src/ or in the new test
+  - pnpm exec prettier --check src/sdf/core.ts tests/sdf-union-regressions.test.ts -> pass
+  - bash measure/doctor.sh at 5803c008 -> exit 0
+files_changed: src/sdf/core.ts, tests/sdf-union-regressions.test.ts (new), measure/tracks/sdf_union_interior_20261223/plan.md, measure/tracks/sdf_followups_20261224/ (index.md, metadata.json, spec.md, plan.md, new), measure/tracks.md, measure/generated/status.md. tests/sdf-union.test.ts is unchanged.
+plan_updates: Corrected the claim that mirror() keeps the sign. Added the fix round 1 record with F1 to F4, the commit, and the test results. Task lines keep their form. Added the planned card sdf_followups_20261224 with four open tasks.
+known_failures:
+  - F1 and F2 stay open (see dispositions).
+  - smoothUnion(), mirror(), and the cutter floor can report a depth that is too small (task 3 of the follow-up card).
+  - pnpm typecheck reports the 53 TD-35 errors.
+handoff: |
+  Review scope since 9c4dd070: one condition in mirror() in src/sdf/core.ts, and one new test file.
+  The review file rates F3 as Major; the brief lists it as a Nit. The finding got FIX, and no severity was changed.
+  214 files in assets/ call mirror() with k = 0. A sample of 10 gave the same vertex positions and colors before and after. The others were not compared. No pack was released.
+  For closeout: the card line in measure/tracks.md still says that union() is negative inside any child and that no hidden surface stays. F1 limits the first claim and F2 limits the second. plan.md records both limits.
+END_MEASURE_AGENT_RESULT

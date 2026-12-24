@@ -158,13 +158,14 @@ export class Sdf {
     const sx = i === 0 ? -1 : 1;
     const sy = i === 1 ? -1 : 1;
     const sz = i === 2 ? -1 : 1;
-    // Evaluate the nearer copy first; skip the other when its box is out of blending reach.
+    // Evaluate the nearer copy first; skip the other when its box is out of blending reach. With
+    // k = 0, a point inside both boxes where the first value is 0 can be inside the other copy.
     const both = (x: number, y: number, z: number): [number, number] => {
       const la = lower(x, y, z);
       const lb = lower(sx * x, sy * y, sz * z);
       if (la <= lb) {
         const a = d(x, y, z);
-        return [a, lb >= a + k * BLEND ? Infinity : d(sx * x, sy * y, sz * z)];
+        return [a, lb >= a + k * BLEND && (lb > 0 || a < 0) ? Infinity : d(sx * x, sy * y, sz * z)];
       }
       const r = d(sx * x, sy * y, sz * z);
       return [la >= r + k * BLEND ? Infinity : d(x, y, z), r];

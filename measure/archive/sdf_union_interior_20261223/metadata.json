@@ -1,0 +1,22 @@
+{
+  "track_id": "sdf_union_interior_20261223",
+  "type": "chore",
+  "status": "done",
+  "lane": "standard",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "SDF union interior values",
+  "estimated_tasks": 1,
+  "actual_tasks": 2,
+  "deviation_notes": "Card opened 2026-12-23 and set to the standard lane on 2026-12-24. No spec review or test strategy ran, because the card holds one fix. One Review A and one final acceptance run. One phase: a Red test file, the fix in `src/sdf/core.ts`, then the mesh guard. Closed 2026-12-24. Review A failed in both rounds (F1, F2); both findings are carried to sdf_followups_20261224 and the PM accepted the carry. F3 was fixed in round 1. Final acceptance passed at 450879bd (run 16723).",
+  "workstream": "foundation",
+  "retrospective": false,
+  "evidence": [
+    "measure/archive/sdf_union_interior_20261223/plan.md",
+    "measure/runs/sdf_union_interior_20261223/review-a-5803c008.json",
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json",
+    "measure/archive/sdf_union_interior_20261223/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-24"
+}

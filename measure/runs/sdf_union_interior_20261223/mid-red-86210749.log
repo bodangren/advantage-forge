@@ -1,0 +1,76 @@
+# Mid Red: sdf_union_interior_20261223
+
+Run: 16313
+Role: measure-mid-red
+Model: openkodo/deepseek-v4.1-flash-1214#high
+Track: sdf_union_interior_20261223
+Phase: Phase 1: Union interior
+Date: 2026-12-24
+
+role_base_sha: 86210749a131d3fa7fc31c4a1b31dc16a4af45b6
+phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0
+
+## RED command
+
+```
+HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && pnpm exec vitest run tests/sdf-union.test.ts'
+```
+
+Exit code: 1. Test Files 1 failed (1). Tests 5 failed (5).
+
+## Failures
+
+All five failures are AssertionError. No TypeError and no unhandled error.
+
+1. `union interior values > is negative at a point on one child face that lies inside another child`
+   reports `+0` where the minimum over the children is `-0.5` (order `0, -0.5`).
+2. `union interior values > keeps the deeper child value when a shallower child is evaluated first`
+   reports `-0.44999999999999996` where the minimum is `-0.65`.
+3. `union interior values > agrees with the minimum over three children in every argument order`
+   reports `+0` where the minimum is `-0.5`.
+4. `union interior values > matches the minimum at every grid sample inside a child`
+   reports `+0` where the minimum is `-0.125` at `(0, -0.375, -0.375)`.
+5. `union mesh > leaves no surface deeper than one cell inside a child`
+   72 mesh vertices lie more than one cell inside a child.
+
+## The fault
+
+`union()` in `src/sdf/core.ts` evaluates the most promising child first, then skips a child when
+the box lower bound is not smaller than the best value so far. The box distance is 0 inside the
+box, so the bound is invalid for negative values. A child whose face is zero at the point, or a
+child already shallower than another, hides the deeper child. The union then reports 0 or the
+shallower value instead of the minimum over all children. Surface nets read that value, so a
+hidden face stays in the mesh.
+
+## Guard
+
+The same two-box mesh built on a plain minimum of the children has 0 vertices deeper than one cell
+(worst 0.083 m, 0 deeper than one cell). The buggy union has 72 such vertices (worst 0.4375 m).
+The mesh test therefore passes once the value is correct.
+
+## Files
+
+- tests/sdf-union.test.ts (new)
+- measure/tracks/sdf_union_interior_20261223/plan.md (lane, Red evidence)
+- measure/tracks/sdf_union_interior_20261223/metadata.json (lane, deviation_notes)
+
+## Commits
+
+- de82460c4a36613f080b1d79b6659a69a91e569b: "Add Red tests for union interior values and set the card lane to standard"
+
+Red confirmation after formatting: exit 1, Test Files 1 failed (1), Tests 5 failed (5).
+
+MEASURE_AGENT_RESULT
+run_id: 16313
+role: measure-mid-red
+status: complete
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: de82460c4a36613f080b1d79b6659a69a91e569b
+tests_run: HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && pnpm exec vitest run tests/sdf-union.test.ts' -> exit 1, Test Files 1 failed (1), Tests 5 failed (5), all AssertionError, no TypeError
+files_changed: tests/sdf-union.test.ts, measure/tracks/sdf_union_interior_20261223/plan.md, measure/tracks/sdf_union_interior_20261223/metadata.json
+plan_updates: Lane light -> standard in plan.md and metadata.json; deviation_notes corrected; Red evidence added under the task (phase_base_sha, role_base_sha, command, exit code, fault, failing rows, guard, log path)
+known_failures: union reports 0 instead of -0.5 at a child face inside another child; -0.45 instead of -0.65 when the shallower child is first; 0 instead of -0.5 for three children; 0 instead of -0.125 at grid samples; 72 mesh vertices lie deeper than one cell inside a child
+handoff: Green fixes union() in src/sdf/core.ts so it returns the minimum over all children (the box lower bound skip is invalid for negative values), then reruns the RED command and expects exit 0 with 5 passed
+END_MEASURE_AGENT_RESULT
+

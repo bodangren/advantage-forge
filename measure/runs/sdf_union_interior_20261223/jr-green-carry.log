@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+run_id: 16508
+role: measure-jr-green
+status: pass
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: 6f22fef2332e618d9b31225a571a6145f198b3c4
+tests_run:
+  - ./measure/generate.sh -> generated status unchanged
+  - ./measure/doctor.sh -> exit 0, no structural errors
+files_changed: measure/tracks.md, measure/tracks/sdf_followups_20261224/plan.md, measure/tracks/sdf_union_interior_20261223/plan.md
+plan_updates: Added the carried review-a line under the phase heading. The follow-up card now names F1 and F2 with the unmet criterion of each. The card row in measure/tracks.md claims only the skip fix and names the two limits.
+known_failures: F1 and F2 stay open on sdf_followups_20261224.
+handoff: |
+  No change in src/ or tests/.
+  contracts.md, line 170: a kept CONTEST item still goes to the user. Review A kept F1 and F2 and set retry_recommendation to escalate_human.
+END_MEASURE_AGENT_RESULT

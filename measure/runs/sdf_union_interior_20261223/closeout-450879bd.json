@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "run_id": "16754",
+  "track": "sdf_union_interior_20261223",
+  "phase": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+  "phase_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "role_base_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "audited_head_sha": "450879bd0cab1590357bdac69ceef902d3a7d0cb",
+  "archive_commit_sha": "56d8132cf0e9e01d6c5939a366ab97efc4be1abf",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "The track is archived. Final acceptance covered the pre-closeout HEAD. The full suite and the doctor passed after the move.",
+  "commands": [
+    "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000 (heavy-run, after the move) -> exit 0; 381 files passed, 4 skipped; 6063 tests passed, 17 expected fail, 29 skipped",
+    "./measure/generate.sh -> exit 0",
+    "./measure/doctor.sh -> exit 0"
+  ],
+  "doctor_exit": 0,
+  "doctor_output": [
+    "Boundary check: reusing tests/apk3d/imports.test.ts.",
+    "",
+    " RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge",
+    "",
+    "",
+    " Test Files  1 passed (1)",
+    "      Tests  4 passed (4)",
+    "   Start at  17:28:45",
+    "   Duration  4.32s (tests 98%, transform 2%)",
+    "",
+    "Measure doctor found no structural errors."
+  ],
+  "manifest": "measure/archive/sdf_union_interior_20261223/automation-supervisor-closeout-manifest.json",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1, F2, and F4 stay open on sdf_followups_20261224."
+  ]
+}

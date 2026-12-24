@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 83.
-Tracks by status: new: 31; in_progress: 50; completed: 2.
-Tracks by workstream: assets: 35; games: 44; foundation: 4.
+Tracks: 84.
+Tracks by status: new: 32; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 35; games: 45; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -63,11 +63,12 @@ Tracks by workstream: assets: 35; games: 44; foundation: 4.
 | [game_storm_castle_tower_20260928](../tracks/game_storm_castle_tower_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_stuck_help_20261223](../tracks/game_stuck_help_20261223/) | new | games | 0/3 | 3 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | in_progress | games | 7/8 | 8 | — |
+| [hud_pulse_followups_20261224](../tracks/hud_pulse_followups_20261224/) | new | games | 0/4 | 4 | — |
 | [hud_touch_followups_20261223](../tracks/hud_touch_followups_20261223/) | in_progress | games | 3/4 | 4 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
-| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | new | assets | 13/13 | 8 | — |
+| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | in_progress | assets | 14/15 | 8 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_base_followup_20261222](../tracks/riven_base_followup_20261222/) | new | assets | 2/7 | 7 | — |
@@ -85,7 +86,7 @@ Tracks by workstream: assets: 35; games: 44; foundation: 4.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
-| [sdf_union_interior_20261223](../tracks/sdf_union_interior_20261223/) | in_progress | foundation | 0/1 | 1 | — |
+| [sdf_followups_20261224](../tracks/sdf_followups_20261224/) | new | foundation | 0/4 | 4 | — |
 | [tests_preset_colour_pin_20261216](../tracks/tests_preset_colour_pin_20261216/) | new | assets | 0/1 | 1 | — |
 | [typecheck_td35_errors_20261216](../tracks/typecheck_td35_errors_20261216/) | new | assets | 0/1 | 1 | — |
 | [workbooks_science_p3_l1_pictures_20261205](../tracks/workbooks_science_p3_l1_pictures_20261205/) | completed | assets | 11/11 | 11 | — |

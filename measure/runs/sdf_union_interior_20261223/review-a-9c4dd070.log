@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16461
+role: review-a
+status: fail
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: none
+tests_run: Wrapped pnpm exec vitest run tests/sdf-union.test.ts: exit 0, 5 passed. The optional geometry probe timed out without output (exit 143). The full suite did not run.
+files: measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.json, measure/runs/sdf_union_interior_20261223/review-a-9c4dd070.log
+plan_updates: none
+known_failures: F1: union can skip a negative child. F2: a shared box face leaves an internal mesh surface.
+handoff: Green owns F1 and F2. Add failing regression tests and fix both before final acceptance.
+END_MEASURE_AGENT_RESULT

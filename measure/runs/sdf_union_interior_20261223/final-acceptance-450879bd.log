@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16723
+role: final-acceptance
+status: pass
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: none
+tests_run: Wrapped node node_modules/vitest/vitest.mjs run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts --maxWorkers=1 --testTimeout=120000: exit 0, 2 files and 6 tests passed. bash measure/doctor.sh: exit 0, 4 boundary tests passed. PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS pass at HEAD 450879bd by prerequisite evidence.
+files: measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json, measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.log
+plan_updates: none
+known_failures: F1, F2, and F4 remain nonblocking carried items on sdf_followups_20261224. No new defect was found.
+handoff: Orchestrator routes to measure-closeout. The closeout steward owns the archive move, registry update, and metadata update.
+END_MEASURE_AGENT_RESULT
