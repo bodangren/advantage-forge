@@ -539,10 +539,6 @@ export function halfSpace(normal: Vec3, offset: number): Sdf {
 // ================================================================== booleans
 
 /**
- * Lower bound of the distance from a point to anything inside `b` (0 inside the box). Parents use
- * it to skip children that cannot change the result, which keeps big part trees fast.
- */
-/**
  * A lower bound on the distance of any shape inside box `b`: the box distance outside the box,
  * and minus the box's smallest half size inside it (no point is deeper than that). Cutters are
  * skipped only where this bound proves they cannot change the result, so carved-away regions
@@ -560,6 +556,11 @@ function cutterFloor(b: Aabb): DistFn {
   };
 }
 
+/**
+ * Distance from a point to the box `b`, 0 inside it. Outside the box it is a lower bound on the
+ * value of a shape inside the box, so parents use it to skip children that cannot change the
+ * result, which keeps big part trees fast. A 0 bounds nothing: the value there can be negative.
+ */
 function boxDistance(b: Aabb): DistFn {
   const cx = (b.min[0] + b.max[0]) / 2;
   const cy = (b.min[1] + b.max[1]) / 2;
@@ -587,8 +588,9 @@ export function union(...shapes: Sdf[]): Sdf {
   const bs = shapes.map((s) => boxDistance(s.bounds));
   const n = ds.length;
   const lower = new Float64Array(n);
-  // Evaluate the most promising child first, then skip every child whose box is farther away
-  // than the best distance so far. The result is identical to evaluating all children.
+  // Evaluate the most promising child first, then skip every child whose box is away from the
+  // point and no nearer than the best distance so far. A child whose box holds the point is always
+  // evaluated: its value can be any depth below zero.
   const nearest = (x: number, y: number, z: number): number => {
     let first = 0;
     for (let i = 0; i < n; i++) {
@@ -598,7 +600,7 @@ export function union(...shapes: Sdf[]): Sdf {
     let m = ds[first]!(x, y, z);
     let best = first;
     for (let i = 0; i < n; i++) {
-      if (i === first || lower[i]! >= m) continue;
+      if (i === first || (lower[i]! > 0 && lower[i]! >= m)) continue;
       const v = ds[i]!(x, y, z);
       if (v < m) {
         m = v;
