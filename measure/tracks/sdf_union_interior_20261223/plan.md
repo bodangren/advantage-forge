@@ -8,6 +8,8 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
 
 ## Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
 
+- Carried review-a at 5803c0084ff0e79eca973fd38764974e9c60ca3f: sdf_followups_20261224 (no access, data, or user-step fault)
+
 - Paths: src/sdf/core.ts, tests/sdf-union.test.ts
 
 - [x] Task: Make `union()` in `src/sdf/core.ts` return a negative value at every point inside any child shape. (`23a75556`)

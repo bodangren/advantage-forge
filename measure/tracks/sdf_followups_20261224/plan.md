@@ -9,11 +9,15 @@ Source: Review A of `sdf_union_interior_20261223` and the Green evidence of that
 ## Phase 1: Follow-ups
 
 - [ ] Task: Make the declared bounds hold the surface after a non-uniform `scale()` and then `round()`, `shell()`, or `displace()`.
+  - Finding: F1 of Review A, carried at `5803c0084ff0e79eca973fd38764974e9c60ca3f`.
+  - Unmet criterion: `union()` returns a negative value at every point inside any child shape.
   - Case: `box([2, 2, 2]).scale([3, 1, 1]).round(0.25)` declares an x maximum of 3.25. The value at x = 3.5 is -0.083.
   - `union()` with `box([1, 1, 1]).at(3, 0, 0)` returns 0 at (3.5, 0, 0).
   - The shape alone, meshed with a 0.05 cell, stops at x = 3.45. The surface is at x = 3.75.
   - A search of `assets/` found 9 lines that call one of the three after a non-uniform scale on the same line.
 - [ ] Task: Leave no face on the plane that two touching shapes share.
+  - Finding: F2 of Review A, carried at `5803c0084ff0e79eca973fd38764974e9c60ca3f`.
+  - Unmet criterion: no hidden surface stays in the mesh.
   - Case: two unit boxes at x = 0 and x = 1. Both values are 0 on the plane x = 0.5, so `union()` returns 0.
   - With a 0.0625 cell, the mesh has 392 vertices near that plane and inside the outer faces.
 - [ ] Task: Report the full depth where a skip gives a depth that is too small.
