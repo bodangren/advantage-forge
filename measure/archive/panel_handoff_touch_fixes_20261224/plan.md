@@ -26,6 +26,15 @@ Verified on 2026-12-24: `git merge-base --is-ancestor 6dd912ab 086c96d2` exits 1
 - [x] Task: Send the handoff to the monorepo project. Include the real-phone tap line for release card `primary_release_20261228`: the sentence panel and the round buttons, in 3D and 2D. `8ecf630b` `msg_2a883300b0019RznTRvI2nahFh`
   - Evidence: the orchestrator sent the handoff path and the date 2027-01-05 to the Monorepo session on 2026-12-24 (message `msg_2a883300b0019RznTRvI2nahFh`).
   - Evidence: the orchestrator sent the real-phone tap line on 2026-12-24 (message `msg_2a86e76e3001VUSpnav0requeU`).
+  - Report from the Monorepo session, 2026-12-24. Forge did not verify this report.
+    - Both panel handoffs are ported on the local branch `primary-games-panel`. The work is not live.
+    - Commits: panel `6e22719917c590358f8bce5b4b8b91cb89dc8faf`, touch areas `89dd31a45bc1f84f2c98e4bee64c0c0e710018e1`, pin `d8e90ae89651056ea53a9ece9cecde962e0d05e9`. Base: `4e5b3907ea3ec413815b418706311f134f0a24e8`. All sums matched, with no conflict.
+    - Play kit: types and lint pass, tests 175 of 175 pass.
+    - Games: types and lint pass, tests 2208 of 2209 pass. The one failure is `typing-duel-port`, which also fails without the patch.
+    - Primary: types pass, game tests 204 of 204 pass.
+    - The Monorepo panel tests hold one meaning row for each of the 18 games, in 3D and 2D. Forge writes no second set.
+    - Not done: the browser look inside the app, and the real-phone tap. Both are on the Monorepo release card, after the next release of the games.
+    - Request: tell the Monorepo session before Forge sends a new version of these files.
 
 ## Steps on the Monorepo side (not done)
 

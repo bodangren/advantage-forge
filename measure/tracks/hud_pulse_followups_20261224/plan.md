@@ -11,6 +11,8 @@ F1 of final acceptance run 16927 of `hud_touch_followups_20261223` adds one task
 
 For each pulse task, first add a test that taps the edges of the control through the pulse. Then fix the control.
 
+Before Forge sends a new version of the handed panel and HUD files, tell the Monorepo session.
+
 - [ ] Task: Keep the tap area still on the Dragon Flight and Dragon Rider gate tags (`gate-pulse` in `dragon-flight.css` and `dragon-rider.css`).
 - [ ] Task: Keep the tap area still on the Spellweaver's Run orb tags (`orb-pulse` in `spellweavers-run.css`).
 - [ ] Task: Keep the tap area still on the Potion Rush Serve label (`serve-pulse` in `potion-rush.css`).
