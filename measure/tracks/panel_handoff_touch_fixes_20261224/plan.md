@@ -1,6 +1,6 @@
 # Implementation plan: Sentence panel handoff with the HUD touch fixes
 
-Status: planned (opened 2026-12-24). Light card: one phase. The plan records execution state. Due before 2027-01-05.
+Status: in progress (opened 2026-12-24). Light card: one phase. The plan records execution state. Due before 2027-01-05.
 
 Track: `panel_handoff_touch_fixes_20261224`.
 
@@ -14,5 +14,13 @@ Verified on 2026-12-24: `git merge-base --is-ancestor 6dd912ab 086c96d2` exits 1
 
 ## Phase 1: Updated handoff
 
-- [ ] Task: Make an updated handoff of the changed panel files with the `monorepo-sync` skill. Use a file copy and neutral text. List the changed files again at the handoff commit.
+- [x] Task: Make an updated handoff of the changed panel files with the `monorepo-sync` skill. Use a file copy and neutral text. List the changed files again at the handoff commit. `8ecf630b` `out/monorepo-sync/handoff-panel-touch-8ecf630b.md`
+  - Copy folder: `out/monorepo-sync/panel-touch-8ecf630b/` (4 files in Monorepo paths). The `out/` folder is not in git.
+  - `git diff --stat 086c96d2..8ecf630b -- src/apk3d`: `hud/hud.css`, `view2d/hud2d.ts`, `view2d/joystick.ts` (47 insertions, 6 deletions).
+  - The touch fix `af85a505` also changed `src/games/haunted-library/view/haunted-library.css` (11 insertions). The `src/apk3d` filter does not list it. The handoff includes it as the fourth file.
+  - Safe to copy: the 4 target files of the Monorepo at `origin/master` `63fa677d6`, with the panel patch, equal the Forge `086c96d2` form.
+  - Checks: `hud-touch.test.ts` and `sentence-panel.test.ts` 5 of 5 pass. Haunted Library at 390 x 844, first game screen, 3D and 2D: no page error (`out/apk3d-shots/haunted-library/`). The script has no QC player for this game, so the run used `--first`.
+  - Check: `tsc --noEmit` of the Monorepo play kit on a scratch copy with the panel patch and the copied files: pass. The Monorepo tests and the app build did not run.
+  - No model or pack changed, so the release step of the skill did not apply. The handoff generator of the skill covers all Forge commits since the last sync, so this handoff is written for the 4 files only.
+  - The real-phone tap check is not done. The handoff says so.
 - [ ] Task: Send the handoff to the monorepo project. Include the real-phone tap line for release card `primary_release_20261228`: the sentence panel and the round buttons, in 3D and 2D.
