@@ -1,0 +1,44 @@
+{
+  "run_id": "17218",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "fix_base_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+  "role_base_sha": "127b7f8f55fae495ce9dbdd10b17452129bcb380",
+  "audited_head_sha": "127b7f8f55fae495ce9dbdd10b17452129bcb380",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "review-a",
+  "status": "pass",
+  "verdict": "pass",
+  "confidence": "high",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [test maintenance] tests/asset-preview.test.ts:36–58 matches a full block of production source to build its negative control. A formatting-only edit could fail this check. Keep the fixture behavior checks and remove the source-text dependency on a follow-up card."
+  ],
+  "evidence": [
+    "F3 withdrawn: the traced preview tests passed. Both main preview files kept their content, modification times, and inode numbers. All eight preview file opens for writing targeted temporary fixtures, and the trace found no writes under the repository.",
+    "F4 withdrawn: the unchanged fixture passed. Omitting bar's render failed at the required row assertion. Using the old collector failed at the required mockup URL assertion. Both pack cases also passed with the opposite inherited FORGE_PACK value.",
+    "F5 withdrawn: plan.md:118 records the 1024 by 1024 wildflowers atlas and three embedded images and textures. The GLB and stats confirm those values. reviews.json:723 records the art recheck's 7.1 pass for plaster-wall-door; wildflowers stays at 8.2 pass.",
+    "The world registry still has 65 pass rows out of 68. Current GLB stats show 7214 triangles for plaster-wall-door and 4076 for wildflowers. Both stay below budget.",
+    "The re-review used only 3a9cf14e..127b7f8f and the routed records. The fix changes no production source. It changes the test fixture, the two records, and their supporting records.",
+    "The traced run and the targeted regression run both began and ended at 127b7f8f. A later SDF documentation commit moved HEAD to e9fee904 without changing the audited inputs.",
+    "The first traced run used the default test timeout and hit it under instrumentation. The corrected trace used a longer timeout and disabled runner caches. The untraced regression run passed at the default timeout.",
+    "This re-review ran no full suite or asset build and wrote no output in out/riven-lands/."
+  ],
+  "commands": [
+    "git rev-parse HEAD 127b7f8f 3a9cf14e9c47379daa9049d593de5f93dd87a137 8dfa3db503192d5444af303900f62922d23ccb38",
+    "git log --oneline 3a9cf14e..127b7f8f; git diff --check 3a9cf14e..127b7f8f -- tests/asset-preview.test.ts packs/riven-lands/reviews.json measure/tracks/riven_game_set_20261009/plan.md measure/tracks/riven_game_world_followups_20261224/plan.md",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<in-memory trace and preview snapshot check around strace -f -qq -yy -s 512 -e trace=%file node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts --configLoader runner --no-cache --no-fsModuleCache --maxWorkers=1 --testTimeout=120000 --hookTimeout=120000>'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<in-memory fixture probe: intact, missing bar render, and pre-fix collector in the temporary repository>'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts tests/pack-adversarial.test.ts --configLoader runner --no-cache --no-fsModuleCache --maxWorkers=1 -t \"asset preview mockups|preview ratings and state belong to the selected pack\" && git rev-parse HEAD'",
+    "python3 read-only GLB, stats, plan and registry comparison against review-art-recheck-3a9cf14e.json",
+    "git diff --quiet 127b7f8f HEAD -- src scripts tests assets packs forge package.json tsconfig.json vitest.config.ts measure/tracks/riven_game_set_20261009"
+  ],
+  "retry_recommendation": "none",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The filesystem trace found eight preview writes in temporary fixtures and zero repository writes."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The missing-render fixture failed at the row assertion, and the old collector failed at the mockup URL assertion."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The fix range changes no production source under packs/riven-lands/assets, src, or scripts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The GLB probe confirms the atlas, and reviews.json:723 matches the independent 7.1 pass."}
+  ]
+}

@@ -135,7 +135,8 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - The Red role gate failed on one item only. Red changed `packs/riven-lands/fit.md`, a non-test file that a test pins, as the brief of the orchestrator told it to.
   - Note: Phase 3 starts at 8dfa3db5, the parent of the first world asset commit (4e53f208). The first value, 32afc63f, left the world asset code that entered `master` with e0d1fcbf out of the code review range. Review A and Review B read that range before the acceptance.
 
-## Phase 6: Close [phase_base_sha: 997520eb6a66f99e1be583c927d80ccc538bb7c0]
+## Phase 6: Close [phase_base_sha: 127b7f8f55fae495ce9dbdd10b17452129bcb380]
 
 - [ ] Task: Update this plan, `packs/riven-lands/reviews.json`, the scope map (pack `riven-lands`), and the Riven Lands roadmap.
+  - Note: Phase 6 starts at 127b7f8f, the last Phase 3 commit. Phase 6 work has not started. The first value, 997520eb, counted the Phase 3 review fixes (e8485895, 3a9cf14e, 127b7f8f) as Phase 6 code.
 - [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
