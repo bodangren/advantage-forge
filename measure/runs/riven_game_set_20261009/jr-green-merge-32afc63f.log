@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+run_id: 16982
+role: jr-green
+status: blocked
+track: riven_game_set_20261009
+phase: Phase 3 (world assets): merge and card split
+phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+role_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+green_head_before_this_log: e2a442b7e75efa185eb67caa70bf18c8a23277d8
+branch_merged: riven-game-set 6f4e0e850805804611b7f42653ddddbbe7128632
+commits:
+  - 46d455e8926af37afc35350d969994a5da926c3d feat(riven): add the Riven Lands world assets and avatar pieces (squash, 128 files)
+  - 019832afe50b45cf93546e3267a7d73c59bdd6b4 docs(riven): record the review rows of batches 9 to 13
+  - 1ea62b4c35a21797f4f9f238663947b28db2fbca docs(measure): split the Riven game set into five cards and record the world-asset merge
+  - e2a442b7e75efa185eb67caa70bf18c8a23277d8 docs(measure): record the suite result after the Riven merge
+  - this log has its own commit
+tests_run:
+  - full suite at 019832af through heavy-run (p2): exit 1; test files 383 passed, 1 failed, 4 skipped; tests 6080 passed, 1 failed, 15 expected fail, 29 skipped; 2470 s
+  - pnpm typecheck: exit 2; 53 errors, equal to the known count; no Riven file and no test of the merge is in the list
+  - ADV3-22e at branch head 6f4e0e85: 1 passed (hidden contact 29)
+  - ADV3-22e in the branch worktree with master's src/sdf/core.ts: 1 failed, "expected 28 to be 29"; the file was restored and the worktree is clean
+  - ./measure/doctor.sh after 1ea62b4c: exit 0, no structural errors
+  - ./measure/doctor.sh after e2a442b7: 2 errors, both on redrawn_marks_release_20261223, from uncommitted work of another role
+  - no Red command: this phase has no Red role
+files:
+  - merge: packs/riven-lands (sources, parts, 44 mockups, PORTING.md, fit.md, reviews.json) and tests (2 new: riven-pieces-parity.test.ts, riven-tunic-tags.test.ts)
+  - packs/riven-lands/reviews.json (68 world rows: 65 pass, 3 follow-up)
+  - measure/tracks.md, measure/riven-lands-roadmap.md, measure/generated/{status.md,asset-inventory.json}
+  - measure/tracks/riven_game_set_20261009/{plan.md,spec.md,metadata.json}
+  - measure/tracks/riven_base_followup_20261222/plan.md (owner links)
+  - new: measure/tracks/riven_game_characters_20261224/
+  - new: measure/tracks/riven_game_avatar_pieces_20261224/
+  - new: measure/tracks/riven_game_sunken_vault_20261224/
+  - new: measure/tracks/riven_game_world_followups_20261224/
+plan_updates:
+  - no task changed to [x] and no task changed to [b]
+  - world card: status in_progress; Phase 3 heading holds phase_base_sha 32afc63f; the note about sdf_union_interior_20261223 is removed
+  - world card open tasks (4): [~] textured builds of the 65 rows, [ ] Phase 3 acceptance, [ ] two Phase 6 close tasks
+  - characters card: 4 open tasks (the mockup task and the kind port task are now one task), 1 done; avatar pieces card: 4 open; sunken vault card: 3 open; world follow-ups card: 3 open
+  - branch heads are on the world card: riven-game-set 6f4e0e85, riven-characters cf76283b, duel/d-15356-b a520a4cf, duel/d-15392-b 7e68bec7
+paths_of_others:
+  - the branch changes none of the dirty or untracked paths of the main checkout
+  - scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs are still modified and uncommitted
+  - during this run, uncommitted edits of another role appeared in measure/tracks.md and measure/tracks/redrawn_marks_release_20261223/{plan.md,spec.md}; this role did not commit them
+  - measure/generated/status.md is modified and uncommitted: generate.sh ran over the tree with those edits
+picture_check:
+  - all 44 added or changed pictures were looked at before the commit
+  - cottage and bread: the committed versions have no stray logo (the older versions stay only in the local branch history)
+  - changed in the squash: plaster-wall-door.jpg. A short crossbar near the tip of each door hinge read as a cross on its side. It is painted out. The source and the model never had it.
+  - kept, as neutral ornament: the carved crest on altar.jpg, the one-arm T latch on door.jpg, and a textured band on the base of lantern.jpg that looks a little like lettering
+known_failures:
+  - ADV3-22e (tests/riven-phase3-adversarial.test.ts:569). The merge brought the pin of 29 points. The union fix on master (23a75556, a7636e1b) makes the live count 28.
+  - ADV3-22c (line 497) pins the text "29 points" in fit.md. A change of fit.md alone moves the failure to ADV3-22c. This role did not edit a committed test.
+residual_risk:
+  - riven-characters still has the old history with the older pictures. A plain merge would put them in the public master history. The characters card says to squash its six character commits.
+  - the family tracks (heroes and others) and the game skin track still depend only on riven_game_set_20261009 in metadata.json. The roadmap says that "the game set" is now five cards.
+  - nothing was pushed, no branch or worktree was deleted, and no textured build ran
+handoff: Mid Red retry needed. Question: may a Red role change the iron-helmet pin from 29 to 28 points? Options: (A, default) yes: change tests/riven-phase3-adversarial.test.ts line 497 to "hidden contact at 28 points (up to 0.4 cm)" and change "29 points" to "28 points" in packs/riven-lands/fit.md line 108 in the same commit, then run tests/riven-phase3-adversarial.test.ts; (B) keep 29: a builder changes the iron-helmet geometry until the live count is 29 again, which also re-opens its fit check; (C) leave the failure open with a named owner and start the textured builds. After the fix, the next step is the textured builds of the 65 accepted rows.
+END_MEASURE_AGENT_RESULT
