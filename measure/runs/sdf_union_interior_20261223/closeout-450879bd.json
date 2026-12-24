@@ -34,5 +34,32 @@
   "blocking_findings": [],
   "nonblocking_findings": [
     "F1, F2, and F4 stay open on sdf_followups_20261224."
-  ]
+  ],
+  "evidence": [
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json",
+    "measure/runs/sdf_union_interior_20261223/prereq-450879bd-r3.json",
+    "measure/archive/sdf_union_interior_20261223/automation-supervisor-closeout-manifest.json",
+    "The first role gate run failed on two record faults: the card id on an active line of measure/tracks.md, and no commit SHA on the Task 1.2 line. Commit bd3f148b fixes both."
+  ],
+  "changed_files": [
+    "measure/archive/sdf_union_interior_20261223/index.md",
+    "measure/archive/sdf_union_interior_20261223/metadata.json",
+    "measure/archive/sdf_union_interior_20261223/plan.md",
+    "measure/archive/sdf_union_interior_20261223/spec.md",
+    "measure/archive/sdf_union_interior_20261223/automation-supervisor-closeout-manifest.json",
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.json",
+    "measure/runs/sdf_union_interior_20261223/final-acceptance-450879bd.log",
+    "measure/runs/sdf_union_interior_20261223/prereq-450879bd.json",
+    "measure/runs/sdf_union_interior_20261223/prereq-450879bd-r2.json",
+    "measure/runs/sdf_union_interior_20261223/prereq-450879bd-r3.json",
+    "measure/runs/sdf_union_interior_20261223/closeout-450879bd.json",
+    "measure/runs/sdf_union_interior_20261223/closeout-450879bd.log",
+    "measure/tracks.md",
+    "measure/generated/status.md",
+    "measure/lessons-learned.md",
+    "measure/tech-debt.md",
+    "measure/tracks/sdf_followups_20261224/metadata.json"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
 }

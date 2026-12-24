@@ -4,10 +4,10 @@ role: closeout
 status: pass
 track: sdf_union_interior_20261223
 phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
-commits: 56d8132cf0e9e01d6c5939a366ab97efc4be1abf (archive and evidence); one later commit adds closeout-450879bd.json and closeout-450879bd.log
+commits: 56d8132cf0e9e01d6c5939a366ab97efc4be1abf (archive and evidence), 633336a5be989b60258230dec0c5331adb0f2991 (closeout result), bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64 (two record faults); one later commit completes the result fields
 tests_run: Full suite after the move, through heavy-run: node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000: exit 0, 381 files passed, 4 skipped, 6063 tests passed, 17 expected fail, 29 skipped. ./measure/generate.sh: exit 0. ./measure/doctor.sh: exit 0, 1 file and 4 tests passed, "Measure doctor found no structural errors."
 files: measure/archive/sdf_union_interior_20261223/ (moved from measure/tracks/, with the closeout manifest), measure/runs/sdf_union_interior_20261223/, measure/tracks.md, measure/generated/status.md, measure/lessons-learned.md, measure/tech-debt.md, measure/tracks/sdf_followups_20261224/metadata.json
-plan_updates: Task 1.2 set to [x] with its result lines. Plan status set to done. The words "not in git" were removed from the run log line, because git holds that log.
+plan_updates: Task 1.2 set to [x] with its result lines. Plan status set to done. The words "not in git" were removed from the run log line, because git holds that log. The Task 1.2 line now holds the archive commit SHA. The Riven game set line in measure/tracks.md no longer names this card id.
 known_failures: F1, F2, and F4 stay open on sdf_followups_20261224. measure/tech-debt.md is at its 50-line limit, so TD-17 holds the load-timeout finding and no new row exists. measure/anti-patterns.md does not exist. Nothing was pushed.
 handoff: The orchestrator takes the next step. Plans that wait for this archive (HUD touch follow-ups merge, Riven game set merge) can now proceed. The release worktree stays and has no untracked file.
 END_MEASURE_AGENT_RESULT
