@@ -1,0 +1,96 @@
+# Mid Red: riven_game_set_20261009 pin fix
+
+Run: 17022
+Role: measure-mid-red
+Model: deepseek/deepseek-flash#high
+Track: riven_game_set_20261009
+Phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+Date: 2026-12-24
+
+role_base_sha: 3c1b1e68c37e175e879dea4ba4944d4fcf8bed2b
+phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+
+## Cause
+
+`ADV3-22e` compares the live hidden contact count of `iron-helmet` on the Riven avatar
+base with the text of `packs/riven-lands/fit.md`. `ADV3-22c` pins that text.
+
+The `src/sdf/core.ts` of `master` holds the union interior fix of card
+`sdf_union_interior_20261223` (commits `23a75556` and `a7636e1b`). `union()` now
+evaluates every child whose box holds the point. The value inside the base and piece
+shapes changes. The live hidden contact count is 28, not 29.
+
+The diff from branch head `6f4e0e85` to `HEAD` in `src/sdf/core.ts` holds only this union
+fix and the hard mirror fix. No Riven source file changed.
+
+## Fit check
+
+```
+./forge check iron-helmet --pack riven-lands
+```
+
+Exit code: 0. Output:
+
+```
+equip  iron-helmet: slot head, socket head, fit scale 1; hides hair; on head
+       worn size 0.252 x 0.218 x 0.268 m, from (-0.126, 1.385, -0.134) to (0.126, 1.603, 0.134); 3191 points
+  skin       ok   nearest -0.4 cm; hidden contact at 28 points (up to 0.4 cm)
+  undershirt ok   nearest 8.0 cm
+  pants      ok   nearest 57.4 cm
+  shoes      ok   nearest 97.5 cm
+  gap        ok   the piece comes within 0.0 cm of the base (limit 2.0 cm)
+  floor      ok   the lowest worn point is at y 138.5 cm (limit -1.0 cm)
+fit     ok: iron-helmet fits the avatar base in the head socket
+```
+
+No show-through, gap, floor, or clip fault. The fit is good. The count change is not a fit
+fault.
+
+## Change
+
+- `tests/riven-phase3-adversarial.test.ts`: `ADV3-22c` pin text `29 points` -> `28 points`.
+- `packs/riven-lands/fit.md`: head row text `29 points` -> `28 points`, and one short
+  sentence states that the union fix changed the count from 29 to 28.
+
+## Test command
+
+```
+HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'
+```
+
+Exit code: 0. `Test Files  1 passed (1)`. `Tests  71 passed | 5 expected fail (76)`.
+
+## Breakage proof
+
+At `019832af` the full suite recorded `ADV3-22e` failing when the pin text was 29 and the
+live count was 28. A pin text of 29 fails `ADV3-22c`. A changed live contact count fails
+`ADV3-22e`.
+
+## Files
+
+- tests/riven-phase3-adversarial.test.ts
+- packs/riven-lands/fit.md
+- measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log
+
+## Commits
+
+- b3bcb697: "test(riven): set the iron helmet hidden contact pin to 28 (track_id: riven_game_set_20261009)"
+
+MEASURE_AGENT_RESULT
+run_id: 17022
+role: measure-mid-red
+status: complete
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+baseline_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+role_base_sha: 3c1b1e68c37e175e879dea4ba4944d4fcf8bed2b
+red_kind: gap_closing
+gaps: ADV3-22c and ADV3-22e pinned the iron-helmet hidden contact count at 29; the live fit check gives 28 after the sdf_union_interior_20261223 union fix
+breakage_proof: at 019832af ADV3-22e failed with pin 29 vs live count 28; a pin text of 29 fails ADV3-22c and a live count change fails ADV3-22e
+commits: b3bcb697, plus the log commit
+tests_run: HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0, Test Files 1 passed (1), Tests 71 passed | 5 expected fail (76); ./forge check iron-helmet --pack riven-lands -> exit 0, fit ok, hidden contact 28 points (up to 0.4 cm)
+files_changed: tests/riven-phase3-adversarial.test.ts, packs/riven-lands/fit.md, measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log
+plan_updates: none (plan.md line 122 still says the pin and text change is open; orchestrator to update)
+known_failures: none
+handoff: the pin text and fit.md agree on 28 points and the targeted test file passes; update plan.md line 122 and run the Phase 3 acceptance
+END_MEASURE_AGENT_RESULT
