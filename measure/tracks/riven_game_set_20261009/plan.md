@@ -1,6 +1,6 @@
 # Riven Lands game set
 
-Status: in progress. World slice of the Riven Lands game set. The merge of the world assets is done. The open task is the textured builds of the 65 accepted rows. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
+Status: in progress. World slice of the Riven Lands game set. The merge of the world assets is done. The textured builds of the 65 accepted rows are done. The open work is the one acceptance and the close. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
 
 PM order (2026-12-23):
 
@@ -32,7 +32,7 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
 - `riven-characters` `cf76283b`: not merged. The characters card owns it.
 - Unmerged duel branches: `duel/d-15356-b` `a520a4cf` and `duel/d-15392-b` `7e68bec7`.
 
-## Phase 1: Contract and scope
+## Phase 1: Contract and scope [phase_base_sha: 1db35ee06b3d523078de7e36c81fef9fad12c281]
 
 - [x] Task: Confirm that `riven_base_character_20261009` is accepted; read `packs/riven-lands/PORTING.md` and `packs/riven-lands/fit.md`. (`7d053852`)
   - Result: PM decision (2026-12-23): the base is accepted.
@@ -52,7 +52,7 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
 - [x] Task: Write `packs/riven-lands/briefs/game-set.md`: each row with its Chibi Quest source path, its kind, its palette, and its triangle budget; the kinds to port and their order. (`c70b032b`)
   - Evidence: `packs/riven-lands/briefs/game-set.md` (21 characters, 68 world assets, 13 extra models, 165 avatar rows by slot).
 
-## Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+## Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
 
 - [x] Task: Make the mmx mockups for the world rows. (`6f4e0e85`)
   - All world mockups exist. The `moss-tuft` mockup, made on 2026-12-24, replaces the crop.
@@ -133,8 +133,9 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Closed (2026-12-24): commit `b3bcb697` changed the test and `fit.md` (29 to 28 points). Commit `2f42c297` added only the run log.
   - Result: `./forge check iron-helmet --pack riven-lands` gives `result ok`. The test file gives 71 passed and 5 expected fail.
   - The Red role gate failed on one item only. Red changed `packs/riven-lands/fit.md`, a non-test file that a test pins, as the brief of the orchestrator told it to.
+  - Note: Phase 3 starts at 8dfa3db5, the parent of the first world asset commit (4e53f208). The first value, 32afc63f, left the world asset code that entered `master` with e0d1fcbf out of the code review range. Review A and Review B read that range before the acceptance.
 
-## Phase 6: Close
+## Phase 6: Close [phase_base_sha: 997520eb6a66f99e1be583c927d80ccc538bb7c0]
 
 - [ ] Task: Update this plan, `packs/riven-lands/reviews.json`, the scope map (pack `riven-lands`), and the Riven Lands roadmap.
 - [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
