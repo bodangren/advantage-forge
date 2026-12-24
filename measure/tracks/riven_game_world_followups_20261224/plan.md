@@ -26,6 +26,10 @@ At close, update this plan, `packs/riven-lands/reviews.json`, the scope map (pac
 The nonblocking world follow-ups stay in the Phase 3 lines of the [game set plan](../riven_game_set_20261009/plan.md).
 
 - [ ] Review A F2 (nonblocking): `tests/riven-tunic-tags.test.ts` passes when the undershirt has no tags; add a direct assertion for expected tags.
+- [ ] Phase 1 Review A F1 (nonblocking, run 17230): `packs/riven-lands/briefs/game-set.md:118` holds the changed `moss-tuft` palette (`moss-green, deep-forest, olive, stone-grey`) after commit `f1b0ccc8`; it disagrees with `recount.json` and with `recount.mjs` on `assets/moss-tuft.ts`.
+- [ ] Phase 1 Review A F2 (nonblocking, run 17230): three triangle budgets in `packs/riven-lands/briefs/game-set.md` differ from the current `out/<id>/stats.json` (sarcophagus 7,614 vs 8,006, altar 4,170 vs 4,072, cleric 85,058 vs 85,104) after later source redraws.
+- [ ] Phase 1 Review A F3 (nonblocking, run 17230): `measure/runs/riven_game_set_20261009/recount.mjs:279` hardcodes the spec value 28 instead of parsing it.
+- [ ] Review A (127b7f8f) F6 (nonblocking, run 17218): `tests/asset-preview.test.ts:36–58` matches a full block of production source to build its negative control, so a formatting-only edit could fail it; keep the fixture behavior checks and remove the source-text dependency.
 - [ ] Review C F4 (nonblocking): `scripts/character-review.mjs` reference link missing for 15 accepted world rows because assets have no `reference` field.
 - [ ] Review C F5 (nonblocking): world body-name differences are 28 pairs (not 11); add explicit allowances in `packs/riven-lands/PORTING.md` and a durable check.
 - [ ] Review C F6 (nonblocking): `scripts/character-review.mjs` excludes Riven game set from group buttons but still assigns the group to world rows.

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run_id": 17230,
+  "role": "review-a",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 1: Contract and scope [phase_base_sha: 1db35ee06b3d523078de7e36c81fef9fad12c281]",
+  "route": "opencode-go/mimo-v2.6-flash",
+  "phase_base_sha": "1db35ee06b3d523078de7e36c81fef9fad12c281",
+  "role_base_sha": "e9fee90414045d23bd5768cb0ff27012e7d1608a",
+  "audited_head_sha": "e9fee90414045d23bd5768cb0ff27012e7d1608a",
+  "audited_range": "1db35ee06b3d523078de7e36c81fef9fad12c281..e9fee90414045d23bd5768cb0ff27012e7d1608a",
+  "card_commits": ["6b8b6f93cf0e189800a240e341c6e51483b1c24f", "3d743291a3f066104e7ede504753a859512351d4", "c70b032bef3dd25fa481324aaae0ae660411efa3"],
+  "status": "pass",
+  "verdict": "pass",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 (nonblocking): packs/riven-lands/briefs/game-set.md:118. A later commit, f1b0ccc8 (2026-12-24, track redrawn_marks_release_20261223), changed the moss-tuft palette cell from 'stone-grey, bone, dark-cloth, deep-water' to 'moss-green, deep-forest, olive, stone-grey'. The new value disagrees with the brief's stated source, recount.json (stone-grey, bone, dark-cloth, deep-water), and with recount.mjs applied to assets/moss-tuft.ts (deep-water, stone-grey, bone, dark-cloth, by nearest-Riven-color rank). Row counts, source path, kind and budget of that row are unaffected.",
+    "F2 (nonblocking): three of the 89 triangle budgets in packs/riven-lands/briefs/game-set.md no longer match the current out/<id>/stats.json: sarcophagus 7,614 in the brief vs 8,006 now, altar 4,170 vs 4,072, cleric 85,058 vs 85,104. The brief pins its budgets to the recount of 2026-12-22, and the Chibi Quest sources were redrawn afterwards (commits 95e9e875, 8d29489b, cb32fdcc, caf1a7cd). Brief and recount.json agree with each other on all 89 rows.",
+    "F3 (nonblocking): measure/runs/riven_game_set_20261009/recount.mjs:279 hardcodes the spec value 28 for the game-manifest difference row instead of parsing it. The spec does say 28 games (measure/tracks/riven_game_set_20261009/spec.md:5 and :13), so the recorded claim is true today."
+  ],
+  "checks": {
+    "phase_heading_matches_supplied_sha": true,
+    "audited_head_is_head": true,
+    "done_tasks_have_results": [
+      "Task 1 (contract read): all cited evidence files exist at HEAD (measure/archive/riven_base_character_20261009/plan.md, measure/runs/riven_base_character_20261009/final-acceptance-8dfa3db.json, review-art-round-4.json, review-recheck-hem-shield.json, packs/riven-lands/PORTING.md, packs/riven-lands/fit.md). Cited scores verified in the JSONs: body 7.8, stance 7.7, avatar face 7.0, goblin warrior 7.4, leather-armor hem 7.6.",
+      "Task 2 (recount): recount.json and recount-report.md exist (commit 3d743291) and every figure the plan records matches recount.json: 89 spec rows (7/5/4/5/27/25/15/1), 30 manifests, 99 distinct models, 86 in spec + 13 extra, 3 heroes 2D-only, 2D pack 435 files / 32 actors / 21 presets on 7 actors, avatar 165 ready (spec 142, accessory 10 + tool 13). Independent re-count at HEAD confirms 30 manifests, 99 distinct models, pack 435/32/21-on-7.",
+      "Task 3 (brief): packs/riven-lands/briefs/game-set.md exists (commit c70b032b) with 21 character rows, 68 world rows (props 27, architecture 25, nature 15, equipment 1), 13 extra-model rows, and an avatar slot table summing to 165 with each slot count equal to its id list length."
+    ],
+    "brief_world_rows_vs_reviews_json": "All 68 brief world ids equal the 68 packs/riven-lands/reviews.json rows with group 'Riven game set'; no id on either side is missing. reviews.json verdicts: 65 pass, 3 follow-up (brazier, cauldron, fireplace), which matches the plan.",
+    "sampled_world_rows": "23 world rows sampled (apple, barrel, bottle, brazier, cauldron, door, barn, cottage, fence, well, boulder, bush, moss-tuft, lantern, treasure-chest, sarcophagus, altar, grass-ground, floor, walkway, rock-cluster, tree-stump, moss-tuft). Source path exists for every sampled row and for all 102 brief rows. Budget matches out/<id>/stats.json and recount.json for every sampled row except sarcophagus (brief 7,614 vs stats 8,006) and altar (brief 4,170 vs stats 4,072), both explained by F2. Kind, palette and riven-reference cells match recount.json for all 68 world rows except the moss-tuft palette of F1.",
+    "extra_models": "All 13 extra rows match recount.json extras on source path, kind, triangles (soul recorded 'unbuilt', out/soul/stats.json absent) and loaded-by list.",
+    "plan_scope_claims": "Plan Phase 1 text is unchanged since c70b032b apart from the added phase_base_sha heading. spec.md:44 Total 89, spec.md:46 scope-change note for the 13 models and 23 avatar rows both present, so the plan's scope statements stay true at HEAD.",
+    "later_changes": "f1b0ccc8 edited only the moss-tuft palette cell of the brief (F1). Later source redraws moved three budgets (F2). No later change altered the brief's row set, source paths, scope counts, or the plan's Phase 1 claims."
+  },
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "commands": [
+    "git rev-parse HEAD",
+    "git show --stat 6b8b6f93 3d743291 c70b032b",
+    "python3 (parse packs/riven-lands/briefs/game-set.md tables; compare all rows with measure/runs/riven_game_set_20261009/recount.json, out/<id>/stats.json and packs/riven-lands/reviews.json)",
+    "python3 (independent recount: src/games/*/manifest.ts MODELS_3D count, demo/public/assets/apk/primary-chibi-2d/v1/pack.json files/actors/presets, docs/avatar-catalog.tsv slot sums)",
+    "git log --oneline -- since 2026-12-22 -- assets/sarcophagus.ts assets/altar.ts assets/cleric.ts",
+    "git diff c70b032b HEAD -- measure/tracks/riven_game_set_20261009/plan.md measure/tracks/riven_game_set_20261009/spec.md",
+    "git diff f1b0ccc8^ f1b0ccc8 -- packs/riven-lands/briefs/game-set.md"
+  ],
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All scope counts, source paths and 86 of 89 budgets verified against recount.json and the sources at HEAD; one palette cell (briefs/game-set.md:118) and three budgets drifted after later redraws."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Phase 1 is documentation work with no test gate; every plan claim was checked against a named evidence file (recount.json, review-art-round-4.json, reviews.json) rather than a test."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The three card commits touch only the track plan/spec, the recount run files and the brief, plus a one-line parts-path fix in 13 riven family specs (6b8b6f93)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every Phase 1 result line names a file that exists at HEAD, and each recorded number reproduced exactly from recount.json."}
+  ]
+}

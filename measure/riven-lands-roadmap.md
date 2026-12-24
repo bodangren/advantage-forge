@@ -94,3 +94,5 @@ Updated 2026-12-22: the base character track `riven_base_character_20261009` (or
 Updated 2026-12-22 (closeout): the base character track `riven_base_character_20261009` (order 2) is done and archived. Gate G5 did not pass: base 6.5, knight 7.5, goblin warrior 5.0. Gate G1 is pending. The open rows are on the card [base follow-ups](./tracks/riven_base_followup_20261222/) and the [game set](./tracks/riven_game_set_20261009/) card.
 
 Updated 2026-12-24: the world assets of the game set are on `master` (`46d455e8`). 65 of 68 passed review. The textured builds and the acceptance are open. The game set is split into five cards.
+
+Updated 2026-12-25: all 68 world assets of the game set are built and reviewed. 65 pass; 3 (`brazier`, `cauldron`, `fireplace`) are on the [world follow-ups](./tracks/riven_game_world_followups_20261224/) card. The Phase 3 acceptance is still open.

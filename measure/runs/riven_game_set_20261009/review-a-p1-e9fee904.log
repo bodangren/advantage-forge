@@ -1,0 +1,43 @@
+Review A (correctness), Phase 1 of riven_game_set_20261009.
+Run 17230. Route: opencode-go/mimo-v2.6-flash.
+role_base_sha and audited_head_sha: e9fee90414045d23bd5768cb0ff27012e7d1608a (HEAD at start).
+phase_base_sha: 1db35ee06b3d523078de7e36c81fef9fad12c281.
+Phase heading: Phase 1: Contract and scope [phase_base_sha: 1db35ee06b3d523078de7e36c81fef9fad12c281]
+Audited range: 1db35ee0..e9fee904, card commits 6b8b6f93, 3d743291, c70b032b.
+
+Result: pass. No blocking findings.
+
+Each done Phase 1 task has a real result.
+- Task 1: every cited evidence file exists at HEAD. The cited scores match the JSON files: body 7.8, stance 7.7, avatar face 7.0, goblin warrior 7.4, leather-armor hem 7.6.
+- Task 2: recount.json and recount-report.md exist at commit 3d743291. Every figure the plan records matches recount.json: 89 spec rows (7/5/4/5/27/25/15/1), 30 manifests, 99 distinct models, 86 in spec plus 13 extra, 3 heroes 2D-only, 2D pack 435 files, 32 actors, 21 presets on 7 actors, avatar 165 ready against spec 142 with accessory 10 and tool 13. An independent recount at HEAD gives 30 manifests, 99 distinct models, and pack 435/32/21-on-7.
+- Task 3: the brief exists at commit c70b032b with 21 character rows, 68 world rows (props 27, architecture 25, nature 15, equipment 1), 13 extra-model rows, and an avatar slot table that sums to 165 with each slot count equal to its id list length.
+
+Brief against sources and reviews.json.
+- All 68 brief world ids equal the 68 reviews.json rows of group "Riven game set". No id is missing on either side. Verdicts are 65 pass and 3 follow-up (brazier, cauldron, fireplace), which matches the plan.
+- Sampled 23 world rows. Every sampled source path exists, and all 102 brief source paths exist. Budgets match out/<id>/stats.json and recount.json for every sampled row except two: sarcophagus 7,614 in the brief against 8,006 now, and altar 4,170 against 4,072.
+- Kind, palette and riven-reference cells match recount.json for all 68 world rows except the moss-tuft palette.
+- All 13 extra rows match recount.json on source, kind, triangles (soul is "unbuilt" and out/soul/stats.json is absent) and loaded-by list.
+
+Plan against recount.json: all recorded figures agree, as listed under Task 2.
+Plan and spec at HEAD: plan Phase 1 text is unchanged since c70b032b apart from the added phase heading. spec.md line 44 gives Total 89, and line 46 holds the scope-change note for the 13 models and the 23 avatar rows.
+
+Nonblocking findings.
+- F1: packs/riven-lands/briefs/game-set.md line 118. Commit f1b0ccc8 (2026-12-24, track redrawn_marks_release_20261223) changed the moss-tuft palette cell to "moss-green, deep-forest, olive, stone-grey". That value disagrees with recount.json (stone-grey, bone, dark-cloth, deep-water) and with recount.mjs on assets/moss-tuft.ts (deep-water, stone-grey, bone, dark-cloth). Row count, source path, kind and budget of the row stay correct.
+- F2: three of 89 budgets no longer match the current stats.json: sarcophagus 7,614 vs 8,006, altar 4,170 vs 4,072, cleric 85,058 vs 85,104. The brief pins its budgets to the recount of 2026-12-22. Later redraw commits (95e9e875, 8d29489b, cb32fdcc, caf1a7cd) moved the sources. Brief and recount.json agree on all 89 rows.
+- F3: recount.mjs line 279 hardcodes the spec value 28 instead of parsing it. spec.md line 5 and line 13 do say 28 games, so the claim is true today.
+
+No test suite, build or render was run, as the brief orders. No file outside measure/runs/ was edited.
+
+MEASURE_AGENT_RESULT
+run_id: 17230
+role: review-a
+status: pass
+track: riven_game_set_20261009
+phase: Phase 1: Contract and scope [phase_base_sha: 1db35ee06b3d523078de7e36c81fef9fad12c281]
+commits: 6b8b6f93cf0e189800a240e341c6e51483b1c24f, 3d743291a3f066104e7ede504753a859512351d4, c70b032bef3dd25fa481324aaae0ae660411efa3 (head e9fee90414045d23bd5768cb0ff27012e7d1608a)
+tests_run: no test suite, no build, no render (audit-only brief); checks were git show/log/diff, git rev-parse HEAD, and python3 table and count comparisons of packs/riven-lands/briefs/game-set.md against recount.json, out/<id>/stats.json, packs/riven-lands/reviews.json, src/games/*/manifest.ts, demo/public/assets/apk/primary-chibi-2d/v1/pack.json; all matched except three nonblocking findings
+files: measure/runs/riven_game_set_20261009/review-a-p1-e9fee904.json, measure/runs/riven_game_set_20261009/review-a-p1-e9fee904.log
+plan_updates: none (audit-only)
+known_failures: none blocking; F1 moss-tuft palette cell drift, F2 three stale triangle budgets, F3 hardcoded 28 in recount.mjs
+handoff: nonblocking follow-up card for F1, F2 and F3; Phase 1 needs no rework
+END_MEASURE_AGENT_RESULT
