@@ -1,0 +1,63 @@
+MEASURE_AGENT_RESULT
+run_id: 17162
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+role: green-remediation
+route: opencode/iceman-free
+status: pass
+phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38
+role_base_sha: e8485895
+audited_head_sha: e8485895
+current_head_before_fix: e8485895
+
+dispositions: review-c:F1=FIX; review-c:F2=FIX; review-c:F3=FIX; review-a:F1=FIX
+
+## Round 6 visual fixes (after picture check)
+
+### plaster-wall-door (stone feet visible, footprint kept)
+
+Correction to r5 log: plaster-wall-door triangle source figure is 6344 (packs/riven-lands/briefs/game-set.md), not 4854 (4854 is door). r5 ratio was 7250/6344 = 1.143x.
+
+Fix: replaced buried ellipsoid feet with flat-front rounded stone boxes. Front face at z=0.049+0.03+0.005=0.084m (displacement included), inside source footprint ±0.085m. Back at 0.014m. Size [0.2,0.2,0.06] at (side*0.595, 0.08, 0.049), displace 0.005.
+
+Before (r5 bad visual state, inspect):
+- Size 2.006 x 1.506 x 0.157 m; 7,250 triangles; lowest point y = -0.003 m.
+- Front silhouette w=0.875 h=0.633 cov=0.52.
+- stone-feet front 0.1% (barely visible warning, buried). timber 55.3% plaster 19.6% door-leaf 23.9%.
+- Warnings: door-handle barely visible; stone-feet barely visible (<0.3%); side thin.
+
+After (r6 fix, inspect):
+- Size 2.006 x 1.506 x 0.159 m; 7,104 triangles; lowest point y = -0.003 m.
+- Front silhouette w=0.875 h=0.633 cov=0.519.
+- stone-feet front 2.1% (>=1.5% required). timber 53.3% plaster 19.6% door-leaf 24%.
+- Warnings: door-handle barely visible (<0.3%); side thin. No buried/barely-visible warning for stone-feet.
+- Total depth 0.159m (<=0.17m). Front face z 0.084m (within ±0.085m).
+
+### wildflowers (no solid mound reads at base)
+
+Fix: reduced textured SDF mound to a tiny dark body (ellipsoid [0.03,0.008,0.025], detail 0.003, color #2f2922) so it stays textured but is covered by tufts.
+
+Before (r5 bad visual state, inspect):
+- Size 0.68 x 0.501 x 0.546 m; 4,586 triangles; lowest point y = 0 m.
+- Front silhouette w=0.68 h=0.531 cov=0.077 (too tall/wide coverage).
+- mound front visibility 43.2% (large tan dome).
+- Warnings: none. GLB textures present.
+
+After (r6 fix, inspect):
+- Size 0.68 x 0.501 x 0.546 m (build 4008 tris; inspect rebuild 4124 tris); lowest point y = 0 m.
+- Front silhouette w=0.68 h=0.492 cov=0.049 (height in 0.47-0.50, coverage in 0.040-0.056).
+- mound front visibility 0.9% (<=1%). moundTufts 7.7%.
+- Warnings: none. No floating part.
+- GLB texture check: images=3 textures=3 materials=9.
+
+## Tests
+
+- `pnpm vitest run tests/riven-* tests/asset-preview.test.ts` (HEAVY_PRIORITY=p2 heavy-run.sh): Test Files 12 passed (12). Tests 437 passed | 5 expected fail (442). Duration 415.60s.
+
+## Visual check handoff (independent vision check required)
+
+I cannot open pictures on this route. Independent vision check must look at:
+1. wildflowers — render: out/riven-lands/wildflowers/render.png ; sprites: out/riven-lands/wildflowers/sprites/preview.png
+2. plaster-wall-door — render: out/riven-lands/plaster-wall-door/render.png ; sprites: out/riven-lands/plaster-wall-door/sprites/preview.png
+
+END_MEASURE_AGENT_RESULT

@@ -52,7 +52,7 @@ Fix: packs/riven-lands/assets/plaster-wall-door.ts
 - New max z = 0.025 + 0.052 + 0.008 = 0.085 m (within original ±0.085 m). New min z = 0.025 - 0.052 - 0.008 = -0.035 m.
 - Feet remain inside source footprint.
 
-Build: `./forge all plaster-wall-door --pack riven-lands` exit 0. Triangles 7250 (budget 4854, 1.198x, unchanged from before). Texture atlas 1024x1024.
+Build: `./forge all plaster-wall-door --pack riven-lands` exit 0. Triangles 7250 (budget 6344 per packs/riven-lands/briefs/game-set.md, 1.143x, unchanged from before). Texture atlas 1024x1024.
 
 Before inspect (original source):
 - Size 2.006 x 1.506 x 0.286 m (x y z); 7,250 triangles; lowest point y = -0.003 m.

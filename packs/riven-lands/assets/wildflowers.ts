@@ -218,19 +218,18 @@ export default defineAsset({
   texture: { size: 1024 },
 
   build(k) {
-    // A low earth mound gives the textured SDF body the pack requires (FR-4).
-    // The straw tuft mesh keeps the accepted grassy look on top.
+    // A small, low, dark textured SDF body keeps the GLB textured (FR-4)
+    // without reading as a solid mound; the dry tufts cover it.
     const moundBase = sdf
-      .ellipsoid([0.22, 0.07, 0.18])
+      .ellipsoid([0.03, 0.008, 0.025])
       .intersect(sdf.halfSpace([0, -1, 0], 0))
       .paintFn((x: number, y: number, z: number) =>
-        mixRgb(mixRgb(EARTH, DRIED, smoothstep(0.0, 0.06, y)), STRAW, clamp01(noise.fbm(x * 8, y * 8, z * 8, 2, 31) * 0.3 + 0.15)));
+        mixRgb(rgb('#2a241d'), EARTH, clamp01(noise.fbm(x * 10, y * 10, z * 10, 2, 31) * 0.15 + 0.05)));
     k.body('mound', moundBase, {
-      color: '#6b5540',
-      roughness: 0.92,
-      detail: 0.008,
-      textureDensity: 1.5,
-      bump: (x: number, y: number, z: number) => 0.002 * noise.fbm(x * 20, y * 20, z * 20, 2, 7),
+      color: '#2f2922',
+      roughness: 0.96,
+      detail: 0.003,
+      textureDensity: 1.0,
     });
 
     const mound = new Soup();
