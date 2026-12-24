@@ -1,6 +1,6 @@
 # Implementation plan: Book 1 art
 
-Status: in progress since 2026-12-24 (PM order of 2026-12-24, second card; opened 2026-12-15). The plan records execution state. Lane: light. Four phases.
+Status: waits for Workbooks (opened 2026-12-15). The look check of the 26 slot pictures is done: 17 pass, 9 fail, no spend (commits `fd5bd472` and `3094b3b0`). The remakes and Lessons 2 to 14 start when Workbooks says that the picture list is final. The plan records execution state. Lane: light. Four phases.
 
 Track: `book1_art_20261215`.
 
