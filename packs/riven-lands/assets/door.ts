@@ -469,7 +469,7 @@ export default defineAsset({
       metalness: 0.7,
       detail: 0.007,
       maxError: 0.004,
-      maxTriangles: 960,
+      maxTriangles: 780,
       bump: (x, y, z) => 0.0012 * noise.fbm(x * 40, y * 40, z * 40, 2),
     });
 
