@@ -10,7 +10,7 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
 
 - Paths: src/sdf/core.ts, tests/sdf-union.test.ts
 
-- [x] Task: Make `union()` in `src/sdf/core.ts` return a negative value at every point inside any child shape.
+- [x] Task: Make `union()` in `src/sdf/core.ts` return a negative value at every point inside any child shape. (`23a75556`)
   - The requirement also applies when a child face falls on the mesh grid.
   - Result: no hidden surface stays in the mesh.
 
@@ -73,5 +73,5 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
   - The cutter floor of `subtract()` and `smoothSubtract()` is not valid for a long `ellipsoid()`.
     The skip happens only where the base value is positive, so the sign stays correct.
 
-- [~] Task: Review A and one final acceptance.
-- [ ] Task: Archive the card, update `measure/tracks.md`, and set the status in `metadata.json`. Owner: closeout steward.
+- [~] Task 1.2: Review A and one final acceptance, then archive the card.
+  - Archive: update `measure/tracks.md` and set the status in `metadata.json`. Owner: closeout steward.

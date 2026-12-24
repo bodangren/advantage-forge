@@ -27,7 +27,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [~] **Track: SDF union interior values**
   *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
-  *Light card. Status: in progress since 2026-12-24 (PM order). `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
+  *Standard lane. Status: in progress since 2026-12-24 (PM order); one Review A and one final acceptance are open. `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
 
 - [~] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*

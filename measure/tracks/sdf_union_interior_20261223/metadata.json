@@ -8,7 +8,7 @@
   "description": "SDF union interior values",
   "estimated_tasks": 1,
   "actual_tasks": null,
-  "deviation_notes": "Standard card opened 2026-12-23 and set to the standard lane on 2026-12-24. No spec review, review role, gate, or final acceptance role. One phase and one task: a Red test file, the fix in `src/sdf/core.ts`, then the mesh guard.",
+  "deviation_notes": "Card opened 2026-12-23 and set to the standard lane on 2026-12-24. No spec review or test strategy ran, because the card holds one fix. One Review A and one final acceptance run. One phase: a Red test file, the fix in `src/sdf/core.ts`, then the mesh guard.",
   "workstream": "foundation",
   "retrospective": false,
   "evidence": [],
