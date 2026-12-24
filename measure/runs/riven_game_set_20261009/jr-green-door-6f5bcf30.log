@@ -1,0 +1,43 @@
+Green role: door triangle budget before the reviews (run_id 17092)
+
+Budget rule: the textured build has at most 1.2 times the budget in packs/riven-lands/briefs/game-set.md.
+
+All 65 rows
+- Over the limit before the fix: door only (5994 against 4854, 1.235; limit 5824).
+- Over the limit after the fix: none. The closest are counter (1.199) and door (1.198).
+- lantern was outside the first script because its row label is longer. It has 6688 against 6702 (0.998).
+
+door trials (textured build; accepted depth 0.335 m, max z 0.205)
+- stone maxTriangles 2550 to 2350: 5794 triangles; max z 0.202, so the keystone boss loses 3 mm. Rejected.
+- stone 2380, 2370, 2360, 2340, 2300: max z 0.202 each time. Rejected.
+- door (leaf) 1300 to 1100: 5794 triangles; bounds unchanged; the plank grooves get jagged edges in a close view. Rejected.
+- hinges 960 to 780: 5814 triangles; bounds unchanged (2.098 x 2.277 x 0.335 m). Accepted, commit 6f5bcf30.
+
+Visual check of the accepted change: full views, a leaf view, and a close view of the upper hinge, before and after.
+The nail heads are a little more angular in the closest view. No other difference is visible.
+
+Commands
+- ./forge all door --pack riven-lands (heavy lock, p2): exit 0, no warning, GLB and sprites written.
+- node node_modules/vitest/vitest.mjs run tests/riven-phase3 (heavy lock, p2): 1 file, 71 passed, 5 expected fail.
+- ./forge render barn --fast --pack riven-lands (heavy lock, p2): exit 1 after 58 s.
+  "BUILD FAILED: page.evaluate: Target page, context or browser has been closed".
+  roof-trim, doors, door-frame, trim, braces, and foundation keep the full-resolution mesh (2326066 triangles, 78 MB GLB).
+  ./forge all barn --pack riven-lands then exit 0 with no warning (18346 triangles); it restores out/riven-lands/barn/.
+- measure/doctor.sh: exit 0 at 7fe7996f.
+
+MEASURE_AGENT_RESULT
+run_id: 17092
+role: measure-jr-green
+status: complete
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+role_base_sha: d49cea7d
+commits: 6f5bcf30 (fix), 7fe7996f (plan evidence), plus the log commit
+tests_run: tests/riven-phase3-adversarial.test.ts -> 71 passed, 5 expected fail; measure/doctor.sh -> exit 0; the full suite was not run again
+files_changed: packs/riven-lands/assets/door.ts, measure/tracks/riven_game_set_20261009/plan.md, this log
+new_files: this log
+plan_updates: the build task was [~] during the fix and is [x] again; no task is [b]
+known_failures: ./forge render barn --fast --pack riven-lands closes the browser
+handoff: run the reviews. The fast render of barn fails, so a reviewer uses the textured render in out/riven-lands/barn/render.png.
+END_MEASURE_AGENT_RESULT
