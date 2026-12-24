@@ -681,7 +681,7 @@ export default defineAsset({
         .at(0, hoodY + 0.006, FRONT + 0.1),
       SHINGLE_DARK,
     );
-    k.body('trim', capped, { ...timber, detail: 0.011, maxError: 0.006, maxTriangles: 1800 });
+    k.body('trim', capped, { ...timber, detail: 0.011, maxError: 0.006, maxTriangles: 3600 });
 
     const pane = (ry: number, x: number, y: number, z: number) =>
       sdf.box([0.6, 0.52, 0.04], 0.005).rotateY(ry).at(x, y, z);

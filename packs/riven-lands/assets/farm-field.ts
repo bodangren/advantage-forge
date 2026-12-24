@@ -155,7 +155,7 @@ export default defineAsset({
     k.body('frame', beams, {
       color: '#776652',
       roughness: 0.87,
-      detail: 0.008,
+      detail: 0.01,
       maxTriangles: 1300,
       bump: (x, y, z) => 0.003 * noise.fbm(x * 9, y * 40, z * 40, 2) + 0.003 * noise.fbm(x * 40, y * 40, z * 9, 2),
     });
