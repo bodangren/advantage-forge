@@ -1,0 +1,21 @@
+{
+  "track_id": "riven_game_avatar_pieces_20261224",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "Riven Lands game set: the 142 avatar pieces of the spec slots",
+  "estimated_tasks": 4,
+  "actual_tasks": null,
+  "deviation_notes": "Split from riven_game_set_20261009 on 2026-12-24 (PM rule: at most four open tasks on a card).",
+  "workstream": "assets",
+  "retrospective": false,
+  "pack": "riven-lands",
+  "evidence": [
+    "measure/tracks/riven_game_set_20261009/plan.md",
+    "packs/riven-lands/briefs/game-set.md"
+  ],
+  "dependencies": [
+    "riven_base_character_20261009"
+  ]
+}

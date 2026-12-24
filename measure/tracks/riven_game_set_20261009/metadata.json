@@ -1,13 +1,13 @@
 {
   "track_id": "riven_game_set_20261009",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-10-09T13:29:12Z",
   "updated_at": "2026-12-24T00:00:00Z",
-  "description": "Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production",
-  "estimated_tasks": 21,
+  "description": "Riven Lands game set, world slice: the 68 world assets, before any other production",
+  "estimated_tasks": 10,
   "actual_tasks": null,
-  "deviation_notes": "Created 2026-10-09 from the owner decisions in measure/riven-lands-roadmap.md. Build work waits for the Primary Advantage cutover. The owner added this track on 2026-10-09 so that the game set comes first.",
+  "deviation_notes": "Created 2026-10-09 from the owner decisions in measure/riven-lands-roadmap.md. Build work waits for the Primary Advantage cutover. The owner added this track on 2026-10-09 so that the game set comes first. Split 2026-12-24 (PM rule: at most four open tasks on a card): the characters, the avatar pieces, the sunken vault, and the world follow-ups moved to their own cards. spec.md stays the shared spec of the five cards.",
   "workstream": "assets",
   "retrospective": false,
   "pack": "riven-lands",
@@ -15,7 +15,8 @@
     "src/games/",
     "docs/avatar-catalog.tsv",
     "docs/pack-layout.md",
-    "measure/riven-lands-roadmap.md"
+    "measure/riven-lands-roadmap.md",
+    "packs/riven-lands/reviews.json"
   ],
   "dependencies": [
     "riven_base_character_20261009"

@@ -64,9 +64,25 @@ The two history tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [ ] **Track: Riven Lands game set: 89 game rows, 142 avatar pieces, and the sunken vault, before any other production**
+- [~] **Track: Riven Lands game set, world assets: 68 rows**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: planned; no task is in work. Next action: the world-asset merge. The union interior card is archived, so the merge no longer waits for it. Build since 2026-12-22; 65 of 68 world assets passed review, 3 on follow-up; body, stance, leather armor fit, and the first two faces pass. PM order (2026-12-23): no new batch before the sentence panel is built, then one batch at a time: the two faces, the cleric, the world assets.*
+  *Status: in progress. The world assets are on `master` (`46d455e8`): 65 of 68 passed review, 3 on the follow-ups card. Next action: the textured builds of the 65 rows, then one acceptance.*
+
+- [ ] **Track: Riven Lands game set: characters**
+  *Link: [./tracks/riven_game_characters_20261224/](./tracks/riven_game_characters_20261224/)*
+  *Status: planned (`[ ]`). Body and stance pass. The two new faces pass on branch `riven-characters`, which is not merged.*
+
+- [ ] **Track: Riven Lands game set: avatar pieces**
+  *Link: [./tracks/riven_game_avatar_pieces_20261224/](./tracks/riven_game_avatar_pieces_20261224/)*
+  *Status: planned (`[ ]`). Some pieces are built and on `master`.*
+
+- [ ] **Track: Riven Lands game set: sunken vault**
+  *Link: [./tracks/riven_game_sunken_vault_20261224/](./tracks/riven_game_sunken_vault_20261224/)*
+  *Status: planned (`[ ]`).*
+
+- [ ] **Track: Riven Lands game set: world follow-ups**
+  *Link: [./tracks/riven_game_world_followups_20261224/](./tracks/riven_game_world_followups_20261224/)*
+  *Status: planned (`[ ]`). Three follow-up assets, 13 extra models, and 23 extra avatar rows.*
 
 - [ ] **Track: Riven Lands game skin: model packs, the 2D pack, the avatar pack, and the pack in the launch context**
   *Link: [./tracks/riven_game_skin_20261009/](./tracks/riven_game_skin_20261009/)*

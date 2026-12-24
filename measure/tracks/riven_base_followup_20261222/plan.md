@@ -10,9 +10,9 @@ The card is a light card. It runs no spec review, no review role, no gate, and n
 
 ## Rows that other cards own
 
-The card `riven_game_set_20261009` or the card named on the line works these rows. This card does not work them.
+A game set card or the card named on the line works these rows. This card does not work them.
 
-- (a) Avatar-base, last G5 rating 6.5, below the bar of 7.5. Owner: the art round task of `riven_game_set_20261009` ([plan](../riven_game_set_20261009/plan.md), Phase 2).
+- (a) Avatar-base, last G5 rating 6.5, below the bar of 7.5. Owner: the art round task of `riven_game_characters_20261224` ([plan](../riven_game_characters_20261224/plan.md), Phase 2).
 - (b) Goblin-warrior, last G5 rating 5.0, below the bar of 7.5. Owner: the same art round task. The task also checks the skin colour against the reference.
 - (g) An independent judge for avatar-base and goblin-warrior is owed. The judge is not from the claude family and not from a builder family. Owner: the same art round task.
 - (k) The test gate excludes `tests/preset-colour.test.ts`. Remove the exclusion when the pin passes. Owner: [`tests_preset_colour_pin_20261216`](../tests_preset_colour_pin_20261216/plan.md).
@@ -34,9 +34,9 @@ The card `riven_game_set_20261009` or the card named on the line works these row
 - [ ] Task: (h) Rate the knight with the new iris in the next knight review round.
   - State: the rating of 7.5 is older than the iris fix `63a6a21f`.
 - [ ] Task: (d) Close the Major debt ADV3-F1 in TD-83: `portParity` skips `equip.hold`.
-  - Limit: close it before the first shield or weapon port of `riven_game_set_20261009` Phase 4.
+  - Limit: close it before the first shield or weapon port of `riven_game_avatar_pieces_20261224` ([plan](../riven_game_avatar_pieces_20261224/plan.md), Phase 4).
   - The other open items of TD-83 stay in [the debt registry](../../tech-debt.md).
 - [ ] Task: (i) Change the tokens `223 points` and `1.5 cm` to `40 points` and `0.8 cm` in side task S1 of the archived [test strategy](../../archive/riven_base_character_20261009/test-strategy.md).
   - Source: the merged `packs/riven-lands/fit.md` says "40 points (up to 0.8 cm)".
 - [ ] Task: (j) Correct `RIVEN_GOBLIN.scale` and the body ratio text in `packs/riven-lands/PORTING.md`, then flip rows ADV4-18 and ADV4-19 from `it.fails` to `it`.
-  - State: the branch `riven-game-set` rewrites this text. Check the rows after that branch merges.
+  - State: the branch `riven-game-set` rewrites this text. It merged on 2026-12-24 (`46d455e8`). Check the rows now.

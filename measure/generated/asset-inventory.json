@@ -19168,6 +19168,23 @@
       ]
     },
     {
+      "id": "altar",
+      "source_path": "packs/riven-lands/assets/altar.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/altar",
+        "props/world/altar"
+      ]
+    },
+    {
+      "id": "ancient-oak",
+      "source_path": "packs/riven-lands/assets/ancient-oak.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
       "id": "apple",
       "source_path": "packs/riven-lands/assets/apple.ts",
       "pack": "riven-lands",
@@ -19177,11 +19194,29 @@
       ]
     },
     {
+      "id": "arch",
+      "source_path": "packs/riven-lands/assets/arch.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/arch"
+      ]
+    },
+    {
       "id": "avatar-base",
       "source_path": "packs/riven-lands/assets/avatar-base.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
+    },
+    {
+      "id": "barn",
+      "source_path": "packs/riven-lands/assets/barn.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/barn"
+      ]
     },
     {
       "id": "barrel",
@@ -19193,11 +19228,29 @@
       ]
     },
     {
+      "id": "belt",
+      "source_path": "packs/riven-lands/assets/belt.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/belt"
+      ]
+    },
+    {
       "id": "bone-pile",
       "source_path": "packs/riven-lands/assets/bone-pile.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
+    },
+    {
+      "id": "boots",
+      "source_path": "packs/riven-lands/assets/boots.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/boots"
+      ]
     },
     {
       "id": "bottle",
@@ -19206,6 +19259,15 @@
       "family": "props",
       "catalog_source_ids": [
         "props/containers/bottle"
+      ]
+    },
+    {
+      "id": "boulder",
+      "source_path": "packs/riven-lands/assets/boulder.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/terrain/boulder"
       ]
     },
     {
@@ -19227,6 +19289,15 @@
       ]
     },
     {
+      "id": "bush",
+      "source_path": "packs/riven-lands/assets/bush.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/plants/bush"
+      ]
+    },
+    {
       "id": "campfire-out",
       "source_path": "packs/riven-lands/assets/campfire-out.ts",
       "pack": "riven-lands",
@@ -19241,12 +19312,37 @@
       "catalog_source_ids": []
     },
     {
+      "id": "cape",
+      "source_path": "packs/riven-lands/assets/cape.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/cape"
+      ]
+    },
+    {
       "id": "cauldron",
       "source_path": "packs/riven-lands/assets/cauldron.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/craft-and-trade/cauldron"
+      ]
+    },
+    {
+      "id": "cell-bars",
+      "source_path": "packs/riven-lands/assets/cell-bars.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "chainmail",
+      "source_path": "packs/riven-lands/assets/chainmail.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/chainmail"
       ]
     },
     {
@@ -19268,6 +19364,42 @@
       ]
     },
     {
+      "id": "circlet",
+      "source_path": "packs/riven-lands/assets/circlet.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/circlet"
+      ]
+    },
+    {
+      "id": "cloak",
+      "source_path": "packs/riven-lands/assets/cloak.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/cloak"
+      ]
+    },
+    {
+      "id": "cloth-hood",
+      "source_path": "packs/riven-lands/assets/cloth-hood.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/cloth-hood"
+      ]
+    },
+    {
+      "id": "cottage",
+      "source_path": "packs/riven-lands/assets/cottage.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/cottage"
+      ]
+    },
+    {
       "id": "counter",
       "source_path": "packs/riven-lands/assets/counter.ts",
       "pack": "riven-lands",
@@ -19286,12 +19418,107 @@
       ]
     },
     {
+      "id": "crystal-cluster",
+      "source_path": "packs/riven-lands/assets/crystal-cluster.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/terrain/crystal-cluster"
+      ]
+    },
+    {
+      "id": "dead-tree",
+      "source_path": "packs/riven-lands/assets/dead-tree.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/trees/dead-tree"
+      ]
+    },
+    {
+      "id": "dirt-ground",
+      "source_path": "packs/riven-lands/assets/dirt-ground.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/landscape-parts/dirt-ground"
+      ]
+    },
+    {
+      "id": "door",
+      "source_path": "packs/riven-lands/assets/door.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/building-parts/door"
+      ]
+    },
+    {
+      "id": "farm-field",
+      "source_path": "packs/riven-lands/assets/farm-field.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/landscape-parts/farm-field"
+      ]
+    },
+    {
+      "id": "fence",
+      "source_path": "packs/riven-lands/assets/fence.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/building-parts/fence"
+      ]
+    },
+    {
+      "id": "fern",
+      "source_path": "packs/riven-lands/assets/fern.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/plants/fern"
+      ]
+    },
+    {
       "id": "fireplace",
       "source_path": "packs/riven-lands/assets/fireplace.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/furniture/fireplace"
+      ]
+    },
+    {
+      "id": "floor-cracked",
+      "source_path": "packs/riven-lands/assets/floor-cracked.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "floor",
+      "source_path": "packs/riven-lands/assets/floor.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "forest-ground",
+      "source_path": "packs/riven-lands/assets/forest-ground.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/landscape-parts/forest-ground"
+      ]
+    },
+    {
+      "id": "gate",
+      "source_path": "packs/riven-lands/assets/gate.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/gate"
       ]
     },
     {
@@ -19311,12 +19538,37 @@
       "catalog_source_ids": []
     },
     {
+      "id": "grass-ground",
+      "source_path": "packs/riven-lands/assets/grass-ground.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/landscape-parts/grass-ground"
+      ]
+    },
+    {
+      "id": "hanging-cage",
+      "source_path": "packs/riven-lands/assets/hanging-cage.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
       "id": "hay-bale",
       "source_path": "packs/riven-lands/assets/hay-bale.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/food/hay-bale"
+      ]
+    },
+    {
+      "id": "horned-helmet",
+      "source_path": "packs/riven-lands/assets/horned-helmet.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/horned-helmet"
       ]
     },
     {
@@ -19338,12 +19590,81 @@
       ]
     },
     {
+      "id": "lantern-handheld",
+      "source_path": "packs/riven-lands/assets/lantern-handheld.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/accessories/lantern-handheld"
+      ]
+    },
+    {
+      "id": "lantern",
+      "source_path": "packs/riven-lands/assets/lantern.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/tools/lantern",
+        "props/furniture/lantern"
+      ]
+    },
+    {
       "id": "leather-armor",
       "source_path": "packs/riven-lands/assets/leather-armor.ts",
       "pack": "riven-lands",
       "family": "equipment",
       "catalog_source_ids": [
         "equipment/armor/leather-armor"
+      ]
+    },
+    {
+      "id": "leather-cap",
+      "source_path": "packs/riven-lands/assets/leather-cap.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/leather-cap"
+      ]
+    },
+    {
+      "id": "mantle",
+      "source_path": "packs/riven-lands/assets/mantle.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/mantle"
+      ]
+    },
+    {
+      "id": "moss-tuft",
+      "source_path": "packs/riven-lands/assets/moss-tuft.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "mushroom-cluster",
+      "source_path": "packs/riven-lands/assets/mushroom-cluster.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "mushroom",
+      "source_path": "packs/riven-lands/assets/mushroom.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/plants/mushroom"
+      ]
+    },
+    {
+      "id": "oak-tree",
+      "source_path": "packs/riven-lands/assets/oak-tree.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/trees/oak-tree"
       ]
     },
     {
@@ -19354,8 +19675,36 @@
       "catalog_source_ids": []
     },
     {
+      "id": "chest-shell",
+      "source_path": "packs/riven-lands/assets/parts/chest-shell.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "drape",
+      "source_path": "packs/riven-lands/assets/parts/drape.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "foliage",
+      "source_path": "packs/riven-lands/assets/parts/foliage.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
       "id": "goblin-kind",
       "source_path": "packs/riven-lands/assets/parts/goblin-kind.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "hewn-stone",
+      "source_path": "packs/riven-lands/assets/parts/hewn-stone.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
@@ -19389,12 +19738,110 @@
       "catalog_source_ids": []
     },
     {
+      "id": "plaster-frame",
+      "source_path": "packs/riven-lands/assets/parts/plaster-frame.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "riven-turf",
+      "source_path": "packs/riven-lands/assets/parts/riven-turf.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "wall-run",
+      "source_path": "packs/riven-lands/assets/parts/wall-run.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "pillar",
+      "source_path": "packs/riven-lands/assets/pillar.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/building-parts/pillar"
+      ]
+    },
+    {
+      "id": "pine-tree",
+      "source_path": "packs/riven-lands/assets/pine-tree.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/trees/pine-tree"
+      ]
+    },
+    {
+      "id": "plaster-wall-door",
+      "source_path": "packs/riven-lands/assets/plaster-wall-door.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "plaster-wall-window",
+      "source_path": "packs/riven-lands/assets/plaster-wall-window.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "plaster-wall",
+      "source_path": "packs/riven-lands/assets/plaster-wall.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/building-parts/plaster-wall"
+      ]
+    },
+    {
+      "id": "plate-armor",
+      "source_path": "packs/riven-lands/assets/plate-armor.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/plate-armor"
+      ]
+    },
+    {
       "id": "pumpkin",
       "source_path": "packs/riven-lands/assets/pumpkin.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/food/pumpkin"
+      ]
+    },
+    {
+      "id": "river-straight",
+      "source_path": "packs/riven-lands/assets/river-straight.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/landscape-parts/river-straight"
+      ]
+    },
+    {
+      "id": "rock-cluster",
+      "source_path": "packs/riven-lands/assets/rock-cluster.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/terrain/rock-cluster"
+      ]
+    },
+    {
+      "id": "round-shield",
+      "source_path": "packs/riven-lands/assets/round-shield.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/round-shield"
       ]
     },
     {
@@ -19432,12 +19879,57 @@
       ]
     },
     {
+      "id": "scale-armor",
+      "source_path": "packs/riven-lands/assets/scale-armor.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/scale-armor"
+      ]
+    },
+    {
       "id": "shelf",
       "source_path": "packs/riven-lands/assets/shelf.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/furniture/shelf"
+      ]
+    },
+    {
+      "id": "short-sword",
+      "source_path": "packs/riven-lands/assets/short-sword.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/melee-weapons/short-sword"
+      ]
+    },
+    {
+      "id": "shoulder-armor",
+      "source_path": "packs/riven-lands/assets/shoulder-armor.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/shoulder-armor"
+      ]
+    },
+    {
+      "id": "stairs",
+      "source_path": "packs/riven-lands/assets/stairs.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/stairs"
+      ]
+    },
+    {
+      "id": "steel-helmet",
+      "source_path": "packs/riven-lands/assets/steel-helmet.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/steel-helmet"
       ]
     },
     {
@@ -19450,12 +19942,94 @@
       ]
     },
     {
+      "id": "studded-leather",
+      "source_path": "packs/riven-lands/assets/studded-leather.ts",
+      "pack": "riven-lands",
+      "family": "equipment",
+      "catalog_source_ids": [
+        "equipment/armor/studded-leather"
+      ]
+    },
+    {
+      "id": "tall-grass",
+      "source_path": "packs/riven-lands/assets/tall-grass.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/plants/tall-grass"
+      ]
+    },
+    {
+      "id": "torch-sconce",
+      "source_path": "packs/riven-lands/assets/torch-sconce.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
       "id": "treasure-chest",
       "source_path": "packs/riven-lands/assets/treasure-chest.ts",
       "pack": "riven-lands",
       "family": "props",
       "catalog_source_ids": [
         "props/containers/treasure-chest"
+      ]
+    },
+    {
+      "id": "tree-stump",
+      "source_path": "packs/riven-lands/assets/tree-stump.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "walkway",
+      "source_path": "packs/riven-lands/assets/walkway.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "wall-corner",
+      "source_path": "packs/riven-lands/assets/wall-corner.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/wall-corner"
+      ]
+    },
+    {
+      "id": "wall",
+      "source_path": "packs/riven-lands/assets/wall.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "well",
+      "source_path": "packs/riven-lands/assets/well.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/structure/well"
+      ]
+    },
+    {
+      "id": "wildflowers",
+      "source_path": "packs/riven-lands/assets/wildflowers.ts",
+      "pack": "riven-lands",
+      "family": "nature",
+      "catalog_source_ids": [
+        "nature/plants/wildflowers"
+      ]
+    },
+    {
+      "id": "wood-floor",
+      "source_path": "packs/riven-lands/assets/wood-floor.ts",
+      "pack": "riven-lands",
+      "family": "architecture",
+      "catalog_source_ids": [
+        "architecture/building-parts/wood-floor"
       ]
     },
     {
@@ -20270,12 +20844,14 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 31,
+      "asset_sources": 92,
       "scene_sources": 0,
       "by_family": {
+        "architecture": 18,
         "enemies": 1,
-        "equipment": 2,
+        "equipment": 21,
         "heroes": 1,
+        "nature": 11,
         "props": 20
       }
     }

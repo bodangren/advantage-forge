@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 87.
-Tracks by status: new: 36; in_progress: 49; completed: 2.
-Tracks by workstream: assets: 35; games: 47; foundation: 5.
+Tracks: 91.
+Tracks by status: new: 39; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 39; games: 47; foundation: 5.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -78,8 +78,12 @@ Tracks by workstream: assets: 35; games: 47; foundation: 5.
 | [riven_enemies_20261009](../tracks/riven_enemies_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_equipment_20261009](../tracks/riven_equipment_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_fx_geometry_20261009](../tracks/riven_fx_geometry_20261009/) | new | assets | 0/9 | 9 | — |
-| [riven_game_set_20261009](../tracks/riven_game_set_20261009/) | new | assets | 7/22 | 21 | — |
+| [riven_game_avatar_pieces_20261224](../tracks/riven_game_avatar_pieces_20261224/) | new | assets | 0/4 | 4 | — |
+| [riven_game_characters_20261224](../tracks/riven_game_characters_20261224/) | new | assets | 1/5 | 5 | — |
+| [riven_game_set_20261009](../tracks/riven_game_set_20261009/) | in_progress | assets | 6/10 | 10 | — |
 | [riven_game_skin_20261009](../tracks/riven_game_skin_20261009/) | new | games | 3/14 | 14 | — |
+| [riven_game_sunken_vault_20261224](../tracks/riven_game_sunken_vault_20261224/) | new | assets | 0/3 | 3 | — |
+| [riven_game_world_followups_20261224](../tracks/riven_game_world_followups_20261224/) | new | assets | 0/3 | 3 | — |
 | [riven_heroes_20261009](../tracks/riven_heroes_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_items_20261009](../tracks/riven_items_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_monsters_20261009](../tracks/riven_monsters_20261009/) | new | assets | 0/9 | 9 | — |
