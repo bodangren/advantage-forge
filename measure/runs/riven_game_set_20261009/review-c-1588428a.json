@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": "17153",
+  "role": "review-c",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]",
+  "status": "fail",
+  "summary": "All 68 world names resolve in both source packs. The chest rig and clips match. Three blockers remain: preview mockups, the doorway footprint, and the wildflowers texture.",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "current_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_is_current": true,
+  "head_evidence": "Git returned the audited SHA on master before and after the targeted test runs. Git showed no tracked working changes on audited code or data paths.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "The audited tree has no game-set test-strategy.md. The brief, spec.md:54-61, and plan.md:124-136 define the source pack contract for this review.",
+    "The tagged commits and the branch range through e0d1fcbf add world asset definitions, review rows, and mockups. The pack loader and preview scripts read those paths.",
+    "The pack resolver, game delivery, and preview scripts are not authored by this phase. The review checks how the new data works with their existing readers."
+  ],
+  "blocking_findings": [
+    "F1 [Blocker] review-c: The asset preview omits the mockup for every accepted world asset. scripts/asset-preview.mjs:102,135-143 scans one level and only accepts suffixed names. The phase stores plain names in packs/riven-lands/mockups/game-set/. The collector found 65 renders and 65 scores, but zero mockups. This breaks the pack preview function as the reviewer uses it (docs/pack-layout.md:386).",
+    "F2 [Blocker] review-c: The plaster-wall-door stone feet change the footprint required by FR-7 (spec.md:60). packs/riven-lands/assets/plaster-wall-door.ts:267-282 adds stone feet outside the original depth. At y=0.04 m, the sampled room-side edge moves from z=0.085 m to z=0.155 m. Potion Rush places this module on the fixed wall grid (src/games/potion-rush/view/shop.ts:94-98). This breaks the phase footprint criterion.",
+    "F3 [Blocker] review-c: The accepted wildflowers row has no textured GLB, as FR-4 requires (spec.md:57). packs/riven-lands/assets/wildflowers.ts:218-268 declares a texture size but adds only vertex-color meshes. The GLB has COLOR_0 and zero textures. The row is marked pass at packs/riven-lands/reviews.json:917-921. This breaks the textured GLB criterion."
+  ],
+  "nonblocking_findings": [
+    "F4 [Nit] review-c: The character review collector found all 65 accepted rows, but 15 have no reference link. scripts/character-review.mjs:135,154 depends on a reference field. For example, packs/riven-lands/assets/barrel.ts:4 names the mockup only in a comment. The mockups exist, and the rows remain accessible.",
+    "F5 [Nit] review-c: measure/tracks/riven_game_set_20261009/plan.md:107-108 lists 11 body-name differences. The runtime portParity probe found 28 world pairs with body-name differences. packs/riven-lands/PORTING.md:44 calls for explicit allowances. No removed name has a known world asset reader. Add the actual allowances and a durable check as follow-up work.",
+    "F6 [Nit] review-c: scripts/character-review.mjs:402,538 excludes Riven game set from the group buttons, although line 189 assigns the group to the world rows. The All view still shows the rows. Lines 484-491 show the score but not the follow-up verdict."
+  ],
+  "evidence": [
+    "Range provenance: 4e53f208 has parent 8dfa3db5. e0d1fcbf has second parent 1e317a70. The audit excludes commits for other cards.",
+    "The runtime probe matched the 68 spec names to the 68 world review keys. The loader resolved and imported all 68 names in both packs. Each definition name matched its review key. Each Riven mockup file exists.",
+    "The only follow-up rows are brazier, cauldron, and fireplace. Their source files load. Potion Rush and Alchemist's Synthesis read the cauldron brew material by name or emissive color. The port retains that name and positive teal emission.",
+    "The portParity probe found no world bone, clip, loop, or equipment differences. The chest has base and lid, the hinge at [0,0.3,-0.23], open at 1.1 s without looping, and rattle at 0.8 s with default looping.",
+    "The existing chest GLB contains those two bones and both clips. The Forge check reported ground ok on the audited HEAD. The paired build stats agree on the chest bounds.",
+    "Ground output stats retain the 2 m square grid for dirt-ground, forest-ground, grass-ground, river-straight, and wood-floor. The dirt, forest, and river meshes have surface relief. The floor and walkway retain Chibi Quest dimensions.",
+    "The existing output folder contains a GLB, render, and sprite preview for every accepted row. The read-only collectors each read the selected pack and all 65 accepted scores.",
+    "The two Vitest commands passed 253 tests and recorded 5 expected failures. The named tests cover resolver and reference parity behavior. They do not assert all 68 world pairs or the phase mockup layout."
+  ],
+  "commands": [
+    "git rev-parse HEAD 1588428a 8dfa3db503192d5444af303900f62922d23ccb38 e0d1fcbf",
+    "git log --ancestry-path --format='%h %s' 4e53f208^..1e317a70",
+    "git log --format='%h %s' --grep='track_id: riven_game_set_20261009' 8dfa3db5..1588428a",
+    "git diff --name-status 8dfa3db5..1588428a -- src/pack.ts src/pipeline.ts docs/pack-layout.md packs/riven-lands/PORTING.md scripts/asset-preview.mjs scripts/character-review.mjs tests/pack.test.ts tests/pack-adversarial.test.ts",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/pack.test.ts tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts --no-cache --maxWorkers=1 && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --no-cache --maxWorkers=1 --testTimeout=120000 && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'TSX_DISABLE_CACHE=1 node --import tsx --input-type=module -e \"$AUDIT_JS\"' (inline probes: source resolution, portParity, output bounds, and ground slices)",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 node --input-type=module -e \"$AUDIT_JS\" && TSX_DISABLE_CACHE=1 FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" FORGE_WORKERS=1 ./forge check treasure-chest --pack riven-lands && git rev-parse HEAD' (inline probe: run the actual pack-paths command, evaluate both collectors without their writers, and inspect existing GLB JSON)",
+    "git status --short --untracked-files=no -- measure/tracks/riven_game_set_20261009 docs/pack-layout.md packs/riven-lands assets src tests scripts/asset-preview.mjs scripts/character-review.mjs forge vitest.config.ts"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_set_20261009/review-c-1588428a.json",
+    "measure/runs/riven_game_set_20261009/review-c-1588428a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F2", "F3"],
+  "prod_wiring_violations": ["F1"],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "deviations": [
+    "No browser, full suite, textured build, package delivery, or write to out/riven-lands/ ran.",
+    "The GLB and stats probes read existing local outputs and checked their relevant source definitions. They did not rebuild or establish new build provenance for those files.",
+    "The first inline probe required a reference field that the asset loader does not require. The corrected probe validated every declared reference and verified each mockup file separately."
+  ],
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The asset-preview collector omitted 65 of 65 mockups, and the wildflowers GLB contained no textures."},
+    {"axis": "test_meaning", "score": 3, "evidence": "PACK-15b checks source listing, but tests/riven-port-parity.test.ts:179 checks only the real avatar-base pair."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff shows no phase edits to the pack resolver or preview routes."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted Vitest commands confirmed HEAD before and after they passed."}
+  ]
+}

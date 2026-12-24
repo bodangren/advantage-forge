@@ -1,0 +1,49 @@
+{
+  "run_id": "17152",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "review-a",
+  "status": "fail",
+  "verdict": "fail",
+  "confidence": "high",
+  "blocking_findings": [
+    "F1 [acceptance deliverable, FR-4] The accepted wildflowers GLB has zero images and zero textures. The Chibi Quest GLB has three of each. packs/riven-lands/assets/wildflowers.ts:218 sets a texture size, but lines 220–268 add only vertex-color meshes. measure/tracks/riven_game_set_20261009/spec.md:57 requires a textured GLB for each accepted asset. plan.md:118 records the missing atlas but does not waive FR-4. Return this row to Green. Export a textured wildflowers GLB and verify that its material uses an embedded texture. Preserve its settled art score unless the appearance changes."
+  ],
+  "nonblocking_findings": [
+    "F2 [test coverage] tests/riven-tunic-tags.test.ts:15–20 passes if the undershirt has no tags. The in-memory missing-tags fixture passed the current assertions and failed after a nonempty-tag guard. The live undershirt has 36 tags, so this does not show a current rig failure. Add a direct assertion for the expected tags on a follow-up card."
+  ],
+  "evidence": [
+    "HEAD and role base resolve to 1588428a11f06f912e8c2978ab19d5caf13e2c6c. The phase base is the parent of 4e53f208. The audit used the exact phase diff, including e0d1fcbf and 46d455e8, and excluded unrelated commits.",
+    "The card has no test-strategy.md. The audit used the current spec and plan, the routing files, and the archived Riven base strategy for the inherited character tests.",
+    "All 68 world IDs match the brief and have a source and a pack mockup. All 68 scores and pass states match the final batch records. The recorded split is 65 pass and three follow-ups.",
+    "All 65 pass rows have a GLB, turnaround, sprite preview, and eight 128 × 128 direction sprites. Of those GLBs, 64 embed images. None exceeds 1.2 times its brief budget. Counter is closest at 4718/3934 and door has 5814/4854.",
+    "The read-only collectBodies probe passed for 68 world assets and the three shared rigs. It checked 298 SDF bounds and sampled distances, 26 direct meshes, and 56 declared reference paths. The two nonempty world rig or pivot contracts matched Chibi Quest, including sampled chest poses and the plaster-wall-door pivot.",
+    "Visual spot checks of the built props, altar symbols, sarcophagus panels, and reviewed architecture and foliage found no prohibited mark. The altar uses geometric marks and the sarcophagus uses diagonal panel braces.",
+    "At the audited HEAD, ten targeted Vitest files passed: 353 pass and five expected fail. The older pin changes follow recorded geometry or contract changes. The later ADV3-29 change adds a check for a dropped shield hold.",
+    "The two targeted Measure tests passed, including the fixture with a missing registry deliverable. Structural doctor passed. The compiler reported the known errors outside the Riven files; no owned diagnostic appeared.",
+    "plan.md:120 agrees with the recorded exit-0 Green full suite. That run preceded the door fix, so it does not prove a full-suite pass at this HEAD. The door log records both the later targeted pass and the existing barn fast-render failure. The successful textured barn output is present.",
+    "repo-graph found no nodes table in measure/graph.db. No root graph exists. The audit used read-only source and caller searches as a fallback. build-graph checkpoint: no-report-warranted; the project database is empty.",
+    "No full suite, textured build, or fast render ran in this role. No file in out/riven-lands/ changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD 1588428a 8dfa3db503192d5444af303900f62922d23ccb38; git rev-parse 4e53f208^",
+    "git log 8dfa3db503192d5444af303900f62922d23ccb38..1588428a; git diff 8dfa3db503192d5444af303900f62922d23ccb38..1588428a -- packs/riven-lands/assets packs/riven-lands/fit.md packs/riven-lands/reviews.json 'tests/riven-*.test.ts'",
+    "git diff --check 8dfa3db5..1588428a -- packs/riven-lands/assets packs/riven-lands/fit.md packs/riven-lands/reviews.json 'tests/riven-*.test.ts'",
+    "repo-graph files measure/graph.db 'packs/riven-lands/assets/parts' --limit 10; rg -n 'rivenHumanoid|RIVEN_GOBLIN|goblinAsset|knightArmor|STANCE_OUT|TOE_OUT|folds' packs/riven-lands --glob '*.ts'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'FORGE_VITE_CACHE=/tmp/opencode/forge-vite-review-a-17152 node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts tests/riven-knight.test.ts tests/riven-phase4-adversarial-r3.test.ts tests/riven-phase4-adversarial.test.ts tests/riven-pieces-parity.test.ts tests/riven-skeleton.test.ts tests/riven-tunic-tags.test.ts tests/riven-variants.test.ts tests/riven-goblin.test.ts tests/riven-clips.test.ts --maxWorkers=1 --testTimeout=120000'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export TMPDIR=/tmp/opencode; node --test --test-name-pattern=\"doctor accepts a parked card|doctor rejects missing registry links\" measure/tests/measure-tools.node.mjs && ./measure/doctor.sh --structural-only; node node_modules/typescript/bin/tsc --noEmit'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'TSX_DISABLE_CACHE=1 node --import tsx --input-type=module -e <in-memory collectBodies bounds, pose, pivot and missing-tags fixture probe>'",
+    "python3 read-only probes: join reviews.json with the final batch score and pass state; match brief IDs and budgets; read stats.json, GLB JSON chunks, and PNG dimensions"
+  ],
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The wildflowers GLB has zero textures despite FR-4 at spec.md:57; all 65 accepted outputs meet the triangle limit."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The ten targeted Vitest files passed, but tests/riven-tunic-tags.test.ts:15–20 accepts the empty-tag fixture."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The first-parent asset diff contains two merges and two bounded world build fixes; the merges also carry the recorded shared rig and piece changes."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 68 batch results match reviews.json, and build evidence distinguishes the prior full suite from the targeted tests at the audited HEAD."}
+  ]
+}

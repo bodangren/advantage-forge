@@ -266,11 +266,12 @@ export default defineAsset({
 
     // ------------------------------------------------------------------ stone feet
     // Two rough stone blocks at the threshold, from the mockup.
+    // Kept inside the source footprint (Chibi frame depth ±0.085 m).
     const foot = (side: 1 | -1) =>
       sdf
-        .ellipsoid([0.14, 0.11, 0.14])
-        .at(side * (JAMB_OUT + 0.09), 0.05, 0.02)
-        .displace(0.012, (x, y, z) => noise.fbm(x * 14, y * 14, z * 14, 2, 33))
+        .ellipsoid([0.12, 0.09, 0.052])
+        .at(side * (JAMB_OUT + 0.09), 0.045, 0.025)
+        .displace(0.008, (x, y, z) => noise.fbm(x * 14, y * 14, z * 14, 2, 33))
         .intersect(sdf.halfSpace([0, -1, 0], 0));
     const footPaint = (x: number, y: number, z: number, base: Rgb): Rgb => {
       let c = mixRgb(base, STONE_DARK, clamp01((0.1 - y) / 0.12) * 0.4);

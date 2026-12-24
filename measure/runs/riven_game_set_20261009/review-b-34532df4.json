@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "17101",
+  "role": "review-b",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]",
+  "phase_base_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+  "role_base_sha": "34532df495e7acbf1a0479eb300d57779765f3fa",
+  "audited_head_sha": "34532df495e7acbf1a0479eb300d57779765f3fa",
+  "current_head_sha": "45f7f59e0b08b4b09f5faf9c423ff6948dcae500",
+  "audited_head_is_current": false,
+  "head_note": "HEAD moved to 45f7f59e during this audit. That commit is track sdf_followups_20261224 and changes only measure/tracks/sdf_followups_20261224/ (7 files). It touches no audited path. This audit reads the immutable 34532df4 with git show and git diff.",
+  "route": "opendesign/deepseek-v4.1-flash-1214",
+  "security_applicability": "applicable",
+  "applicability_note": "Data handling applies to the phase diff. The phase adds 44 pictures, 68 asset sources, 2 test files, test and fit records, and run logs to the repository. This audit checks picture source and reachability, personal data, unsafe code, binary size, and test strength.",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "One Blocker (RB-1). The squash merge 46d455e8 puts the clean plaster-wall-door.jpg in packs/riven-lands/mockups/game-set/, but the older picture with the cross-shaped hinge finials (blob 5463e362) is still reachable from HEAD at measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg. Three more older marked mockups are reachable from HEAD in the same folder: bread.jpg (two generator text marks), cottage.jpg (two invented generator marks) and plaster-wall-window.jpg (generator text at the bottom). These files were committed at 3d743291 (2026-12-22), before phase_base 32afc63f, and they are already in origin/master (78fdf476), an already pushed branch. The merge log line 48 and the plan line 31 claim the older pictures stay only in the local branch history. That claim is false. The packs mockups are clean: I viewed the fixed bread, cottage, plaster-wall-door and plaster-wall-window pictures, plus altar, door and lantern. Clean on the other checks: no secret, token or personal data in the card commits; no file, network, or process access in the asset sources; largest new file 429 KB; no test weakened (portParity now compares equip.hold, ADV3-29 and ADV4-18 now pass as real tests, and ADV3-22e still compares fit.md with the live check). A2 is not applicable (no draft-to-published flip). A6: measure/tracks.md claims no resolved data-handling state, and its 65-of-68 count matches packs/riven-lands/reviews.json. Note: the marks in these pictures are invented text and shapes drawn by the image generator, not marks of a real company.",
+  "blocking_findings": [
+    "RB-1 [Blocker, data handling and record accuracy] review-b: The older picture with a mark is reachable from HEAD. The squash merge 46d455e8 changed packs/riven-lands/mockups/game-set/plaster-wall-door.jpg to blob c4a9640a (plain arrowhead hinge tips, 210225 bytes). The branch version with the cross-shaped hinge finials is blob 5463e362 (296977 bytes). That blob is still in HEAD at measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg. The same folder in HEAD also holds three more older marked pictures: bread.jpg (blob 97b4f8e1, two generator text marks), cottage.jpg (blob b244ac6c, two invented generator marks) and plaster-wall-window.jpg (blob aa7c8a7e, generator text at the bottom). Cause: the files were committed at 3d743291 (2026-12-22) in measure/runs/, before phase_base 32afc63f, and they are also in origin/master 78fdf476, an already pushed branch. The files that state otherwise: measure/runs/riven_game_set_20261009/jr-green-merge-32afc63f.log:48 says the older versions stay only in the local branch history; measure/tracks/riven_game_set_20261009/plan.md:31 says the branch history holds older pictures that the squash leaves out. Both claims are false for the four files above. The local branch riven-game-set (6f4e0e85) also holds the marked versions and is not pushed (git ls-remote origin lists no such ref). Disposition: FIX for Green. Replace the four marked files in measure/runs/riven_game_set_20261009/mockups/ with the clean packs/riven-lands/mockups/game-set/ copies (or remove the raw copies from git), and correct the merge log line 48 and the plan line 31. The four marked blobs are already in origin/master 78fdf476, so a rewrite of that history needs a PM and Daniel decision. Breaks: data handling (pictures with invented generator marks reachable from HEAD) and a record fact (the merge record and plan state the opposite of what HEAD holds)."
+  ],
+  "nonblocking_findings": [
+    "RB-2 [Nit] review-b: measure/runs/riven_game_set_20261009/mockups/ holds 70 raw generated mockups (about 15 MB). 25 of them differ from the packs copies (older art rounds). The raw generation folder doubles the picture bytes in git. Disposition: note; keep only the accepted copies after RB-1 is fixed.",
+    "RB-3 [Nit] review-b: The plan line 31 tells the next roles not to merge riven-game-set again. The local branch riven-game-set still holds the marked pictures and the older versions, and it is not pushed. Nothing blocks its deletion once the PM confirms that the four cards have all their content from the squash. Disposition: note.",
+    "RB-4 [Nit] review-b: The plan of the world card keeps the Phase 3 acceptance task as [ ]. The plan states that the textured builds task is closed and that the next step is that acceptance. This is consistent with the card order; no change is needed before the acceptance."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse 34532df4 = 34532df495e7acbf1a0479eb300d57779765f3fa. HEAD moved to 45f7f59e0b08b4b09f5faf9c423ff6948dcae500 during the audit; git log 34532df4..HEAD shows one commit of track sdf_followups_20261224, and its 7 files are only under measure/tracks/sdf_followups_20261224/.",
+    "Phase diff: git diff --stat 32afc63f..HEAD shows 176 files, 18916 insertions, 553 deletions; 44 mockups, 68 asset sources, 3 test files changed and 2 test files added, records, and run logs.",
+    "RB-1 reachability: git rev-parse d471f2a7^:packs/riven-lands/mockups/game-set/bread.jpg = 97b4f8e1523553bf2436dbe52821bfe83dcc22ce; d471f2a7^:.../cottage.jpg = b244ac6c25813c83ed6e0b4efc135c586e12d5e6; 6f4e0e85^:.../moss-tuft.jpg = 08daff5bd055c4b9869a208208b54c6e2b17471b (not reachable from HEAD). git rev-parse riven-game-set:packs/riven-lands/mockups/game-set/plaster-wall-door.jpg = 5463e362a3c4524b5107de61166dc27112f44801, equal to HEAD:measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg. git rev-list --objects HEAD lists 97b4f8e1 and b244ac6c at measure/runs/riven_game_set_20261009/mockups/bread.jpg and cottage.jpg, and 5463e362 and aa7c8a7e at the same folder. git rev-list --objects origin/master lists 97b4f8e1 and b244ac6c. git ls-remote origin lists refs/heads/master = 78fdf476a0e3e89777367fb1e0bf906d7c1686ca; git merge-base --is-ancestor 3d743291 origin/master succeeds; 3d743291 is 2026-12-22 23:35:28 +0700 and is an ancestor of phase_base 32afc63f. The reachability check ran on the repository bodangren/advantage-forge.",
+    "RB-1 pictures viewed with the read tool: measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg shows the cross-shaped hinge finials; packs/riven-lands/mockups/game-set/plaster-wall-door.jpg shows plain arrowhead finials. measure/runs bread.jpg shows two generator text marks; measure/runs cottage.jpg shows two invented generator marks; measure/runs plaster-wall-window.jpg shows generator text at the bottom; the packs copies of bread, cottage and plaster-wall-window are clean. packs altar.jpg (carved crest), door.jpg (T latch) and lantern.jpg (textured band) are neutral ornament, as the merge log states. The marks in the older pictures are invented text and shapes drawn by the image generator, not marks of a real company.",
+    "Secrets and personal data: git diff 32afc63f..HEAD | grep -inE 'api[_-]?key|secret|password|passwd|token|bearer|sk-[a-zA-Z0-9]|ghp_|AKIA|BEGIN (RSA|OPENSSH|PRIVATE)|@gmail|@hotmail' printed only unrelated text of other cards (token budget, message ids). The author email of the card commits is the repository owner address already in history. The /home/daniebo paths in the new run logs follow 2181 existing run files in phase_base.",
+    "Unsafe code: the asset sources import only ../../../src/index.js, ../../../../src/index.js, src/sdf/core.js, src/variants.js, and local ./parts/*.js files (git grep of the imports in packs/riven-lands/assets/). git diff of packs/riven-lands/assets and sockets.ts has no node:, child_process, execSync, spawn, require, fetch, http, fs, process, eval, or new Function.",
+    "Binary size: git ls-tree -r -l HEAD packs/riven-lands/mockups/game-set/ shows a maximum of 429079 bytes (ancient-oak.jpg); the folder is 15 MB including older files. No file over 500 KB in the phase diff.",
+    "Test strength: tests/helpers/port-parity.ts adds equipHold to the facts and reports a difference when the port hold differs from the source. tests/riven-knight.test.ts changes the KN-G1 guard from 'no hold' to 'the hold of the Chibi Quest source' and adds two fixture rows. tests/riven-phase3-adversarial.test.ts turns ADV3-29 from it.fails to it, and ADV3-22e runs checkEquip and compares the live hidden count (28), depth (0.4 cm), nearest distance and dome top with fit.md. tests/riven-phase4-adversarial.test.ts turns ADV4-18 from it.fails to it; tests/riven-phase4-adversarial-r3.test.ts changes the goblin height record from 1.518 to 1.511. No test is skipped or deleted. packs/riven-lands/assets/iron-helmet.ts CAV (0.111, 0.099, 0.118) and DOME (0.122, 0.106, 0.128) give the fit.md numbers: wall 0.011 m, center y 1.497 m, side gap -0.019 m.",
+    "A2: not applicable; no draft-to-published status flip in the phase diff. A6: measure/tracks.md (this diff) claims no resolved data-handling state; its statement that 65 of 68 world assets passed matches packs/riven-lands/reviews.json (68 rows with group 'Riven game set': 65 pass, 3 follow-up: brazier, cauldron, fireplace; no pass row below 7.0).",
+    "packs/riven-lands/assets/sarcophagus.ts:284-300 replaces the lid cross with an inset long diamond. The marks-audit.json D2 row named that lid cross.",
+    "Git commands only; no build, no test, no textured build ran. Working tree status is not clean from other roles (scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs, untracked bench/ and .vitest/); this role changed no tracked file.",
+    "reworded 2026-12-24 by review-b round 2 (run 17139): neutral wording only. Verdict (fail) and finding RB-1 are unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 45f7f59e0b08b4b09f5faf9c423ff6948dcae500; git rev-parse 34532df4 -> 34532df495e7acbf1a0479eb300d57779765f3fa",
+    "git log --oneline 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90..HEAD",
+    "git diff --stat 32afc63f..HEAD",
+    "git log --oneline --all -- packs/riven-lands/mockups/game-set/",
+    "git rev-list --objects HEAD | grep -E '97b4f8e1523553bf2436dbe52821bfe83dcc22ce|b244ac6c25813c83ed6e0b4efc135c586e12d5e6|08daff5bd055c4b9869a208208b54c6e2b17471b'",
+    "git rev-list --objects origin/master | grep -E '97b4f8e1523553bf2436dbe52821bfe83dcc22ce|b244ac6c25813c83ed6e0b4efc135c586e12d5e6'",
+    "git rev-parse riven-game-set:packs/riven-lands/mockups/game-set/plaster-wall-door.jpg; git rev-parse HEAD:measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg",
+    "git ls-remote origin",
+    "git merge-base --is-ancestor 3d743291 origin/master -> success",
+    "gh repo view --json visibility,nameWithOwner -> reachability check on bodangren/advantage-forge",
+    "git diff 32afc63f..HEAD | grep -n -i -E 'api[_-]?key|secret|password|token|bearer|sk-|ghp_|AKIA|@gmail'",
+    "git diff 32afc63f..HEAD -- packs/riven-lands/assets packs/riven-lands/sockets.ts | grep -n -E 'node:|child_process|execSync|spawn|require\\(|fetch\\(|http://|process\\.|readFile|eval\\(|fs\\.' -> no output",
+    "git ls-tree -r -l HEAD packs/riven-lands/mockups/game-set/ | sort -k4 -n | tail -8",
+    "git show HEAD:packs/riven-lands/reviews.json | python3 (count rows, verdicts, scores)",
+    "git diff 32afc63f..HEAD -- tests/ packs/riven-lands/PORTING.md packs/riven-lands/fit.md packs/riven-lands/assets/iron-helmet.ts",
+    "read tool: measure/runs/riven_game_set_20261009/mockups/{plaster-wall-door,bread,cottage,plaster-wall-window}.jpg and packs/riven-lands/mockups/game-set/{plaster-wall-door,bread,cottage,plaster-wall-window,altar,door,lantern}.jpg",
+    "no vitest, no forge build, no textured build"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 44 packs mockups are clean (I viewed the fixed bread, cottage, plaster-wall-door and plaster-wall-window), the iron-helmet fit.md numbers match the source constants (CAV 0.111, 0.099, 0.118; DOME 0.122, 0.106, 0.128), and reviews.json has 68 world rows with 65 pass and 3 follow-up as the plan states."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/riven-phase3-adversarial.test.ts ADV3-22e runs checkEquip and compares the live hidden contact count (28) and depth (0.4 cm) with fit.md, and ADV3-29 and ADV4-18 changed from it.fails to real tests."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The squash 46d455e8 mixes the 68 world rows with avatar pieces and the iron-helmet rework in 128 files, and the marked runs mockups stay in HEAD from 3d743291."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "measure/runs/riven_game_set_20261009/jr-green-merge-32afc63f.log:48 says the older pictures stay only in the local branch history, which is false for four files in measure/runs/riven_game_set_20261009/mockups/ that are also in origin/master."}
+  ]
+}

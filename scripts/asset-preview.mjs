@@ -137,9 +137,19 @@ function mockupIndex() {
   for (const [dir, env] of ENV_DIRS) {
     const abs = path.join(ROOT, dir);
     if (!stat(abs)) continue;
-    for (const f of fs.readdirSync(abs)) {
-      const m = /^(.+?)(?:-mock|_\d+)\.(?:jpg|png)$/.exec(f);
-      if (m && !byName.has(m[1])) byName.set(m[1], { env, mock: path.join(abs, f) });
+    const stack = [abs];
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
+        const full = path.join(cur, entry.name);
+        if (entry.isDirectory()) {
+          if (!PACK.isDefault) stack.push(full);
+          continue;
+        }
+        const m = /^(.+?)(?:-mock|_\d+)\.(?:jpg|png)$/.exec(entry.name)
+          || (!PACK.isDefault && /^(.+)\.(?:jpg|png)$/.exec(entry.name));
+        if (m && !byName.has(m[1])) byName.set(m[1], { env, mock: full });
+      }
     }
   }
   return byName;

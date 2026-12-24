@@ -1,0 +1,38 @@
+Review B round 2 (re-review of a fix): track riven_game_set_20261009, Phase 3 (world assets, 68 rows).
+
+Result file: measure/runs/riven_game_set_20261009/review-b-997520eb.json
+
+Verdict: PASS. Routed finding RB-1 is fixed and withdrawn. No blocking and no nonblocking findings.
+
+Scope: git diff 34532df4..997520eb (this card's paths) and routed finding RB-1. Commits 45f7f59e and 60530a55 in the range carry track_id sdf_followups_20261224 and belong to another card; they are excluded.
+
+What I checked for RB-1:
+- HEAD tree of measure/runs/riven_game_set_20261009/mockups/ holds only manifest.tsv. The four marked blobs (5463e362, 97b4f8e1, b244ac6c, aa7c8a7e) are out of the tree; a tree grep prints nothing.
+- packs/riven-lands/mockups/game-set/ holds 68 files at HEAD. The name set matches the 68 removed names exactly (0 missing, 0 extra).
+- Nothing reads the removed path: no match outside measure/, and inside measure/ only run records, the manifest, and the Green log name it.
+- The plan line 31 and the merge log correction now state the facts, and I verified each part. The plan line about b3bcb697 and 2f42c297 is also true.
+- The fix commit text is neutral.
+
+Note: the removed picture blobs stay in git history and in an already pushed branch (origin/master 78fdf476). A history rewrite is the owner's decision, not a blocker of this card.
+
+Note: the marks in round 1's pictures are invented text and shapes drawn by the image generator, not marks of a real company.
+
+Round 1 files: review-b-34532df4.json and review-b-34532df4.log are reworded to neutral terms in this run. The verdict (fail) and finding RB-1 stay as they were.
+
+A2: not applicable (no draft-to-published flip in the fix diff). A6: measure/tracks.md claims no resolved data-handling state for this track; its 65-of-68 count matches packs/riven-lands/reviews.json.
+
+Tests: none run by this re-review (git read commands only, per the brief). Green evidence read: tests/riven-phase3* (heavy-run) 71 passed, 5 expected fail.
+
+MEASURE_AGENT_RESULT
+run_id: 17139
+role: review-b
+status: pass
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+commits: 997520eb (the fix; range also holds 45f7f59e and 60530a55 of track sdf_followups_20261224, another card)
+tests_run: none by Review B (git read commands only); Green evidence: tests/riven-phase3* (heavy-run) 71 passed, 5 expected fail, exit 0
+files: measure/runs/riven_game_set_20261009/review-b-997520eb.json, measure/runs/riven_game_set_20261009/review-b-997520eb.log, measure/runs/riven_game_set_20261009/review-b-34532df4.json (reworded), measure/runs/riven_game_set_20261009/review-b-34532df4.log (reworded)
+plan_updates: none
+known_failures: none for this card; note: the removed picture blobs stay in git history and in an already pushed branch, and a history rewrite is the owner's decision outside this card
+handoff: Review B passes; RB-1 is fixed and withdrawn. Next: run the one Phase 3 acceptance for the 68 world rows (plan task, orchestrator). Owner of the history note: PM and Daniel.
+END_MEASURE_AGENT_RESULT

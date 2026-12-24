@@ -1,0 +1,32 @@
+Review B (security and data handling): track riven_game_set_20261009, Phase 3 (world assets, 68 rows).
+
+Result file: measure/runs/riven_game_set_20261009/review-b-1588428a.json
+
+Verdict: PASS. No blocking finding. Four nonblocking notes (NB-1 to NB-4).
+
+Range: phase_base 8dfa3db5..audited head 1588428a. HEAD equals 1588428a, so the audited head is current. I read the older branch range 4e53f208..1e317a70 (merged at e0d1fcbf) and the commits with track_id: riven_game_set_20261009 in the phase range. The full phase diff holds files of other cards; I filtered to this track.
+
+What I checked:
+- Pictures: I viewed all 78 mockup jpgs in packs/riven-lands/mockups/game-set/ and all 10 run pngs that the subject commits leave in HEAD. No real brand mark, watermark, or license problem. No five-point star in a circle, inverted cross, or political or religious sign. The 68 raw mockup copies under measure/runs are out of the HEAD tree since 997520eb; only manifest.tsv stays there.
+- Binaries: jpgs are 113 to 429 KB each, valid 1024x1024 JPEG. No wrong or large binary.
+- Secrets and personal data: no secret, token, password, or credential in the track commits, files, commit messages, run records, or picture metadata. Note NB-1: 12 tracked run files keep /home/daniebo paths.
+- Unsafe code: asset sources import only local src and part files. No file, network, process, or eval access. recount.mjs and gen-draft.mjs write only inside measure/runs/.
+- Tests and records: no check weakened. port-parity now compares equip.hold. ADV3-29, ADV4-18, and ADV4-19 changed from it.fails to real tests. Pins for 28 iron-helmet contact points, goblin 1.511, and base 1.607 match fit.md and the sources. Note NB-2: doctor.mjs:130 relaxes the new-track check for parked cards with a test. Note NB-3: V2 now checks the shared head on the knight.
+- A2: not applicable. No test or script flips a draft to published status.
+- A6: true. measure/tracks.md:58-60 claims in progress with 65 of 68 passed and 3 follow-ups, and no resolved security state. packs/riven-lands/reviews.json has 68 world rows: 65 pass and 3 follow-up (brazier, cauldron, fireplace).
+
+Tests: none run by Review B (git read commands and picture reads only, per the brief). Green logs read: tests/riven-phase3* 71 passed, 5 expected fail.
+
+MEASURE_AGENT_RESULT
+run_id: 17154
+role: review-b
+status: pass
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+commits: range 8dfa3db5..1588428a, branch 4e53f208..1e317a70 (merge e0d1fcbf), and track commits 46d455e8, 019832af, 1ea62b4c, b3bcb697, 2f42c297, 51e9f369, 6f5bcf30, 34532df4, 997520eb, 1588428a
+tests_run: none by Review B (no build, no full suite); Green logs read: tests/riven-phase3* 71 passed, 5 expected fail; full suite at 019832af 6080 passed, 1 failed (ADV3-22e, fixed at b3bcb697)
+files: measure/runs/riven_game_set_20261009/review-b-1588428a.json, measure/runs/riven_game_set_20261009/review-b-1588428a.log
+plan_updates: none
+known_failures: none for this audit; the one Phase 3 acceptance task in plan.md:138 stays open
+handoff: Review B passes with four nonblocking notes (NB-1 local paths in run records, NB-2 doctor new-track rule, NB-3 V2 test scope, NB-4 open acceptance task). Next: run the one Phase 3 acceptance for the 68 world rows (orchestrator).
+END_MEASURE_AGENT_RESULT

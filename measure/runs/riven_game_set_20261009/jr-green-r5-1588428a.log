@@ -1,0 +1,123 @@
+MEASURE_AGENT_RESULT
+run_id: 17162
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+role: green-remediation
+route: opencode/iceman-free
+status: pass
+phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38
+role_base_sha: 1588428a11f06f912e8c2978ab19d5caf13e2c6c
+audited_head_sha: 1588428a11f06f912e8c2978ab19d5caf13e2c6c
+current_head_before_fix: 1588428a11f06f912e8c2978ab19d5caf13e2c6c
+
+dispositions: review-c:F1=FIX; review-c:F2=FIX; review-c:F3=FIX; review-a:F1=FIX
+
+## Blocking finding 1 (review-a F1, review-c F3): wildflowers textured GLB
+
+Change: packs/riven-lands/assets/wildflowers.ts
+- Kept the existing Soup/mesh flower, stem, leaf, and bud geometry (same shape, colors, footprint, pivot).
+- Added a small SDF earth mound as `k.body('mound', ...)` (textured SDF body) so the build bakes textures.
+- Kept the straw tuft mesh as `k.add('moundTufts', ...)`.
+- Added `sdf` import.
+
+GLB texture check (after build): images=3, textures=3, materials=9, hasColor0=True.
+Build: `./forge all wildflowers --pack riven-lands` exit 0. Texture atlas 1024x1024 (base color, normal, occlusion/roughness/metal). Triangles 4586 (budget 28780).
+
+Before inspect (original source, ./forge inspect wildflowers --pack riven-lands):
+- Size 0.68 x 0.5 x 0.546 m (x y z); 3,840 triangles; lowest point y = 0.001 m.
+- texture none (vertex colors)
+- Silhouette front w=0.672 h=0.48 cov=0.048; three-quarter 0.652/0.5/0.048; side 0.465/0.477/0.04; back 0.684/0.457/0.038; top 0.723/0.648/0.076
+- Visible share front: mound 7.8% stems 33.4% buds 3.8% leavesDark 11.9% leaves 7.1% flowersRed 7.3% flowersWhite 19.9% flowersYellow 8.8%
+- Values dark 15% mid 61% light 24%. Dominant #314024 25%, #485a3b 22%, #67613e 19%, #f3e7ce 18%, #a67b56 9%, #e5d097 8%.
+- Warnings: none
+
+After inspect (fixed source, ./forge inspect wildflowers --pack riven-lands):
+- Size 0.68 x 0.501 x 0.546 m (x y z); 4,586 triangles; lowest point y = 0 m.
+- texture 1024x1024 atlas: base color, normal, occlusion/roughness/metal
+- Silhouette front w=0.68 h=0.531 cov=0.077; three-quarter 0.664/0.551/0.076; side 0.461/0.531/0.063; back 0.684/0.496/0.067; top 0.723/0.648/0.101
+- Visible share front: moundTufts 0.6% stems 19.3% buds 2.4% leavesDark 7.2% leaves 4.5% flowersRed 4.7% flowersWhite 12.6% flowersYellow 5.6% mound 43.2%
+- Values dark 9% mid 76% light 15%. Dominant #a78f5d 26%, #38492c 23%, #645d3b 14%, #867950 13%, #f0e2c4 12%, #c3a76c 12%.
+- Warnings: none
+
+## Blocking finding 2 (review-c F2): plaster-wall-door footprint
+
+Claim verified by numbers before change:
+- Riven stone foot before fix: ellipsoid [0.14,0.11,0.14] at (side*(JAMB_OUT+0.09), 0.05, 0.02), displace 0.012.
+- At y=0.04 m: dy=(0.04-0.05)/0.11=-0.0909, dz_max=sqrt(1-dy^2)=0.99586, z_ellipsoid_max=0.02+0.14*0.99586=0.15942 m; plus displacement amplitude 0.012 gives ~0.171 m upper bound (sampled 0.155 m in review).
+- Original Chibi frame depth: FRAME_D=0.17, centered at z=0 => ±0.085 m. Riven timber TIMBER_D=0.15 => ±0.075 m.
+- Result: foot extends to ~0.155-0.171 m on +z, which exceeds original ±0.085 m footprint. Claim is correct.
+
+Fix: packs/riven-lands/assets/plaster-wall-door.ts
+- Stone foot changed to ellipsoid [0.12,0.09,0.052] at (side*(JAMB_OUT+0.09), 0.045, 0.025), displace 0.008.
+- New max z = 0.025 + 0.052 + 0.008 = 0.085 m (within original ±0.085 m). New min z = 0.025 - 0.052 - 0.008 = -0.035 m.
+- Feet remain inside source footprint.
+
+Build: `./forge all plaster-wall-door --pack riven-lands` exit 0. Triangles 7250 (budget 4854, 1.198x, unchanged from before). Texture atlas 1024x1024.
+
+Before inspect (original source):
+- Size 2.006 x 1.506 x 0.286 m (x y z); 7,250 triangles; lowest point y = -0.003 m.
+- Silhouette front w=0.859 h=0.633 cov=0.509; three-quarter 0.746/0.723/0.441; side 0.133/0.797/0.066; back 0.867/0.637/0.519; top 0.902/0.688/0.321
+- Visible share front: door-leaf 24% door-hinges 0.9% door-handle 0.1% timber 53.3% plaster 19.6% stone-feet 2.2%
+- Values dark 25% mid 58% light 17%. Dominant #584332 27%, #4f3a29 22%, #e2d9c7 16%, #baa98d 15%, #897558 13%, #3a2b1e 8%.
+- Warnings: door-handle barely visible (<0.3%); side silhouette very thin.
+
+After inspect (fixed source):
+- Size 2.006 x 1.506 x 0.156 m (x y z); 7,250 triangles; lowest point y = -0.003 m.
+- Silhouette front w=0.875 h=0.633 cov=0.52; three-quarter 0.754/0.73/0.449; side 0.086/0.805/0.063; back 0.875/0.633/0.523; top 0.91/0.691/0.323
+- Visible share front: door-leaf 23.9% door-hinges 0.9% door-handle 0.1% timber 55.5% plaster 19.6% stone-feet 0% (hidden)
+- Values dark 25% mid 58% light 17%. Dominant #574231 29%, #4e3a29 21%, #e2d9c7 16%, #baaa8d 15%, #897456 11%, #3b2b1e 8%.
+- Warnings: door-handle barely visible (<0.3%); stone-feet not visible from any view (buried inside another part); side silhouette very thin.
+- Note: stone feet are inside the original footprint (max z 0.085 m) but now sit inside the thinner Riven timber envelope; visibility is reduced. Footprint blocker is fixed.
+
+## Blocking finding 3 (review-c F1): asset preview mockups
+
+Change: scripts/asset-preview.mjs
+- For non-default packs, recurse into subdirectories of the mockup folder and accept plain-named image files (`<name>.jpg|png`) in addition to suffixed names.
+- Default pack behavior unchanged (no recursion, suffixed names only).
+
+Test: tests/asset-preview.test.ts (new)
+- "shows plain-named mockups from pack subfolders for a non-default pack": passes (wildflowers, plaster-wall-door, bush, oak-tree resolve to packs/riven-lands/mockups/game-set/).
+- "keeps the default pack on suffixed mockup names only": passes.
+
+## Nonblocking items copied to follow-up plan (not fixed)
+
+Copied as one line each to measure/tracks/riven_game_world_followups_20261224/plan.md:
+- Review A F2: tests/riven-tunic-tags.test.ts passes when undershirt has no tags.
+- Review C F4: character-review.mjs reference link missing for 15 accepted world rows.
+- Review C F5: world body-name differences are 28 pairs (not 11); need allowances + durable check.
+- Review C F6: character-review.mjs excludes Riven game set from group buttons.
+
+## Tests and checks
+
+- `pnpm vitest run tests/asset-preview.test.ts`: 1 file passed, 2 tests passed.
+- `pnpm test` (HEAVY_PRIORITY=p2 heavy-run.sh): Test Files 385 passed | 4 skipped (389). Tests 6083 passed | 15 expected fail | 29 skipped (6127). Duration 2603.33s.
+- `./measure/generate.sh`: Generated 4 Measure facts (status.md updated for follow-up task count change).
+- `./measure/doctor.sh`: passed after generate (1 test file, 4 tests passed).
+
+## Visual check handoff (independent vision check required)
+
+I cannot open pictures on this route. An independent vision check must look at these two assets:
+1. wildflowers — render: out/riven-lands/wildflowers/render.png ; sprites: out/riven-lands/wildflowers/sprites/preview.png
+2. plaster-wall-door — render: out/riven-lands/plaster-wall-door/render.png ; sprites: out/riven-lands/plaster-wall-door/sprites/preview.png
+
+## Changed files (this work)
+
+- packs/riven-lands/assets/wildflowers.ts
+- packs/riven-lands/assets/plaster-wall-door.ts
+- scripts/asset-preview.mjs
+- tests/asset-preview.test.ts
+- measure/tracks/riven_game_world_followups_20261224/plan.md
+- measure/generated/status.md
+- measure/runs/riven_game_set_20261009/jr-green-r5-1588428a.log
+- measure/runs/riven_game_set_20261009/review-a-1588428a.json
+- measure/runs/riven_game_set_20261009/review-a-1588428a.log
+- measure/runs/riven_game_set_20261009/review-b-1588428a.json
+- measure/runs/riven_game_set_20261009/review-b-1588428a.log
+- measure/runs/riven_game_set_20261009/review-c-1588428a.json
+- measure/runs/riven_game_set_20261009/review-c-1588428a.log
+- measure/runs/riven_game_set_20261009/review-b-34532df4.json
+- measure/runs/riven_game_set_20261009/review-b-34532df4.log
+- measure/runs/riven_game_set_20261009/review-b-997520eb.json
+- measure/runs/riven_game_set_20261009/review-b-997520eb.log
+
+END_MEASURE_AGENT_RESULT

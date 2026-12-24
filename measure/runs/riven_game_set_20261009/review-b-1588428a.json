@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "17154",
+  "role": "review-b",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "current_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_is_current": true,
+  "head_note": "git rev-parse HEAD equals 1588428a11f06f912e8c2978ab19d5caf13e2c6c, the audited head. The audited head is current.",
+  "route": "minimax-cn-coding-plan/DeepSeek-Flash#high",
+  "security_applicability": "applicable",
+  "applicability_note": "The phase diff adds pictures, asset sources, test and record changes, and run logs to a public repository. Data handling therefore applies. This audit reads the older branch range 4e53f208..1e317a70 (merged at e0d1fcbf) and the commits whose message carries track_id: riven_game_set_20261009 in phase_base 8dfa3db5..audited head 1588428a.",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "No blocking finding. I viewed all 78 mockup jpgs in packs/riven-lands/mockups/game-set/ and all 10 run pngs in measure/runs/riven_game_set_20261009/ that the subject commits leave in HEAD. No picture shows a real brand mark, watermark, or license problem. The 68 raw mockup copies in measure/runs are out of the HEAD tree since 997520eb; only manifest.tsv stays there. Asset sources import only local src and part files; no file, network, process, or eval access. No secret, token, or password is in the committed files. No test or record check is weakened: the port parity helper now also compares equip.hold, ADV3-29, ADV4-18, and ADV4-19 changed from it.fails to real tests, and the iron-helmet and height pins match fit.md and the sources. A2 is not applicable: no test flips a draft to published status. A6 is true: measure/tracks.md claims no resolved security state, and its 65-of-68 count matches packs/riven-lands/reviews.json (65 pass, 3 follow-up: brazier, cauldron, fireplace). Four nonblocking notes follow.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "NB-1 [Nonblocking, personal data] review-b: 12 tracked run records in measure/runs/riven_game_set_20261009/ carry local operator absolute paths (for example mid-red-pin-3c1b1e68.log:58, review-a-34532df4.json:40, review-art-round-4.json:37). The repository is public, so these paths expose the local user name and workstation folder names. No secret, token, or account value is in them. Disposition: note; scrub paths in future run logs if the owner wants.",
+    "NB-2 [Nonblocking, shared check tool] review-b: measure/tools/doctor.mjs:130 no longer fails a status 'new' track that has completed tasks; it still fails a task in progress. The commit dea633ca explains the park rule and measure/tests/measure-tools.node.mjs:86 covers both halves. Disposition: note; this shared tool change lies outside the world-asset scope of this card.",
+    "NB-3 [Nonblocking, test scope] review-b: tests/riven-skeleton.test.ts:447 (V2) now reads the knight, which keeps the shared head, for the blush stencil. The sculpted Riven base is checked only for a skin body. The comment states the reason, and the null raycast defect stays guarded on the asset that keeps the shared head. Disposition: note.",
+    "NB-4 [Nonblocking, plan state] review-b: measure/tracks/riven_game_set_20261009/plan.md:138 keeps the one Phase 3 acceptance task open [ ]. The registry and plan state the card as in progress, so no record claim outruns the work."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD = 1588428a11f06f912e8c2978ab19d5caf13e2c6c, equal to the supplied audited head. Phase base 8dfa3db5 is ancestor of first world commit 4e53f208 and of HEAD. Phase heading copied from measure/tracks/riven_game_set_20261009/plan.md:55.",
+    "Range: git diff 4e53f208^ 1e317a70 shows 63 files (props assets, 21 mockups, fit.md, PORTING.md, reviews.json, 5 Riven test files). Commits 46d455e8, b3bcb697, 6f5bcf30, 51e9f369, dea633ca, 325c17c0, 1e317a70 and the track docs carry track_id: riven_game_set_20261009. The full diff 8dfa3db5..1588428a holds 829 files from other cards; I filtered to this track's commits.",
+    "Pictures viewed with the read tool: 78 jpgs in packs/riven-lands/mockups/game-set/ (altar, ancient-oak, apple, arch, barn, barrel, bone-pile, bottle, boulder, brazier, bread, bush, campfire-out, candle-cluster, cauldron, cell-bars, chains, chandelier, cottage, counter, crate, crystal-cluster, dead-tree, dirt-ground, door, farm-field, fence, fern, fireplace, floor-cracked, floor, forest-ground, gate, gold-pile, grass-ground, hanging-cage, hay-bale, lantern, moss-tuft, mushroom-cluster, mushroom, oak-tree, pillar, pine-tree, plaster-wall-door, plaster-wall-window, plaster-wall, pumpkin, river-straight, rock-cluster, round-table, rubble, sack, sarcophagus, shelf, stairs, stool, tall-grass, torch-sconce, treasure-chest, tree-stump, walkway, wall-corner, wall, well, wildflowers, wood-floor, workbench) and 10 run pngs (art-round-1..4, art-round-4-size, art-round-4-worn, art-round-4-worn-r3, pieces-batch1, round-shield-grip, sheet-1800). None shows a real logo, brand text, or watermark. The painted-out crossbar on plaster-wall-door.jpg is absent; the carved crest on altar.jpg, the T latch on door.jpg, and the band on lantern.jpg are neutral ornament. No five-point star in a circle, inverted cross, or religious or political sign appears.",
+    "Picture set in HEAD: git log over the track commits for added or changed jpg/png files, then checked in HEAD, returns only the 78 packs mockups and the 10 run pngs. The 68 raw copies under measure/runs/riven_game_set_20261009/mockups/ were removed at 997520eb; git ls-tree -r HEAD of that folder shows only manifest.tsv. Older raw picture blobs stay in git history, an owner decision outside this card.",
+    "Binary size and type: 78 jpgs are 113 to 429 KB (largest ancient-oak.jpg 429079 bytes, total about 15 MB). file reports JPEG images, 1024x1024 for the mockups. No wrong or oversized binary in the subject commits.",
+    "Picture metadata: strings -n 10 over the 78 jpgs finds no email, URL, home path, token, or password. EXIF carries AIGC provenance fields (generator vendor name and signature fields), not personal data or a secret.",
+    "Secrets scan: git diff 8dfa3db5..1588428a -- . ':!measure/runs' ':!packs/riven-lands/mockups' has zero matches for AKIA, sk-, ghp_, xox, BEGIN ..., eyJ..., bearer, api key, password, or secret. Git log --format=%B over the 81 no-merge track commits has zero matches for secret, token, password, api key, email, bank, invoice, address, or phone.",
+    "Run files: tracked files in measure/runs/riven_game_set_20261009/ and packs/riven-lands/ have no email, provider token, private key, or credential match. The only hit is the unrelated fixture text in tests/storytime-book-pictures.test.ts:445 of another card's range, not a real key. 12 of 81 tracked run files contain /home/daniebo paths (NB-1).",
+    "Unsafe code: imports under packs/riven-lands/assets/ and parts/ are only ../../../src/index.js, ../../../../src/assets/parts/humanoid-kind.js, src/variants.js, src/sdf/core.js, and local part files. Grep for node: modules, require, fetch, eval, Function, process.env, exec, and spawn returns no match in packs/riven-lands/assets/ and sockets.ts.",
+    "Scripts: measure/runs/riven_game_set_20261009/recount.mjs writes only recount.json and recount-report.md in the run folder; gen-draft.mjs writes only measure/runs/riven_game_set_20261009/game-set-draft.md. Both read repository files only.",
+    "Test changes (not weakened): tests/helpers/port-parity.ts adds equipHold and reports a hold difference. tests/riven-knight.test.ts KN-G1 now requires each Riven source to match the Chibi Quest hold and adds two fixtures. tests/riven-phase3-adversarial.test.ts turns ADV3-29 from it.fails to it; ADV3-22c pins 28 points and -0.019 m and 0.111 / 0.122 values, which match packs/riven-lands/fit.md:108 and iron-helmet.ts CAV 0.111 and DOME 0.122. tests/riven-phase4-adversarial.test.ts turns ADV4-18 from it.fails to it. tests/riven-phase4-adversarial-r3.test.ts sets goblin 1.511 and base 1.607. tests/riven-skeleton.test.ts adds the S4 mock check that the sculpted kind differs only in fist and limb. New tests riven-pieces-parity.test.ts and riven-tunic-tags.test.ts add checks. No test is skipped or deleted.",
+    "Pin and records match: b3bcb697 changes fit.md and the test from 29 to 28 points, matching the union fix; 6f5bcf30 lowers door maxTriangles from 960 to 780; 51e9f369 changes barn trim budget and farm-field frame cell. The Green logs jr-green-merge-32afc63f.log and jr-green-rb1-45f7f59e.log record tests/riven-phase3* 71 passed and 5 expected fail, and the full suite result at 019832af (6080 passed, 1 failed ADV3-22e, fixed at b3bcb697).",
+    "A2: not applicable. No test or script flips a draft to published status; the card adds art assets, drawings, and records only. A6: measure/tracks.md:58-60 states 'in progress ... 65 of 68 passed review, 3 on the follow-ups card' and claims no resolved security or data-handling state. packs/riven-lands/reviews.json holds 68 world rows with group 'Riven game set': 65 pass and 3 follow-up (brazier, cauldron, fireplace). The claim is true.",
+    "Audit only: git read commands and the read tool only. No build, no full suite, no edit outside measure/runs/, and no commit. The working tree has uncommitted files of other roles (for example scripts/cover-headroom-*.mjs and untracked run records); this role did not touch them."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+    "git merge-base --is-ancestor 8dfa3db5 HEAD -> success",
+    "git show -s --format='%h %p %s' 4e53f208 e0d1fcbf 1e317a70 -> branch range 4e53f208..1e317a70",
+    "git diff --name-status 4e53f208^ 1e317a70 -> 63 files",
+    "git log --format='%H' 8dfa3db5..1588428a --grep='riven_game_set_20261009' --no-merges | wc -l -> 81",
+    "git diff 8dfa3db5..1588428a | grep -iE 'AKIA|sk-|ghp_|xox|BEGIN|eyJ|bearer|api[_-]?key|password|secret' -> no output",
+    "tracked file scan of measure/runs/riven_game_set_20261009/, packs/riven-lands/, tests/, track folder for email, token, key, /home/, /Users/ -> only /home/daniebo paths in 12 run files",
+    "read tool: 78 packs/riven-lands/mockups/game-set/*.jpg and 10 measure/runs/riven_game_set_20261009/*.png",
+    "strings -n 10 over the 78 jpgs | grep -iE email, URL, home, token, password -> no output",
+    "grep of imports and unsafe calls in packs/riven-lands/assets/ and parts/ -> local imports only, no match",
+    "node -e count of packs/riven-lands/reviews.json verdicts -> 68 world rows: 65 pass, 3 follow-up",
+    "git show of 46d455e8, 1e317a70, b3bcb697, 6f5bcf30, 51e9f369, dea633ca, 325c17c0 test and record diffs",
+    "tail of measure/runs/riven_game_set_20261009/jr-green-rb1-45f7f59e.log and jr-green-merge-32afc63f.log",
+    "no vitest, no forge build, no full suite"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_set_20261009/review-b-1588428a.json",
+    "measure/runs/riven_game_set_20261009/review-b-1588428a.log"
+  ],
+  "test_strategy_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "packs/riven-lands/reviews.json holds 68 world rows with 65 pass and 3 follow-up, equal to measure/tracks.md:58-60, and fit.md:108 numbers match iron-helmet.ts CAV 0.111 and DOME 0.122."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/riven-phase3-adversarial.test.ts turns ADV3-29 and tests/riven-phase4-adversarial.test.ts turns ADV4-18 from it.fails to it, and tests/helpers/port-parity.ts now compares equip.hold."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "Subject commits carry track_id and touch the pack, tests, and records, but dea633ca also changes measure/tools/doctor.mjs:130 and 2cb58767 changes AGENTS.md:348, and the 46d455e8 squash mixes world assets with avatar pieces."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Green logs record commands and results at 51e9f369 and 997520eb, and the method has one gap: 12 tracked run records keep local /home/daniebo paths (mid-red-pin-3c1b1e68.log:58)."}
+  ]
+}

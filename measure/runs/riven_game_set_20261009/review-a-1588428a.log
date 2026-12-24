@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+run_id: 17152
+role: review-a
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+tests_run: At 1588428a, targeted Vitest: 10 files, 353 passed, 5 expected fail. Measure fixtures: 2 passed. Structural doctor and source probe passed. Typecheck: exit 2, no Riven diagnostics.
+files: measure/runs/riven_game_set_20261009/review-a-1588428a.json, measure/runs/riven_game_set_20261009/review-a-1588428a.log
+known_failures: F1: The accepted wildflowers GLB has no textures, contrary to FR-4. F2: The tunic tag test passes on an empty tag list. The barn fast-render failure remains documented.
+handoff: Green: deliver and verify a textured wildflowers GLB before Phase 3 acceptance. Track the tunic test gap separately.
+END_MEASURE_AGENT_RESULT

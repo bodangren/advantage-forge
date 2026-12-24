@@ -1,0 +1,27 @@
+Review B (security and data handling): track riven_game_set_20261009, Phase 3 (world assets, 68 rows).
+
+Result file: measure/runs/riven_game_set_20261009/review-b-34532df4.json
+
+Verdict: FAIL. One Blocker (RB-1). Three Nits (RB-2, RB-3, RB-4).
+
+RB-1 [Blocker, data handling and record accuracy]. The squash merge 46d455e8 puts the clean plaster-wall-door.jpg in packs/riven-lands/mockups/game-set/, but the older picture with the cross-shaped hinge finials (blob 5463e362) is still reachable from HEAD at measure/runs/riven_game_set_20261009/mockups/plaster-wall-door.jpg. Three more older marked mockups are reachable from HEAD in the same folder: bread.jpg (two generator text marks), cottage.jpg (two invented generator marks), plaster-wall-window.jpg (generator text). These files came from commit 3d743291 (2026-12-22), before phase_base 32afc63f, and they are already in origin/master (78fdf476), an already pushed branch. The merge log line 48 and the plan line 31 say the older pictures stay only in the local branch history; that claim is false. Fix for Green: replace the four marked copies in measure/runs/riven_game_set_20261009/mockups/ with the clean packs copies (or remove the raw copies), and correct the merge log and the plan claim. A rewrite of the origin/master history is a PM and Daniel decision. Note: the marks in the older pictures are invented text and shapes drawn by the image generator, not marks of a real company.
+
+Clean checks: no secret, token or personal data in the card commits; no file, network, or process access in the asset sources; largest new file 429 KB; no test weakened (portParity now compares equip.hold; ADV3-29 and ADV4-18 are real tests now; ADV3-22e still compares fit.md with the live check); A2 not applicable; A6: measure/tracks.md matches reviews.json (68 world rows, 65 pass, 3 follow-up).
+
+HEAD note: HEAD moved to 45f7f59e during this audit (track sdf_followups_20261224, 7 files under measure/tracks/sdf_followups_20261224/). It touches no audited path. This audit reads the immutable 34532df4.
+
+reworded 2026-12-24 by review-b round 2 (run 17139): neutral wording only. Verdict (fail) and finding RB-1 are unchanged.
+
+MEASURE_AGENT_RESULT
+run_id: 17101
+role: review-b
+status: fail
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+commits: 46d455e8, 019832af, 1ea62b4c, e2a442b7, 3c1b1e68, b3bcb697, 2f42c297, 51e9f369, 9fd1c404, de4dade2, d49cea7d, 6f5bcf30, 7fe7996f, 34532df4
+tests_run: none by Review B (git commands and picture reads only); Green evidence: tests/riven-phase3-adversarial.test.ts 71 passed, 5 expected fail
+files: measure/runs/riven_game_set_20261009/review-b-34532df4.json, measure/runs/riven_game_set_20261009/review-b-34532df4.log
+plan_updates: none
+known_failures: RB-1 blocker (older marked pictures reachable from HEAD in measure/runs/riven_game_set_20261009/mockups/ and already in origin/master)
+handoff: Green: replace the four marked copies in measure/runs/riven_game_set_20261009/mockups/ (plaster-wall-door.jpg, bread.jpg, cottage.jpg, plaster-wall-window.jpg) with the clean packs copies or remove them, and correct the false claim in measure/runs/riven_game_set_20261009/jr-green-merge-32afc63f.log:48 and measure/tracks/riven_game_set_20261009/plan.md:31. PM and Daniel: decide on the marked blobs already in origin/master 78fdf476. Then run the one Phase 3 acceptance.
+END_MEASURE_AGENT_RESULT
