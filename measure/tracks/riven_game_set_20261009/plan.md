@@ -1,6 +1,6 @@
 # Riven Lands game set
 
-Status: in progress. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Builders work in the worktree `../advantage-forge-riven-set` (branch `riven-game-set`). The branch merges after the base closes. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns execution status.
+Status: planned; no task is in work. Next action: the world-asset merge, after `sdf_union_interior_20261223`. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Builders work in the worktree `../advantage-forge-riven-set` (branch `riven-game-set`). The branch merges after the base closes. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns execution status.
 
 PM order (2026-12-23):
 
@@ -106,9 +106,9 @@ PM order (2026-12-23):
 
 Note: the merge of branch `riven-game-set` into `master` waits until `sdf_union_interior_20261223` is archived.
 
-- [~] Task: Make the mmx mockups for the world rows.
-  - All world mockups exist except `moss-tuft`. Its picture is still a crop of an earlier render.
-  - The `moss-tuft` mockup is made when the picture quota returns on 2026-12-24.
+- [x] Task: Make the mmx mockups for the world rows. (`6f4e0e85`)
+  - All world mockups exist. The `moss-tuft` mockup, made on 2026-12-24, replaces the crop.
+  - Evidence: commit `6f4e0e85` on branch `riven-game-set`.
 - [x] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12. (`65a4b5c4`)
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
   - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` was not part of this result (see batch 11). The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
