@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "16804",
+  "role": "review-a",
+  "track": "redrawn_marks_release_20261223",
+  "phase": "Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]",
+  "baseline_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "audited_head_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "status": "inconclusive",
+  "summary": "The orchestrator supplied the audit target, but master advanced before the review resumed. HEAD no longer matches that target. No tests ran and no release claims were verified.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "On resume, git rev-parse HEAD returned f839ca0604db2e4a86c1f1b2373193e164621f91 in the supplied repository on master.",
+    "The target is bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64. Git lists one intervening commit, f839ca06, for sdf_union_interior_20261223.",
+    "The phase base is an ancestor of the supplied target. The track plan names it at line 7.",
+    "Phase 1 is in the standard lane. The review task is open at plan.md:143. The track has no test-strategy.md at the supplied target."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git merge-base --is-ancestor e0d1fcbf6b2a645280a33b535c14f81eae36016d bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+    "git branch --show-current",
+    "git log --oneline bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64..HEAD",
+    "git ls-tree HEAD -- measure/tracks/redrawn_marks_release_20261223/ (before master advanced)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

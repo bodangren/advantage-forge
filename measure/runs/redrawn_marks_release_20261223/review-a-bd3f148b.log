@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16804
+role: review-a
+status: blocked
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+commits: none
+tests_run: none
+files: Review A JSON and log only
+plan_updates: none
+known_failures: HEAD is f839ca0604db2e4a86c1f1b2373193e164621f91, not the supplied bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64. The audit did not run.
+handoff: Orchestrator: Which checkout should the review use? Options: provide a checkout already at bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64, or reroute the review with the current full HEAD as the audit target.
+END_MEASURE_AGENT_RESULT

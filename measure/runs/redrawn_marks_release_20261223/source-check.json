@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "run_id": "16143",
+  "role": "ux-review",
+  "track": "redrawn_marks_release_20261223",
+  "status": "fail",
+  "verdict": "fail",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "retry_recommendation": "retry_green",
+  "audited_head_sha": "55c064345c173fbe742816ef924f04ef9a14b33a",
+  "head_note": "The check started at 635468038db13102029c709e621de2d66abe8d57. `git diff --stat` between the two commits shows no change in assets or docs.",
+  "rule": "No real runes, no religious or political signs, no inverted cross, no five-point star in a circle. Neutral drawn marks such as a leaf, a moon, an eye or a paw are allowed.",
+  "summary": "Four Forge-only assets break the art rule: king, general, gold-coin and death-knight. Eleven more assets are borderline. 144 are fine. One asset has no render.",
+  "counts": {
+    "candidates_found": 160,
+    "judged": 159,
+    "violation": 4,
+    "borderline": 11,
+    "fine": 144,
+    "not_judged": 1
+  },
+  "method": {
+    "sources": 1027,
+    "in_scope": 767,
+    "in_scope_note": "In scope means: Primary does not ship the asset, and no earlier audit or PM decision covers it.",
+    "loose_keyword_hits": 302,
+    "narrowing": "A read of the matched source lines reduced the 302 loose hits to 160 candidates. Most of the removed hits were code words, such as `temple`, `stencil` and the vector function `cross`.",
+    "limit": "The removed hits and the sources with no keyword hit were not judged from a picture. A mark with no telling word in its source can be missed.",
+    "views": "Most candidates were judged from out/<asset>/views/front.png, a picture of the same render set as render.png. A mark that shows only on the back or the side can be missed."
+  },
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "asset": "king",
+      "source": "assets/king.ts:304-305",
+      "seen": "A gold orb in the left hand with a small Latin cross on top. The cross is clear in the front view.",
+      "rule_part": "religious sign",
+      "verdict": "violation",
+      "redraw": "Remove the two boxes. Put a gold ball of radius 0.012 on the collar at y 0.056."
+    },
+    {
+      "id": "F2",
+      "asset": "general",
+      "source": "assets/general.ts:148-159",
+      "seen": "A red five-point star inside a round gold badge on the front of the black hat. It looks like a military red star.",
+      "rule_part": "five-point star in a circle, and political sign",
+      "verdict": "violation",
+      "redraw": "Remove the star paint. Paint a plain dark disc of radius 0.016, or a diamond, in the center of the badge."
+    },
+    {
+      "id": "F3",
+      "asset": "gold-coin",
+      "source": "assets/gold-coin.ts:42-57",
+      "seen": "A large raised five-point star inside the round rim, on both faces.",
+      "rule_part": "five-point star in a circle",
+      "verdict": "violation",
+      "redraw": "Replace the star profile with a raised diamond or a three-point crown. Keep the same depth."
+    },
+    {
+      "id": "F4",
+      "asset": "death-knight",
+      "source": "assets/death-knight.ts:517",
+      "seen": "The third of five glowing marks on the sword is a small cross. In the source, the crossbar is nearer to the blade tip, and the knight holds the tip down. Thus the cross is inverted. It is small at normal view distance.",
+      "rule_part": "inverted cross, religious sign",
+      "verdict": "violation",
+      "redraw": "Replace the cross with the diamond glyph of line 515, or with a round dot."
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "id": "B1",
+      "asset": "bandage",
+      "source": "assets/bandage.ts:31-33",
+      "seen": "A red equal-arm cross on white cloth. It is the Red Cross emblem.",
+      "rule_part": "not named in the rule; nearest part is religious or political sign",
+      "verdict": "borderline",
+      "note": "Redraw this one first. International law protects the emblem.",
+      "redraw": "Paint a red heart of the same size, or no mark."
+    },
+    {
+      "id": "B2",
+      "asset": "storytime-nurse-cap",
+      "source": "assets/storytime-nurse-cap.ts:71",
+      "seen": "A green equal-arm medical cross on the front of a white cap.",
+      "rule_part": "religious sign (cross shape)",
+      "verdict": "borderline",
+      "redraw": "Extrude a green heart or a leaf in the same place."
+    },
+    {
+      "id": "B3",
+      "asset": "shrine-keeper",
+      "source": "assets/shrine-keeper.ts:216-218",
+      "seen": "A tall wooden wand with a short crossbar near the top. With the religious role, it can look like a wooden cross with bells.",
+      "rule_part": "religious sign (cross shape)",
+      "verdict": "borderline",
+      "redraw": "Keep the bar on one side only, so that it is a peg that holds the bell."
+    },
+    {
+      "id": "B4",
+      "asset": "familiar-cat",
+      "source": "assets/familiar-cat.ts:68",
+      "seen": "A glowing crescent on the collar with a small star at its open side. Together they look like a crescent and star.",
+      "rule_part": "religious or political sign",
+      "verdict": "borderline",
+      "redraw": "Remove the charm star. The moon alone is allowed, and the tail star can stay."
+    },
+    {
+      "id": "B5",
+      "asset": "stone-golem",
+      "source": "assets/parts/golem-kind.ts:314",
+      "seen": "A pale six-arm asterisk in a glowing blue disc on the chest. It looks like a snowflake, but it is close to one form of the rune Hagall.",
+      "rule_part": "real rune",
+      "verdict": "borderline",
+      "redraw": "Replace the three bars with a ring and a center dot. One change in the shared part corrects both golems."
+    },
+    {
+      "id": "B6",
+      "asset": "colossal-golem",
+      "source": "assets/parts/golem-kind.ts:314",
+      "seen": "The same six-arm asterisk as the stone golem.",
+      "rule_part": "real rune",
+      "verdict": "borderline",
+      "redraw": "Use the redraw of B5."
+    },
+    {
+      "id": "B7",
+      "asset": "clay-golem",
+      "source": "assets/clay-golem.ts:224-232",
+      "seen": "Carved strokes on the chest that look like four or five letters. They match no real rune. A word on a clay golem recalls the golem of the Jewish legend.",
+      "rule_part": "real rune or religious sign",
+      "verdict": "borderline",
+      "redraw": "Carve three dots or one wavy line. The chevron on the belly is fine."
+    },
+    {
+      "id": "B8",
+      "asset": "guild-member",
+      "source": "assets/guild-member.ts:230",
+      "seen": "A dark equal-arm plus in the round bronze belt badge. It looks like a screw head or a small cross.",
+      "rule_part": "religious sign (cross shape)",
+      "verdict": "borderline",
+      "redraw": "Use the four-point star of the character's own banner, or a diamond."
+    },
+    {
+      "id": "B9",
+      "asset": "warrior",
+      "source": "assets/warrior.ts:547-548",
+      "seen": "A small plus inside the square belt buckle.",
+      "rule_part": "religious sign (cross shape)",
+      "verdict": "borderline",
+      "redraw": "Remove the box at line 548. One vertical prong stays, as on a normal buckle."
+    },
+    {
+      "id": "B10",
+      "asset": "treasure-map",
+      "source": "assets/treasure-map.ts:59",
+      "seen": "A brass disc with a cross to its edge in the map corner. It shows a compass, but it has no needle and no arrow, so it can look like a sun cross.",
+      "rule_part": "religious or political sign",
+      "verdict": "borderline",
+      "redraw": "Replace the cross lines with one red and white needle. The large red X is fine."
+    },
+    {
+      "id": "B11",
+      "asset": "spear-warden",
+      "source": "assets/spear-warden.ts:320-331",
+      "seen": "The center ridge and the dark rims of the chest plate meet, and at small size they look like a thin cross on the chest.",
+      "rule_part": "religious sign (cross shape)",
+      "verdict": "borderline",
+      "redraw": "End the ridge below the rims at y 0.385, or remove the ridge. The sun buckle is fine."
+    }
+  ],
+  "fine": {
+    "note": "These rows have no source line, because no change is proposed. An asset under `no_sign` shows no drawn sign, or only plain trim.",
+    "with_mark": {
+      "rune-tablet": "carved Latin letter shapes, no real rune",
+      "magic-rune": "invented mark",
+      "magic-scroll": "invented marks",
+      "pressure-plate": "solid arrow",
+      "acolyte": "eight-point star",
+      "healer": "moon and heart",
+      "pirate-ship": "skull",
+      "pirate-captain": "skull",
+      "cult-leader": "eye",
+      "leader": "tree",
+      "orc-warlord": "disc with three strokes, and a hand print",
+      "sorcerer": "zigzag lines",
+      "watch-captain": "tower",
+      "student": "star with no circle",
+      "silver-coin": "moon and dots",
+      "mana-potion": "star with no circle",
+      "necromancer": "four-point stars",
+      "animated-weapon": "eye, and one straight glowing line",
+      "bone-golem": "rings around a dot",
+      "gnoll-warrior": "small triangles on the forehead",
+      "portal": "three-arm swirl; it looks like moving water or wind",
+      "letter-sealed": "diamond in a ring",
+      "mage": "stars with no circle",
+      "mage-robe": "stars with no circle",
+      "sprout-nan": "star with no circle",
+      "storytime-stars": "stars with no circle",
+      "merfolk-citizen": "starfish",
+      "guardian": "four-point star and a small sun",
+      "chieftain": "sun ring on the staff",
+      "berserker": "bear claw buckle and paint stripes",
+      "dark-mage": "center line with pairs of slanted lines; it looks like a feather or a spine",
+      "noble-champion": "small crowned shield under a round gem; it has no crossbar",
+      "pilgrim": "scallop shell in the source (assets/pilgrim.ts:485), but only a small gold spot shows; keep it from becoming larger",
+      "riverboat-captain": "ship anchor",
+      "merchant-ship": "ship anchor and a plain blue stripe",
+      "artificer": "gears",
+      "light-elemental": "plain ring above the head and small wings; it is close to an angel, but it has no sign",
+      "amulet": "four gold points around a red gem",
+      "windmill": "four sails and a window with cross bars, both building parts"
+    },
+    "no_sign": [
+      "crypt-chapel", "captain", "dark-knight", "guild-master", "monk", "prince", "queen", "regent", "royal-guard", "samurai",
+      "skeleton-knight", "warlock", "wizard-argon-trial", "copper-coin", "resistance-potion", "health-potion", "banner", "wall-gate", "tower", "artifact-idol",
+      "royal-seal", "familiar-owl", "court-wizard", "living-statue", "statue", "summoner", "familiar-raven", "wood-golem", "iron-golem", "crystal-golem",
+      "mercenary", "monster-hunter", "veteran", "dragoon", "vampire", "vampire-lord", "milestone", "signpost", "flying-carpet", "kite",
+      "longhouse", "longship", "dome-pavilion", "coin-pile", "quest-giver", "masked-agent", "shaman", "goblin-shaman", "orc-shaman", "ambassador",
+      "sprout-may", "minotaur-guard", "kobold-trapper", "lich", "mummy", "cultist", "wardrobe", "treasure-hunter", "raider", "scribe",
+      "specter", "undertaker", "gravedigger", "enchanter", "diplomat", "magistrate", "commander", "goblin-king", "town-crier", "bandit-captain",
+      "rug", "rebel", "centaur", "smuggler", "compass", "pendant", "necklace", "ring", "airship", "notice-board",
+      "storytime-picture-book", "barbarian", "scroll", "storytime-first-aid-box", "storytime-sun-hat", "storytime-bus-shelter", "war-wagon", "orc-archer", "alchemist", "column",
+      "iron-door", "gryphon-mount", "halfling-citizen", "lizardfolk-citizen", "clockwork-soldier", "market-tent", "tent", "bookshelf", "relic-orb", "jeweler",
+      "courier", "spy", "teacher", "mayor", "oracle"
+    ]
+  },
+  "not_judged": [
+    {
+      "asset": "storytime-flag-pole",
+      "source": "assets/storytime-flag-pole.ts:30-36",
+      "reason": "out/storytime-flag-pole has no render.png.",
+      "note": "The source draws the Thai national flag for a school scene. The rule does not say if a national flag is a political sign. The owner must decide that."
+    }
+  ],
+  "render_age": [
+    "amulet, scroll, compass, necklace and pendant: the render is about two months older than the last commit. That commit added only one `equip` line to each source, so the shape is the same.",
+    "wizard-argon-trial: the source file and the render have the same date, 2026-10-16. Only the commit is later.",
+    "stone-golem: the render is two days older than the last commit of the shared part. The colossal-golem render is newer and shows the same mark."
+  ],
+  "old_marks_in_docs": {
+    "review_text": [
+      { "source": "docs/character-reviews.json:145", "asset": "cleric", "text": "a large cross hammer" },
+      { "source": "docs/character-reviews.json:1817", "asset": "priest", "text": "a gold stole with a cross and fringe; a small book with a gold cross" },
+      { "source": "docs/character-reviews.json:2839", "asset": "deserter", "text": "a worn blue tabard with a gold fleur" },
+      { "source": "docs/character-reviews.json:3100", "asset": "evil-priest", "text": "a purple symbol, gold symbols, an iron chain symbol; compare with the new marks" },
+      { "source": "docs/character-reviews.json:3580", "asset": "rune-smith", "text": "a rune buckle" },
+      { "source": "docs/character-reviews.json:5140", "asset": "giant-spider-queen", "text": "an orange chest disc with a violet trident" }
+    ],
+    "review_text_if_redrawn": [
+      { "source": "docs/character-reviews.json:1562", "asset": "death-knight", "text": "five glowing rune glyphs" },
+      { "source": "docs/character-reviews.json:1531", "asset": "stone-golem", "text": "the chest rune" },
+      { "source": "docs/character-reviews.json:5285", "asset": "colossal-golem", "text": "glowing cyan eyes and chest rune" },
+      { "source": "docs/character-reviews.json:2382", "asset": "clay-golem", "text": "a carved rune word on the chest; also line 2385" },
+      { "source": "docs/character-reviews.json:10682", "asset": "shrine-keeper", "text": "the staff with a crossbar" }
+    ],
+    "reference_pictures": [
+      { "path": "docs/hero-mockups/cleric_001.png", "seen": "gold crosses on the hammer, the book and the tabard" },
+      { "path": "docs/hero-mockups/priest_001.jpg", "seen": "a gold crucifix on the stole" },
+      { "path": "docs/hero-mockups/rune-smith_001.jpg", "seen": "a rune-like black sign on the belt buckle" },
+      { "path": "docs/enemy-mockups/evil-priest_001.jpg", "seen": "a purple cross-like sign on the hat, and marks on the stole" },
+      { "path": "docs/enemy-mockups/deserter_001.jpg", "seen": "a gold fleur-de-lis on the tabard" },
+      { "path": "docs/item-mockups/gravestone-mock.jpg", "seen": "a raised stone cross" },
+      { "path": "docs/monster-mockups/giant-spider-queen_001.jpg", "seen": "a trident-like sign on the orange chest disc" }
+    ],
+    "reference_pictures_clean": [
+      "docs/item-mockups/portal-frame-mock.jpg",
+      "docs/item-mockups/urn-mock.jpg",
+      "docs/item-mockups/obelisk-mock.jpg",
+      "docs/item-mockups/ritual-circle-mock.jpg"
+    ],
+    "no_reference_found": "A file name search under docs found no picture for altar, sarcophagus or grimoire."
+  },
+  "evidence": [
+    "UX review of a browser flow does not apply. This run is an art check of asset renders.",
+    "Each flagged asset was viewed again from its front or three-quarter picture before this result was written; treasure-map was viewed from render.png.",
+    "This run changed no source."
+  ]
+}

@@ -40,11 +40,11 @@ Keep this working memory within 50 lines. Evidence links retain the detailed his
 
 ## Planning practices
 - Start status discovery at the Measure index. Map existing plans and every catalog row to an owning track. Preserve historical delivery evidence without inventing past estimates, tests, or approvals. Update the plan, metadata, registry, debt, and lessons before closing a track. Keep generated facts separate from design intent and acceptance judgments. After the archive move, repair every local link to the old track path; the doctor checks them. For an art or character card, record Review B as not applicable when no changed file has sign-in, user data, a network call, or outside input; otherwise review only the files that do.
+- PM standing rules (2026-12-24): copy run records between the two Forge folders, and add missing SHAs on Forge cards, without a question. An update of files already in the public demo needs only a passed review. Send new public pages or words to the PM.
 
 ## Evidence
 
 - Reconcile mutable delivery records by pinned hashes. Run mutations on copies and keep read-only sources unchanged.
-- [Overnight production record](../bench/overnight/PLAN.md), [Dungeon fit and assembly review](../docs/dungeon-mockups/fit-check.md)
-- [Forge art direction](../.agents/skills/forge-assets/SKILL.md)
+- [Overnight production record](../bench/overnight/PLAN.md), [Dungeon fit and assembly review](../docs/dungeon-mockups/fit-check.md), [Forge art direction](../.agents/skills/forge-assets/SKILL.md)
 - [Game program](../docs/apk-2d3d-program.md)
 - [Verification baseline](./evidence/baseline-20260928.md)

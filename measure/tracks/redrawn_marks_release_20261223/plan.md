@@ -1,19 +1,19 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The Forge tasks are done, except the second demo publish. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The second demo update is prepared and not published. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
+Status: in progress. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The second demo update is published. Its live site check is part of the UX review rerun. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
 ## Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
 
-- [x] Task: Redraw of marks in the sources.
+- [x] Task: Redraw of marks in the sources. Commit `c5665f68`
   - Result: commits `924fec82`, `8fae9e19`, `7e99d898`, `cb0faf34`, `dac90d3b`.
   - Commit `c5665f68` completes one of the five (local `master`).
   - Evidence: commits 924fec82, 8fae9e19, 7e99d898, cb0faf34, dac90d3b, c5665f68
-- [x] Task: Release the packs in Forge.
+- [x] Task: Release the packs in Forge. Commit `9c22b513`
   - Result: `db9ca264` (sunken-vault 1.0.1, 2D pack 1.6.1) and `9c22b513` (2D pack 1.6.2).
   - Evidence: commits db9ca264, 9c22b513
-- [x] Task: Sync the first handoff (altar files) to the monorepo project.
+- [x] Task: Sync the first handoff (altar files) to the monorepo project. Monorepo commit `362206700`
   - Result: the altar files of handoff `ed8f045c` are live (monorepo commit `362206700`, checked by the PM).
   - `out/monorepo-sync/handoff-marks-cb32fdcc.md` replaces the rest of that handoff. The tasks below record it.
   - Evidence: monorepo commit 362206700
@@ -23,7 +23,7 @@ Track: `redrawn_marks_release_20261223`.
     Evidence: Monorepo commit `362206700` on `master`. The PM compared the live files with the commit.
   - A later redraw of two altar marks will replace those files with the marks handoff due 26 December.
   - Handoff `ed8f045c` is replaced by `out/monorepo-sync/handoff-marks-cb32fdcc.md`. The next task but one records its monorepo commit.
-- [x] Task: Redraw of marks, items and backdrops and the sarcophagus lid.
+- [x] Task: Redraw of marks, items and backdrops and the sarcophagus lid. Commit `1ce83697`
   - Due: a file-copy handoff by 26 December 18:00, with the same file names and sizes and neutral commit text.
   - Due with the handoff: one side-by-side picture at student size.
   - Done on the Forge side.
@@ -32,7 +32,7 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` (57 files). It replaces `handoff-ed8f045c`.
   - Evidence: picture `measure/runs/riven_game_set_20261009/marks-before-after.png` (local file).
   - Versions: skin 1.2.2, sunken-vault 1.0.3, 2D pack 1.6.4.
-- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md`.
+- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md`. Monorepo commit `7eeeb9585`
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages and Primary: commit `7eeeb9585`, on `origin/master`. The 48 files match the handoff at that commit.
   - At `origin/master` (`346bb8eec`), 47 of the 48 files match. The 2D `pack.json` has the later cleric state.
@@ -40,14 +40,14 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `ae8636c9d`, on branch `track/www-art-after-20261228`. The 9 files match at that commit.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`, also has them. The later cleric `pack.json` replaces one file.
   - Evidence: monorepo commits 7eeeb9585, ae8636c9d, b5dcb6a9f
-- [x] Task: Redraw of the cleric model and sprites.
+- [x] Task: Redraw of the cleric model and sprites. Commit `08170708`
   - Due: a handoff by 10 January.
   - Started 2026-12-23.
   - Done on the Forge side.
   - Evidence: commits caf1a7cd, 08170708
   - Evidence: handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md` (100 files), applied after `handoff-marks-cb32fdcc.md`.
   - Versions: heroes 1.0.2, primary-chibi-2d 1.6.5.
-- [x] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship.
+- [x] Task: After the two tasks above, redraw of marks in Forge-only assets that Primary does not ship. Commit `53e073ac`
   - Started 2026-12-23.
   - Scope: audit findings N1 to N5 in `measure/runs/riven_game_set_20261009/marks-audit.json`.
   - Result: commits `6d67e20e` and `6a3b3457`, merged to `master` as `53e073ac`.
@@ -62,7 +62,7 @@ Track: `redrawn_marks_release_20261223`.
 - PM decisions (2026-12-23) on the audit findings:
   - G1 to G6 need no change.
   - The orchestrator looked at D1 to D8 at full size. Only D2 changes.
-- [x] Task: Check the other Forge sources that Primary does not ship against the art rule.
+- [x] Task: Check the other Forge sources that Primary does not ship against the art rule. Record commit `f4886236`
   - The audit covered the sources that Primary ships, plus five incidental findings. The other sources are not checked as a set.
   - First item: the orb on the king (`assets/king.ts`, about line 296).
   - First item: the chest glow of the stone golem and the colossal golem (`assets/parts/golem-kind.ts`, about line 314).
@@ -73,9 +73,9 @@ Track: `redrawn_marks_release_20261223`.
   - PM decision (2026-12-24): the Thai national flag on `storytime-flag-pole` stays. It is normal at a Thai school.
   - PM decision (2026-12-24): the earlier reference pictures and review text in `docs/` stay as they are.
   - Limits: the check found the candidates by keyword, and it used mostly front views.
-  - Evidence: `measure/runs/redrawn_marks_release_20261223/source-check.json` (local file, not committed), checked at commit `55c06434`.
+  - Evidence: `measure/runs/redrawn_marks_release_20261223/source-check.json` (committed with the review results), checked at commit `55c06434`.
   - Correction (2026-12-24): Primary does ship one of the 14 sources. `scripts/rpg-skin.ts` builds `kit/icons/coin.webp` from `gold-coin`.
-- [x] Task: Redraw of marks in 14 Forge-only sources. (`d3085127`)
+- [x] Task: Redraw of marks in 14 Forge-only sources. Commit `d3085127`
   - Started 2026-12-24.
   - Result: merged to `master` as `d3085127`.
   - Commits: `87ae8316`, `99879c7c`, `f4b4b541`, `226fb2f6`, `01fd1c11`, `5054a2a6`, `0b7da31f`, `fd0d34c5`, `ba4689d6`, `90c9caff`, `7867cf8c`, `eb2a1eea`, `74807872`, `b2262716`, `6358f045`.
@@ -86,13 +86,13 @@ Track: `redrawn_marks_release_20261223`.
   - Assets: `king`, `general`, `gold-coin`, `death-knight`, `bandage`, `storytime-nurse-cap`, `shrine-keeper`, `familiar-cat`, `clay-golem`, `guild-member`, `warrior`, `treasure-map`, `spear-warden`.
   - Also `stone-golem` and `colossal-golem`, which change through one shared part.
   - Reference pictures and review text in `docs/` that show earlier marks stay as they are (PM decision, 2026-12-24).
-- [x] Task: Rebuild the Primary skin coin icon from the redrawn `gold-coin` and hand it to the monorepo project. (`ca950392`)
+- [x] Task: Rebuild the Primary skin coin icon from the redrawn `gold-coin` and hand it to the monorepo project. Commit `ca950392`
   - The Primary app release is 28 December.
   - Result: commit `ca950392`, skin 1.2.2 to 1.2.3.
   - Handoff: `~/Desktop/handoff/forge-coin-icon-2026-12-24/FOR-MONOREPO.md`, with a copy at `out/monorepo-sync/handoff-coin-ca950392.md`.
   - Sent to the monorepo session on 2026-12-24. Its commit there is not yet reported.
   - Evidence: commit ca950392
-- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
+- [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`. Monorepo commit `0834c0183`
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.
   - Versions: `heroes` 1.0.2 and `primary-chibi-2d` 1.6.5.
@@ -100,7 +100,7 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
   - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
-- [x] Task: The live step moved to the release card of the monorepo project. This does not claim that the live step is done. (`4a42c08fc`)
+- [x] Task: The live step moved to the release card of the monorepo project. This does not claim that the live step is done. Record commit `5f800791`
   - The live step is not done. It covers the website files, the new screenshots, and the live check of the coin.
   - Decision of the orchestrator (2026-12-24), under the PM rule of 2026-12-24: a card closes at its merge, and its live step moves as one line to the release card.
   - The monorepo project holds the live step with its Primary release of 28 December.
@@ -126,7 +126,7 @@ Track: `redrawn_marks_release_20261223`.
   - The monorepo project sends one message with all three results: the coin on the evening of 28 December, the website files on 29 December, and the six screenshots after the Primary release.
   - The three live steps are on the release card of the monorepo project.
   - Evidence: monorepo commits 4a42c08fc, 4e5b3907e, b09f275f9
-- [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. (`4a42c08fc`)
+- [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. Monorepo commit `4a42c08fc`
   - Monorepo answer of 2026-12-24.
   - Commit: `4a42c08fc2f09420b030e97ad9078abcf9dd284a`, branch `primary-word-practice`, pull request 33.
   - The commit was not pushed at the time of that first answer. A later report, under the live-step line, puts it on monorepo `master`.
@@ -135,7 +135,7 @@ Track: `redrawn_marks_release_20261223`.
   - In a local preview, the new coin shows in the top bar, on the lesson summary, and at the shop prices.
   - The shop purchase dialog was not opened.
   - Evidence: monorepo commit 4a42c08fc
-- [x] Task: Publish the Forge demo.
+- [x] Task: Publish the Forge demo. Commit on `gh-pages` `ccd6fb02`
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd
   - Of the five first-redraw assets, only `models/altar.glb` is on the demo. It changed. The other four are not on the demo.
@@ -143,14 +143,16 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
   - The second publish of the altar model is done: gh-pages commit `ccd6fb02` (2026-12-23).
   - Evidence: the live file matched the commit by sha256 `504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427`: https://bodangren.github.io/advantage-forge/models/altar.glb
-- [x] Task: Record the textured-build warning receipts of the 31 changed asset roots (review F2).
+- [x] Task: Record the textured-build warning receipts of the 31 changed asset roots (review F2). Record commit `d9e6c10a`
   - Result: 31 of 31 builds exit 0 at `f839ca06`, with 0 `warning:` lines. The GLB stayed in memory.
   - Command: `HEAVY_PRIORITY=p2 heavy-run.sh bash /tmp/opencode/marks-green/run-builds.sh` (the `./forge build` code path).
   - Limit: `f839ca06` also holds the `src/sdf` changes `23a75556` and `a7636e1b` of another card.
   - Evidence: `measure/runs/redrawn_marks_release_20261223/textured-builds-f839ca06.log`
-- [b] Task: Publish the second demo art update. (deferred:public)
-  - A publish is a deploy: approval asked from the PM on 2026-12-24; not published.
-  - Local branch `marks-demo-art`, head `903c39f708f7521f5fa45596cab3d640d9dcc68a`, on `ccd6fb02` (`origin/gh-pages`).
+- [x] Task: Publish the second demo art update. Commit on `gh-pages` `903c39f708f7521f5fa45596cab3d640d9dcc68a`
+  - PM decision (2026-12-24): the demo art is published.
+  - Checked 2026-12-24: `origin/gh-pages` is at `903c39f7`, a fast-forward from `ccd6fb02`, with 14 files changed.
+  - The live site check is part of the UX review rerun. It is not done yet.
+  - Source branch: local `marks-demo-art`, head `903c39f7`, on `ccd6fb02`.
   - It has two commits: `9b17f60e` (the art files) and `903c39f7` (the demo `pack.json`).
   - It replaces 13 files (1,522,579 bytes) with the released bytes of `demo/public/` at `f839ca06`.
   - Files: `models/cleric.glb`, `models/cleric/{bishop,pilgrim,templar}.webp`, `models/sarcophagus.glb`.
@@ -158,6 +160,5 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: each of the 13 demo blobs equals the `demo/public/` blob at `e0d1fcbf`. Each new blob equals the blob at `f839ca06`.
   - The demo `pack.json` (1.0.0, built from `1accca7`) has new `byteSize` and `sha256` fields for 8 replaced files.
   - No other field of `pack.json` changed. All 8 entries match their files at `903c39f7`.
-  - Until the publish, the demo shows the old art, and acceptance criterion 5 is not met for these 13 files.
-  - Publish command after approval: `git push origin marks-demo-art:gh-pages`.
 - [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.
+  - Results so far: Review A round 2 pass (run 16856, at `9c0273dd`). Review C pass (run 16805, at `bd3f148b`). UX browser review partial (run 16911, at `ecb6db18`), rerun open.

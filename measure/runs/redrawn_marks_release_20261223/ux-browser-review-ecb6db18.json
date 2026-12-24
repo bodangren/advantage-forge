@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "measure-ux-browser-review",
+  "track": "redrawn_marks_release_20261223",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "ecb6db1821e304b1e30bdbe8bce55a54f14e670a",
+  "audited_head_sha": "ecb6db1821e304b1e30bdbe8bce55a54f14e670a",
+  "audited_head_is_current": true,
+  "status": "partial",
+  "verdict": "fail",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "accessibility_snapshots": [
+      "/tmp/opencode/marks-16911-a11y.txt \u2014 desktop lobby roles and labels",
+      "/tmp/opencode/marks-16911-game-a11y.txt \u2014 instructions view"
+    ],
+    "interactions": [
+      "Selected Cleric, Hero vs. Zombie and 2D mode; opened the story and started the game.",
+      "Pressed D during the game; no game-state measurement was captured."
+    ],
+    "screenshots": [
+      "/tmp/opencode/marks-16911-home.png \u2014 desktop lobby",
+      "/tmp/opencode/marks-16911-story.png \u2014 story",
+      "/tmp/opencode/marks-16911-game.png \u2014 game instructions, desktop",
+      "/tmp/opencode/marks-16911-phone.png \u2014 game instructions, 390\u00d7844",
+      "/tmp/opencode/marks-16911-game-live.png \u2014 2D game, 1366\u00d7768",
+      "/tmp/opencode/marks-16911-game-move.png \u2014 2D game after D key",
+      "/tmp/opencode/marks-16911-game-phone.png \u2014 2D game, 390\u00d7844"
+    ]
+  },
+  "blocking_findings": [
+    "F1 \u2014 Acceptance criterion 5: the second demo art update is not published. The plan at lines 151-161 records that the public demo still serves the old art. Publish requires the approval already requested; do not push before approval."
+  ],
+  "nonblocking_findings": [
+    "F2 \u2014 At 390\u00d7844, Hero vs. Zombie renders a narrow landscape canvas in the center of the phone viewport. The words and controls are very small. This layout predates the art-only change; route to a follow-up."
+  ],
+  "evidence": [
+    "HEAD was ecb6db1821e304b1e30bdbe8bce55a54f14e670a at the start and end.",
+    "The prepared demo tree came from git archive 903c39f708f7521f5fa45596cab3d640d9dcc68a and ran on localhost.",
+    "Playwright used one Chrome page at a time and --renderer-process-limit=2. Each browser closed and the HTTP server stopped.",
+    "Desktop lobby loaded cleric.glb and showed the redrawn diamond book. No console or page errors were recorded in the sampled flow.",
+    "Selected Cleric, Hero vs. Zombie and 2D mode, opened the story, and started the game. Its background and idle cleric appeared without visible texture damage. A D key press exercised movement. The sampled flow reported no HTTP errors.",
+    "The new altar GLB in the prepared branch and demo/public share SHA-256 504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427.",
+    "Read out/altar/render.png, out/sarcophagus/render.png, out/cleric/render.png, both released background PNGs, both released prop PNGs, the cleric before/after sheet, and the three supplied comparison PNGs. The pictured changed marks read as neutral shapes.",
+    "The prepared demo archive has no paladins-twin-soul background or 2D altar and sarcophagus prop PNGs. The second background was inspected as a released image, not in the prepared demo.",
+    "out/cleric/sprites/preview.png is absent. The cleric before/after sheet and the game view supplied partial sprite evidence.",
+    "No test-strategy file exists in the track directory. PROJECT_DEV_URL was unset; localhost served the requested archive instead."
+  ],
+  "changed_files": [],
+  "retry_recommendation": "retry_audit",
+  "current_head_sha": "ecb6db1821e304b1e30bdbe8bce55a54f14e670a",
+  "summary": "The prepared demo loads and the sampled 2D game shows the redrawn cleric and sarcophagi. The public release and parts of the visual audit remain unverified.",
+  "deviations": [
+    "OpenChamber browser returned drivable:false. The audit used local Playwright and Chrome instead.",
+    "The 3D altar and sarcophagus were inspected as existing renders, not in a running demo view. The other game flows, all sprite animations, all changed assets, loading and error states, and a full keyboard audit were not checked.",
+    "The screenshot after a D key press was captured, but the motion was not independently verified from a coordinate comparison."
+  ]
+}

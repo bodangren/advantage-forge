@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16911
+role: ux-browser-review
+status: partial
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release
+commits: none
+tests_run: Prepared demo in local Chrome with Playwright; sampled lobby, story, and Hero vs. Zombie 2D. No sampled console, page, or HTTP errors.
+files: measure/runs/redrawn_marks_release_20261223/ux-browser-review-ecb6db18.json; measure/runs/redrawn_marks_release_20261223/ux-browser-review-ecb6db18.log
+plan_updates: none
+known_failures: F1: acceptance criterion 5 is unmet while the second demo publish awaits approval. F2: the 2D game is very small on a phone. The art and flow checks are incomplete.
+handoff: Orchestrator: retain the existing approval gate. After approval and publish, route F1 and the incomplete visual checks to review. Route F2 to a follow-up.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16143
+role: ux-review
+status: fail
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release
+commits: none
+tests_run: none; art check of 159 asset renders at HEAD 55c064345c173fbe742816ef924f04ef9a14b33a
+files: measure/runs/redrawn_marks_release_20261223/source-check.json, measure/runs/redrawn_marks_release_20261223/source-check.log
+plan_updates: none
+known_failures: 4 violations (king, general, gold-coin, death-knight); 11 borderline; 1 not judged (storytime-flag-pole, no render)
+handoff: Green redraws F1 to F4. The orchestrator decides B1 to B11, with bandage first, and asks the owner if the Thai national flag of storytime-flag-pole is allowed.
+END_MEASURE_AGENT_RESULT

@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 85.
-Tracks by status: new: 33; in_progress: 50; completed: 2.
-Tracks by workstream: assets: 35; games: 45; foundation: 5.
+Tracks: 86.
+Tracks by status: new: 34; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 35; games: 46; foundation: 5.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -24,6 +24,7 @@ Tracks by workstream: assets: 35; games: 45; foundation: 5.
 | [chibi_quest_upkeep_20261222](../tracks/chibi_quest_upkeep_20261222/) | new | assets | 0/5 | 5 | — |
 | [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | in_progress | foundation | 2/6 | 5 | 2 |
 | [forge_vite_cache_20261222](../tracks/forge_vite_cache_20261222/) | new | assets | 0/2 | 2 | — |
+| [game_2d_phone_layout_20261224](../tracks/game_2d_phone_layout_20261224/) | new | games | 0/1 | 1 | — |
 | [game_abyssal_well_20260928](../tracks/game_abyssal_well_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_alchemists_synthesis_20260928](../tracks/game_alchemists_synthesis_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_archers_revenge_20260928](../tracks/game_archers_revenge_20260928/) | in_progress | games | 7/8 | 8 | — |
@@ -69,7 +70,7 @@ Tracks by workstream: assets: 35; games: 45; foundation: 5.
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
-| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | in_progress | assets | 15/16 | 8 | — |
+| [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | in_progress | assets | 16/17 | 8 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_base_followup_20261222](../tracks/riven_base_followup_20261222/) | new | assets | 2/7 | 7 | — |

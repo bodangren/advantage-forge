@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "16856",
+  "role": "review-a",
+  "track": "redrawn_marks_release_20261223",
+  "phase": "Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]",
+  "baseline_sha": "f839ca0604db2e4a86c1f1b2373193e164621f91",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "9c0273dda73ff25d7e05c16ca3ecb38d1786a0ba",
+  "fix_base_sha": "f839ca0604db2e4a86c1f1b2373193e164621f91",
+  "audited_head_sha": "9c0273dda73ff25d7e05c16ca3ecb38d1786a0ba",
+  "status": "pass",
+  "summary": "All four round 1 findings are fixed. The prepared demo branch updates the 13 card art files and only the 8 matching pack.json fields, with no publish. The textured-build log covers all 31 changed asset roots with 31 exit 0 and 0 warning lines. Spec and plan record commit 0d8d448c and the type-check scope. No new fault was found in the fix commits.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Nit] review-a: plan.md:57 and :82-83 now name the type-check scope (changed asset roots) and the broader pnpm typecheck failure, but the exact scoped command is not recorded in plan.md. The command is recorded in measure/runs/redrawn_marks_release_20261223/jr-green-f839ca06.log."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 9c0273dda73ff25d7e05c16ca3ecb38d1786a0ba, which matches audited_head_sha and role_base_sha. git branch --show-current returned master. The fix commits on master are d9e6c10a, a5f4b823, 75ff98be, 9c0273dd; no code, asset, pack, demo/public, or doc source changed after f839ca06 (git diff --name-only f839ca06..9c0273dd -- demo/public was empty).",
+    "F1 withdrawn as blocker: local branch marks-demo-art (head 903c39f708f7521f5fa45596cab3d640d9dcc68a, on ccd6fb02/origin/gh-pages) changes 14 files total versus ccd6fb02: 13 art files in 9b17f60e and assets/apk/primary-chibi-2d/v1/pack.json in 903c39f7. No other files changed.",
+    "F1: all 13 replaced art files on marks-demo-art are byte-identical to demo/public/<path> on master/9c0273dd (SHA-256 verified). Total 1,522,579 bytes. The old ccd6fb02 blobs differ from both master and the demo branch for all 13 files.",
+    "F1: demo pack.json diff (ccd6fb02..marks-demo-art) is exactly 16 fields (byteSize and sha256 for 8 entries: background.hero-vs-zombie and cleric attack/attack2/hit/idle/run/victory/walk). No other field changed. Each of those 8 entries matches the actual file size and SHA-256 on marks-demo-art.",
+    "F1: no card file on the demo still holds old bytes. Every card-changed demo/public file that exists on marks-demo-art matches master (14 files including models/altar.glb). Card-changed demo/public files not present on marks-demo-art (103 paths, including packs/avatar-pack/rpg/props/cleric death and preset sprite sheets) are absent from the demo branch, not stale old bytes.",
+    "F1: plan.md records publish as open ([b] Task: Publish the second demo art update. (deferred:public), approval asked, not published). This is not treated as a publish failure.",
+    "F2 withdrawn: measure/runs/redrawn_marks_release_20261223/textured-builds-f839ca06.log reports HEAD f839ca06, command via heavy-run.sh mem-build (forge build code path, GLB in memory), assets/ and src/ diff to HEAD 0 lines, and '== total: 31 assets, 31 exit 0, 0 lines with 'warn''.",
+    "F2: the log covers all 31 top-level asset roots changed in e0d1fcbf..f839ca06 (altar, obelisk, urn, giant-spider-queen, evil-priest, cleric-book, cleric, cleric-hammer, grimoire, ritual-circle, sarcophagus, deserter, gravestone, portal-frame, priest, rune-smith, king, general, colossal-golem, stone-golem, clay-golem, warrior, guild-member, gold-coin, bandage, storytime-nurse-cap, familiar-cat, death-knight, shrine-keeper, treasure-map, spear-warden). The 3 changed parts (cleric-book, cleric-hammer, golem-kind) are covered by their consuming built assets.",
+    "F3 withdrawn: spec.md:39 lists 'Marks, items and backdrops, published files: `0d8d448c`, `1ce83697`.' plan.md:30 includes 0d8d448c in evidence commits and plan.md:31 states 'Release commit `0d8d448c` holds published art files...'.",
+    "F4 partially fixed (kept as nit): plan.md:57 and plan.md:82-83 name scope as changed asset roots and note broader pnpm typecheck fails outside the card (TD-35 and two test files). The exact scoped tsc command is recorded in jr-green-f839ca06.log but not in plan.md."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git branch --show-current",
+    "git log --oneline -5",
+    "git diff --name-only ccd6fb02..marks-demo-art",
+    "git show --name-only/name-status for 9b17f60e and 903c39f7",
+    "git diff --name-only e0d1fcbf6b2a645280a33b535c14f81eae36016d..f839ca06 -- demo/public",
+    "git diff --name-only e0d1fcbf6b2a645280a33b535c14f81eae36016d..f839ca06 -- 'assets/*.ts' 'assets/parts/*.ts'",
+    "git diff --name-only f839ca06..9c0273dd -- demo/public",
+    "python3 comparisons via git show (SHA-256/byte equality) for demo branch files vs master demo/public, old ccd6fb02 blobs, and pack.json field diff",
+    "Read review-a-f839ca06.json, jr-green-f839ca06.log, textured-builds-f839ca06.log, spec.md, plan.md"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/iceman-free",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 13 replaced demo art files match master demo/public bytes (SHA-256 verified) and pack.json has only the 8 expected size/hash field changes; no card demo file keeps old bytes."},
+    {"axis": "test_meaning", "score": 4, "evidence": "textured-builds-f839ca06.log shows 31/31 exit 0 and 0 warning lines for the exact 31 changed top-level asset roots at f839ca06; builds were in-memory, not a file-hash proxy."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Audit stayed read-only: no checkout/push/write to out/demo/assets/packs/docs, no forge build/render, and only the four round-1 findings plus new-fault check were evaluated."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Evidence cites commit hashes, per-file SHA-256/byte comparisons, pack.json field-level diff, and the textured-build log total line (31 assets, 31 exit 0, 0 warning lines)."}
+  ]
+}

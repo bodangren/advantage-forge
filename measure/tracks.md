@@ -388,6 +388,11 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Light card: one phase, one task per result. `toGlb` in `src/gltf.ts` creates `KHRMaterialsVariants`, but its writer registers only `KHRMaterialsEmissiveStrength`. A built GLB may hold no `KHR_materials_variants`. No GLB was inspected.*
   *Status: planned. Task: confirm on one built GLB, register the extension with a test, and record the released files that would change.*
 
+- [ ] **Track: Hero vs. Zombie 2D layout on a phone**
+  *Link: [./tracks/game_2d_phone_layout_20261224/](./tracks/game_2d_phone_layout_20261224/)*
+  *Light card: one phase, one task per result. Hero vs. Zombie in 2D at 390 x 844 draws a narrow landscape canvas in the middle of the screen. The words and controls are very small. The layout is older than the art change.*
+  *Status: planned. No work now.*
+
 ## Archived Tracks
 
 - [x] SDF union interior values, completed 2026-12-24. `union()` no longer skips a child whose box holds the point (`23a75556`), and the hard mirror keeps the reflected value on a face (`a7636e1b`). Final acceptance passed at 450879bd (run 16723). Review A failed on two limits that are carried to sdf_followups_20261224 with PM acceptance: F1, child bounds after scale then round, and F2, a face that two touching shapes share. The track moves to the archive.

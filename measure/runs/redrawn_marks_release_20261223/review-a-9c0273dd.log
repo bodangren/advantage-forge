@@ -1,0 +1,28 @@
+Review A round 2 (re-review) for redrawn_marks_release_20261223.
+Audited HEAD: 9c0273dda73ff25d7e05c16ca3ecb38d1786a0ba (master). Fix base: f839ca0604db2e4a86c1f1b2373193e164621f91. Phase base: e0d1fcbf6b2a645280a33b535c14f81eae36016d.
+
+Scope: check only F1-F4 from round 1 and confirm the fix adds no new fault.
+
+F1 (demo old art): FIXED. Local branch marks-demo-art (903c39f708f7521f5fa45596cab3d640d9dcc68a, on ccd6fb02/origin/gh-pages) changes 14 files only (13 art files + pack.json). All 13 art files are byte-identical to demo/public/<path> on master/9c0273dd (1,522,579 bytes total). The old ccd6fb02 blobs differ for all 13. pack.json diff is only 16 fields (byteSize/sha256 for 8 entries) and each entry matches its file. No card file on demo holds old bytes; 103 card-changed demo/public files are not present on the gh-pages branch (not stale bytes). Publish remains recorded as open/deferred:public (not published). No failure assigned for unpublished state.
+
+F2 (textured-build proof): FIXED. textured-builds-f839ca06.log shows HEAD f839ca06, heavy-run mem-build (forge build code path, GLB in memory), assets/src diff to HEAD 0 lines, 31 assets, 31 exit 0, 0 warning lines. The 31 names cover all 31 top-level asset roots changed in e0d1fcbf..f839ca06; 3 changed parts are covered by consuming built assets.
+
+F3 (record text): FIXED. spec.md:39 includes 0d8d448c and 1ce83697. plan.md:30-31 records 0d8d448c.
+
+F4 (type-check scope/command): PARTIALLY FIXED (nit remains). plan.md:57 and 82-83 name scope (changed asset roots) and note broader pnpm typecheck fails outside card (TD-35 and two test files). Exact scoped command is in jr-green-f839ca06.log but not in plan.md.
+
+No new fault found. Fix commits (d9e6c10a, a5f4b823, 75ff98be, 9c0273dd) change measure records only; demo/public unchanged since f839ca06.
+
+MEASURE_AGENT_RESULT
+run_id: 16856
+role: review-a
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+commits: none (audit only)
+tests_run: no tests/forge commands run; evidence from git rev-parse/log/diff/show, python3 SHA-256+byte comparisons, and read-only log/spec/plan inspection
+files: measure/runs/redrawn_marks_release_20261223/review-a-9c0273dd.json, measure/runs/redrawn_marks_release_20261223/review-a-9c0273dd.log
+plan_updates: none
+known_failures: F4 nit remains (exact scoped type-check command not recorded in plan.md; scope is recorded). Demo publish remains deferred:public (approval required).
+handoff: Review C / UX-browser-review / final acceptance may proceed. Demo publish still needs PM approval (`git push origin marks-demo-art:gh-pages`).
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16798
+role: record (Measure Closeout subagent, record edit only, no archive)
+status: complete
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+commits: d9becb3c3626664442262d56ca70ce1c794a7d3e
+tests_run: ./measure/generate.sh: pass. ./measure/doctor.sh before the commit: rc=1 (generated status.md not yet committed). ./measure/doctor.sh after the commit: rc=0, no structural errors, boundary test 4/4. git log check: the Forge commits in the spec are on HEAD and in e0d1fcbf..HEAD; the parent of 924fec82 is e0d1fcbf; the two gh-pages commits are on origin/gh-pages. Full suite, forge check, builds, and asset type check: not run.
+files: measure/tracks/redrawn_marks_release_20261223/{spec.md,plan.md,metadata.json}; measure/tracks.md; measure/generated/status.md
+plan_updates: Status line "planned" to "in progress"; Phase 1 heading has phase_base_sha; review task [ ] to [~]; removed the wait line for sdf_union_interior_20261223. Registry row in measure/tracks.md: [~], in progress. Metadata status: in_progress.
+known_failures: none
+handoff: Orchestrator: start review-a, review-c, and ux-browser-review on the commits in spec.md. The plan records no forge check, build warning, or type check result for the first redraw, the marks, items and backdrops redraw, or the cleric redraw, so reviewers must test acceptance criteria 2 to 4 for those commits. Nothing was pushed.
+END_MEASURE_AGENT_RESULT
