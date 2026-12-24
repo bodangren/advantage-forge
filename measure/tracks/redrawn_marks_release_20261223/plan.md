@@ -1,10 +1,10 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: planned. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
+Status: in progress. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
-## Phase 1: Release
+## Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
 
 - [x] Task: Redraw of marks in the sources.
   - Result: commits `924fec82`, `8fae9e19`, `7e99d898`, `cb0faf34`, `dac90d3b`.
@@ -140,5 +140,4 @@ Track: `redrawn_marks_release_20261223`.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
   - The second publish of the altar model is done: gh-pages commit `ccd6fb02` (2026-12-23).
   - Evidence: the live file matched the commit by sha256 `504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427`: https://bodangren.github.io/advantage-forge/models/altar.glb
-- [ ] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.
-  - It runs after `sdf_union_interior_20261223` frees a place.
+- [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.

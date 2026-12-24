@@ -21,9 +21,9 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [ ] **Track: Release of the redrawn marks**
+- [~] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *PM order (2026-12-23): before the world assets. Status: planned; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
+  *PM order (2026-12-23): before the world assets. Status: in progress since 2026-12-24; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
 
 - [~] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
