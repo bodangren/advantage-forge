@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for both handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
+Status: waiting on the monorepo project. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: light. One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -84,8 +84,12 @@ Track: `redrawn_marks_release_20261223`.
   - Assets: `king`, `general`, `gold-coin`, `death-knight`, `bandage`, `storytime-nurse-cap`, `shrine-keeper`, `familiar-cat`, `clay-golem`, `guild-member`, `warrior`, `treasure-map`, `spear-warden`.
   - Also `stone-golem` and `colossal-golem`, which change through one shared part.
   - Reference pictures and review text in `docs/` that show earlier marks stay as they are (PM decision, 2026-12-24).
-- [~] Task: Rebuild the Primary skin coin icon from the redrawn `gold-coin` and hand it to the monorepo project.
+- [x] Task: Rebuild the Primary skin coin icon from the redrawn `gold-coin` and hand it to the monorepo project. (`ca950392`)
   - The Primary app release is 28 December.
+  - Result: commit `ca950392`, skin 1.2.2 to 1.2.3.
+  - Handoff: `~/Desktop/handoff/forge-coin-icon-2026-12-24/FOR-MONOREPO.md`, with a copy at `out/monorepo-sync/handoff-coin-ca950392.md`.
+  - Sent to the monorepo session on 2026-12-24. Its commit there is not yet reported.
+  - Evidence: commit ca950392
 - [x] Task: Record the monorepo commit of handoff `out/monorepo-sync/handoff-cleric-caf1a7cd.md`.
   - Each part of the handoff has a commit. The website part is not on `origin/master`.
   - Packages: commit `0834c0183`, on `origin/master`. The 58 files match the handoff at that commit and at `346bb8eec`.
@@ -94,16 +98,18 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
   - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
-- [ ] Task: Record the monorepo `origin/master` commit of the website files.
+- [b] Task: Record the monorepo `origin/master` commit of the website files. deferred:monorepo
   - The monorepo project merges the website files.
   - Today, branch `track/www-art-after-20261228` has `ae8636c9d` (marks) and `6d760d1d7` (cleric).
   - Today, branch `www-round-20261228` has `b5dcb6a9f` (both handoffs).
   - `origin/master` at `346bb8eec` has none of the handoff website files.
   - No remote ref contains `ae8636c9d`, `6d760d1d7`, or `b5dcb6a9f` (local refs, no fetch).
   - Not checked: monorepo tests, app rebuild, and the live sites.
-- [ ] Task: Record the new landing screenshots in Primary.
+- [b] Task: Record the new landing screenshots in Primary. deferred:monorepo
   - The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
+  - Five Primary landing screenshots and the website picture `images/primary-advantage/student-story-listen.webp` still show the old coin.
   - Not made yet.
+- [b] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. deferred:monorepo
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd

@@ -1,10 +1,10 @@
 {
   "track_id": "redrawn_marks_release_20261223",
   "type": "chore",
-  "status": "in_progress",
+  "status": "new",
   "lane": "light",
   "created_at": "2026-12-23T00:00:00Z",
-  "updated_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
   "description": "Release of the redrawn marks",
   "estimated_tasks": 8,
   "actual_tasks": null,

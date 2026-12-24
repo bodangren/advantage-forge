@@ -21,13 +21,13 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Release of the redrawn marks**
+- [ ] **Track: Release of the redrawn marks**
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
-  *Light card. PM order (2026-12-23): before the world assets. Status: in progress; the Forge-only marks task for audit findings N1 to N5 is done (merge `53e073ac`), the check of the other Forge sources is done, and the redraw of marks in 14 sources is done (merge `d3085127`). Primary ships the coin icon from one of the 14, so the rebuild of that icon and its handoff are in work. Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for both handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo `origin/master` commit of the website files and the new landing screenshots in Primary.*
+  *Light card. PM order (2026-12-23): before the world assets. Status: waiting on the monorepo project (deferred:monorepo); the Forge tasks are done. The Forge-only marks task for audit findings N1 to N5 is done (merge `53e073ac`), the check of the other Forge sources is done, and the redraw of marks in 14 sources is done (merge `d3085127`). The coin icon from one of the 14 is rebuilt and handed over (commit `ca950392`, skin 1.2.3). Redraw of marks, items and backdrops is done on the Forge side. The cleric redraw is done on the Forge side. The monorepo has commits for the marks and cleric handoffs. The package and Primary files are on monorepo `origin/master`. The website files are on branches only, and the monorepo project merges them. This card then records the monorepo commit of the coin handoff, the monorepo `origin/master` commit of the website files, and the new landing screenshots in Primary.*
 
-- [ ] **Track: SDF union interior values**
+- [~] **Track: SDF union interior values**
   *Link: [./tracks/sdf_union_interior_20261223/](./tracks/sdf_union_interior_20261223/)*
-  *Light card. Status: planned. `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
+  *Light card. Status: in progress since 2026-12-24 (PM order). `union()` returns a negative value at every point inside any child shape, so no hidden surface stays in the mesh.*
 
 - [ ] **Track: HUD touch follow-ups**
   *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
