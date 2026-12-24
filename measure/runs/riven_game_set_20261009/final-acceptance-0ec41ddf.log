@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 17313
+role: final-acceptance
+status: pass
+track: riven_game_set_20261009
+phase: track final
+commits: none (audit only)
+tests_run: PREREQ PASS supplied by the brief on 0ec41ddf with the full suite; prerequisite binding check re-read at 0ec41ddf (lane standard, five reviews ok, zero problems); doctor --structural-only and generate --check pass; bash measure/doctor.sh exit 0 with 4 boundary tests; JSON parse and personal data scan clean (zero email addresses; one quoted search literal); product diff ef112521..0ec41ddf empty
+files: measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json, measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log
+plan_updates: none
+known_failures: none
+handoff: Route to measure-closeout for the archive move and plan task completion. The PM holds any decision on older unpushed history before any push. Facts changed: none.
+END_MEASURE_AGENT_RESULT

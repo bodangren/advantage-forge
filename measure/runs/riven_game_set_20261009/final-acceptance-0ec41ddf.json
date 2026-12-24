@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "role": "measure-final-acceptance",
+  "track": "riven_game_set_20261009",
+  "phase": "track final",
+  "run_id": "17313",
+  "track_base_sha": "1db35ee06b3d523078de7e36c81fef9fad12c281",
+  "role_base_sha": "0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+  "audited_head_sha": "0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+  "status": "pass",
+  "summary": "Final acceptance passes at 0ec41ddf. The world slice meets its asset and code criteria. The record fix removes every home folder path and email address from the current committed track records. No product file changed since ef112521, so the round 1 asset, code, and gate passes still hold.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "FA-3 [Nit] final-acceptance: measure/runs/riven_game_set_20261009/review-b-997520eb.json:29 reads `Daniel Bo <<owner address>>` after the scrub. The double angle brackets are cosmetic. No personal data remains."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD printed 0ec41ddfb990692abc3853cad9d53d549b3ca42b. It equals role_base_sha and audited_head_sha. The tree is clean. The three phase bases are ancestors of HEAD.",
+    "PREREQ: the brief supplies PREREQ PASS from measure_prereq.py --for final-acceptance on this exact HEAD today, with the full test suite. The same prerequisite logic at 0ec41ddf gives the lane standard and these bindings: review-a-p1-e9fee904.json exact at e9fee90414045d23bd5768cb0ff27012e7d1608a for Phase 1 (base 1db35ee06b3d523078de7e36c81fef9fad12c281); review-a-127b7f8f.json exact at 127b7f8f55fae495ce9dbdd10b17452129bcb380 for Phase 3; review-b-1588428a.json standing at 1588428a11f06f912e8c2978ab19d5caf13e2c6c for Phase 3; review-c-3a9cf14e.json standing at 3a9cf14e9c47379daa9049d593de5f93dd87a137 for Phase 3 (base 8dfa3db503192d5444af303900f62922d23ccb38); review-a-p6-493961aa.json ancestor-ok at 493961aaf7df043915d5bdaed418885c868bf8b9 for Phase 6 (base 127b7f8f55fae495ce9dbdd10b17452129bcb380). Zero carried lines and zero prerequisite problems.",
+    "Lane: standard. Phase 1 needs Review A. Phase 3 needs Reviews A, B, and C. Phase 6 needs Review A. Final acceptance is the only required acceptance. No missing phase acceptance is a finding.",
+    "Later changes: git -c core.quotepath=off diff --no-renames -z --name-only ef1125214bdb0a230a7b713c3c8589b9f1da0973 HEAD returned 28 paths. Twenty-six are records in measure/runs/riven_game_set_20261009/. The other two are measure/tracks.md and measure/tracks/riven_game_set_20261009/plan.md. Zero product files changed since ef112521, so the round 1 asset, code, and test passes still hold.",
+    "Fix commit: ef112521..0ec41ddf holds cad70659 (plan acceptance task to [~]) and 0ec41ddf (record scrub, next action, acceptance copies). The removed lines contain only home folder paths, the owner address, the stale registry next action, and the open acceptance marker. No other content changed.",
+    "Personal data scan: a Python scan of every tracked text file in measure/runs/riven_game_set_20261009, measure/tracks/riven_game_set_20261009, and packs/riven-lands found zero home folder paths, zero owner-folder names, and zero email addresses. The one match is the quoted search literal of the home-root and Users-root names in review-b-1588428a.json:49, which the brief excludes. Binary hits on `@`-like byte runs in two PNGs and four JPEGs are compressed image data, not addresses. The local user name has zero matches. `bodangren/advantage-forge` in review-b-34532df4.json is the public repository path, not a home path or email.",
+    "Record checks: all 46 JSON files in the track scope parse. The `@gmail` matches in review-b-34532df4.json:32 and :52 and review-b-997520eb.json:52 are quoted search strings in old commands and notes, not data. record-scrub-17304.log records the remediation run 17304 and the four remaining search literals.",
+    "Registry (A6): measure/tracks.md:61 now reads that 65 of 68 rows passed review, 3 are on the follow-ups card, the team completed the builds and reviews, and the next steps are repeat final acceptance then close the track. That matches packs/riven-lands/reviews.json and the plan. FA-2 is resolved. Commit 46d455e8 named in the line exists and is an ancestor of HEAD on master.",
+    "Plan truthfulness (A5): plan.md holds no PASS=N, FAIL=0, or all-checks-pass claim. Its suite counts match the cited Green logs. Every completed task names a commit SHA. Only the acceptance task is [~], which matches the running acceptance. The change from [ ] to [~] is in cad70659 and is accurate.",
+    "A9: git ls-files tests/*.sh returned zero files. No test references an archived track path.",
+    "Round 1 passes still hold: no product file changed since ef112521. The round 1 record at measure/runs/riven_game_set_20261009/final-acceptance-ef112521.json found the 68 sources and mockups, 65 passing rows, 3 follow-ups, the 68-source typecheck pass, the reused full-suite pass, and passing project gates.",
+    "Gates at this HEAD: HEAVY_PRIORITY=p2 heavy-run.sh -c './measure/doctor.sh --structural-only && node measure/tools/generate.mjs --check' printed 'Measure doctor found no structural errors' and 'Measure facts are current (4 files)'. HEAVY_PRIORITY=p2 heavy-run.sh -c 'bash measure/doctor.sh' printed 4 boundary tests passed and exited 0. The full suite is supplied by PREREQ PASS as the brief directs; I did not complete a second full-suite run.",
+    "Note for the record, not a finding: the author address in the commit metadata is the public commit author address. Whether older unpushed history needs a change is a PM decision before any push.",
+    "Scope: this card owns the 68 world rows only. Characters, avatar pieces, the sunken vault, and follow-ups have their own cards. 65 rows pass and 3 rows are on riven_game_world_followups_20261224.",
+    "Cleanup: this audit created no worktree, branch, commit, or scratch file. It started one measure_prereq.py run, which began a full-suite run, and stopped it as the brief directs. git status lists no tracked change before the two result artifacts.",
+    "Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+    "git status: clean tree at 0ec41ddf",
+    "python3 measure_interphase_checks.py card-type --repo . --track riven_game_set_20261009: CARD code card",
+    "git -c core.quotepath=off diff --no-renames -z --name-only ef1125214bdb0a230a7b713c3c8589b9f1da0973 HEAD: 28 paths, no product file",
+    "git diff ef112521 0ec41ddf: only home path, owner address, registry next action, plan marker, and new record files",
+    "Python JSON parse and personal data scan: 46 JSON files parse; zero home paths in data; zero email addresses; one quoted search literal",
+    "Python prerequisite binding check at 0ec41ddf: lane standard; five review bindings ok; zero problems",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c './measure/doctor.sh --structural-only && node measure/tools/generate.mjs --check': no structural errors; facts current (4 files)",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c 'bash measure/doctor.sh': 4 boundary tests passed; exit 0",
+    "git ls-files 'tests/*.sh': zero files",
+    "bash measure/doctor.sh: exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json",
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openkodo/deepseek-v4.1-flash-1214#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 68 world rows are built and reviewed with 65 pass and 3 owned follow-ups, and the scrub removes every home path and email from the current track records."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Round 1 verified failing-first evidence in review-a-127b7f8f.json and the 68-source typecheck, and PREREQ PASS supplies the full suite on 0ec41ddf with no product change since ef112521."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "ef112521..0ec41ddf changes only 26 run records, measure/tracks.md, and plan.md, with zero product files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The Python scan found zero email addresses and only the quoted search literal in review-b-1588428a.json:49; doctor.sh exits 0 and generate --check reports current facts."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p1-e9fee904.json passes Phase 1 with three nonblocking notes that the follow-ups card owns."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-1588428a.json failed Phase 3 on the wildflowers GLB with zero textures; the fix added three embedded textures and review-a-127b7f8f.json passes."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-1588428a.json blocked three real preview, footprint, and texture defects; the fixes have passing re-reviews."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-3a9cf14e.json correctly blocked the live-preview write and the final fixture uses a temporary repository."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "minimax-cn-coding-plan/DeepSeek-Flash#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-1588428a.json passes Phase 3; its NB-1 path note was nonblocking then and the paths are now scrubbed in 0ec41ddf."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-3a9cf14e.json passes Phase 3 with no blocking finding and no nonblocking note."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-127b7f8f.json passes Phase 3 and the prerequisite binds it exact at 127b7f8f55fae495ce9dbdd10b17452129bcb380."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-997520eb.json passes at 997520eb after the removed reference pictures fix; its line 29 now names the owner address without the address."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p6-493961aa.json passes Phase 6 and the prerequisite binds it ancestor-ok to 0ec41ddf."
+    },
+    {
+      "reviewer_role": "vision-review",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-art-recheck-3a9cf14e.json passes wildflowers at 8.2 and plaster-wall-door at 7.1, matching packs/riven-lands/reviews.json."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opendesign/deepseek-v4.1-flash-1214",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-34532df4.json failed at 34532df4 on reachable removed reference pictures; the later fix and review-b-997520eb cleared it."
+    },
+    {
+      "reviewer_role": "art-review",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-art-round-4.json failed the character face and goblin on another card's slice; later rounds pass the body and stance and the world rows are unaffected."
+    }
+  ],
+  "handoff": "Route to measure-closeout for the archive move and plan task completion. Closeout records this passing result on the acceptance task, sets the registry status, and archives the track. The PM holds any decision on older unpushed history before any push. Facts changed: none."
+}
