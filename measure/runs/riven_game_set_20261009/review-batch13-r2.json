@@ -1,0 +1,179 @@
+{
+  "run_id": 16344,
+  "route": "claude-agent/opus#high",
+  "batch": "world-batch13-r2",
+  "review": 2,
+  "state": "final",
+  "previous_run_id": 16297,
+  "source_commit": "65a4b5c4",
+  "images": [
+    "measure/runs/riven_game_set_20261009/world-batch13-r2.png"
+  ],
+  "pass_bar": 7.0,
+  "result": "pass",
+  "signs_check": {
+    "real_runes": false,
+    "religious_or_political_signs": false,
+    "inverted_cross": false,
+    "five_point_star_in_circle": false,
+    "brand_logo_or_watermark_on_references_or_renders": false
+  },
+  "assets": [
+    {
+      "name": "oak-tree",
+      "previous_score": 6.3,
+      "score": 7.8,
+      "pass": true,
+      "triangles": 13552,
+      "budget": 13656,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "Many leaves are plain four-sided shapes with straight edges. Near the camera they read as cut paper.",
+          "fix": "Give the outer leaves a lobed or pointed oval outline with a center fold. Use fewer inner leaves to stay in the budget.",
+          "blocks": false
+        },
+        {
+          "fault": "The right limb ends at the crown edge in the front view, so its rounded end shows under the leaves.",
+          "fix": "Shorten the limb a little, or add a few leaves over its end.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "pine-tree",
+      "previous_score": 6.0,
+      "score": 8.0,
+      "pass": true,
+      "triangles": 9400,
+      "budget": 33660,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "The upper tiers are flat, evenly spaced discs with bare trunk between them. The top reads as a bottle brush.",
+          "fix": "Droop the top four or five tiers more, and vary their spacing and tilt. The budget has room for more boughs.",
+          "blocks": false
+        },
+        {
+          "fault": "The lower boughs merge into one mid-green mass at the front.",
+          "fix": "Darken the inner part of each bough, and keep the light color for the ends.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "ancient-oak",
+      "previous_score": 6.3,
+      "score": 7.7,
+      "pass": true,
+      "triangles": 12154,
+      "budget": 12200,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "The bark ridges are soft and rounded, so the trunk reads a little like twisted cloth.",
+          "fix": "Make the ridges narrower with sharper valleys, and add a fine bark bump.",
+          "blocks": false
+        },
+        {
+          "fault": "The leaves are large and angular for an old, large tree, so the crown looks small in scale.",
+          "fix": "Reduce the outer leaves by about 25 percent, and group them into clearer clumps with dark gaps.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "tall-grass",
+      "previous_score": 5.8,
+      "score": 7.9,
+      "pass": true,
+      "triangles": 2154,
+      "budget": 2292,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "The center blades are wide and stand close together, so the lower half reads as one solid green column.",
+          "fix": "Make the center blades about 30 percent narrower, and spread their roots over a wider base.",
+          "blocks": false
+        },
+        {
+          "fault": "The green is more saturated than the dry olive of the reference.",
+          "fix": "Move the blades toward olive, with dried-grass color on the tips.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "wildflowers",
+      "previous_score": 5.7,
+      "score": 8.2,
+      "pass": true,
+      "triangles": 3840,
+      "budget": 28780,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "The dry grass base has a smooth, vertical side, so it reads a little like a basket.",
+          "fix": "Add longer grass blades that lean outward and cover the side. The budget has room for them.",
+          "blocks": false
+        },
+        {
+          "fault": "The outer stems lean far out, so the group is wide and flat from the front.",
+          "fix": "Stand the four outer stems about 15 degrees more upright.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "moss-tuft",
+      "previous_score": 4.4,
+      "score": 7.3,
+      "pass": true,
+      "triangles": 1595,
+      "budget": 1800,
+      "round_1_blocking_faults_fixed": true,
+      "judged_against": "The corrected brief palette and what a moss tuft must read as. The mockup is still the old crop, so it is not evidence.",
+      "faults": [
+        {
+          "fault": "The small sprigs are stiff, sharp triangles that stand apart. Near the camera the cushions read a little like cactus.",
+          "fix": "Make the sprigs shorter and more numerous on the outline, and lean them along the surface. Bring their color closer to the cushion color.",
+          "blocks": false
+        },
+        {
+          "fault": "The spore heads are angular diamonds of almost one size.",
+          "fix": "Make the heads narrow ovals, tilt them, and use two or three sizes.",
+          "blocks": false
+        }
+      ]
+    },
+    {
+      "name": "tree-stump",
+      "previous_score": 5.9,
+      "score": 7.6,
+      "pass": true,
+      "triangles": 3696,
+      "budget": 3978,
+      "round_1_blocking_faults_fixed": true,
+      "faults": [
+        {
+          "fault": "The roots are rounded and thick at the ends, so some read as toes.",
+          "fix": "Taper the root ends to flat points that go into the ground, and split two or three of them.",
+          "blocks": false
+        },
+        {
+          "fault": "The moss is flat, bright green paint across the bark ridges.",
+          "fix": "Use a darker moss-green, break the patch edges, and add a small raised bump.",
+          "blocks": false
+        }
+      ]
+    }
+  ],
+  "passed": ["oak-tree", "pine-tree", "ancient-oak", "tall-grass", "wildflowers", "moss-tuft", "tree-stump"],
+  "failed": [],
+  "open_item": {
+    "asset": "moss-tuft",
+    "item": "The source still names the old grey crop as its reference. That picture now shows a different asset.",
+    "recommendation": "Replace the mockup with an independent picture when the generator has quota. This does not block."
+  },
+  "notes": "All seven repaired assets pass, and every blocking fault of round 1 is fixed. With mushroom, rock-cluster, mushroom-cluster, and lantern from round 1, all eleven assets of batch 13 pass. Every triangle count is below its budget. The scores come from the sheet and from the larger render.png of each asset in the riven-set worktree. The triangle counts come from the stats.json files there. The review did not ask for a different asset height."
+}

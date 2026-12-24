@@ -1,0 +1,32 @@
+Batch 13 art review, round 2, run 16344, route claude-agent/opus#high
+Source image: measure/runs/riven_game_set_20261009/world-batch13-r2.png
+Source commit: 65a4b5c4
+Method: art review of the seven repaired assets from the sheet and from the larger render.png of each asset.
+Pass bar: 7.0. Round 1 was run 16297.
+
+Scores
+- oak-tree: 7.8 (was 6.3), pass. Nonblocking: four-sided leaves read as cut paper; one limb end shows at the crown edge.
+- pine-tree: 8.0 (was 6.0), pass. Nonblocking: upper tiers flat and evenly spaced; lower boughs merge.
+- ancient-oak: 7.7 (was 6.3), pass. Nonblocking: soft bark ridges; leaves large for the tree.
+- tall-grass: 7.9 (was 5.8), pass. Nonblocking: center reads as a solid column; green too saturated.
+- wildflowers: 8.2 (was 5.7), pass. Nonblocking: base reads a little like a basket; outer stems lean far out.
+- moss-tuft: 7.3 (was 4.4), pass. Nonblocking: stiff sprigs read a little like cactus; spore heads angular. Judged against the brief.
+- tree-stump: 7.6 (was 5.9), pass. Nonblocking: root ends read as toes; moss is flat bright paint.
+
+Every blocking fault of round 1 is fixed.
+Signs check: clean on the references and the renders. No runes, religious or political signs, inverted cross, star in a circle, logo, or watermark.
+Triangle counts: all seven are below the budget (stats.json in the riven-set worktree).
+Open item, nonblocking: the moss-tuft source still names the old grey crop as its reference.
+
+Evidence file: measure/runs/riven_game_set_20261009/review-batch13-r2.json
+
+MEASURE_AGENT_RESULT
+run_id: 16344
+role: art-review (batch picture review)
+status: pass
+track: riven_game_set_20261009
+phase: build (batch 13 nature and lantern, round 2)
+files: measure/runs/riven_game_set_20261009/review-batch13-r2.json, measure/runs/riven_game_set_20261009/review-batch13-r2.log
+known_failures: none blocking; the moss-tuft reference picture is still the old crop
+handoff: all eleven assets of batch 13 now pass the 7.0 bar; the orchestrator records the batch, and replaces the moss-tuft mockup when the generator has quota
+END_MEASURE_AGENT_RESULT

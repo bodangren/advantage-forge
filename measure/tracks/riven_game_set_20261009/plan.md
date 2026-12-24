@@ -104,8 +104,12 @@ PM order (2026-12-23):
 
 ## Phase 3: World assets (68 rows)
 
-- [ ] Task: Make the mmx mockups for the world rows.
-- [~] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12.
+Note: the merge of branch `riven-game-set` into `master` waits until `sdf_union_interior_20261223` is archived.
+
+- [~] Task: Make the mmx mockups for the world rows.
+  - All world mockups exist except `moss-tuft`. Its picture is still a crop of an earlier render.
+  - The `moss-tuft` mockup is made when the picture quota returns on 2026-12-24.
+- [x] Task: Build the props, architecture, nature pieces, and the lantern in batches of 5 to 12. (`65a4b5c4`)
   - Progress on 2026-12-23: 20 of 68 world assets passed review. The `round-table` re-check passed.
   - Result of batch 9 (`measure/runs/riven_game_set_20261009/review-batch9.json`, bar 7.0): `door` 7.2, `farm-field` 7.2, `barn` 7.4, `gate` 7.5, `pillar` 7.1, and `plaster-wall` 7.3 pass. The joint re-checks of `dirt-ground`, `forest-ground`, and `fence` pass. 35 of 68 assets passed. `cottage` was not part of this result (see batch 11). The `reviews.json` rows of batch 9 are added when branch `riven-game-set` is merged.
   - Note: commit `6f8deed1` (branch `duel/d-15394-b`) is the other record of the batch 9 step. It was not merged.
@@ -145,10 +149,19 @@ PM order (2026-12-23):
   - Batch 13, art review 1 (run 16297, bar 7.0): 4 of 11 pass: `mushroom`, `rock-cluster`, `mushroom-cluster`, and `lantern`.
   - Below 7.0 after review 1: `oak-tree`, `pine-tree`, `ancient-oak`, `tall-grass`, `wildflowers`, `moss-tuft`, and `tree-stump`.
   - Evidence: `measure/runs/riven_game_set_20261009/review-batch13.json`; builder commits `d910519a`, `400b2b05`, `ce641f9e`, `20a2e7d3` on branch `riven-game-set`.
+  - Round 1 scores of the passed assets: `mushroom` 7.1, `rock-cluster` 7.1, `mushroom-cluster` 7.0, and `lantern` 7.8.
+  - Batch 13, art review 2 (run 16344, bar 7.0): `oak-tree` 7.8, `pine-tree` 8.0, `ancient-oak` 7.7, `tall-grass` 7.9, `wildflowers` 8.2, `moss-tuft` 7.3, and `tree-stump` 7.6 pass.
+  - All 11 assets of batch 13 pass. 65 of 68 assets passed. `brazier`, `cauldron`, and `fireplace` are on the follow-up list.
+  - Evidence: `measure/runs/riven_game_set_20261009/review-batch13.json` and `review-batch13-r2.json`; commits `d910519a`, `400b2b05`, `ce641f9e`, `20a2e7d3`, `65a4b5c4` on branch `riven-game-set`.
+  - The `reviews.json` rows of batch 13 are added when branch `riven-game-set` is merged.
+  - Follow-up (nonblocking): the two review files of batch 13 list the open items of each asset.
   - Follow-up (nonblocking): the Chibi Quest `dirt-ground` and `forest-ground` tiles have the same joint step as the first Riven versions.
   - Note (nonblocking): 11 world assets differ from their Chibi Quest sources in body names. No code reads the missing names.
   - The 11 assets: `barrel`, `bottle`, `cauldron`, `chains`, `chandelier`, `counter`, `crate`, `fireplace`, `pumpkin`, `stool`, `workbench`.
-- [ ] Task: Independent review of each batch (bar 7.0), one batch at a time; rework rows below the bar; stop after three reviews. Phase 3 gets one acceptance at its end, not one for each batch.
+- [x] Task: Independent review of each batch (bar 7.0), one batch at a time; rework rows below the bar; stop after three reviews. Phase 3 gets one acceptance at its end, not one for each batch. (`65a4b5c4`)
+  - Result: 65 of 68 assets passed. `brazier`, `cauldron`, and `fireplace` are on the follow-up list.
+  - Evidence: the batch review files in `measure/runs/riven_game_set_20261009/`; the last are `review-batch13.json` and `review-batch13-r2.json`.
+  - Evidence: commits `d910519a`, `400b2b05`, `ce641f9e`, `20a2e7d3`, `65a4b5c4` on branch `riven-game-set`.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence.
 
 ## Phase 4: Avatar pieces (142 pieces)
