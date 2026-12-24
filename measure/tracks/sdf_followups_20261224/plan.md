@@ -1,29 +1,44 @@
 # Implementation plan: SDF follow-ups
 
-Status: planned (opened 2026-12-24). The plan records execution state. The lane is not set. One phase.
+Status: in progress (specification written 2026-12-24, before its review). Lane: standard. One phase. The plan records execution state.
 
-Track: `sdf_followups_20261224`.
+Track: `sdf_followups_20261224`. The [specification](./spec.md) holds the measured values, the decisions, and the acceptance criteria.
 
-Source: Review A of `sdf_union_interior_20261223` and the Green evidence of that card. Each fault below also occurs at commit `ca950392`, before the union fix.
+## Work place
+
+- Red and Green work in the worktree `/home/daniebo/Desktop/advantage-forge-sdf`, branch `sdf-followups`, made from master `1c890b85`.
+- Before Red, `sdf-followups` must merge master. Record that master commit here. It is the `before` commit of AC5.
+- Before Red, install the dependencies in the worktree with `pnpm install --frozen-lockfile`.
+- After a later merge of master, use the new master commit as `before` and write the list again.
 
 ## Phase 1: Follow-ups
 
-- [ ] Task: Make the declared bounds hold the surface after a non-uniform `scale()` and then `round()`, `shell()`, or `displace()`.
-  - Finding: F1 of Review A, carried at `5803c0084ff0e79eca973fd38764974e9c60ca3f`.
-  - Unmet criterion: `union()` returns a negative value at every point inside any child shape.
-  - Case: `box([2, 2, 2]).scale([3, 1, 1]).round(0.25)` declares an x maximum of 3.25. The value at x = 3.5 is -0.083.
-  - `union()` with `box([1, 1, 1]).at(3, 0, 0)` returns 0 at (3.5, 0, 0).
-  - The shape alone, meshed with a 0.05 cell, stops at x = 3.45. The surface is at x = 3.75.
-  - A search of `assets/` found 9 lines that call one of the three after a non-uniform scale on the same line.
-- [ ] Task: Leave no face on the plane that two touching shapes share.
-  - Finding: F2 of Review A, carried at `5803c0084ff0e79eca973fd38764974e9c60ca3f`.
-  - Unmet criterion: no hidden surface stays in the mesh.
-  - Case: two unit boxes at x = 0 and x = 1. Both values are 0 on the plane x = 0.5, so `union()` returns 0.
-  - With a 0.0625 cell, the mesh has 392 vertices near that plane and inside the outer faces.
-- [ ] Task: Report the full depth where a skip gives a depth that is too small.
-  - `smoothUnion()` of two unit spheres reports -0.45 where the full value is -0.65.
-  - `mirror()` of one sphere reports -0.2 where the full value is -0.9.
-  - `subtract()` and `smoothSubtract()` assume a cutter depth that a long `ellipsoid()` exceeds.
-  - The sign of each value is correct. A later `shell()`, negative `round()`, or large `displace()` can read the small depth.
-- [ ] Task: Make the union mesh guard fail for an empty index list.
-  - The guard in `tests/sdf-union.test.ts` reads the vertex positions only.
+- Paths: src/sdf/core.ts, src/sdf/mesher.ts, scripts/sdf-mesh-diff.mjs, tests/sdf-union.test.ts, tests/sdf-followups.test.ts, tests/sdf-mesh-diff.test.ts
+
+One phase holds all four tasks, so each moved asset gets one look review. Each source task has its own commit, so one task can be reverted alone.
+
+- [ ] Task: Make the union mesh guard fail for an empty index list, and add `scripts/sdf-mesh-diff.mjs` (AC4, AC5).
+  - Write the tests of all four tasks first. Record each failure.
+  - Run the two controls of the script before a source change.
+- [ ] Task: Make the declared box hold the surface after a field that understates distance and then `round()`, `shell()`, or `displace()` (AC1).
+  - Finding F1 of Review A. Add `Sdf.extent` and the reach. Keep `Sdf.bounds` and the grid origin.
+- [ ] Task: Report the full depth in `smoothUnion()` and `mirror()` (AC3).
+  - Skip a child only when the point is outside its box. `subtract()` is correct and gets a test only.
+- [ ] Task: Leave no face on the plane that touching shapes share, then prove the art (AC2, AC5).
+  - Finding F2 of Review A. Correct the grid samples in the mesher. Do not change `union()`.
+  - Keep the present mesh of a body that would get over 10 % more triangles.
+  - Commit `mesh-diff.tsv`. Every asset on the list has a look review verdict before the merge.
+
+## Gates
+
+- Run each command through `HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`.
+- Focused tests: `pnpm exec vitest run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts tests/sdf-followups.test.ts tests/sdf-mesh-diff.test.ts`.
+- List: `node --import tsx scripts/sdf-mesh-diff.mjs --before <master sha> --after <branch sha> --out measure/runs/sdf_followups_20261224/mesh-diff.tsv`.
+- One mesh pass over all sources took about 62 minutes of build time in the prototype, summed over three parallel processes. The list needs two passes.
+- Then the full suite, `pnpm typecheck`, one Review A, and one final acceptance.
+
+## Evidence of the specification
+
+- Author: `claude-agent/opus#high`, run 17066.
+- Sweep: 1,119 sources, 8,181 bodies, 0 load errors, sources of `1c890b85`. Result: [predicted-moves.tsv](./predicted-moves.tsv).
+- `measure/anti-patterns.md` does not exist in this repository, so the author did not read it.

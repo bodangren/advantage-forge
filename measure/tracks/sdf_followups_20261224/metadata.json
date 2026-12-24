@@ -1,17 +1,19 @@
 {
   "track_id": "sdf_followups_20261224",
   "type": "bug",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-24T00:00:00Z",
   "updated_at": "2026-12-24T00:00:00Z",
   "description": "SDF follow-ups: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap",
   "estimated_tasks": 4,
   "actual_tasks": null,
-  "deviation_notes": "Opened 2026-12-24 from Review A of sdf_union_interior_20261223 (findings F1, F2, F4) and the Green evidence of that card. Status is planned. The lane is not set.",
+  "deviation_notes": "Opened 2026-12-24 from Review A of sdf_union_interior_20261223 (findings F1, F2, F4) and the Green evidence of that card. Lane: standard. The specification is written; its review is next. Red and Green run in the sdf-followups worktree.",
   "workstream": "foundation",
   "retrospective": false,
   "evidence": [
+    "measure/tracks/sdf_followups_20261224/spec.md",
     "measure/tracks/sdf_followups_20261224/plan.md",
+    "measure/tracks/sdf_followups_20261224/predicted-moves.tsv",
     "measure/archive/sdf_union_interior_20261223/plan.md"
   ],
   "dependencies": []

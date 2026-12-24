@@ -30,9 +30,9 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
   *Status: waits for Workbooks. The look check of the 26 slot pictures is done: 17 pass, 9 fail, no spend (commits `fd5bd472` and `3094b3b0`). The remakes and Lessons 2 to 14 start when Workbooks says that the picture list is final.*
 
-- [ ] **Track: SDF follow-ups**
+- [~] **Track: SDF follow-ups**
   *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
-  *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
+  *Status: the specification is written and waits for its review. Lane: standard. Four open tasks. Each asset whose mesh moves gets a new look review before the merge.*
 
 - [ ] **Track: HUD pulse follow-ups**
   *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*

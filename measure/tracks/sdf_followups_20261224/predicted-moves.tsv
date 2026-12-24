@@ -1,0 +1,195 @@
+pack	asset	score	moved_by	bodies (triangles before>after)	depth_tested
+chibi-quest	acolyte	7.0	bounds	bounds: robe 4758>4766	no
+chibi-quest	alchemist	8	depth	depth: hair 19350>19352	yes
+chibi-quest	ambassador	7.5	bounds	bounds: robe 5558>5580	no
+chibi-quest	ancient-key	no-entry	shared-face	shared-face: key 1570>1572	no
+chibi-quest	animated-armor	8.4	bounds,shared-face	bounds: tassets 2086>2092; shared-face: brass 6908>6910	no
+chibi-quest	apothecary	7.5	bounds	bounds: dress 6714>6730	no
+chibi-quest	apprentice	8	shared-face	shared-face: mantle 3374>3366	no
+chibi-quest	archer	8.2	bounds	bounds: hood 9296>9294	no
+chibi-quest	archway	no-entry	shared-face	shared-face: stone 1974>782	yes
+chibi-quest	artificer	8	shared-face	shared-face: drone-brass 4566>4568	yes
+chibi-quest	backpack	no-entry	shared-face	shared-face: leather 2200>2200	no
+chibi-quest	bandit	8.5	shared-face	shared-face: rope 1226>1238	no
+chibi-quest	bandit-archer	7.5	bounds	bounds: leather 4314>4318	no
+chibi-quest	bandit-captain	8	bounds	bounds: coat 9378>9380	no
+chibi-quest	banshee	8	bounds,shared-face	bounds: hair 20000>20000; shared-face: banshee 21250>3442	no
+chibi-quest	barn	no-entry	shared-face	shared-face: door-frame 1012>1010; shared-face: trim 3158>7000	yes
+chibi-quest	basket	no-entry	depth	depth: basket 1900>1900	yes
+chibi-quest	bear-trap	no-entry	shared-face	shared-face: iron 504>484	yes
+chibi-quest	beast-rider	8	shared-face	shared-face: skirt 496>478	no
+chibi-quest	beekeeper	7.0	bounds	bounds: suit 3986>3998	no
+chibi-quest	berserker	8	bounds	bounds: fur 9998>9998	yes
+chibi-quest	bookcase	no-entry	shared-face	shared-face: case 70004>69402	no
+chibi-quest	bookshelf	no-entry	shared-face	shared-face: frame 2400>2400	no
+chibi-quest	bt-wash-basin	no-entry	shared-face	shared-face: basin-rim 574>582	no
+chibi-quest	cabin	no-entry	shared-face	shared-face: trim 364>360	no
+chibi-quest	cage	no-entry	shared-face	shared-face: ironwork 3600>3600	no
+chibi-quest	caravan-wagon	no-entry	shared-face	shared-face: window-frames 1200>1200	no
+chibi-quest	carpenter	7.0	shared-face	shared-face: hair 6090>6094	no
+chibi-quest	cartographer	7.0	shared-face	shared-face: hair 6934>6934	yes
+chibi-quest	cheese	no-entry	shared-face	shared-face: wheel 1000>1000	no
+chibi-quest	chieftain	7.5	bounds	bounds: fur 10150>10092	no
+chibi-quest	city-wall	no-entry	shared-face	shared-face: stair 1000>1000	no
+chibi-quest	cleric	8.6	shared-face	shared-face: hammer-head 4656>3410	no
+chibi-quest	cleric-book	no-entry	shared-face	shared-face: book 3572>258; shared-face: book-gold 730>692	yes
+chibi-quest	cloak	no-entry	bounds	bounds: cloak 2096>2096	no
+chibi-quest	clockwork-sentry	8	shared-face	shared-face: barrel 2252>2202; shared-face: body-trim 6158>6162	no
+chibi-quest	cloth-hood	no-entry	bounds	bounds: cloth 2594>2594	no
+chibi-quest	clothesline	no-entry	depth	depth: rope 460>460	yes
+chibi-quest	copper-coin	no-entry	shared-face	shared-face: gold 1668>1632	no
+chibi-quest	coral-reef-cluster	no-entry	shared-face	shared-face: tubes 3254>3238	no
+chibi-quest	cottage	no-entry	shared-face	shared-face: timber 2176>2216	no
+chibi-quest	court-wizard	8.0	bounds	bounds: robe 5468>5454	no
+chibi-quest	crate	no-entry	shared-face	shared-face: planks 1886>462	no
+chibi-quest	crypt-chapel	no-entry	shared-face	shared-face: bell 500>500; shared-face: gargoyles 1200>1200	no
+chibi-quest	crystal-shard	no-entry	bounds	bounds: rock 1092>1090	yes
+chibi-quest	cupboard	no-entry	shared-face	shared-face: upper 482>380	no
+chibi-quest	death-knight	8	shared-face	shared-face: cape 3986>3680	no
+chibi-quest	dockworker	8.0	depth	depth: beard 2000>2020	yes
+chibi-quest	dome-pavilion	no-entry	shared-face	shared-face: drumBand 1500>1500; shared-face: pennant 516>518	no
+chibi-quest	dragon-mount	6.0	shared-face	shared-face: skin 9936>9958	no
+chibi-quest	dragoon	8	shared-face	shared-face: silver 7000>7000	no
+chibi-quest	duelist	8	bounds	bounds: linen 7220>7208	no
+chibi-quest	elder	7.0	bounds	bounds: robe 4906>4922	no
+chibi-quest	elementalist	8	bounds	bounds: rope 9892>9896	yes
+chibi-quest	evil-priest	8	shared-face	shared-face: stole 5182>1332	yes
+chibi-quest	farmer	7.6	bounds	bounds: overalls 6066>6066	no
+chibi-quest	farmhouse	no-entry	shared-face	shared-face: door 520>486	no
+chibi-quest	ferryman	7.5	bounds	bounds: pants 2464>2474	yes
+chibi-quest	fire-elemental	7.8	bounds	bounds: flames 9980>9958	no
+chibi-quest	fireplace	no-entry	shared-face	shared-face: stone 3902>3758	no
+chibi-quest	fisher	7.0	bounds	bounds: coat 4124>4134	yes
+chibi-quest	fishing-rod	no-entry	shared-face	shared-face: housing 1454>1454	yes
+chibi-quest	forest-ground	no-entry	depth	depth: twigs 250>250	yes
+chibi-quest	frog	7.0	shared-face	shared-face: eyes 2450>2452	no
+chibi-quest	garden-bed	no-entry	shared-face	shared-face: wood 1998>1654	yes
+chibi-quest	gauntlets	no-entry	shared-face	shared-face: steel 8344>8280	yes
+chibi-quest	general	7.5	bounds	bounds: coat 4478>4484; bounds: sash 1756>1742	no
+chibi-quest	giant-bat	8.1	shared-face	shared-face: teeth 1054>1050	yes
+chibi-quest	giant-rat	8.1	shared-face	shared-face: mouth 1126>1124	no
+chibi-quest	gladiator	8	shared-face	shared-face: cloth 2518>2522	yes
+chibi-quest	gnoll-hunter	8	shared-face	shared-face: leather 3624>3128	no
+chibi-quest	gnoll-warrior	8	bounds,shared-face	bounds: loincloth 9498>9496; shared-face: muzzle 4404>4406	no
+chibi-quest	goblin-citizen	7.0	shared-face	shared-face: grin 812>804	no
+chibi-quest	goblin-king	8	shared-face	shared-face: loincloth 1158>1166	yes
+chibi-quest	gravedigger	7.5	bounds	bounds: coat 5194>5192	no
+chibi-quest	greenhouse	no-entry	shared-face	shared-face: frame 1786>1756	no
+chibi-quest	gremlin	7.7	bounds	bounds: overalls 3682>3692	no
+chibi-quest	grinding-wheel	no-entry	shared-face	shared-face: frame 968>846	no
+chibi-quest	guardian	8	bounds,depth	bounds: tassets 1258>1168; depth: tassets 1258>1238; depth: trim 5866>5862	yes
+chibi-quest	guild-master	7.0	bounds	bounds: fur 7386>7382	no
+chibi-quest	halfling-citizen	7.5	shared-face	shared-face: collar 1248>1244	yes
+chibi-quest	heavy-crossbow	no-entry	shared-face	shared-face: iron 1920>1922	yes
+chibi-quest	herbalist	7.5	bounds	bounds: dress 4014>4024	no
+chibi-quest	horn	no-entry	shared-face	shared-face: brass 4340>4332	yes
+chibi-quest	inquisitor	8.0	bounds	bounds: coat 4894>4918	yes
+chibi-quest	iron-door	no-entry	shared-face	shared-face: stone 3200>3200; shared-face: iron-fittings 99516>99388	no
+chibi-quest	iron-golem	8	shared-face	shared-face: skull 938>960	no
+chibi-quest	king	7.5	bounds	bounds: ermine 5082>5058	no
+chibi-quest	knight	8.5	bounds	bounds: tassets 2086>2092	no
+chibi-quest	leather-armor	no-entry	bounds	bounds: leather 4996>4996	yes
+chibi-quest	librarian	7.5	bounds,shared-face	bounds: coat 5736>5748; shared-face: books 2530>2536	no
+chibi-quest	lily-pad	no-entry	shared-face	shared-face: pad 3812>2142	no
+chibi-quest	locked-chest	no-entry	depth,shared-face	depth: iron 3156>3164; depth: locks 996>996; shared-face: skull 1006>986	yes
+chibi-quest	longhouse	no-entry	shared-face	shared-face: door 450>450; shared-face: frame 350>350; shared-face: porch 650>650; shared-face: frames 550>550	no
+chibi-quest	lumberjack	8.0	bounds	bounds: pants 2204>2180	no
+chibi-quest	mage	8.5	shared-face	shared-face: tunic 9414>2308	no
+chibi-quest	magistrate	8.0	bounds	bounds: robe 5124>5148	yes
+chibi-quest	mayor	7.0	bounds	bounds: coat 9008>9014	no
+chibi-quest	mercenary	7.9	bounds	bounds: skirt 3412>3414	no
+chibi-quest	merchant	7.0	bounds	bounds: coat 5192>5188	yes
+chibi-quest	merchant-ship	no-entry	shared-face	shared-face: lashings 800>800	no
+chibi-quest	midwife	7.5	bounds,shared-face	bounds: dress 3906>3902; shared-face: shoes 3418>3048	no
+chibi-quest	mountain-peak	no-entry	shared-face	shared-face: snow 11998>11998	no
+chibi-quest	mummy	8	bounds	bounds: wraps 24138>24110	no
+chibi-quest	noble	7.0	bounds	bounds: coat 7248>7270; bounds: trousers 2986>2974	no
+chibi-quest	noble-champion	8	shared-face	shared-face: tassets 1640>1632; shared-face: sword-gold 1500>1488	no
+chibi-quest	notice-board	no-entry	shared-face	shared-face: planks 640>542	no
+chibi-quest	orc-archer	8	bounds,shared-face	bounds: loincloth 9638>9622; shared-face: leather 2292>2024; shared-face: iron 356>354	yes
+chibi-quest	orc-citizen	7.0	shared-face	shared-face: hat 3624>2056; shared-face: hatband 3000>2968	no
+chibi-quest	orc-shaman	8	shared-face	shared-face: flame-glow 1116>1122	no
+chibi-quest	orc-warlord	8	shared-face	shared-face: helmet 7096>7096	no
+chibi-quest	orc-warrior	8.4	bounds	bounds: loincloth 12238>12238	yes
+chibi-quest	paladin	8.5	bounds	bounds: tassets 2086>2092	no
+chibi-quest	paladin-shield	no-entry	shared-face	shared-face: shield 1086>1104	no
+chibi-quest	peddler	7.5	shared-face	shared-face: belt 1000>1000; shared-face: lanternframe 1000>1000	yes
+chibi-quest	pier	no-entry	shared-face	shared-face: planks 1116>1116; shared-face: posts 1580>1500	yes
+chibi-quest	pirate-captain	8	bounds	bounds: coat 9322>9326	no
+chibi-quest	pit-trap	no-entry	shared-face	shared-face: stone 1390>1392	no
+chibi-quest	plaster-wall-window	no-entry	shared-face	shared-face: timber 1492>1492	no
+chibi-quest	poltergeist	8	shared-face	shared-face: teeth 1818>1370	no
+chibi-quest	pot	no-entry	shared-face	shared-face: petals 3072>3070	no
+chibi-quest	prince	7.5	bounds	bounds: cape 4172>4148	no
+chibi-quest	princess	7.5	shared-face	shared-face: hair 13024>13020	no
+chibi-quest	prospector	7.5	shared-face	shared-face: hat 3962>3966; shared-face: beard 2050>2050	yes
+chibi-quest	queen	7.5	bounds,shared-face	bounds: gown 4708>4708; bounds: ermine 5674>5662; shared-face: hair 9232>9240	yes
+chibi-quest	quest-bandstand	no-entry	shared-face	shared-face: roof 3686>3652	no
+chibi-quest	quest-giver	7.5	shared-face	shared-face: scroll 870>874	yes
+chibi-quest	rampart	no-entry	shared-face	shared-face: stone 1498>1288	no
+chibi-quest	ranger	8.5	bounds	bounds: hood 7812>7822	yes
+chibi-quest	rebel	7.0	shared-face	shared-face: hair 9052>9028	yes
+chibi-quest	regent	7.5	bounds	bounds: robe 5002>4994	yes
+chibi-quest	riverboat	no-entry	shared-face	shared-face: crates 2406>1564	yes
+chibi-quest	rowboat	no-entry	shared-face	shared-face: rope 1200>1200; shared-face: iron 800>800	yes
+chibi-quest	royal-guard	7.0	bounds	bounds: coat 4846>4846	no
+chibi-quest	ruined-house	no-entry	shared-face	shared-face: timber 5000>5000	no
+chibi-quest	rune-smith	8	depth	depth: goggle-iron 5198>5198	yes
+chibi-quest	salmon	7.0	bounds	bounds: tail-fin 3664>3662	no
+chibi-quest	sandstone-house	no-entry	shared-face	shared-face: win-frame 1070>1076	no
+chibi-quest	scholar	7.5	bounds	bounds: robe 4706>4706	no
+chibi-quest	scribe	7.5	shared-face	shared-face: boots 2462>2384	yes
+chibi-quest	shoulder-armor	no-entry	shared-face	shared-face: plates 9882>9864	yes
+chibi-quest	shrine-keeper	7.5	bounds	bounds: robe 5694>5652	no
+chibi-quest	sickle	no-entry	shared-face	shared-face: steel 4136>4138	no
+chibi-quest	silo	no-entry	shared-face	shared-face: plinth 764>688	no
+chibi-quest	silver-coin	no-entry	shared-face	shared-face: silver 2998>3000	no
+chibi-quest	skeleton-archer	8	shared-face	shared-face: bone 19974>19762	yes
+chibi-quest	skeleton-knight	8	shared-face	shared-face: cape 15074>15094	no
+chibi-quest	sorcerer	8	bounds	bounds: gold 12946>12952	yes
+chibi-quest	sprout-adventurer	7.5	bounds	bounds: scarf 2980>2976	no
+chibi-quest	stamina-potion	no-entry	depth	depth: twine 846>846	yes
+chibi-quest	storm-elemental	7.6	shared-face	shared-face: bolt 1194>1184	no
+chibi-quest	storyteller	7.5	bounds	bounds: dress 4516>4494	no
+chibi-quest	storytime-day-window	no-entry	shared-face	shared-face: frame 492>484	no
+chibi-quest	summoner	7.8	shared-face	shared-face: panel 4314>948	no
+chibi-quest	tax-collector	7.5	bounds	bounds: coat 4830>4808	no
+chibi-quest	throne	no-entry	shared-face	shared-face: stone 3574>3546; shared-face: cushion 1666>790	no
+chibi-quest	tower-shield	no-entry	shared-face	shared-face: rim 400>400	no
+chibi-quest	town-crier	7.0	bounds	bounds: coat 4700>4756	yes
+chibi-quest	townhouse	no-entry	shared-face	shared-face: timber 1794>1798	no
+chibi-quest	trapper	7.5	shared-face	shared-face: lanternBail 572>580	no
+chibi-quest	treasure-pile	no-entry	depth	depth: gold-goblet 1192>1196	yes
+chibi-quest	troll-guard	8	bounds,shared-face	bounds: kilt 10202>10210; shared-face: kilt 10202>10066	no
+chibi-quest	undertaker	7.5	bounds	bounds: coat 7880>7890	no
+chibi-quest	vampire	8	bounds	bounds: cravat 2398>2402	yes
+chibi-quest	vampire-lord	8	shared-face	shared-face: skin 9094>9076	no
+chibi-quest	veteran	7.0	shared-face	shared-face: fringe 3118>3118	no
+chibi-quest	warlock	8	bounds	bounds: collar 1944>1940	no
+chibi-quest	warlock-book	no-entry	shared-face	shared-face: book-emblem 638>628	no
+chibi-quest	warrior	8	bounds	bounds: tunic 3676>3678	no
+chibi-quest	wash-basin	no-entry	shared-face	shared-face: iron 900>900	no
+chibi-quest	watchfire	no-entry	shared-face	shared-face: embers 260>260	no
+chibi-quest	watermill	no-entry	shared-face	shared-face: window-ring 300>300	no
+chibi-quest	weaponsmith	7.5	bounds	bounds: belt 3302>2442	yes
+chibi-quest	wheel	no-entry	shared-face	shared-face: cheese 2662>2582	no
+chibi-quest	witch	8	shared-face	shared-face: shawl 2060>1902	yes
+chibi-quest	wizard	8.7	shared-face	shared-face: tunic 8070>2916	yes
+chibi-quest	wizard-argon-trial	no-entry	shared-face	shared-face: tunic 8070>2916	no
+chibi-quest	workbench	no-entry	shared-face	shared-face: vice 700>700; shared-face: shelf 700>700	yes
+chibi-quest	zombie-soldier	8	shared-face	shared-face: teeth 772>806	no
+riven-lands	barn	7.4	shared-face	shared-face: door-frame 1100>1100	yes
+riven-lands	boots	no-entry	shared-face	shared-face: sole 550>550	yes
+riven-lands	cottage	8.0	shared-face	shared-face: timber 2000>2000; shared-face: window-frames 784>54828	no
+riven-lands	door	7.2	shared-face	shared-face: hinges 960>566	no
+riven-lands	fireplace	7.4	shared-face	shared-face: stone 5100>5100	no
+riven-lands	goblin-warrior	5.0	bounds,depth	bounds: tunic 20788>20778; bounds: scarf 12796>12798; depth: scarf 12796>12788	yes
+riven-lands	hanging-cage	7.0	shared-face	shared-face: iron 3160>3160	no
+riven-lands	knight	7.5	bounds,shared-face	bounds: tassets 1749>1750; shared-face: hair 2698>2698	no
+riven-lands	plaster-wall	7.3	shared-face	shared-face: plaster 1350>1350	no
+riven-lands	plaster-wall-door	7.4	shared-face	shared-face: timber 4300>4300; shared-face: plaster 1150>1150	yes
+riven-lands	round-table	7.6	shared-face	shared-face: pedestal 3596>3596	yes
+riven-lands	sarcophagus	7.9	shared-face	shared-face: plinth 1100>1100	no
+riven-lands	studded-leather	no-entry	shared-face	shared-face: leather 3996>3996	no
+riven-lands	well	7.8	shared-face	shared-face: rope 1500>1500	no
+riven-lands	workbench	7.6	shared-face	shared-face: top 1250>1250	no
