@@ -1,12 +1,13 @@
 /**
  * The 2D twin of the HUD joystick (`hud/joystick.ts`): a floating stick for touch and mouse, and
  * the arrow keys or WASD for a keyboard. A drag that starts anywhere on the free screen (not on a
- * button) moves the stick there; at rest it waits at the bottom left with a "Drag to move" hint,
- * so a student on a phone sees how to play. It calls `change(x, z)` with a direction of length 0
- * to 1 (screen right = +x, screen down = +z, toward the camera) only when the direction changes.
+ * button or the sentence panel) moves the stick there; at rest it waits at the bottom left with a
+ * "Drag to move" hint, so a student on a phone sees how to play. It calls `change(x, z)` with a
+ * direction of length 0 to 1 (screen right = +x, screen down = +z, toward the camera) only when the
+ * direction changes.
  */
 import type * as Phaser from 'phaser';
-import { text } from './hud2d.js';
+import { onSentencePanel, text } from './hud2d.js';
 
 export interface Joystick2DOptions {
   /** The hint under the resting stick ("Drag to move"). */
@@ -49,7 +50,7 @@ export class Joystick2D {
     this.hint = text(scene, this.rest.x, this.rest.y - this.radius - 8, options.hint, 14).setOrigin(0.5, 1).setStroke('#121a2c', 5).setScrollFactor(0).setDepth(19_402);
     const top = options.top ?? 0;
     const down = (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]): void => {
-      if (over.length || this.active !== null || p.y < top) return;
+      if (over.length || this.active !== null || p.y < top || onSentencePanel(scene, p.x, p.y)) return;
       this.active = p.id;
       this.sx = p.x;
       this.sy = p.y;

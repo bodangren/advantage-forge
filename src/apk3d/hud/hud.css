@@ -317,6 +317,22 @@
   font-weight: 700;
   font-size: 14px;
   box-shadow: 0 3px 0 #b8841a;
+  min-width: 44px;
+  min-height: 44px;
+}
+/*
+ * A pressed button moves down, so its top edge leaves the finger and the tap is lost. While it is
+ * pressed, an unseen layer covers the place where its face was. Each of these buttons must move
+ * with `transform` when pressed: without it the layer would size to an ancestor.
+ */
+.btn:active::before,
+.opt:active::before,
+.card .rpg-card:active::before,
+.lib-actions button:active::before {
+  content: '';
+  position: absolute;
+  inset: -7px -3px 0;
+  border-radius: inherit;
 }
 /* A narrow phone: a smaller status bar, so a long place name stays above the sentence panel. */
 @media (max-width: 380px) {
@@ -417,6 +433,14 @@
 }
 .sentence-bar:empty {
   display: none;
+}
+/* In an arena game the panel takes the touch that starts on it, so the joystick stays still. */
+.joystick-zone ~ .sentence-bar {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 /* The panel content, on the bar or in a slot of a card or bubble; it takes the slot's font size. */
 [data-sentence-panel] .sentence-meaning {
