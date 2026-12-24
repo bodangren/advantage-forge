@@ -42,6 +42,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
   *Status: planned. The open art starts when Workbooks says that the picture list is final (after the picture placement step). No picture is bought before that. The Lesson 1 slot pictures are built; the independent vision check is not done, and their sizes can change.*
 
+- [ ] **Track: SDF follow-ups**
+  *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
+  *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history

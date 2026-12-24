@@ -65,13 +65,38 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
     shield has different facets. The other three sheets got a pixel count only.
   - The next build of an asset can give a different mesh and different vertex colors.
 
-  Other skip sites in `src/sdf/core.ts` (not changed):
-  - `smoothUnion()` and `mirror()` can skip a child whose box holds the point. The value stays
-    negative, so the requirement holds. The depth can be too small: -0.45 instead of -0.65, and
-    -0.2 instead of -0.9.
-  - A later `shell()`, negative `round()`, or large `displace()` can read that small depth.
+  Other skip sites in `src/sdf/core.ts`:
+  - `smoothUnion()` with `k` above 0 can skip a child whose box holds the point. The value stays
+    negative. The depth can be too small: -0.45 instead of -0.65.
+  - `mirror()` with `k` above 0 has the same limit: -0.2 instead of -0.9.
+  - `mirror()` with `k` = 0 did not keep the sign. It returned 0 inside the reflected child. The
+    first Green record said that the sign stays negative, and that was wrong. Review A finding F3.
   - The cutter floor of `subtract()` and `smoothSubtract()` is not valid for a long `ellipsoid()`.
     The skip happens only where the base value is positive, so the sign stays correct.
+
+  Fix round 1 (2026-12-24, after Review A, role `measure-jr-green`, `claude-agent/sonnet#high`):
+  - F3, fixed: `mirror()` with `k` = 0 reads both copies where the first value is 0 inside both
+    boxes. The test is `tests/sdf-union-regressions.test.ts`. It failed before the fix (0 instead
+    of -0.5).
+  - F1, not fixed, on the card `sdf_followups_20261224`: a child can reach past its declared bounds
+    after a non-uniform `scale()` and then `round()`. `union()` can then return 0 inside that child.
+    The requirement holds only where each child stays inside its declared bounds. The fault is in
+    the bounds: the child alone, meshed with a 0.05 cell, stops at x = 3.45 of 3.75.
+  - F2, not fixed, on the same card: two shapes that only touch give 0 on the shared plane. No point
+    there is inside a child, but the mesh keeps a face on that plane. A change of the mesher's
+    inside test can move many meshes.
+  - F1, F2, and F3 give the same values with the `src/sdf` of commit `ca950392`.
+  - F4, not fixed, on the same card.
+  - Commit: `a7636e1bd13a96e6507c1b551e4abdbb348094e2`.
+  - `pnpm exec vitest run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts`: exit 0,
+    6 passed.
+  - `pnpm exec vitest run --changed 9c4dd070a024bc045069e7b782683f7f13ec997b --testTimeout=120000`:
+    exit 0. 381 test files passed and 4 skipped. 6063 tests passed, 17 expected fails, 29 skipped.
+  - `pnpm typecheck`: 53 errors, the count of TD-35. No error is in `src/` or in the new test.
+  - 214 files in `assets/` call `mirror()` with `k` = 0. A sample of 10 assets gave the same
+    vertex positions and colors before and after: rogue, revenant, poltergeist,
+    storytime-low-chair, caravan-driver, knight, mage, warlock, sprout-lily, and adventurer. The
+    other assets were not compared. No pack was released.
 
 - [~] Task 1.2: Review A and one final acceptance, then archive the card.
   - Archive: update `measure/tracks.md` and set the status in `metadata.json`. Owner: closeout steward.

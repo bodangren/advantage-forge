@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 83.
-Tracks by status: new: 31; in_progress: 50; completed: 2.
-Tracks by workstream: assets: 35; games: 44; foundation: 4.
+Tracks: 84.
+Tracks by status: new: 32; in_progress: 50; completed: 2.
+Tracks by workstream: assets: 35; games: 44; foundation: 5.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -85,6 +85,7 @@ Tracks by workstream: assets: 35; games: 44; foundation: 4.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
+| [sdf_followups_20261224](../tracks/sdf_followups_20261224/) | new | foundation | 0/4 | 4 | — |
 | [sdf_union_interior_20261223](../tracks/sdf_union_interior_20261223/) | in_progress | foundation | 1/2 | 1 | — |
 | [tests_preset_colour_pin_20261216](../tracks/tests_preset_colour_pin_20261216/) | new | assets | 0/1 | 1 | — |
 | [typecheck_td35_errors_20261216](../tracks/typecheck_td35_errors_20261216/) | new | assets | 0/1 | 1 | — |
