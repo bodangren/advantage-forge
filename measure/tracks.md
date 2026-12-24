@@ -25,10 +25,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
 
-- [ ] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
+- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
-  *Status: planned. The open art starts when Workbooks says that the picture list is final (after the picture placement step). No picture is bought before that. The Lesson 1 slot pictures are built; the independent vision check is not done, and their sizes can change.*
+  *Status: in progress (PM order of 2026-12-24, second card). The independent vision check of the 26 slot pictures (Tasks 14 and 10a) is done: 17 pass, 9 fail. The remakes (Task 15) and the art of Lessons 2 to 14 start when Workbooks says that the picture list is final. No picture is bought before that.*
 
 - [ ] **Track: Sentence panel handoff with the HUD touch fixes**
   *Link: [./tracks/panel_handoff_touch_fixes_20261224/](./tracks/panel_handoff_touch_fixes_20261224/)*

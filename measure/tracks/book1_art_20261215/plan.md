@@ -1,6 +1,6 @@
 # Implementation plan: Book 1 art
 
-Status: parked 2026-12-22 (limit of 2; opened 2026-12-15). The plan records execution state. Lane: light. Four phases.
+Status: in progress since 2026-12-24 (PM order of 2026-12-24, second card; opened 2026-12-15). The plan records execution state. Lane: light. Four phases.
 
 Track: `book1_art_20261215`.
 
@@ -519,7 +519,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv). Built 2026-12-22. Open: the independent vision check, on a picture-reading route, after the two tracks now in progress free a slot.
+- [x] Task 14: Lesson 1 slot pictures of the rebuilt pages (art-requests *-b1-L01.tsv). Built 2026-12-22, vision check done 2026-12-24: 15 PASS, 8 FAIL.
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/` lists `math-p3-b1-L01.tsv` (2 slots),
     `math-p4-b1-L01.tsv` (2), `science-p3-b1-L01.tsv` (3), `science-p4-b1-L01.tsv` (3) and
     `zhongwen-b1-L01.tsv` (13). 23 slots, each 1200x1200 px at 300 dpi.
@@ -567,13 +567,44 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
       Reused icons 512x512 px, upscaled 2.34x (lanczos3) on white. No other upscale.
     - Ledger: slots ledgers `out/book1-art/<book>/slots/costs.tsv`. Book totals: math-p3 0.10,
       math-p4 0.14, science-p3 0.16, science-p4 0.18, zhongwen-b1 0.46. Task 14 spend USD 0.34.
-    - Look: subagent look of both tries. The chosen try is in the check table. The independent
-      vision check is next.
-    - Status: built, not yet vision-checked.
-  - Look check: a vision route, independent of the picture model and the builder. It comes next
-    and is not part of this task.
+    - Look: subagent look of both tries. The chosen try is in the check table.
+  - Independent vision check (2026-12-24, run 17047, `claude-agent/opus#high`, spend USD 0):
+    - 23 files have a verdict: 15 PASS, 8 FAIL. Math P3 2 of 2, Math P4 2 of 2, Science P3 3 of 3,
+      Science P4 3 of 3, Zhongwen 5 of 13 pass.
+    - Evidence: `out/book1-art/<book>/look-slots-1.json` and the last column of each
+      `check-table.md`. All 61 manifest rows of the five books match the files (bytes, SHA-256,
+      pixels, 300 dpi).
+    - Swap: `math-p4-b1-L01-m01-pic-warm-up.png` is now try 1 (3730391 B, sha256
+      247a5ff53fd24f6ffe6246bcffcfd368d6f14d74f0b9e40d6b57f741880171a0). Try 2 failed: a gold
+      crescent emblem on the bus, and three children look younger than primary age. The old file
+      is in `out/book1-art/math-p4/slots/replaced/`.
+    - FAIL `zhongwen-b1-L01-pic2.png`: the children walk out of the gate. The list says that they
+      walk into the school. Both tries have this fault.
+    - FAIL `zhongwen-b1-L01-card-06.png` (height): the child has no face and seems to wear no
+      clothes. The icon style is also wrong.
+    - FAIL `zhongwen-b1-L01-card-08.png` (school): the building can be a house. The icon style is
+      also wrong.
+    - FAIL `zhongwen-b1-L01-card-07.png` (counting word for things): a girl with a ball does not
+      show the word. No picture can show it.
+    - FAIL `zhongwen-b1-L01-card-03.png` (tall), `card-05.png` (nose), `card-09.png` (ear) and
+      `card-10.png` (noodles): style only. The reused icons have thick black vector outlines. The
+      book rule is soft pencil and gouache, and the other cards of the set follow it. The word is
+      clear on each card, so the files can stay on the page until the remake.
+    - List differences. The lists did not change after the prompts were made. Each list row asks
+      for flat shapes on a plain white background. The card rules replaced these style words.
+      These parts of a row are not in the picture:
+      - Math P3 warm-up: the numbers on the price board, the bus number and the school sign.
+      - Math P3 problem: the marker.
+      - Math P4 warm-up: the numbers on the signs.
+      - Math P4 problem: the worker does not write.
+      - Science P3 pic-3: the pupils do not walk or write in tables.
+      - Science P4 pic-3: the pupils do not write; the notebook is closed.
+    - Rows that no picture can show under the card rules, for Workbooks: the numbers of the two
+      Math warm-up rows, and the Zhongwen card-07 row. The "no picture" option in
+      `handoffs/zhongwen-page-edit-table.md` holds no Lesson 1 card; card-07 belongs there.
+    - The remakes are in Task 15.
 
-- [ ] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv). Built 2026-12-22. Open: the independent vision check, on a picture-reading route, after the two tracks now in progress free a slot.
+- [x] Task 10a: Math P4 Lesson 10 slot pictures (math-p4-b1-L10.tsv). Built 2026-12-22, vision check done 2026-12-24: 2 PASS, 1 FAIL.
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-b1-L10.tsv` (3 slots,
     1200x1200 px at 300 dpi).
   - Style and prompt rules as Task 5. Use the Tally Town references.
@@ -587,9 +618,31 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
       table (vision check pending).
     - Native size 1600x1600 px, downscaled to 1200x1200. Ledger
       `out/book1-art/math-p4/slots/costs.tsv`; Math P4 book total USD 0.14.
-    - Status: built, not yet vision-checked.
-  - Look check: a vision route, independent of the picture model and the builder. It comes next
-    and is not part of this task.
+  - Independent vision check (2026-12-24, run 17047, `claude-agent/opus#high`, spend USD 0):
+    - 3 files have a verdict: 2 PASS, 1 FAIL. Evidence: `out/book1-art/math-p4/look-slots-1.json`
+      and the last column of the Math P4 `check-table.md`.
+    - Swap: `math-p4-b1-L10-m10-pic-learn.png` is now try 2 (2856845 B, sha256
+      3bb454ada487c641c2b0cd29ca975bd81608ce1e6ad170e12ce28cac3640cfd0). Try 1 failed: the legs of
+      the teacher stop above the floor, and her hand seems to touch the head of the boy. The old
+      file is in `out/book1-art/math-p4/slots/replaced/`.
+    - FAIL `math-p4-b1-L10-m10-pic-warm-up.png`: label-like marks. Many notebook covers have
+      framed title boxes with lines, and a paper with lines is on the counter. Try 2 also fails: a
+      card with lines, and letter-like strokes on a green folder.
+    - List differences: the price cards (warm-up) and the numbered steps on the board (learn) are
+      not in the pictures. No picture can show them under the card rules. The list did not change
+      after the prompts were made.
+    - The remake is in Task 15.
+
+- [ ] Task 15: Remake the slot pictures that failed the vision check of 2026-12-24. Starts when Workbooks says the list is final.
+  - Files: `math-p4-b1-L10-m10-pic-warm-up.png`, `zhongwen-b1-L01-pic2.png`, and
+    `zhongwen-b1-L01-card-03.png`, `-05`, `-06`, `-08`, `-09`, `-10`. That is 8 files.
+  - `zhongwen-b1-L01-card-07.png` is not in the remake. It waits for the Workbooks answer: no
+    picture, or a new subject.
+  - Prompts: plain covers with no title boxes (Math P4); children seen from behind who walk in
+    through the gate (pic2); soft pencil and gouache for each card; a child with a face, a shirt
+    and shorts beside a plain height ruler (card-06); a school with a yard and pupils (card-08).
+  - Use the final list for the subjects, the file names and the sizes. The book caps stay in force.
+  - Done-when: each file passes an independent vision check, and the manifests match the files.
 
 ## Phase 4: Hand-off and spend report
 
