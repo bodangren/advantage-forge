@@ -6,7 +6,7 @@ track: redrawn_marks_release_20261223
 phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
 phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d
 role_base_sha: f839ca0604db2e4a86c1f1b2373193e164621f91
-commits: d9e6c10a (records, on master); 9b17f60e91254f456871c7a0fb3adf322502896a (branch marks-demo-art, not pushed); the commit of this log
+commits: d9e6c10a (records, on master); 9b17f60e91254f456871c7a0fb3adf322502896a and 903c39f708f7521f5fa45596cab3d640d9dcc68a (branch marks-demo-art, not pushed); a5f4b823 (this log); 75ff98be (follow-up record); the commit that corrects this log
 dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX
 summary: F1 is prepared and not published. F2 has receipts for 31 of 31 asset roots. F3 and F4 are in spec.md and plan.md.
 tests_run:
@@ -20,7 +20,7 @@ red_command: none (this card had no Red)
 out_check: find out -type f -newer /tmp/opencode/marks-green/start.marker lists 0 files. demo, assets, and packs also list 0 files.
 plan_updates:
   - New [x] task: textured-build receipts (evidence: textured-builds-f839ca06.log).
-  - New [b] task (deferred:pm): publish the second demo art update.
+  - New [b] task (deferred:public): publish the second demo art update.
   - Release commit 0d8d448c added to plan.md and spec.md.
   - Type check scope stated. The demo claim about models/altar.glb corrected.
 files:
@@ -30,7 +30,7 @@ files:
   - measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.{json,log}
   - measure/tracks/redrawn_marks_release_20261223/{spec.md,plan.md}
   - measure/generated/status.md
-demo_branch: marks-demo-art 9b17f60e91254f456871c7a0fb3adf322502896a, parent ccd6fb02 (origin/gh-pages). 13 files, 1522579 bytes (new).
+demo_branch: marks-demo-art head 903c39f708f7521f5fa45596cab3d640d9dcc68a, on ccd6fb02 (origin/gh-pages). 9b17f60e: 13 art files, 1522579 bytes (new). 903c39f7: pack.json, 16 lines (byteSize and sha256 of 8 entries).
 demo_files (path | old bytes -> new bytes | old sha256 | new sha256):
   assets/apk/primary-chibi-2d/v1/backgrounds/hero-vs-zombie.png | 202703 -> 204201 | old 293804b1eaa96c2da1467f77ff54495b48f2eaf02b737f654d2f3dabfda79b1e | new 20c0be2c70b96a50b0a1472e6e15ee2322469ccd8542448576ef384319afaf90
   assets/apk/primary-chibi-2d/v1/sprites/cleric/attack.png | 82179 -> 80166 | old c9c6e41ec4c5eb74f9c7ce358365a730df8293248b91ced8a0d6de6c7474a038 | new 59e4ed90a2e6bed14fd9f8edbf5ffb309f5080ecc9540dd444263f7c41f7a151
@@ -47,9 +47,9 @@ demo_files (path | old bytes -> new bytes | old sha256 | new sha256):
   models/sarcophagus.glb | 89468 -> 91180 | old 704131573bf798331e1d2069d2cd53336f74095a8e2664d21febe3dfd1dc7c1b | new 4b7164a48fc0a4427103fc18a071cd6541620cad99b2119c90d2298b391cbdf1
 known_failures:
   - Acceptance criterion 5 stays unmet for these 13 demo files until the publish.
-  - The demo pack.json (1.0.0) keeps old byteSize and sha256 fields for 8 replaced files. The demo code does not check them. Width, height, and grid are unchanged.
   - The textured builds ran at f839ca06, which includes the src/sdf changes 23a75556 and a7636e1b of another card.
   - TD-35 records 38 of the 53 type errors. The other 15 are in tests/primary-covers-muse.test.ts (2) and tests/storytime-faces-r2-guards.test.ts (13).
   - Builds of assets with color variants print "Some extensions were not registered for I/O, and will not be written." It is not a warning: line. src/gltf.ts is unchanged since the phase base. The effect on the GLB was not checked.
+follow_up: the demo pack.json now matches all 8 replaced files that it lists. It does not list the 5 files under models/. doctor.sh exit 0 after 75ff98be.
 handoff: Re-review F1 to F4. The demo publish needs approval: git push origin marks-demo-art:gh-pages.
 END_MEASURE_AGENT_RESULT
