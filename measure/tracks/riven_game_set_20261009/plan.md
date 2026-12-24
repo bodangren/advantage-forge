@@ -1,6 +1,6 @@
 # Riven Lands game set
 
-Status: in progress. World slice of the Riven Lands game set. The merge of the world assets is done. The textured builds of the 65 accepted rows are done. All 68 world rows are built and reviewed: 65 pass and 3 (`brazier`, `cauldron`, `fireplace`) are on the follow-ups card. The Phase 6 record task is done (2026-12-25). The open work is the one Phase 3 acceptance and then the track close. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
+Status: in progress. World slice of the Riven Lands game set. The merge of the world assets is done. The textured builds of the 65 accepted rows are done. All 68 world rows are built and reviewed: 65 pass and 3 (`brazier`, `cauldron`, `fireplace`) are on the follow-ups card. The Phase 6 record tasks are done (2026-12-25). The open work is the one Phase 3 acceptance and then the track close. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
 
 PM order (2026-12-23):
 
@@ -141,9 +141,10 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
 
 ## Phase 6: Close [phase_base_sha: 127b7f8f55fae495ce9dbdd10b17452129bcb380]
 
-- [~] Task: Update this plan, `packs/riven-lands/reviews.json`, the scope map (pack `riven-lands`), and the Riven Lands roadmap.
-  - Note: Phase 6 starts at 127b7f8f, the last Phase 3 commit. Phase 6 work has not started. The first value, 997520eb, counted the Phase 3 review fixes (e8485895, 3a9cf14e, 127b7f8f) as Phase 6 code.
+- [x] Task: Update this plan, `packs/riven-lands/reviews.json`, the scope map (pack `riven-lands`), and the Riven Lands roadmap. (`ce58422d`)
+  - Note: Phase 6 starts at 127b7f8f, the last Phase 3 commit. The first value, 997520eb, counted the Phase 3 review fixes (e8485895, 3a9cf14e, 127b7f8f) as Phase 6 code.
   - Result (2026-12-25): the 68 world rows of `packs/riven-lands/reviews.json` match the batch review records and the art recheck (`wildflowers` 8.2, `plaster-wall-door` 7.1): 65 `pass`, 3 `follow-up` (`brazier`, `cauldron`, `fireplace`). No row was wrong, so the file is unchanged.
   - Result (2026-12-25): the scope map is `measure/scope-map.tsv`. It holds 956 rows, all with pack `chibi-quest`, and no row for pack `riven-lands`. The doctor requires exact coverage only for the default pack, so nothing is wrong for pack `riven-lands` and the file is unchanged.
   - Result (2026-12-25): the roadmap line and the follow-ups card lines are added. The follow-ups card holds the three Phase 1 Review A notes and the F6 test maintenance note.
-- [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+- [x] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`. (`ce58422d`)
+  - Result (2026-12-25): `./measure/generate.sh` regenerated 4 Measure facts, and `./measure/doctor.sh` reported no structural errors at `ce58422d`.
