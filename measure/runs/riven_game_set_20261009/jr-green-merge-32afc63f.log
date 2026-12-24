@@ -46,6 +46,7 @@ paths_of_others:
 picture_check:
   - all 44 added or changed pictures were looked at before the commit
   - cottage and bread: the committed versions have no stray logo (the older versions stay only in the local branch history)
+  - correction (2026-12-24): older raw copies were also in the run folder; they are removed from the current tree and remain in git history.
   - changed in the squash: plaster-wall-door.jpg. A short crossbar near the tip of each door hinge read as a cross on its side. It is painted out. The source and the model never had it.
   - kept, as neutral ornament: the carved crest on altar.jpg, the one-arm T latch on door.jpg, and a textured band on the base of lantern.jpg that looks a little like lettering
 known_failures:

@@ -28,7 +28,7 @@ The PM order above binds all five cards.
 Branch heads at the merge (2026-12-24). The branches are local and not pushed.
 
 - `riven-game-set` `6f4e0e85`: merged into `master` as one squash commit, `46d455e8`.
-- Do not merge `riven-game-set` into `master` again. Its history holds older pictures that the squash leaves out.
+- Do not merge `riven-game-set` into `master` again. Older raw copies were also in the run folder; they are removed from the current tree and remain in git history.
 - `riven-characters` `cf76283b`: not merged. The characters card owns it.
 - Unmerged duel branches: `duel/d-15356-b` `a520a4cf` and `duel/d-15392-b` `7e68bec7`.
 
@@ -130,7 +130,7 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Failed: `ADV3-22e` in `tests/riven-phase3-adversarial.test.ts`. The live hidden contact count of `iron-helmet` is 28. The text in `fit.md` states 29.
   - Cause: the union fix of `sdf_union_interior_20261223` (`src/sdf/core.ts`) changes the count. The test passes at `6f4e0e85` and fails there with the new `core.ts`.
   - `ADV3-22c` pinned the text "29 points", so a change of `fit.md` alone could not pass.
-  - Closed (2026-12-24): commits `b3bcb697` and `2f42c297` change the pin and the text from 29 to 28 points.
+  - Closed (2026-12-24): commit `b3bcb697` changed the test and `fit.md` (29 to 28 points). Commit `2f42c297` added only the run log.
   - Result: `./forge check iron-helmet --pack riven-lands` gives `result ok`. The test file gives 71 passed and 5 expected fail.
   - The Red role gate failed on one item only. Red changed `packs/riven-lands/fit.md`, a non-test file that a test pins, as the brief of the orchestrator told it to.
 

@@ -1,0 +1,49 @@
+{
+  "run_id": "17100",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]",
+  "phase_base_sha": "32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90",
+  "role_base_sha": "34532df495e7acbf1a0479eb300d57779765f3fa",
+  "audited_head_sha": "34532df495e7acbf1a0479eb300d57779765f3fa",
+  "route": "opencode/iceman-free",
+  "role": "review-a",
+  "status": "pass",
+  "verdict": "pass",
+  "confidence": "medium",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Process (role gate): b3bcb697 changed packs/riven-lands/fit.md (a non-test file pinned by ADV3-22c) together with the test; the mid-red log (measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log:53-55,71-72) and plan.md:135 record this as a Red role gate failure directed by the orchestrator brief. The fix is correct and the targeted test passes at HEAD, but the role boundary was crossed.",
+    "Evidence precision: plan.md:133 says commits b3bcb697 and 2f42c297 change the pin and the text from 29 to 28 points; in fact b3bcb697 changed tests/riven-phase3-adversarial.test.ts and packs/riven-lands/fit.md, while 2f42c297 added only measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log. Substance is correct.",
+    "Artifact: plan.md:126-127 notes the squash merge painted a short crossbar off the two hinges in the plaster-wall-door reference picture (packs/riven-lands/mockups/game-set/plaster-wall-door.jpg, added in 46d455e8; asset references it at packs/riven-lands/assets/plaster-wall-door.ts:237). Source/model have no crossbar; impact is mockup fidelity only.",
+    "Known nonblocking: ./forge render barn --fast --pack riven-lands closes the browser (jr-green log line 11-12, plan.md:122); textured build is good. door budget fixed by 6f5bcf30 (plan.md:114) and recorded as 5814 triangles (1.198x).",
+    "Data note: brazier/cauldron/fireplace have overall 7.2-7.4 but verdict follow-up in packs/riven-lands/reviews.json; plan.md:64,110 correctly lists them as follow-ups (65 pass of 68). Verdict, not score alone, is the recorded gate."
+  ],
+  "evidence": [
+    "HEAD confirmed 34532df495e7acbf1a0479eb300d57779765f3fa (git rev-parse HEAD). Audited range 32afc63f..34532df4 contains 24 commits; the 14 card commits named in brief are present (46d455e8,019832af,1ea62b4c,e2a442b7,3c1b1e68,b3bcb697,2f42c297,51e9f369,9fd1c404,de4dade2,d49cea7d,6f5bcf30,7fe7996f,34532df4). Other commits in range are other cards as brief states.",
+    "packs/riven-lands/reviews.json: 68 rows with group 'Riven game set' (27 props + 25 architecture + 15 nature + 1 equipment = 68, matching spec.md:34-45). 65 verdict pass, 3 verdict follow-up (brazier, cauldron, fireplace). No other verdicts. All 68 have overall score; all 65 pass rows have overall >= 7.0. No missing source files under packs/riven-lands/assets/<name>.ts for all 68.",
+    "Spot-checked batch scores match reviews.json overall: batch9 door/farm-field/barn/gate/pillar/plaster-wall/dirt-ground/forest-ground/fence (7.2,7.2,7.4,7.5,7.1,7.3,7.2,7.1,7.6); batch10 grass-ground/river-straight/wood-floor/floor/walkway/floor-cracked (7.5,8.0,8.0,7.5,7.5,7.5 after recheck); batch11 stairs/wall-corner/wall/well/cottage (7.4,7.5,7.4,7.8,8.0); batch12 final passes boulder/dead-tree/crystal-cluster/fern/bush (7.2 r2,7.6 r2,7.4 r3,7.2 r3,7.8 r4); batch13 mushroom/rock-cluster/mushroom-cluster/lantern (7.1,7.1,7.0,7.8 r1) and oak-tree/pine-tree/ancient-oak/tall-grass/wildflowers/moss-tuft/tree-stump (7.8,8.0,7.7,7.9,8.2,7.3,7.6 r2).",
+    "Card split: spec.md:78-86 and plan.md:18-26 list 5 cards; split plan files exist (measure/tracks/riven_game_characters_20261224/plan.md, riven_game_avatar_pieces_20261224/plan.md, riven_game_sunken_vault_20261224/plan.md, riven_game_world_followups_20261224/plan.md). No open world-row item found missing from this card's plan.",
+    "Targeted test at HEAD: HEAVY_PRIORITY=p2 heavy-run.sh ran tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000 -> exit 0, 1 file passed, 71 passed | 5 expected fail (76). Matches mid-red log claim.",
+    "Commit evidence: 6f5bcf30 touches only packs/riven-lands/assets/door.ts; 51e9f369 touches only packs/riven-lands/assets/barn.ts and farm-field.ts; b3bcb697 touches packs/riven-lands/fit.md and tests/riven-phase3-adversarial.test.ts; 2f42c297 touches only measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log; 46d455e8 adds plaster-wall-door.jpg mockup and asset source (squash merge).",
+    "Known items judged: barn fast-render browser close is documented (jr-green log/plan) and nonblocking because textured build is good; Red role gate failure is documented and fix is correct; plaster-wall-door mockup crossbar note is recorded in plan and is mockup-only."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 34532df4",
+    "git log --oneline --reverse 32afc63f..34532df4",
+    "git show --name-only 6f5bcf30 -- packs/riven-lands/assets/door.ts",
+    "git show --name-only 51e9f369 -- packs/riven-lands/assets/barn.ts packs/riven-lands/assets/farm-field.ts",
+    "git show --name-only b3bcb697",
+    "git show --name-only 2f42c297",
+    "git show --name-only 46d455e8 -- packs/riven-lands/assets/plaster-wall-door.ts packs/riven-lands/mockups/game-set/plaster-wall-door.jpg",
+    "python3 reviews.json structure/count/score checks (read-only)",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'"
+  ],
+  "retry_recommendation": "none",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "65/68 world rows are pass with overall>=7.0 and sources exist; 3 follow-ups are explicitly recorded (plan.md:110, reviews.json brazier/cauldron/fireplace). No blocking code/test defect found at HEAD."},
+    {"axis": "test_meaning", "score": 4, "evidence": "ADV3-22c/22e pin and fit.md text were updated together (b3bcb697) and targeted adversarial test passes at HEAD (71 pass, 5 expected fail)."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "Card commits are limited to Riven world-asset/measure files; split cards exist for characters/avatar/sunken-vault/world follow-ups (spec.md:78-86)."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan cites commits/logs and batch JSONs; spot checks match reviews.json overall scores and commit file lists. Minor imprecision at plan.md:133 (log commit attributed as pin/text change)."}
+  ]
+}

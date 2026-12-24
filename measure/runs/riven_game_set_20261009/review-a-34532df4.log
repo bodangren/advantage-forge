@@ -1,0 +1,59 @@
+# Review A (correctness) - riven_game_set_20261009 Phase 3
+
+Run: 17100
+Role: review-a (correctness and architecture)
+Route: opencode/iceman-free
+Track: riven_game_set_20261009
+Phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+role_base_sha: 34532df495e7acbf1a0479eb300d57779765f3fa
+audited_head_sha: 34532df495e7acbf1a0479eb300d57779765f3fa
+HEAD confirmed equal to audited_head_sha.
+
+## Scope
+
+Audit-only review of 32afc63f..34532df4 for the Riven Lands world-assets card. Card commits named in brief present: 46d455e8,019832af,1ea62b4c,e2a442b7,3c1b1e68,b3bcb697,2f42c297,51e9f369,9fd1c404,de4dade2,d49cea7d,6f5bcf30,7fe7996f,34532df4. Other commits in range belong to other cards.
+
+## Checks
+
+- Read spec.md, plan.md, anti-patterns context (no measure/anti-patterns.md file found), batch review JSONs 9-13 + r2/r3/r4, jr-green and mid-red logs, and reviews.json.
+- Verified 68 world rows in reviews.json group "Riven game set" match spec (27 props + 25 architecture + 15 nature + 1 equipment). 65 pass, 3 follow-up (brazier, cauldron, fireplace). All pass rows overall >= 7.0. All 68 have source files.
+- Spot-checked batch review scores against reviews.json overall values (batches 9-13 including rechecks/r2-r4): match.
+- Confirmed split cards exist (characters, avatar_pieces, sunken_vault, world_followups) and spec/plan record the split.
+- Confirmed commit file scopes for 6f5bcf30, 51e9f369, b3bcb697, 2f42c297, 46d455e8.
+- Ran targeted adversarial test through heavy-run.sh (required path).
+
+## Known items (judged)
+
+- barn `./forge render barn --fast --pack riven-lands` closes browser (six bodies keep full mesh); textured build good. Evidence: jr-green-builds-51e9f369.log:11-12, plan.md:122. Nonblocking.
+- Red role gate failed: b3bcb697 changed packs/riven-lands/fit.md (test-pinned non-test file) as orchestrator brief directed; test also updated. Evidence: mid-red-pin-3c1b1e68.log, git show b3bcb697. Fix correct, role boundary crossed. Nonblocking process finding.
+- plaster-wall-door reference picture crossbar painted off during merge (plan.md:126-127). Mockup jpg added in 46d455e8; source references it; source/model have no crossbar. Nonblocking artifact.
+
+## Findings
+
+Blocking: none.
+
+Nonblocking:
+1. Process role-gate violation recorded (Red changed fit.md). Correct fix, but boundary crossed.
+2. Plan.md:133 attributes fit.md/text change to b3bcb697+2f42c297; actual: b3bcb697 changed test+fit.md, 2f42c297 added log only.
+3. plaster-wall-door mockup crossbar artifact (mockup only).
+4. barn fast-render browser close remains (textured build ok).
+5. brazier/cauldron/fireplace have overall >=7.0 but verdict follow-up; plan is consistent.
+
+## Verdict
+
+PASS (no blockers). Confidence medium (no full suite run, no textured build/render run, no image inspection).
+
+MEASURE_AGENT_RESULT
+run_id: 17100
+role: review-a
+status: pass
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+commits: none (audit only)
+tests_run: HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0 (1 file passed, 71 passed | 5 expected fail)
+files: measure/runs/riven_game_set_20261009/review-a-34532df4.json, measure/runs/riven_game_set_20261009/review-a-34532df4.log
+plan_updates: none
+known_failures: none
+handoff: Orchestrator runs the one Phase 3 acceptance for the 68 world rows (plan next task). Nonblocking items recorded in JSON/log.
+END_MEASURE_AGENT_RESULT
