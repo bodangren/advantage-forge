@@ -1,0 +1,107 @@
+Green role: textured builds of the 65 accepted Riven Lands world rows (run_id 17024)
+
+Command per row: ./forge all <name> --pack riven-lands, through heavy-run.sh at p2.
+First run: 13 lock holds of 5 rows. Rebuild of barn and farm-field: one lock hold.
+
+Findings
+- barn (first run): warning "trim: triangle reduction failed its surface check; keeping the full-resolution mesh."
+  Then "BUILD FAILED: A body has more than 60,000 vertices". Fixed in 51e9f369 (trim maxTriangles 1800 to 3600).
+- farm-field (first run): the same warning for "frame", then the same failure. Fixed in 51e9f369 (frame detail 0.008 to 0.01).
+- door: 5994 triangles, budget 4854 (1.23; limit 1.2). No warning. Not changed. The batch 9 review recorded 5646.
+- barn, original source: ./forge render barn --fast failed with "Target page, context or browser has been closed"
+  (2.3 million triangles, 78 MB GLB). Not run again after the fix.
+- wildflowers: no texture atlas, because the source adds all geometry with k.add. No warning.
+- The cause of the two failures is not tested. The review counts are older than the union fix of sdf_union_interior_20261223.
+
+Visual checks: barn and farm-field renders after the fix (full views and zoom), farm-field against the original source,
+and one contact sheet of the three-quarter view of all 65 rows.
+
+Other checks
+- ./forge check treasure-chest --pack riven-lands: exit 0, "no held items to check", ground ok.
+- tests/riven-phase3-adversarial.test.ts at 2f42c297: 71 passed, 5 expected fail (the Red change was a gap-closing pin).
+- Full suite after the fix: 384 files passed, 4 skipped; 6081 tests passed, 15 expected fail, 29 skipped.
+- measure/doctor.sh: exit 0 at de4dade2.
+
+Per row (name | runs | warnings | outputs | triangles)
+barrel | exit 0 (19 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 15938 triangles
+crate | exit 0 (32 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5160 triangles
+apple | exit 0 (5 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3068 triangles
+bread | exit 0 (21 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 4044 triangles
+chains | exit 0 (12 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 10060 triangles
+chandelier | exit 0 (10 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6874 triangles
+bottle | exit 0 (7 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2302 triangles
+counter | exit 0 (10 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 4718 triangles
+sarcophagus | exit 0 (44 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 8998 triangles
+sack | exit 0 (35 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5100 triangles
+shelf | exit 0 (15 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1300 triangles
+stool | exit 0 (13 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3620 triangles
+hay-bale | exit 0 (23 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2140 triangles
+pumpkin | exit 0 (12 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 7748 triangles
+round-table | exit 0 (11 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6296 triangles
+workbench | exit 0 (14 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5300 triangles
+bone-pile | exit 0 (17 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2796 triangles
+treasure-chest | exit 0 (20 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 34482 triangles
+campfire-out | exit 0 (12 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2902 triangles
+candle-cluster | exit 0 (23 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3090 triangles
+rubble | exit 0 (27 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3244 triangles
+gold-pile | exit 0 (27 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 4096 triangles
+torch-sconce | exit 0 (18 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2700 triangles
+arch | exit 0 (35 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2720 triangles
+altar | exit 0 (53 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 4960 triangles
+hanging-cage | exit 0 (13 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3400 triangles
+dirt-ground | exit 0 (32 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 330 triangles
+forest-ground | exit 0 (14 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1872 triangles
+fence | exit 0 (9 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5116 triangles
+door | exit 0 (14 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5994 triangles
+farm-field | exit 1 (6 s) then exit 0 (20 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 13138 triangles
+barn | exit 1 (17 s) then exit 0 (31 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 18346 triangles
+gate | exit 0 (12 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6300 triangles
+pillar | exit 0 (20 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1860 triangles
+plaster-wall | exit 0 (15 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6098 triangles
+grass-ground | exit 0 (87 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 12 triangles
+river-straight | exit 0 (123 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2366 triangles
+wood-floor | exit 0 (21 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 12 triangles
+floor | exit 0 (17 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6512 triangles
+walkway | exit 0 (14 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2014 triangles
+floor-cracked | exit 0 (32 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 12 triangles
+stairs | exit 0 (36 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3282 triangles
+wall-corner | exit 0 (45 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3056 triangles
+wall | exit 0 (34 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3124 triangles
+well | exit 0 (54 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 20054 triangles
+cottage | exit 0 (52 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 12518 triangles
+cell-bars | exit 0 (13 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5268 triangles
+plaster-wall-door | exit 0 (19 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 7250 triangles
+plaster-wall-window | exit 0 (13 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3172 triangles
+boulder | exit 0 (29 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3910 triangles
+dead-tree | exit 0 (40 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1532 triangles
+crystal-cluster | exit 0 (10 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1666 triangles
+fern | exit 0 (88 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 11700 triangles
+bush | exit 0 (12 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 24160 triangles
+mushroom | exit 0 (8 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2456 triangles
+rock-cluster | exit 0 (10 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 5598 triangles
+mushroom-cluster | exit 0 (8 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2850 triangles
+lantern | exit 0 (15 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 6688 triangles
+oak-tree | exit 0 (21 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 13556 triangles
+pine-tree | exit 0 (16 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 9378 triangles
+ancient-oak | exit 0 (17 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 12154 triangles
+tall-grass | exit 0 (10 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 2154 triangles
+wildflowers | exit 0 (3 s) | warnings in last run: 0 | glb yes | sprites yes | atlas no | 3840 triangles
+moss-tuft | exit 0 (9 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 1595 triangles
+tree-stump | exit 0 (13 s) | warnings in last run: 0 | glb yes | sprites yes | atlas yes | 3696 triangles
+
+MEASURE_AGENT_RESULT
+run_id: 17024
+role: measure-jr-green
+status: complete
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
+phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+role_base_sha: 2f42c297ddaa020d68a55e8ada50a14bf85b8a91
+commits: 51e9f369 (fix), 9fd1c404 (plan evidence), de4dade2 (generated status), plus the log commit
+tests_run: tests/riven-phase3-adversarial.test.ts -> 71 passed, 5 expected fail; full suite -> exit 0, 6081 passed, 15 expected fail, 29 skipped; ./forge check treasure-chest --pack riven-lands -> exit 0; measure/doctor.sh -> exit 0
+files_changed: packs/riven-lands/assets/barn.ts, packs/riven-lands/assets/farm-field.ts, measure/tracks/riven_game_set_20261009/plan.md, measure/generated/status.md, this log
+new_files: this log only
+plan_updates: the build task is [x] (51e9f369); no task is [b]. The iron-helmet pin note was already in HEAD: commit 2bdc3fd8 of another card included that uncommitted edit.
+known_failures: none in the test suite. Typecheck was not run.
+handoff: run the one Phase 3 acceptance. Decide on the door row (1.23 times its triangle budget). out/riven-lands/ holds the 65 builds and is not in git.
+END_MEASURE_AGENT_RESULT
