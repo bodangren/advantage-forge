@@ -459,43 +459,498 @@
   "dirt-ground": {
     "overall": 7.2,
     "group": "Riven game set",
-    "verdict": "fail",
-    "summary": "Muted tan separates this floor from the darker forest floor. The five pebbles reach the slab. The fine cracks almost disappear in the sprite.",
+    "verdict": "pass",
+    "summary": "Re-check of batch 8 F1 only. A 2 m square tan dirt slab with a square top edge, sparse pebbles and fine cracks. The side is a 0.3 m brown soil band with embedded stones. The top is flat at y = 0.",
     "issues": [
-      "The square rim and sparse pebbles follow the source. A raised rubble rim would make a grid around the walking surface.",
-      "Failed on FR-7: a 7.87 mm trough across a 2 m join.",
-      "Failed on the joint (FR-7), fixed and awaiting re-check."
+      "The mockup has a rough raised rubble rim. The source is a plain square slab, so I keep the plain slab."
     ],
-    "next": "Re-check the joint (FR-7).",
-    "reviewer": "openai/gpt-6.2-sol#high",
-    "reviewedAt": "2026-12-22T19:23:34.000Z"
+    "next": "Close this review round.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
   },
   "forest-ground": {
     "overall": 7.1,
     "group": "Riven game set",
-    "verdict": "fail",
-    "summary": "The muted moss, dark loam, and warm leaf colors identify forest ground. The similar leaf shapes read as evenly scattered chips in the sprite.",
+    "verdict": "pass",
+    "summary": "Re-check of batch 8 F2 only. A 2 m square dark loam slab with moss-green patches, warm leaf chips and one small mushroom. The side band is dark soil with pale stones. The top is flat.",
     "issues": [
-      "The source scatters leaves over the top. It has no raised border of roots, rocks, and moss. The asset correctly avoids that border.",
-      "Failed on FR-7: a 15.38 mm surface step at a 2 m join, and an open joint at the 2.002 m pitch.",
-      "Failed on the joint (FR-7), fixed and awaiting re-check."
+      "The mockup has a raised border of roots, rocks and moss. The source has no such border, so I keep the flat slab."
     ],
-    "next": "Re-check the joint (FR-7).",
-    "reviewer": "openai/gpt-6.2-sol#high",
-    "reviewedAt": "2026-12-22T19:23:34.000Z"
+    "next": "Close this review round.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
   },
   "fence": {
     "overall": 7.6,
     "group": "Riven game set",
-    "verdict": "fail",
-    "summary": "The picket and rail openings read at 128 px. The cuts are geometry. The earlier dark wedges are absent in the four views. The remaining dark lines follow the mortar joints.",
+    "verdict": "pass",
+    "summary": "Re-check of batch 8 F3 only. Three pointed wooden pickets between two rails, with stone posts at both ends and round log caps. The side view shows one narrow post. The stone post faces are cut into blocks.",
     "issues": [
-      "The mockup uses heavier stones and deeper wood grain. The thinner posts keep the outer bounds of the source, but the joint section is too broad.",
-      "Failed on FR-7: at the 1.9 m pitch and y = 60 mm, the joint was 127.15 mm deep, against 84.22 mm for the source.",
-      "Failed on the joint (FR-7), fixed and awaiting re-check."
+      "The mockup has chunkier, more irregular stones. The end taper now follows the source round envelope."
     ],
-    "next": "Re-check the joint (FR-7).",
-    "reviewer": "openai/gpt-6.2-sol#high",
-    "reviewedAt": "2026-12-22T19:23:34.000Z"
+    "next": "Close this review round.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "door": {
+    "overall": 7.2,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Front: a grey stone arch of nine blocks with a square keystone over a wooden plank door, two black strap hinges and a ring handle. Side: a 0.33 m thin slab with a flat face and no recessed jamb. Back: the arch and the planks repeat without hinges or handle. Small moss sits at the two base corners.",
+    "issues": [
+      "The mockup has irregular rounded stones, a stone threshold and a carved boss. The render has larger flat-faced blocks and no threshold. The source arch is blocky too, so I keep the source shape."
+    ],
+    "next": "Bevel the outer faces of the arch blocks a little so highlights break, keeping the bounds and the keystone.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "farm-field": {
+    "overall": 7.2,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "A low timber frame with corner posts around dark soil, filled with dense, evenly spaced green crops in rows. The frame is 4.28 m by 3.28 m and the front rail is straight. The crops repeat as a regular grid in the three-quarter view.",
+    "issues": [
+      "The mockup has furrow ridges, sparse seedlings and scattered stones. The render has a dense regular crop grid, as the source has."
+    ],
+    "next": "Vary the crop scale and lean slightly across the rows to break the identical grid, keeping the count and the frame.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "barn": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Front: red plank walls on a stone foundation, a gambrel roof of red shingles, a cross-braced double door and an arched hay window above it. Three-quarter: the roof break is visible and the side wall has two small windows. The back view shows two windows and the side view a wide shingled roof.",
+    "issues": [
+      "The mockup barn is weathered, with a sagging roof, dentil trim and dark timber. The render is clean and evenly red."
+    ],
+    "next": "Mottle and darken the lower wall planks and add a dentil shadow line under the eave, keeping the gambrel profile.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "gate": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Eight dark iron bars with pointed tips between a top and a middle wooden rail, rivets along both rails, and a bright brass ring at the top center. The side view is one narrow bar. The back view mirrors the front with the wooden rail.",
+    "issues": [
+      "The mockup gate has stone pillars, an arched top and spiked finials. The source is a plain portcullis, so I keep the source parts."
+    ],
+    "next": "Give the bar tips small length and bend differences so they read as forged iron, keeping the rails and the ring.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "pillar": {
+    "overall": 7.1,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "A square stone column of two large block courses with a flat cap slab and a moulded plinth. Dark cracks run across the upper and lower blocks. Moss pads sit around the plinth.",
+    "issues": [
+      "The mockup is a stack of many rounded rubble stones. The render and the source use two large smooth courses."
+    ],
+    "next": "Add a shallow bevel and a few chipped corners to the big blocks so they read as cut stone, keeping the cap and the plinth.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "plaster-wall": {
+    "overall": 7.3,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "A timber frame around a cream plaster panel with one diagonal brace from lower left to upper right. Nail dots sit at the corners and the plaster is chipped at the bottom edges. The side view is a 0.16 m thin panel.",
+    "issues": [
+      "The mockup has a diamond double brace. The source has one diagonal, so I keep one diagonal."
+    ],
+    "next": "Add a subtle trowel mottle to the plaster and warm it slightly toward the mockup off-white.",
+    "reviewer": "opencode/subq-savant-1.4-free",
+    "reviewedAt": "2026-12-22T22:46:48.000Z"
+  },
+  "grass-ground": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Joins are invisible in both 3x3 layouts; mottle continues across edges with no seam or grid.",
+    "issues": [
+      "The reference's signature central sand clearing is missing; dirt appears only as scattered mottle, so the tile does not read as the same asset as the reference.",
+      "Side faces are flat dark brown; the reference shows a rocky strata edge."
+    ],
+    "next": "Paint one soft-edged dirt patch near the tile center, sized like the reference clearing.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:34:04.000Z"
+  },
+  "river-straight": {
+    "overall": 8.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Water and bank edges line up across tiles in both 3x3 layouts; the known 4.4 mm end-to-end step is not visible. Stripes continue cleanly.",
+    "issues": [
+      "White foam squiggles read as scratches or glyphs at tile scale and add noise under the characters' feet."
+    ],
+    "next": "Lower foam opacity and density, or keep foam only near bank edges.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:34:04.000Z"
+  },
+  "wood-floor": {
+    "overall": 8.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Plank courses stagger correctly; the 3x3 layout reads as one continuous deck with no eye-catching seam.",
+    "issues": [
+      "Planks are warmer and lighter than the reference's dark weathered wood.",
+      "The reference's stone footings are absent; the side profile is a plain slab edge."
+    ],
+    "next": "Darken the wood base color and add stronger per-plank value variation.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:34:04.000Z"
+  },
+  "floor": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Grout grid continues across tiles; stones at shared edges meet without gaps or steps. No eye-catching seam.",
+    "issues": [
+      "Value contrast is low; stones read as uniform light gray while the reference has darker, mossy grout and wider stone value range.",
+      "Some stone outlines are near-rectangular and regular, giving a machined look."
+    ],
+    "next": "Deepen the grout value and widen per-stone value variation.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:34:04.000Z"
+  },
+  "walkway": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Known ~4 mm step at the stringer ends is not visible; the three parallel runs with 1.2 m spacing are per the declared layout and read as intended.",
+    "issues": [
+      "The reference's arch is lost; the render is nearly flat and reads as a plank strip rather than a small bridge.",
+      "Plank cross-joints repeat at one fixed pitch along the strip, giving a ruler-regular rhythm."
+    ],
+    "next": "Add the slight camber from the reference along the 3.2 m length.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:34:04.000Z"
+  },
+  "floor-cracked": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Yes. The render reads as a cracked stone slab floor against its reference: gray slabs, dark grout, and thin crack lines. It loses the reference's broken corner with rubble, but the named material and the cracked state are clear.",
+    "issues": [
+      "The main crack zigzag repeats on a regular grid in the 3x3 top view; a careful eye can spot the aligned chevrons.",
+      "Per-slab value range is narrow; slabs read as uniform mid-gray where the reference has stronger tonal variation."
+    ],
+    "next": "Mirror or rotate the crack per instance, or add a second crack variant so repeats do not align.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T11:43:02.000Z"
+  },
+  "stairs": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 11, review 1 at 7.4 against a bar of 7.0.",
+    "issues": [
+      "Triangle count 3282 exceeds the Chibi Quest budget 2984.",
+      "Moss paint stops abruptly mid-block on the front risers."
+    ],
+    "next": "Raise the mesh cell size (detail) on the step blocks or merge the two side walls into fewer bodies.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T12:37:28.000Z"
+  },
+  "wall-corner": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 11, review 1 at 7.5 against a bar of 7.0.",
+    "issues": [
+      "Triangle count 2656 exceeds the Chibi Quest budget 2558.",
+      "The inner corner seam shows a thin shadow gap in the top view."
+    ],
+    "next": "Raise the mesh cell size on the cap stones and the long faces.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T12:37:28.000Z"
+  },
+  "wall": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 11, review 1 at 7.4 against a bar of 7.0.",
+    "issues": [
+      "Triangle count 3124 exceeds the Chibi Quest budget 2626.",
+      "The top cap row is slightly uneven in height along the run."
+    ],
+    "next": "Raise the mesh cell size on the cap row and the long faces.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T12:37:28.000Z"
+  },
+  "well": {
+    "overall": 7.8,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 11, review 1 at 7.8 against a bar of 7.0.",
+    "issues": [
+      "In the side view the left roof support is a single angled leg, so the roof reads as cantilevered.",
+      "The rope is thin and nearly invisible at this size."
+    ],
+    "next": "Add a second angled leg on the far side, matching the reference A-frame.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T12:37:28.000Z"
+  },
+  "cottage": {
+    "overall": 8.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 11, review 1 at 8.0 against a bar of 7.0.",
+    "issues": [
+      "Triangle count 12344 exceeds the Chibi Quest budget 10734.",
+      "The thatch ridge reads flat from the top view."
+    ],
+    "next": "Raise the mesh cell size on the thatch and the stone base.",
+    "reviewer": "kimi-code-plan-cn/kimi-for-coding",
+    "reviewedAt": "2026-12-23T12:37:28.000Z"
+  },
+  "cell-bars": {
+    "overall": 7.6,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 1 at 7.6 against a bar of 7.0.",
+    "issues": [
+      "A straight brown strip splits the lintel and the sill at the center. It reads as a gap between two halves, not as a mortar joint.",
+      "The stones are large, even blocks. The reference has smaller, uneven stones with chipped edges."
+    ],
+    "next": "Paint the strip in the dark grey of the other joints and make it narrower. As an alternative, move the two joints off center.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T14:11:38.000Z"
+  },
+  "plaster-wall-door": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 1 at 7.4 against a bar of 7.0.",
+    "issues": [
+      "A thin pale line shows along the top edge of the door, under the lintel. It reads as an open gap.",
+      "The wood grain on the lintel forms angled chevrons, so the beam reads as patched boards."
+    ],
+    "next": "Extend the door up behind the lintel, or paint the reveal in dark brown.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T14:11:38.000Z"
+  },
+  "plaster-wall-window": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 1 at 7.5 against a bar of 7.0.",
+    "issues": [
+      "The glass is one flat, saturated blue. It is the strongest color on the wall and reads as a painted panel.",
+      "The window is a wide rectangle with shutters. The reference has a small pointed window and rough plaster over stone."
+    ],
+    "next": "Use a darker grey-blue with a soft light gradient from the top, and lower the roughness.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T14:11:38.000Z"
+  },
+  "boulder": {
+    "overall": 7.2,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 2 at 7.2 against a bar of 7.0.",
+    "issues": [
+      "The edges stay soft and the faces are plain, so the two front stones read as pebbles. The reference has sharp breaks and cracks.",
+      "The moss is almost absent from the front, but it covers the full back face of the small stone."
+    ],
+    "next": "Reduce the edge blend on the main rock and the right stone. Add two or three shallow chips along the main ridge.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T15:00:39.000Z"
+  },
+  "dead-tree": {
+    "overall": 7.6,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 2 at 7.6 against a bar of 7.0.",
+    "issues": [
+      "The green moss on the back is one raised oval lump with a blurred halo. It reads as an object attached to the trunk.",
+      "The main branches are almost straight. The reference branches bend several times."
+    ],
+    "next": "Remove the raised lump. Paint a thin, uneven moss patch that starts at the roots.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T15:00:39.000Z"
+  },
+  "crystal-cluster": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 3 at 7.4 against a bar of 7.0.",
+    "issues": [
+      "The foot of the left crystal shows as a cut end over the rock edge in the front and three-quarter views.",
+      "The loose shards on the ground are dark and lumpy, with noisy highlights. They read less clearly as crystal than the main group."
+    ],
+    "next": "Move the left crystal a little toward the center, or sink its foot deeper into the rock.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T17:44:18.000Z"
+  },
+  "fern": {
+    "overall": 7.2,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 3 at 7.2 against a bar of 7.0.",
+    "issues": [
+      "The plant still stands on a smooth brown lump, which reads as a potato. The reference has a dark green crown.",
+      "The outer fronds look thin and ragged from the side, because their leaflets lie edge-on."
+    ],
+    "next": "Make the lump smaller and paint it dark green, or cover it with short, low fronds.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T17:44:18.000Z"
+  },
+  "bush": {
+    "overall": 7.8,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 12, review 4 at 7.8 against a bar of 7.0.",
+    "issues": [
+      "The leaves are a yellow olive green with little hue change. The reference has a deep, cool green with light leaf centers.",
+      "One leaf clump sticks out near the top as a shelf, above a dark hollow. The outline looks lopsided in the side and three-quarter views."
+    ],
+    "next": "Move the base color toward a cooler, darker green. Paint a small light yellow-green center on the outer leaves.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T20:11:56.000Z"
+  },
+  "mushroom": {
+    "overall": 7.1,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 1 at 7.1 against a bar of 7.0.",
+    "issues": [
+      "The caps are smooth and shiny, and the pale spots are flat ovals that look like highlights. The reference caps are matte with raised warts.",
+      "The stems are very short. The small front mushroom has almost no stem, and its cap sits on the moss."
+    ],
+    "next": "Raise the cap roughness to about 0.9. Replace the ovals with 8 to 12 small raised bumps per large cap, in a slightly lighter tan.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T23:43:32.000Z"
+  },
+  "rock-cluster": {
+    "overall": 7.1,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 1 at 7.1 against a bar of 7.0.",
+    "issues": [
+      "A soft green wash covers almost every rock, so the stone color is lost. The reference is grey stone with two or three clear moss patches.",
+      "The group is low and wide, and the ground piece is a smooth flat slab."
+    ],
+    "next": "Paint the rocks stone-grey. Limit the moss to about 20 percent of the surface, in three patches with clear, uneven edges.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T23:43:32.000Z"
+  },
+  "mushroom-cluster": {
+    "overall": 7.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 1 at 7.0 against a bar of 7.0.",
+    "issues": [
+      "The base has a hard two-tone pattern that reads as camouflage cloth, not as moss.",
+      "The caps are small balls on thick stems, with a ragged lower edge. The backs of the caps have no spots."
+    ],
+    "next": "Lower the contrast of the two greens, use a finer pattern, and add a few short moss sprigs at the rim.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T23:43:32.000Z"
+  },
+  "lantern": {
+    "overall": 7.8,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 1 at 7.8 against a bar of 7.0.",
+    "issues": [
+      "The light looks off. The glass is a flat cream color, and the flame is pale pink with no glow.",
+      "The lamp head is a plain square box, and the surfaces are clean. The reference head tapers down and has worn metal."
+    ],
+    "next": "Make the flame a bright warm yellow with emissive color. Give the glass a soft amber emissive tint that is strongest near the flame.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-23T23:43:32.000Z"
+  },
+  "oak-tree": {
+    "overall": 7.8,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 7.8 against a bar of 7.0.",
+    "issues": [
+      "Many leaves are plain four-sided shapes with straight edges. Near the camera they read as cut paper.",
+      "The right limb ends at the crown edge in the front view, so its rounded end shows under the leaves."
+    ],
+    "next": "Give the outer leaves a lobed or pointed oval outline with a center fold. Use fewer inner leaves to stay in the budget.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "pine-tree": {
+    "overall": 8.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 8.0 against a bar of 7.0.",
+    "issues": [
+      "The upper tiers are flat, evenly spaced discs with bare trunk between them. The top reads as a bottle brush.",
+      "The lower boughs merge into one mid-green mass at the front."
+    ],
+    "next": "Droop the top four or five tiers more, and vary their spacing and tilt. The budget has room for more boughs.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "ancient-oak": {
+    "overall": 7.7,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 7.7 against a bar of 7.0.",
+    "issues": [
+      "The bark ridges are soft and rounded, so the trunk reads a little like twisted cloth.",
+      "The leaves are large and angular for an old, large tree, so the crown looks small in scale."
+    ],
+    "next": "Make the ridges narrower with sharper valleys, and add a fine bark bump.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "tall-grass": {
+    "overall": 7.9,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 7.9 against a bar of 7.0.",
+    "issues": [
+      "The center blades are wide and stand close together, so the lower half reads as one solid green column.",
+      "The green is more saturated than the dry olive of the reference."
+    ],
+    "next": "Make the center blades about 30 percent narrower, and spread their roots over a wider base.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "wildflowers": {
+    "overall": 8.2,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 8.2 against a bar of 7.0.",
+    "issues": [
+      "The dry grass base has a smooth, vertical side, so it reads a little like a basket.",
+      "The outer stems lean far out, so the group is wide and flat from the front."
+    ],
+    "next": "Add longer grass blades that lean outward and cover the side. The budget has room for them.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "moss-tuft": {
+    "overall": 7.3,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 7.3 against a bar of 7.0.",
+    "issues": [
+      "The small sprigs are stiff, sharp triangles that stand apart. Near the camera the cushions read a little like cactus.",
+      "The spore heads are angular diamonds of almost one size."
+    ],
+    "next": "Make the sprigs shorter and more numerous on the outline, and lean them along the surface. Bring their color closer to the cushion color.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
+  },
+  "tree-stump": {
+    "overall": 7.6,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Passed batch 13, review 2 at 7.6 against a bar of 7.0.",
+    "issues": [
+      "The roots are rounded and thick at the ends, so some read as toes.",
+      "The moss is flat, bright green paint across the bark ridges."
+    ],
+    "next": "Taper the root ends to flat points that go into the ground, and split two or three of them.",
+    "reviewer": "claude-agent/opus#high",
+    "reviewedAt": "2026-12-24T00:54:26.000Z"
   }
 }
