@@ -148,15 +148,16 @@ Track: `redrawn_marks_release_20261223`.
   - Command: `HEAVY_PRIORITY=p2 heavy-run.sh bash /tmp/opencode/marks-green/run-builds.sh` (the `./forge build` code path).
   - Limit: `f839ca06` also holds the `src/sdf` changes `23a75556` and `a7636e1b` of another card.
   - Evidence: `measure/runs/redrawn_marks_release_20261223/textured-builds-f839ca06.log`
-- [b] Task: Publish the second demo art update. (deferred:pm)
-  - The update is prepared and not published. A publish is a deploy, and it waits for approval.
-  - Local branch `marks-demo-art`, commit `9b17f60e91254f456871c7a0fb3adf322502896a`, parent `ccd6fb02` (`origin/gh-pages`).
+- [b] Task: Publish the second demo art update. (deferred:public)
+  - A publish is a deploy: approval asked from the PM on 2026-12-24; not published.
+  - Local branch `marks-demo-art`, head `903c39f708f7521f5fa45596cab3d640d9dcc68a`, on `ccd6fb02` (`origin/gh-pages`).
+  - It has two commits: `9b17f60e` (the art files) and `903c39f7` (the demo `pack.json`).
   - It replaces 13 files (1,522,579 bytes) with the released bytes of `demo/public/` at `f839ca06`.
   - Files: `models/cleric.glb`, `models/cleric/{bishop,pilgrim,templar}.webp`, `models/sarcophagus.glb`.
   - Files under `assets/apk/primary-chibi-2d/v1/`: the seven `sprites/cleric/*.png` sheets and `backgrounds/hero-vs-zombie.png`.
   - Evidence: each of the 13 demo blobs equals the `demo/public/` blob at `e0d1fcbf`. Each new blob equals the blob at `f839ca06`.
-  - The demo `pack.json` (1.0.0, built from `1accca7`) stays. Its `byteSize` and `sha256` fields for 8 replaced files are old.
-  - The demo code does not check those fields. Width, height, and frame grid are unchanged.
+  - The demo `pack.json` (1.0.0, built from `1accca7`) has new `byteSize` and `sha256` fields for 8 replaced files.
+  - No other field of `pack.json` changed. All 8 entries match their files at `903c39f7`.
   - Until the publish, the demo shows the old art, and acceptance criterion 5 is not met for these 13 files.
   - Publish command after approval: `git push origin marks-demo-art:gh-pages`.
 - [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.
