@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "measure-closeout",
+  "run_id": "17337",
+  "track": "riven_game_set_20261009",
+  "phase": "track close",
+  "track_base_sha": "1db35ee06b3d523078de7e36c81fef9fad12c281",
+  "audited_head_sha": "0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+  "pre_closeout_head_sha": "82034e7e62939091e6fc531d85deda5d5a9ec174",
+  "archive_commit_sha": "6729315a",
+  "closeout_result_commit_sha": "the commit that adds this file",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "The track is closed and archived. Final acceptance passed at 0ec41ddf (run 17313) before the closeout. All 10 tasks are done. Links to the old track path are fixed. Generated facts, doctor, and generate --check pass.",
+  "commands": [
+    "./measure/generate.sh -> exit 0 (Generated 4 Measure facts)",
+    "./measure/doctor.sh -> exit 0 (Measure doctor found no structural errors; tests/apk3d/imports.test.ts 4 passed)",
+    "node measure/tools/generate.mjs --check -> exit 0 (Measure facts are current, 4 files)",
+    "git grep for tracks/riven_game_set_20261009 before and after the move -> no tracked test, script, or source file uses the path (A9 clean)",
+    "Full test suite and build not run: the orchestrator brief prohibits them"
+  ],
+  "doctor_exit": 0,
+  "manifest": "measure/archive/riven_game_set_20261009/automation-supervisor-closeout-manifest.json",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "FA-3 nit: measure/runs/riven_game_set_20261009/review-b-997520eb.json:29 reads a double angle bracket around the replaced owner address. No personal data remains.",
+    "The 3 follow-up assets, 13 extra models, and 23 extra avatar rows stay open on riven_game_world_followups_20261224."
+  ],
+  "evidence": [
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json",
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log",
+    "measure/archive/riven_game_set_20261009/automation-supervisor-closeout-manifest.json",
+    "measure/runs/riven_game_set_20261009/closeout-17337.log"
+  ],
+  "changed_files": [
+    "measure/archive/riven_game_set_20261009/index.md",
+    "measure/archive/riven_game_set_20261009/metadata.json",
+    "measure/archive/riven_game_set_20261009/plan.md",
+    "measure/archive/riven_game_set_20261009/spec.md",
+    "measure/archive/riven_game_set_20261009/automation-supervisor-closeout-manifest.json",
+    "measure/generated/status.md",
+    "measure/riven-lands-roadmap.md",
+    "measure/status.md",
+    "measure/tracks.md",
+    "packs/riven-lands/briefs/game-set.md",
+    "measure/tracks/riven_game_characters_20261224/{plan.md,spec.md,metadata.json}",
+    "measure/tracks/riven_game_avatar_pieces_20261224/{plan.md,spec.md,metadata.json}",
+    "measure/tracks/riven_game_sunken_vault_20261224/{plan.md,spec.md,metadata.json}",
+    "measure/tracks/riven_game_world_followups_20261224/{plan.md,spec.md,metadata.json}",
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json",
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log",
+    "measure/runs/riven_game_set_20261009/prereq-997520eb.json",
+    "measure/runs/riven_game_set_20261009/closeout-17337.json",
+    "measure/runs/riven_game_set_20261009/closeout-17337.log"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/DeepSeek-Flash"
+}

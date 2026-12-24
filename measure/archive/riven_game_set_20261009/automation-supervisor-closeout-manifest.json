@@ -88,6 +88,7 @@
     "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log (commit 4f34eed5)",
     "measure/runs/riven_game_set_20261009/prereq-997520eb.json (unchanged bytes; a regex match on home is the repository path measure/runs/scene_additions_20261129/home/home.png)",
     "measure/runs/riven_game_set_20261009/closeout-17337.log",
+    "measure/runs/riven_game_set_20261009/closeout-17337.json",
     "measure/archive/riven_game_set_20261009/automation-supervisor-closeout-manifest.json"
   ],
   "excluded_untracked": [
