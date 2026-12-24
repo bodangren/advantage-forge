@@ -109,7 +109,16 @@ Track: `redrawn_marks_release_20261223`.
   - The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
   - Five Primary landing screenshots and the website picture `images/primary-advantage/student-story-listen.webp` still show the old coin.
   - Not made yet.
-- [b] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. deferred:monorepo
+- [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. (`4a42c08fc`)
+  - Monorepo answer of 2026-12-24.
+  - Commit: `4a42c08fc2f09420b030e97ad9078abcf9dd284a`, branch `primary-word-practice`, pull request 33.
+  - The commit was not pushed at the time of the answer. It joins monorepo `master` after a website push.
+  - It holds only `coin.webp` and `skin.json` (1.2.3). Both sha256 values matched.
+  - Monorepo tests: 37 files and 562 tests pass.
+  - In a local preview, the new coin shows in the top bar, on the lesson summary, and at the shop prices.
+  - The shop purchase dialog was not opened.
+  - Evidence: monorepo commit 4a42c08fc
+- [b] Task: Check the coin on the live site on 28 December, after the release. deferred:monorepo
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd
