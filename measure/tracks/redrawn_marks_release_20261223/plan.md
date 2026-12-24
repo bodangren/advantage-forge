@@ -98,17 +98,20 @@ Track: `redrawn_marks_release_20261223`.
   - Website: commit `6d760d1d7`, on branch `track/www-art-after-20261228`. The 42 files match.
   - Website: commit `b5dcb6a9f`, on branch `www-round-20261228`. The 42 files match.
   - Evidence: monorepo commits 0834c0183, 6d760d1d7, b5dcb6a9f
-- [b] Task: Record the monorepo `origin/master` commit of the website files. deferred:monorepo
-  - The monorepo project merges the website files.
-  - Today, branch `track/www-art-after-20261228` has `ae8636c9d` (marks) and `6d760d1d7` (cleric).
-  - Today, branch `www-round-20261228` has `b5dcb6a9f` (both handoffs).
-  - `origin/master` at `346bb8eec` has none of the handoff website files.
-  - No remote ref contains `ae8636c9d`, `6d760d1d7`, or `b5dcb6a9f` (local refs, no fetch).
+- [b] Task: Live step after the Primary release of 28 December: record the monorepo commits of the website files and the new screenshots, and the live check of the coin. deferred:monorepo
+  - Website files: record the monorepo `origin/master` commit. The monorepo project merges these files.
+  - On 2026-12-23, branch `track/www-art-after-20261228` had `ae8636c9d` (marks) and `6d760d1d7` (cleric).
+  - On 2026-12-23, branch `www-round-20261228` had `b5dcb6a9f` (both handoffs).
+  - On 2026-12-23, `origin/master` at `346bb8eec` had none of the handoff website files.
+  - On 2026-12-23, no remote ref contained `ae8636c9d`, `6d760d1d7`, or `b5dcb6a9f` (local refs, no fetch).
   - Not checked: monorepo tests, app rebuild, and the live sites.
-- [b] Task: Record the new landing screenshots in Primary. deferred:monorepo
-  - The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
+  - Screenshots: record the new landing screenshots in Primary. The monorepo project makes them after it applies `handoff-marks-cb32fdcc.md` and `handoff-cleric-caf1a7cd.md`.
   - Five Primary landing screenshots and the website picture `images/primary-advantage/student-story-listen.webp` still show the old coin.
-  - Not made yet.
+  - The new screenshots are not made yet.
+  - Coin: check the coin on the live site on 28 December, after the release.
+  - Checked on 2026-12-24: monorepo `origin/master` at `8a7c1bfe5` (remote head) has none of the website files of `ae8636c9d`, `6d760d1d7`, and `b5dcb6a9f`.
+  - The monorepo answer of 2026-12-24 puts all six screenshots on its cards.
+  - No Forge action occurs before the result of the live step. The card closes, with the gates of its lane, after that result.
 - [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. (`4a42c08fc`)
   - Monorepo answer of 2026-12-24.
   - Commit: `4a42c08fc2f09420b030e97ad9078abcf9dd284a`, branch `primary-word-practice`, pull request 33.
@@ -118,7 +121,6 @@ Track: `redrawn_marks_release_20261223`.
   - In a local preview, the new coin shows in the top bar, on the lesson summary, and at the shop prices.
   - The shop purchase dialog was not opened.
   - Evidence: monorepo commit 4a42c08fc
-- [b] Task: Check the coin on the live site on 28 December, after the release. deferred:monorepo
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd
