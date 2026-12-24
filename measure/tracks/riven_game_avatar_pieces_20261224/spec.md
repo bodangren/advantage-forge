@@ -1,6 +1,6 @@
 # Riven Lands game set: avatar pieces
 
-The [game set spec](../riven_game_set_20261009/spec.md) holds the art direction, the functional requirements, and the acceptance criteria.
+The [game set spec](../../archive/riven_game_set_20261009/spec.md) holds the art direction, the functional requirements, and the acceptance criteria.
 
 ## Scope of this card
 

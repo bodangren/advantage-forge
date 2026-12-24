@@ -28,7 +28,7 @@ Every track starts with status `new` and has the same start gate. Measure runs o
 | --- | --- | --- | --- | --- |
 | 1 | [Pack layout stage 1](./archive/riven_pack_layout_20261009/) | foundation | `packs/riven-lands/`, the `--pack` option, `out/<pack>/`, the pack key in the scope tables and the review tools | `repo_rename_advantage_forge_20261002` |
 | 2 | [Base character and fit](./archive/riven_base_character_20261009/) | assets | The Riven humanoid kind, the avatar base, every shared clip, `fit.md`, `PORTING.md`, two style proofs (knight, goblin warrior) | 1 |
-| 3 | [Game set](./tracks/riven_game_set_20261009/) (five cards) | assets | Every asset that the games and the avatar pack load: 89 game rows, 142 avatar pieces, and the sunken vault (231 assets and one scene) | 2 |
+| 3 | [Game set](./archive/riven_game_set_20261009/) (five cards) | assets | Every asset that the games and the avatar pack load: 89 game rows, 142 avatar pieces, and the sunken vault (231 assets and one scene) | 2 |
 | 4 | [Game skin delivery](./tracks/riven_game_skin_20261009/) | games | Model packs, `secondary-riven-2d`, the avatar pack, the pack in the launch context, QC of 28 games, release to Reading Advantage | 2, 3 |
 | 5 | [Heroes](./tracks/riven_heroes_20261009/) | assets | 44 rows outside the game set | 3 |
 | 5 | [Enemies](./tracks/riven_enemies_20261009/) | assets | 64 rows outside the game set | 3 |
@@ -44,7 +44,7 @@ Every track starts with status `new` and has the same start gate. Measure runs o
 | 7 | [Vehicles](./tracks/riven_vehicles_20261009/) | assets | 15 rows; no game row | 1 |
 | 7 | [Effects geometry](./tracks/riven_fx_geometry_20261009/) | assets | 33 rows; no game row; may reuse Chibi Quest sources per row | 1 |
 
-Since 2026-12-24 the game set is five cards: [world assets](./tracks/riven_game_set_20261009/), [characters](./tracks/riven_game_characters_20261224/), [avatar pieces](./tracks/riven_game_avatar_pieces_20261224/), [sunken vault](./tracks/riven_game_sunken_vault_20261224/), and [world follow-ups](./tracks/riven_game_world_followups_20261224/). A track that depends on the game set reads all five.
+Since 2026-12-24 the game set is five cards: [world assets](./archive/riven_game_set_20261009/), [characters](./tracks/riven_game_characters_20261224/), [avatar pieces](./tracks/riven_game_avatar_pieces_20261224/), [sunken vault](./tracks/riven_game_sunken_vault_20261224/), and [world follow-ups](./tracks/riven_game_world_followups_20261224/). A track that depends on the game set reads all five.
 
 The games get the Riven Lands look after tracks 1 to 4. The family tracks follow, in the demand order of the games.
 The registry lists the tracks in this order under the heading "Riven Lands pack".
@@ -91,8 +91,10 @@ Updated 2026-12-21: the base character track `riven_base_character_20261009` (or
 
 Updated 2026-12-22: the base character track `riven_base_character_20261009` (order 2) passed the Phase 4 acceptance at 8f425906 (run 14361). Phase 5 close step in progress. Final acceptance and closeout pending.
 
-Updated 2026-12-22 (closeout): the base character track `riven_base_character_20261009` (order 2) is done and archived. Gate G5 did not pass: base 6.5, knight 7.5, goblin warrior 5.0. Gate G1 is pending. The open rows are on the card [base follow-ups](./tracks/riven_base_followup_20261222/) and the [game set](./tracks/riven_game_set_20261009/) card.
+Updated 2026-12-22 (closeout): the base character track `riven_base_character_20261009` (order 2) is done and archived. Gate G5 did not pass: base 6.5, knight 7.5, goblin warrior 5.0. Gate G1 is pending. The open rows are on the card [base follow-ups](./tracks/riven_base_followup_20261222/) and the [game set](./archive/riven_game_set_20261009/) card.
 
 Updated 2026-12-24: the world assets of the game set are on `master` (`46d455e8`). 65 of 68 passed review. The textured builds and the acceptance are open. The game set is split into five cards.
 
 Updated 2026-12-25: all 68 world assets of the game set are built and reviewed. 65 pass; 3 (`brazier`, `cauldron`, `fireplace`) are on the [world follow-ups](./tracks/riven_game_world_followups_20261224/) card. The Phase 3 acceptance is still open.
+
+Updated 2026-12-25 (closeout): the world assets card `riven_game_set_20261009` (order 3) is done and archived. Final acceptance passed at 0ec41ddf (run 17313). The other four game set cards stay open on their own cards. The open rows are the 3 assets, 13 extra models, and 23 extra avatar rows on the [world follow-ups](./tracks/riven_game_world_followups_20261224/) card.

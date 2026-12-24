@@ -56,10 +56,6 @@ The two history tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [~] **Track: Riven Lands game set, world assets: 68 rows**
-  *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: in progress. The world assets are on `master` (`46d455e8`): 65 of 68 passed review, 3 on the follow-ups card. The team completed the builds and reviews. Next: repeat final acceptance, then close the track.*
-
 - [ ] **Track: Riven Lands game set: characters**
   *Link: [./tracks/riven_game_characters_20261224/](./tracks/riven_game_characters_20261224/)*
   *Status: planned (`[ ]`). Body and stance pass. The two new faces pass on branch `riven-characters`, which is not merged.*
@@ -406,6 +402,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: planned. No work now.*
 
 ## Archived Tracks
+
+- [x] Riven Lands game set, world assets: 68 rows, completed 2026-12-25. The 68 world assets are built and reviewed: 65 pass and 3 (`brazier`, `cauldron`, `fireplace`) are on the world follow-ups card. Final acceptance passed at 0ec41ddf (run 17313). The merge of the world assets is `46d455e8`. The other four game set cards (characters, avatar pieces, sunken vault, world follow-ups) stay open on their own cards. Reviews A, B, and C passed at the final audit. No adversarial pass ran; the standard lane does not require one. The track moves to the archive.
+  *Link: [./archive/riven_game_set_20261009/](./archive/riven_game_set_20261009/)*
+  *Riven Lands game set, world slice: the 68 world assets, before any other production*
 
 - [x] Sentence panel handoff with the HUD touch fixes, completed 2026-12-24. The handoff of Forge `8ecf630b` holds three kit files and the Haunted Library stylesheet, and it went to the Monorepo session (message `msg_2a883300b0019RznTRvI2nahFh`). The Monorepo apply and the real-phone tap are steps on the Monorepo side and are not done. Forge records the returned commit sha when it arrives. No review ran; this is a light card. The track moves to the archive.
   *Link: [./archive/panel_handoff_touch_fixes_20261224/](./archive/panel_handoff_touch_fixes_20261224/)*

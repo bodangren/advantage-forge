@@ -1,6 +1,6 @@
 # Riven Lands game set
 
-Status: in progress. World slice of the Riven Lands game set. The merge of the world assets is done. The textured builds of the 65 accepted rows are done. All 68 world rows are built and reviewed: 65 pass and 3 (`brazier`, `cauldron`, `fireplace`) are on the follow-ups card. The Phase 6 record tasks are done (2026-12-25). The Phase 3 acceptance passed at `0ec41ddf` (run 17313). The open work is the track close. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
+Status: done, archived 2026-12-25. World slice of the Riven Lands game set. The merge of the world assets is done. The textured builds of the 65 accepted rows are done. All 68 world rows are built and reviewed: 65 pass and 3 (`brazier`, `cauldron`, `fireplace`) are on the follow-ups card. The Phase 6 record tasks are done (2026-12-25). Final acceptance passed at `0ec41ddf` (run 17313). The track is closed. Build started 2026-12-22 by PM order. The 68 world assets do not wait for the base closeout, because they do not use the body. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. Depends on `riven_base_character_20261009`. This plan owns the execution status of the world slice.
 
 PM order (2026-12-23):
 
@@ -18,10 +18,10 @@ PM order (2026-12-23):
 Card split (PM rule, 2026-12-24): a card has at most four open tasks, so each slice has its own card.
 
 - This card: the 68 world assets (Phase 3) and its close (Phase 6).
-- [Characters](../riven_game_characters_20261224/plan.md): the former Phase 2.
-- [Avatar pieces](../riven_game_avatar_pieces_20261224/plan.md): the former Phase 4.
-- [Sunken vault](../riven_game_sunken_vault_20261224/plan.md): the former Phase 5.
-- [World follow-ups](../riven_game_world_followups_20261224/plan.md): three follow-up assets, 13 extra models, and 23 extra avatar rows.
+- [Characters](../../tracks/riven_game_characters_20261224/plan.md): the former Phase 2.
+- [Avatar pieces](../../tracks/riven_game_avatar_pieces_20261224/plan.md): the former Phase 4.
+- [Sunken vault](../../tracks/riven_game_sunken_vault_20261224/plan.md): the former Phase 5.
+- [World follow-ups](../../tracks/riven_game_world_followups_20261224/plan.md): three follow-up assets, 13 extra models, and 23 extra avatar rows.
 
 The PM order above binds all five cards.
 

@@ -80,7 +80,7 @@ proportions and the surface treatment change (`docs/pack-layout.md`, `docs/hamle
 This spec is the shared spec of five cards. Each card owns the status of its slice.
 
 - World assets: this card ([plan](./plan.md)).
-- Characters: [riven_game_characters_20261224](../riven_game_characters_20261224/plan.md).
-- Avatar pieces: [riven_game_avatar_pieces_20261224](../riven_game_avatar_pieces_20261224/plan.md).
-- Sunken vault: [riven_game_sunken_vault_20261224](../riven_game_sunken_vault_20261224/plan.md).
-- World follow-ups: [riven_game_world_followups_20261224](../riven_game_world_followups_20261224/plan.md).
+- Characters: [riven_game_characters_20261224](../../tracks/riven_game_characters_20261224/plan.md).
+- Avatar pieces: [riven_game_avatar_pieces_20261224](../../tracks/riven_game_avatar_pieces_20261224/plan.md).
+- Sunken vault: [riven_game_sunken_vault_20261224](../../tracks/riven_game_sunken_vault_20261224/plan.md).
+- World follow-ups: [riven_game_world_followups_20261224](../../tracks/riven_game_world_followups_20261224/plan.md).

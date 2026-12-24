@@ -1,6 +1,6 @@
 # Riven Lands game set brief
 
-Track: `riven_game_set_20261009` ([plan](../../../measure/tracks/riven_game_set_20261009/plan.md)). The plan owns the order of work and the status.
+Track: `riven_game_set_20261009` ([plan](../../../measure/archive/riven_game_set_20261009/plan.md)). The plan owns the order of work and the status.
 Source of the tables: the Phase 1 recount of 2026-12-22 (`measure/runs/riven_game_set_20261009/game-set-draft.md`).
 
 ## Scope

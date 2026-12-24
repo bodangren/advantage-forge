@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "track": "riven_game_set_20261009",
+  "run_id": "17337",
+  "archived_at": "2026-12-25",
+  "track_base_sha": "1db35ee06b3d523078de7e36c81fef9fad12c281",
+  "audited_head_sha": "0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+  "pre_closeout_head_sha": "82034e7e62939091e6fc531d85deda5d5a9ec174",
+  "audited_head_is_pre_closeout_head": false,
+  "audited_head_relation": "HEAD moved after the final acceptance by two closeout record commits: 4f34eed5 added final-acceptance-0ec41ddf.json and .log, and 82034e7e marked the Phase 3 acceptance task [x] in plan.md. No product file changed between 0ec41ddf and 82034e7e.",
+  "closeout_commit_sha": "the commit that adds this file",
+  "lane": "standard: Phase 1 Review A, Phase 3 Reviews A, B, and C with one acceptance, Phase 6 Review A, and final acceptance",
+  "audits": [
+    {
+      "role": "review-a",
+      "run_id": "17230",
+      "phase": "Phase 1: Contract and scope",
+      "audited_head_sha": "e9fee90414045d23bd5768cb0ff27012e7d1608a",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-a-p1-e9fee904.json",
+      "note": "No blocking finding. Three nonblocking notes (F1, F2, F3) are on riven_game_world_followups_20261224."
+    },
+    {
+      "role": "review-a",
+      "run_id": "17218",
+      "phase": "Phase 3: World assets (68 rows)",
+      "audited_head_sha": "127b7f8f55fae495ce9dbdd10b17452129bcb380",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-a-127b7f8f.json",
+      "note": "Final Phase 3 round. Earlier rounds: review-a-34532df4 pass, review-a-1588428a fail, review-a-3a9cf14e fail."
+    },
+    {
+      "role": "review-b",
+      "run_id": "17154",
+      "phase": "Phase 3: World assets (68 rows)",
+      "audited_head_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-b-1588428a.json",
+      "note": "Final Phase 3 round. Earlier rounds: review-b-34532df4 fail, review-b-997520eb pass."
+    },
+    {
+      "role": "review-c",
+      "run_id": "17210",
+      "phase": "Phase 3: World assets (68 rows)",
+      "audited_head_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-c-3a9cf14e.json"
+    },
+    {
+      "role": "vision-review",
+      "run_id": "17208",
+      "phase": "Phase 3 art recheck",
+      "audited_head_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-art-recheck-3a9cf14e.json",
+      "note": "wildflowers 8.2 and plaster-wall-door 7.1, both above the 7.0 bar."
+    },
+    {
+      "role": "review-a",
+      "run_id": "17246",
+      "phase": "Phase 6: Close",
+      "audited_head_sha": "493961aaf7df043915d5bdaed418885c868bf8b9",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/review-a-p6-493961aa.json",
+      "note": "No blocking finding. Records that nine of ten tasks were done and Phase 3 acceptance was the only open task."
+    },
+    {
+      "role": "final-acceptance",
+      "run_id": "17285",
+      "phase": "track final",
+      "audited_head_sha": "ef1125214bdb0a230a7b713c3c8589b9f1da0973",
+      "status": "fail",
+      "file": "measure/runs/riven_game_set_20261009/final-acceptance-ef112521.json",
+      "note": "FA-1 blocker: committed run records held home folder paths and the owner address. Fixed in 0ec41ddf. FA-2 nit: the registry next action was stale."
+    },
+    {
+      "role": "final-acceptance",
+      "run_id": "17313",
+      "phase": "track final",
+      "audited_head_sha": "0ec41ddfb990692abc3853cad9d53d549b3ca42b",
+      "status": "pass",
+      "file": "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json",
+      "note": "Final acceptance passes. No product file changed since ef112521. One nonblocking nit (FA-3) on double angle brackets in a scrubbed record."
+    }
+  ],
+  "records_added_in_closeout": [
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.json (commit 4f34eed5)",
+    "measure/runs/riven_game_set_20261009/final-acceptance-0ec41ddf.log (commit 4f34eed5)",
+    "measure/runs/riven_game_set_20261009/prereq-997520eb.json (unchanged bytes; a regex match on home is the repository path measure/runs/scene_additions_20261129/home/home.png)",
+    "measure/runs/riven_game_set_20261009/closeout-17337.log",
+    "measure/archive/riven_game_set_20261009/automation-supervisor-closeout-manifest.json"
+  ],
+  "excluded_untracked": [
+    "measure/runs/riven_game_set_20261009/*.png (pictures)",
+    "measure/runs/riven_game_set_20261009/marks-audit.json",
+    "measure/runs/riven_game_set_20261009/marks-audit.log"
+  ],
+  "task_markers": "pass: the archived plan holds 10 [x] tasks, 0 [~] tasks, 0 [ ] tasks, and 0 [b] tasks. Each [x] task carries a commit SHA or a result path.",
+  "gates": {
+    "generate": "./measure/generate.sh: exit 0 (Generated 4 Measure facts; measure/generated/status.md updated for the archive move and the world follow-ups checkbox cleanup)",
+    "doctor": "./measure/doctor.sh: exit 0 (Measure doctor found no structural errors; boundary check tests/apk3d/imports.test.ts 4 passed)",
+    "generate_check": "node measure/tools/generate.mjs --check: exit 0 (Measure facts are current (4 files))",
+    "test_suite": "Not run at closeout: the orchestrator brief prohibits a test suite and a build. Final acceptance run 17313 cites PREREQ PASS on 0ec41ddf with the full suite. The plan records the full suite at 019832af: 6080 passed, 1 failed (ADV3-22e, fixed in b3bcb697), 15 expected fail, 29 skipped, and the fix file at 71 passed and 5 expected fail."
+  },
+  "antipatterns": {
+    "registry_file": "measure/anti-patterns.md does not exist in this repository. The checks below use the IDs of the closeout role.",
+    "A5": "clean: each pass claim in the plan and the registry entry has a result file or a commit. The plan has no PASS=N, FAIL=0, or all-checks-pass claim.",
+    "A6": "clean: the archived registry entry states 65 pass and 3 follow-ups, the final acceptance pass at 0ec41ddf (run 17313), the passed reviews, and that no adversarial pass ran because the standard lane does not require one.",
+    "A9": "clean: no test, script, or source file names the active track path. No fix is needed."
+  },
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md (registry link, moved to the archived section)",
+    "measure/generated/status.md (regenerated)",
+    "measure/riven-lands-roadmap.md (three links, one new closeout line)",
+    "measure/status.md (one link)",
+    "packs/riven-lands/briefs/game-set.md (plan link)",
+    "measure/archive/riven_game_set_20261009/plan.md and spec.md (sibling links repointed to ../../tracks/)",
+    "measure/tracks/riven_game_characters_20261224/{plan.md,spec.md,metadata.json} (links and evidence path to the archive)",
+    "measure/tracks/riven_game_avatar_pieces_20261224/{plan.md,spec.md,metadata.json} (links and evidence path to the archive)",
+    "measure/tracks/riven_game_sunken_vault_20261224/{plan.md,spec.md,metadata.json} (links and evidence path to the archive)",
+    "measure/tracks/riven_game_world_followups_20261224/{plan.md,spec.md,metadata.json} (links and evidence path to the archive; the Record only lines became plain bullets)",
+    "measure/runs/ (history records, not changed)"
+  ],
+  "a9_fix": "Not needed: git grep found no test, script, or source file with the active track path; git ls-files 'tests/*.sh' has zero files (final acceptance evidence). The only hit under tests/ is a comment in tests/riven-phase4-adversarial-r3.test.ts that names the track ID, not a path. The brief prohibits a test suite, so no heavy-run gate was started.",
+  "plan_followups_card_update": "measure/tracks/riven_game_world_followups_20261224/plan.md: the nine Record only checkbox lines under the Record only heading became plain bullets, so only the three real tasks stay open boxes. Generated plan task count changes from 12 to 3. Other four cards stay planned and open.",
+  "retained_evidence": "all text records under measure/runs/riven_game_set_20261009/ (the final acceptance records, prerequisite record, review records, and batch logs) and the archived track folder with its closeout manifest.",
+  "artifact_cleanup": "none: the orchestrator named no bulky artifacts to delete. Pictures and marks-audit files stay untracked out of git as the orchestrator directed.",
+  "tech_debt": "none added: the 3 follow-up assets, 13 extra models, and 23 extra avatar rows are open tasks on riven_game_world_followups_20261224. No new debt row is warranted.",
+  "lessons_learned": "none added: no new lesson is warranted for this closeout."
+}

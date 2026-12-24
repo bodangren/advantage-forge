@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 17337
+role: measure-closeout
+status: pass
+track: riven_game_set_20261009
+phase: track close
+commits: 4f34eed5 (final acceptance record), 82034e7e (Phase 3 acceptance task marked done), the closeout commit that adds this file
+tests_run: ./measure/generate.sh exit 0 (Generated 4 Measure facts); ./measure/doctor.sh exit 0 (no structural errors, 4 boundary tests passed); node measure/tools/generate.mjs --check exit 0 (Measure facts are current, 4 files); no full test suite or build (the brief prohibits them)
+files: measure/archive/riven_game_set_20261009/ (plan.md, spec.md, metadata.json, index.md, automation-supervisor-closeout-manifest.json); measure/tracks.md; measure/generated/status.md; measure/riven-lands-roadmap.md; measure/status.md; packs/riven-lands/briefs/game-set.md; measure/tracks/riven_game_{characters,avatar_pieces,sunken_vault,world_followups}_20261224/{plan.md,spec.md,metadata.json}; measure/runs/riven_game_set_20261009/prereq-997520eb.json; measure/runs/riven_game_set_20261009/closeout-17337.log
+plan_updates: archived plan status set done and archived 2026-12-25; Phase 3 acceptance task [x] with commit 4f34eed5; sibling links repointed to ../../tracks/; world follow-ups Record only checkboxes became plain bullets; metadata status done, completed 2026-12-25, actual_tasks 10
+known_failures: none blocking; FA-3 nit on double angle brackets in a scrubbed record stays nonblocking; the 3 follow-up assets, 13 extra models, and 23 extra avatar rows stay open on riven_game_world_followups_20261224
+handoff: Track riven_game_set_20261009 is archived on master. Orchestrator audit can confirm A9: no test or script names the active path. Pictures and marks-audit files stay untracked out of git. Facts changed: none.
+END_MEASURE_AGENT_RESULT

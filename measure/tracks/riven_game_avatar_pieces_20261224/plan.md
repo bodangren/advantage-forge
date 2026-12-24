@@ -1,8 +1,8 @@
 # Riven Lands game set: avatar pieces
 
-Status: planned (`[ ]`). Some pieces are built and on `master`. No task is in work. Split from [riven_game_set_20261009](../riven_game_set_20261009/plan.md) on 2026-12-24. This plan owns the execution status of its slice.
+Status: planned (`[ ]`). Some pieces are built and on `master`. No task is in work. Split from [riven_game_set_20261009](../../archive/riven_game_set_20261009/plan.md) on 2026-12-24. This plan owns the execution status of its slice.
 
-The PM order of 2026-12-23 in the [game set plan](../riven_game_set_20261009/plan.md) binds this card.
+The PM order of 2026-12-23 in the [game set plan](../../archive/riven_game_set_20261009/plan.md) binds this card.
 
 At close, update this plan, `packs/riven-lands/reviews.json`, the scope map (pack `riven-lands`), and the Riven Lands roadmap. Then run `./measure/generate.sh` and `./measure/doctor.sh`.
 
