@@ -148,3 +148,4 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Result (2026-12-25): the roadmap line and the follow-ups card lines are added. The follow-ups card holds the three Phase 1 Review A notes and the F6 test maintenance note.
 - [x] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`. (`ce58422d`)
   - Result (2026-12-25): `./measure/generate.sh` regenerated 4 Measure facts, and `./measure/doctor.sh` reported no structural errors at `ce58422d`.
+  - Result (2026-12-25): after the mark commit `d90141c4`, `./measure/generate.sh` reports the facts current and `./measure/doctor.sh` reports no structural errors.
