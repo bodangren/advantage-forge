@@ -1,0 +1,38 @@
+track: redrawn_marks_release_20261223
+run_id: 17014
+role: closeout
+role_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+audited_head_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90
+pre_closeout_head_sha: 2f42c297ddaa020d68a55e8ada50a14bf85b8a91
+archive_commit_sha: 2bdc3fd8e3c29342448b89c1bc2b7aa233d937bf
+
+Actions:
+- Copied prereq-32afc63f.json from /home/daniebo/Desktop/advantage-forge-release/measure/runs/redrawn_marks_release_20261223/ (sha256 7c5802f69b3c15c5bb8805e3f0825cd7601986f23aef3cd93d41b877769829df).
+- Marked review/final-acceptance task [x] with commit 32afc63f and recorded review/acceptance results.
+- Fixed plan.md status/live-site-check wording (lines near 3 and 154) and spec.md demo publish commits (added 9b17f60e, 903c39f7).
+- Archived track to measure/archive/redrawn_marks_release_20261223/ and updated tracks.md (no redrawn_marks_release_20261223 line above ## Archived Tracks).
+- Updated TD-17 in measure/tech-debt.md (no new line) to record missing --testTimeout=120000 in measure/gates.json PROJECT_TESTS.
+- Verified marks-demo-art == origin/gh-pages == 903c39f708f7521f5fa45596cab3d640d9dcc68a and deleted local branch marks-demo-art.
+- Verified duel commits exist (8413333e, c1cadf74); branches duel/d-16013-b and duel/d-16123-b not found locally.
+- Fixed broken riven_game_set_20261009 plan link caused by archive move.
+- ./measure/generate.sh -> exit 0
+- ./measure/doctor.sh -> exit 0 (boundary check 1 file, 4 tests passed; "Measure doctor found no structural errors.")
+
+Not run:
+- Full test suite / Vitest / forge build or render (forbidden by prompt; another role running full suite).
+
+Result: PASS
+
+MEASURE_AGENT_RESULT
+run_id: 17014
+role: closeout
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+commits: 2bdc3fd8, cb3996dd
+tests_run: no full suite/Vitest/forge build or render (forbidden by prompt; another role running full suite). ./measure/generate.sh -> exit 0. ./measure/doctor.sh -> exit 0 (1 file, 4 tests passed).
+files: measure/archive/redrawn_marks_release_20261223/{automation-supervisor-closeout-manifest.json,index.md,metadata.json,plan.md,spec.md}; measure/runs/redrawn_marks_release_20261223/{prereq-32afc63f.json,final-acceptance-32afc63f.json,final-acceptance-32afc63f.log,closeout-32afc63f.json,closeout-32afc63f.log}; measure/tracks.md; measure/tech-debt.md; measure/generated/status.md; measure/tracks/riven_game_set_20261009/plan.md (link fix caused by archive move)
+plan_updates: review/final-acceptance task marked [x] with commit 32afc63f and recorded results; plan status/live-site-check wording fixed; spec demo publish commits 9b17f60e and 903c39f7 added; track archived; metadata set to done
+known_failures: none
+handoff: Orchestrator runs the closeout role gate; live step (website files, screenshots, live coin check) remains on monorepo release card and is not done.
+END_MEASURE_AGENT_RESULT
