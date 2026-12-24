@@ -112,10 +112,13 @@ Track: `redrawn_marks_release_20261223`.
   - Checked on 2026-12-24: monorepo `origin/master` at `8a7c1bfe5` (remote head) has none of the website files of `ae8636c9d`, `6d760d1d7`, and `b5dcb6a9f`.
   - The monorepo answer of 2026-12-24 puts all six screenshots on its cards.
   - No Forge action occurs before the result of the live step. The card closes, with the gates of its lane, after that result.
+  - Monorepo report of 2026-12-24: the coin icon commit `4a42c08fc2f09420b030e97ad9078abcf9dd284a` is on monorepo `master` (merge `4e5b3907e`). All checks of the pull request passed.
+  - The coin icon goes live on 28 December in the evening. The monorepo project checks the live file then.
+  - At `4e5b3907e`, the website experience files still differ from `b5dcb6a9f`. The website files are not on `master` yet.
 - [x] Task: Record the monorepo commit of the coin handoff `out/monorepo-sync/handoff-coin-ca950392.md`. (`4a42c08fc`)
   - Monorepo answer of 2026-12-24.
   - Commit: `4a42c08fc2f09420b030e97ad9078abcf9dd284a`, branch `primary-word-practice`, pull request 33.
-  - The commit was not pushed at the time of the answer. It joins monorepo `master` after a website push.
+  - The commit was not pushed at the time of that first answer. A later report, under the live-step line, puts it on monorepo `master`.
   - It holds only `coin.webp` and `skin.json` (1.2.3). Both sha256 values matched.
   - Monorepo tests: 37 files and 562 tests pass.
   - In a local preview, the new coin shows in the top bar, on the lesson summary, and at the shop prices.
