@@ -22,7 +22,7 @@ import type { KnightExceptionId } from './helpers/riven-port-allowances.js';
 //   [real]     reads the Riven knight source. Each row fails first with `missing source: <path>` while
 //              the file does not exist, and holds at Green. No row meshes with textures.
 //   [guard]    a fact that holds at Red and must stay true: the chibi facts (KN-G2), and the ADV3-F1
-//              guard that no Riven source declares `equip.hold` (KN-G1).
+//              guard that each Riven source declares the `equip.hold` of its Chibi Quest source (KN-G1).
 //   [fixture]  the helper and the guard on small inline assets. They pass at Red.
 //
 // The owner has not answered the five exceptions of spec FR-8. The orchestrator accepted them as an
@@ -479,13 +479,15 @@ describe('KN-N one injected change gives exactly its line', () => {
 interface Source {
   readonly file: string;
   readonly def: AssetDefinition;
+  /** The Chibi Quest source of the same file name, when one exists. */
+  readonly chibi?: AssetDefinition;
 }
 
-/** The files whose asset definition declares `equip.hold`. It reads the value, not the text (a kind option `hold` is an arm pose). */
-const holdFindings = (sources: readonly Source[]): string[] => sources.filter(({ def }) => def.equip?.hold !== undefined).map(({ file }) => file);
+/** The files whose `equip.hold` differs from the Chibi Quest source. It reads the value, not the text (a kind option `hold` is an arm pose). */
+const holdFindings = (sources: readonly Source[]): string[] => sources.filter(({ def, chibi }) => def.equip?.hold !== chibi?.equip?.hold).map(({ file }) => file);
 
 describe('KN-G guards', () => {
-  it('[guard] KN-G1 no top-level Riven source declares equip.hold (ADV3-F1: portParity does not read it)', REAL, async () => {
+  it('[guard] KN-G1 each top-level Riven source declares the equip.hold of its Chibi Quest source', REAL, async () => {
     const dir = resolve(ROOT, ASSETS_DIR);
     const files = readdirSync(dir)
       .filter((file) => file.endsWith('.ts') && statSync(join(dir, file)).isFile())
@@ -495,9 +497,11 @@ describe('KN-G guards', () => {
     for (const file of files) {
       const mod = (await import(pathToFileURL(join(dir, file)).href)) as { default?: AssetDefinition };
       expect(mod.default, `${file} has a default asset export`).toBeDefined();
-      sources.push({ file, def: mod.default! });
+      const source = resolve(ROOT, 'assets', file);
+      const chibi = existsSync(source) ? ((await import(pathToFileURL(source).href)) as { default: AssetDefinition }).default : undefined;
+      sources.push({ file, def: mod.default!, ...(chibi ? { chibi } : {}) });
     }
-    expect(holdFindings(sources), 'sources that declare equip.hold').toEqual([]);
+    expect(holdFindings(sources), 'sources whose equip.hold differs from the Chibi Quest source').toEqual([]);
   });
 
   it('[guard] KN-G2 the chibi facts are real: plume, clothing, feathers on plume, 8 clips, no knife.L', REAL, async () => {
@@ -599,6 +603,8 @@ describe('KN-F fixtures', () => {
     expect(holdFindings([{ file: 'fixture-shield.ts', def: shield }]), 'the guard names the source').toEqual(['fixture-shield.ts']);
     expect(holdFindings([{ file: 'fixture-plain.ts', def: plain }, { file: 'fixture-bare.ts', def: bare }]), 'no hold, no finding').toEqual([]);
     expect(holdFindings([{ file: 'a.ts', def: plain }, { file: 'fixture-shield.ts', def: shield }, { file: 'b.ts', def: bare }]), 'one of three').toEqual(['fixture-shield.ts']);
+    expect(holdFindings([{ file: 'kept.ts', def: shield, chibi: shield }]), 'the same hold as the source, no finding').toEqual([]);
+    expect(holdFindings([{ file: 'dropped.ts', def: plain, chibi: shield }]), 'a dropped hold').toEqual(['dropped.ts']);
   }, FIXTURE.timeout);
 
   it('[fixture] KN-F2 the fixture knight pair with no change gives no difference and the counts of the knight', async () => {

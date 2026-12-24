@@ -11,7 +11,7 @@ import type { AssetDefinition } from '../../src/asset.js';
 //   - the clip names and the loop flag of each clip (`loop` defaults to true);
 //   - the slot names, the option names of each slot in order (the first option is the default), and
 //     the preset names with the pick of each preset;
-//   - the `equip` slot, and whether the `equip` block exists.
+//   - the `equip` slot and hold, and whether the `equip` block exists.
 // It does not compare sizes, joints, colors, fit scale, or meshes: a port builds those anew.
 //
 // Each allowed difference is listed in the test that calls it (the `allowed` argument). A listed item
@@ -64,6 +64,8 @@ interface Facts {
   readonly slots: ReadonlyMap<string, readonly string[]>;
   readonly presets: ReadonlyMap<string, ReadonlyMap<string, string>>;
   readonly equipSlot: string | undefined;
+  /** How a hand slot holds the piece; an omitted `hold` is `grip`. */
+  readonly equipHold: string;
   readonly hasEquip: boolean;
 }
 
@@ -87,6 +89,7 @@ async function factsOf(def: AssetDefinition): Promise<Facts> {
     slots,
     presets,
     equipSlot: def.equip?.slot,
+    equipHold: def.equip?.hold ?? 'grip',
     hasEquip: def.equip !== undefined,
   };
 }
@@ -219,7 +222,10 @@ export async function portParity(chibiDef: AssetDefinition, rivenDef: AssetDefin
 
   // The equip block and its slot.
   if (chibi.hasEquip !== riven.hasEquip) lines.push(chibi.hasEquip ? 'equip block is missing in the port' : 'equip block is extra in the port');
-  else if (chibi.equipSlot !== riven.equipSlot) lines.push(`equip slot is '${riven.equipSlot}' in the port and '${chibi.equipSlot}' in the source`);
+  else {
+    if (chibi.equipSlot !== riven.equipSlot) lines.push(`equip slot is '${riven.equipSlot}' in the port and '${chibi.equipSlot}' in the source`);
+    if (chibi.equipHold !== riven.equipHold) lines.push(`equip hold is '${riven.equipHold}' in the port and '${chibi.equipHold}' in the source`);
+  }
 
   // The lists themselves: a repeated or an unused item is a difference.
   for (const allowance of [omitBodies, extraBodies, rigid, omitBones, extraBones, omitClips, extraClips]) lines.push(...allowance.problems());

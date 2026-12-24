@@ -602,7 +602,7 @@ describe('adversarial: the knight allowance list is exact and cannot hide a diff
   });
 });
 
-// ----------------------------------------------------------------------------- PORTING.md Route B (ADV4-18 is an it.fails defect row)
+// ----------------------------------------------------------------------------- PORTING.md Route B (ADV4-18 pins the scale value)
 
 function routeB(doc: string): string {
   const start = doc.indexOf('## Route B:');
@@ -631,7 +631,7 @@ async function headFraction(data: Collected, root: THREE.Object3D): Promise<numb
 }
 
 describe('adversarial: PORTING.md Route B states the goblin kind as it is built', () => {
-  it.fails('[adv][defect ADV4-F2] ADV4-18 PORTING.md Route B states the RIVEN_GOBLIN.scale value that the source exports', () => {
+  it('[adv] ADV4-18 PORTING.md Route B states the RIVEN_GOBLIN.scale value that the source exports', () => {
     const doc = readFileSync(PORTING, 'utf8');
     const hit = /RIVEN_GOBLIN\.scale\W+which is (-?\d+(?:\.\d+)?)/.exec(routeB(doc));
     expect(hit, 'Route B names the value of RIVEN_GOBLIN.scale').not.toBeNull();

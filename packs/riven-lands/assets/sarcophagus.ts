@@ -97,7 +97,7 @@ const stoneBump = (x: number, y: number, z: number): number =>
 export default defineAsset({
   name: 'sarcophagus',
   description:
-    'Riven Lands stone sarcophagus: a tapered hollow coffin of weathered slabs on two plinths, carved side panels, a skull crest, and a heavy cracked lid with a cross, slid ajar.',
+    'Riven Lands stone sarcophagus: a tapered hollow coffin of weathered slabs on two plinths, carved side panels, a skull crest, and a heavy cracked lid with an inset long diamond, slid ajar.',
   detail: 0.012,
   reference: 'packs/riven-lands/mockups/game-set/sarcophagus.jpg',
   texture: { size: 1024 },
@@ -284,18 +284,23 @@ export default defineAsset({
     // ------------------------------------------------------------------ lid
     const lidSlab = prism(0, -0.05, 0.05, 0.01);
     const lidPlateau = prism(-0.1, 0.02, 0.12, 0.012);
-    const cross = sdf
-      .union(
-        sdf.box([0.46, 0.03, 0.12], 0.005).at(0, 0.12, 0),
-        sdf.box([0.12, 0.03, 0.3], 0.005).at(0, 0.12, 0),
+    const lidSolid = sdf.union(lidSlab, lidPlateau);
+    // A long diamond cut into the plateau top.
+    const inset = sdf
+      .extrude(
+        profile.polygon([
+          [-0.27, 0],
+          [0, -0.11],
+          [0.27, 0],
+          [0, 0.11],
+        ]),
+        0.036,
       )
-      .at(-0.08, 0, 0);
-    const lidSolid = sdf.union(lidSlab, lidPlateau, cross);
+      .rotateX(-90)
+      .at(-0.08, 0.12, 0);
 
-    // A carved frame line around the plateau, broken where the cross arms reach it.
-    const frameLine = prism(-0.135, 0.103, 0.14, 0)
-      .subtract(prism(-0.155, 0, 0.3, 0))
-      .subtract(cross.round(0.012));
+    // A carved frame line around the plateau.
+    const frameLine = prism(-0.135, 0.103, 0.14, 0).subtract(prism(-0.155, 0, 0.3, 0));
     // The crack of the source, now a jagged cut through the top and down both sides.
     const crackLine: [number, number][] = [
       [0.66, -0.4],
@@ -336,21 +341,21 @@ export default defineAsset({
       chip(-0.72, 0.12, 0.2, 0.05, 9),
       chip(0.68, 0.12, -0.13, 0.04, 10),
     );
-    const lidShape = lidSolid.subtract(lidChips, frameLine, crack, edgeCut);
+    const lidShape = lidSolid.subtract(lidChips, frameLine, crack, edgeCut, inset);
 
     const lidPaint = (x: number, y: number, z: number): Rgb => {
-      const onCross = cross.dist(x, y, z) < 0.004 && y > 0.118;
+      const onInset = inset.dist(x, y, z) < 0.004 && y > 0.095;
       const top = y > 0.106;
       const slab = slabOf(x, [-0.6, -0.08, 0.66]) + (z > 0 ? 0 : 5);
       let c: Rgb;
-      if (onCross) c = mixRgb(weathered(x, y, z, 1, 41), EDGE, 0.75);
+      if (onInset) c = mixRgb(weathered(x, y, z, 1, 41), EDGE, 0.75);
       else if (top) c = mixRgb(weathered(x, y, z, x > 0.45 - z ? 1 : 2, 43), STONE_LIGHT, 0.45);
       else c = mixRgb(weathered(x, y, z, slab, 47), STONE_DARK, 0.1);
       c = mixRgb(c, EDGE, arris(lidShape, x, y, z) * 0.75);
       c = mossy(c, x, y, z, 0.6 * clamp01((-x - 0.4) * 2.1));
       const depth = -lidSolid.dist(x, y, z);
       if (lidChips.dist(x, y, z) < 0.006) c = mixRgb(c, STONE_LIGHT, 0.3);
-      else c = mixRgb(c, JOINT, smoothstep(0.003, 0.009, depth) * 0.85);
+      else if (!onInset) c = mixRgb(c, JOINT, smoothstep(0.003, 0.009, depth) * 0.85);
       return y < -0.04 ? mixRgb(c, INSIDE, 0.5) : c;
     };
 

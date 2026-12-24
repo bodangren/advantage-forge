@@ -61,13 +61,13 @@ describe('adversarial rerun 3: the shield cell keeps a live base number', () => 
 
 describe('adversarial rerun 3: the recorded Phase 5 measures still match the live builds', () => {
   // The recorded heights of the three rigs. The art rounds of riven_game_set_20261009 gave the
-  // base the sculpted body (1.607 m with hair) and reworked the goblin warrior (1.518 m, ear tips
+  // base the sculpted body (1.607 m with hair) and reworked the goblin warrior (1.511 m, ear tips
   // to the boot soles). The knight keeps its Phase 5 measure of 1.931 m. A later rework that moves
   // a height must update the record; this row makes a silent move loud.
   const MEASURES = [
     ['base', baseDef, 1.607],
     ['knight', knightDef, 1.931],
-    ['goblin', goblinDef, 1.518],
+    ['goblin', goblinDef, 1.511],
   ] as const;
   it('[adv] ADV4-29 the built Riven base, knight, and goblin warrior heights equal the recorded measures within 5 mm', LONG, async () => {
     expect(MEASURES.length, 'recorded measures checked').toBe(3);

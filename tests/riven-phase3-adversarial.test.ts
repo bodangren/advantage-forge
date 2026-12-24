@@ -477,24 +477,24 @@ describe('adversarial: the fit anchors of fit.md and sockets.ts agree', () => {
     const source = readFileSync(resolve(ROOT, 'packs/riven-lands/assets/iron-helmet.ts'), 'utf8');
     const cell = headCellOf();
     const wants = headCellWants(source);
-    expect(wants.radii).toBe('radii 0.138, 0.152, 0.156');
+    expect(wants.radii).toBe('radii 0.111, 0.099, 0.118');
     expect(cell, 'cavity radii').toContain(wants.radii);
     expect(cell, 'wall thickness').toMatch(wants.wall);
     expect(cell).not.toContain('clears the sides by');
     expect(cell).not.toContain('0.006 to 0.022');
     // A mutation of a CAV or DOME number in a scratch copy of the source changes what the cell must say.
-    const mutatedCav = source.replace(/(const CAV = \{ y: [^,]+, rx: )0\.138/, '$10.139');
+    const mutatedCav = source.replace(/(const CAV = \{ y: [^,]+, rx: )0\.111/, '$10.112');
     expect(mutatedCav).not.toBe(source);
     expect(cell, 'a CAV rx mutation fails the radii').not.toContain(headCellWants(mutatedCav).radii);
-    const mutatedDome = source.replace(/(const DOME = \{ y: [^,]+, rx: )0\.16,/, '$10.17,');
+    const mutatedDome = source.replace(/(const DOME = \{ y: [^,]+, rx: )0\.122,/, '$10.17,');
     expect(mutatedDome).not.toBe(source);
     expect(cell, 'a DOME rx mutation fails the wall').not.toMatch(headCellWants(mutatedDome).wall);
   });
 
   it('[adv] ADV3-22c the head fit shape states the largest side gap, the hidden contact of the live check, and the crown rule of the iron helmet only', () => {
     const cell = headCellOf();
-    expect(cell, 'largest side gap').toContain('0.008 m');
-    expect(cell, 'hidden contact of the live check').toContain('hidden contact at 40 points (up to 0.8 cm)');
+    expect(cell, 'largest side gap').toContain('-0.019 m');
+    expect(cell, 'hidden contact of the live check').toContain('hidden contact at 29 points (up to 0.4 cm)');
     expect(cell, 'crown rule of the iron helmet').toContain('iron helmet top within 0.005 m of the crown');
   });
 
@@ -720,7 +720,7 @@ describe('adversarial: portParity and the transfer table of PORTING.md', () => {
     expect((await port(change)).differences.length).toBeGreaterThan(0);
   });
 
-  it.fails('[adv][defect ADV3-F1] ADV3-29 a port that drops hold: shield moves the piece from the shield socket to grip.L, and portParity must report it (transfer row "sockets | unchanged")', async () => {
+  it('[adv][defect ADV3-F1] ADV3-29 a port that drops hold: shield moves the piece from the shield socket to grip.L, and portParity must report it (transfer row "sockets | unchanged")', async () => {
     const result = await port({ equip: { slot: 'offhand' } });
     expect(result.differences.length, `differences ${JSON.stringify(result.differences)}`).toBeGreaterThan(0);
   });

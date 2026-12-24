@@ -222,6 +222,8 @@ export default defineAsset({
       .at(0, 0.07, 0)
       .intersect(sdf.halfSpace([0, -1, 0], 0))
       .paintFn(buried);
+    // The flat base keeps the ground patch of the source core (0.258 x 0.22 m).
+    const base = sdf.cylinder(0.11, 0.014).scale([1.17, 1, 1]).at(0, 0.007, 0).paintFn(buried);
 
     const crown: Coin[] = CROWN.map(([x, z, y, rx, rz], i) => ({
       at: [x, y, z],
@@ -247,7 +249,7 @@ export default defineAsset({
       goblet().rotate(0, 0, -78).at(0.02, 0.155, 0.15),
     );
 
-    k.body('gold', sdf.union(mound, coins, cups), {
+    k.body('gold', sdf.union(mound, base, coins, cups), {
       color: GOLD,
       roughness: 0.4,
       metalness: 0.75,

@@ -382,5 +382,120 @@
     "next": "Cut a shallow tapered channel from the front notch into the visible painted crack.",
     "reviewer": "openai/gpt-6.2-sol#high",
     "reviewedAt": "2026-12-22T17:08:56.000Z"
+  },
+  "rubble": {
+    "overall": 7.4,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "Angular faces and cut cracks distinguish broken masonry from rounded boulders. The top stone connects to the main heap mesh. The small stones reach the floor.",
+    "issues": [
+      "The source has a small cluster, not a high mound. The smaller cluster and the retained moss are correct."
+    ],
+    "next": "Reduce the moss shell at its exposed edges so the patches stay flat against the stone.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T18:35:56.000Z"
+  },
+  "gold-pile": {
+    "overall": 7.3,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The hollow goblets, coin edges, and two teal gems read as treasure. Some round marks on the exposed core look painted rather than stacked.",
+    "issues": [
+      "The source has no stone pedestal. Keeping three goblets, two gems, and five ground coins is correct."
+    ],
+    "next": "Move two hidden flank coins onto the exposed side and back patches. Keep them inside the existing envelope.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T18:35:56.000Z"
+  },
+  "torch-sconce": {
+    "overall": 7.7,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The yellow core and orange tips remain visible against stone at 128 px. The two detached flecks are sparks. The back hides the flame as expected.",
+    "issues": [
+      "The source's tall wall strip remains. The round plate matches the mockup. It stays inside the wall width and keeps its mounting position."
+    ],
+    "next": "Extend the warm stone tint onto the nearest upper block without increasing the brightness of the whole flame.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T18:35:56.000Z"
+  },
+  "arch": {
+    "overall": 7.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The pale wedge stones, two piers, and dark recess read at small sizes. The ledges read as thin trim bars rather than bearing stones.",
+    "issues": [
+      "The rectangular wall field and dark panel come from the source. The asset is a recessed doorway, not the mockup's freestanding open arch."
+    ],
+    "next": "Reduce the pale highlight at the front of each ledge. Keep the inner edge and the wall ends unchanged.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T18:35:56.000Z"
+  },
+  "altar": {
+    "overall": 7.5,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The heavy slab, cut joints, and warm lamps read as a stone altar. The lower bevel restores the floor section. The two changed outer marks match the source's inward-pointing triangles.",
+    "issues": [
+      "The broad stone slab, two lamps, and five front marks follow the source. The mockup's third lamp and central plaque are not required.",
+      "The FR-7 re-check closed: commit af1afdfa restores the floor section and the two outer marks."
+    ],
+    "next": "Close this review round.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T19:23:34.000Z"
+  },
+  "hanging-cage": {
+    "overall": 7.0,
+    "group": "Riven game set",
+    "verdict": "pass",
+    "summary": "The bars, hoop, chain, and door read as a hanging cage. The bars look chalky, but they separate from the black interior. The iron mesh connects at the tray, cap, door, and chain.",
+    "issues": [
+      "The source has a dark core, a wide belly, and an ajar door. Keeping them is correct. The mockup has finer, darker iron."
+    ],
+    "next": "Reduce roughness only on the worn rims to make the iron read against the mottled bars.",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T19:23:34.000Z"
+  },
+  "dirt-ground": {
+    "overall": 7.2,
+    "group": "Riven game set",
+    "verdict": "fail",
+    "summary": "Muted tan separates this floor from the darker forest floor. The five pebbles reach the slab. The fine cracks almost disappear in the sprite.",
+    "issues": [
+      "The square rim and sparse pebbles follow the source. A raised rubble rim would make a grid around the walking surface.",
+      "Failed on FR-7: a 7.87 mm trough across a 2 m join.",
+      "Failed on the joint (FR-7), fixed and awaiting re-check."
+    ],
+    "next": "Re-check the joint (FR-7).",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T19:23:34.000Z"
+  },
+  "forest-ground": {
+    "overall": 7.1,
+    "group": "Riven game set",
+    "verdict": "fail",
+    "summary": "The muted moss, dark loam, and warm leaf colors identify forest ground. The similar leaf shapes read as evenly scattered chips in the sprite.",
+    "issues": [
+      "The source scatters leaves over the top. It has no raised border of roots, rocks, and moss. The asset correctly avoids that border.",
+      "Failed on FR-7: a 15.38 mm surface step at a 2 m join, and an open joint at the 2.002 m pitch.",
+      "Failed on the joint (FR-7), fixed and awaiting re-check."
+    ],
+    "next": "Re-check the joint (FR-7).",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T19:23:34.000Z"
+  },
+  "fence": {
+    "overall": 7.6,
+    "group": "Riven game set",
+    "verdict": "fail",
+    "summary": "The picket and rail openings read at 128 px. The cuts are geometry. The earlier dark wedges are absent in the four views. The remaining dark lines follow the mortar joints.",
+    "issues": [
+      "The mockup uses heavier stones and deeper wood grain. The thinner posts keep the outer bounds of the source, but the joint section is too broad.",
+      "Failed on FR-7: at the 1.9 m pitch and y = 60 mm, the joint was 127.15 mm deep, against 84.22 mm for the source.",
+      "Failed on the joint (FR-7), fixed and awaiting re-check."
+    ],
+    "next": "Re-check the joint (FR-7).",
+    "reviewer": "openai/gpt-6.2-sol#high",
+    "reviewedAt": "2026-12-22T19:23:34.000Z"
   }
 }
