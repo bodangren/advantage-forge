@@ -46,6 +46,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
   *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
 
+- [ ] **Track: HUD pulse follow-ups**
+  *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*
+  *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush. The lane is not set.*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
