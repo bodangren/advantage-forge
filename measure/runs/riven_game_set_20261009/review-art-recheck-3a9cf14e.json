@@ -1,0 +1,43 @@
+{
+  "run_id": 17208,
+  "role": "vision-review",
+  "status": "pass",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+  "fix_base_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "screenshots": [],
+  "accessibility_snapshots": [],
+  "interaction_evidence": [],
+  "evidence": [
+    "Browser UX does not apply to this image-based asset review.",
+    "The current Git HEAD matches the supplied audited HEAD. The phase base is recorded in the Phase 3 plan.",
+    "The Green log reports the final builds and visual fixes. The final source changes are in 3a9cf14e; the source files have no later commit.",
+    "The fix diff adds a textured mound to wildflowers and confines the door feet to the stated source depth. The Green log reports three GLB images and three textures.",
+    "Inspected both mockups, both turnarounds, both sprite previews, and the plaster-wall and plaster-wall-window turnarounds."
+  ],
+  "art_review": [
+    {
+      "asset": "wildflowers",
+      "score": 8.2,
+      "verdict": "pass",
+      "notes": "Flowers, foliage, and the small dry base read clearly from the turnaround and sprites. The flower shapes and colors resemble the reference.",
+      "art_rule": "No prohibited marks were visible in the supplied views."
+    },
+    {
+      "asset": "plaster-wall-door",
+      "score": 7.1,
+      "verdict": "pass",
+      "notes": "The door and frame read clearly and match the wall family. The two gray feet read as flat patches rather than stones, especially in the sprites. The overall door remains recognizable.",
+      "art_rule": "No prohibited marks were visible in the supplied views."
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The door's gray feet read as flat patches rather than stones. This does not prevent the door or wall module from reading."
+  ],
+  "retry_recommendation": "none",
+  "handoff": "Orchestrator: use these art scores for the Phase 3 acceptance. The flat appearance of the door feet is nonblocking."
+}

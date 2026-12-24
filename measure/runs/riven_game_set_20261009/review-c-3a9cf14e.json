@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": "17210",
+  "role": "review-c",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]",
+  "status": "pass",
+  "summary": "All three routed findings are fixed. The preview shows 65 of 65 world mockups, the door feet sit inside the source depth, and the wildflowers GLB carries three textures. The default pack preview, the body names, and the footprint stay intact.",
+  "phase_base_sha": "8dfa3db503192d5444af303900f62922d23ccb38",
+  "role_base_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+  "fix_base_sha": "1588428a11f06f912e8c2978ab19d5caf13e2c6c",
+  "audited_head_sha": "3a9cf14e9c47379daa9049d593de5f93dd87a137",
+  "current_head_sha": "a4cc030f190ce9b7cb50889d6bfecccff8dfd85b",
+  "audited_head_is_current": false,
+  "head_evidence": "Git returned 3a9cf14e at session start, which matched the supplied role base. HEAD moved once during the audit to a4cc030f. The diff 3a9cf14e..a4cc030f touches only measure/tracks/sdf_followups_20261224 files of another track. Every audited path is byte-identical to 3a9cf14e. The test run recorded a4cc030f before and after, and that tree holds the audited content.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "The re-review covers fix_base_sha..audited_head_sha only, which holds the two fix commits e8485895 and 3a9cf14e.",
+    "The three routed findings carry the FR-4 textured GLB line (spec.md:57), the FR-7 footprint line (spec.md:60), and the pack preview contract (docs/pack-layout.md:386).",
+    "The fix commits touch only two pack asset sources, one preview script, one new test, and measure records. The pack resolver and the game readers stay untouched."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 resolved: scripts/asset-preview.mjs:140-153 now recurses into pack mockup subfolders for a non-default pack and accepts plain names. The default pack branch keeps the old suffix-only rule at the same lines.",
+    "F1 probe: the riven preview lists 72 assets, 65 of them with mock src packs/riven-lands/mockups/game-set/<name>.jpg. The 65 match the 65 accepted world rows. The 6 rows without a mock are avatar-base, knight, goblin-warrior (other tracks) and brazier, cauldron, fireplace (follow-up rows with no build).",
+    "F2 resolved: packs/riven-lands/assets/plaster-wall-door.ts:267-276 uses a rounded box of depth 0.06 at z=0.049 with displace 0.005. src/sdf/core.ts:423-439 keeps box extents at full size, so the front face stops at 0.084 m inside the source depth.",
+    "F2 built file: out/riven-lands/plaster-wall-door/stats.json bounds are z -0.078 to 0.081 m, inside the Chibi FRAME_D 0.17 m at assets/plaster-wall-door.ts:52. The inspect.md depth is 0.159 m and stone-feet show 2.1% of the front silhouette.",
+    "F3 resolved: a read-only GLB parse of out/riven-lands/wildflowers/wildflowers.glb finds 3 images named baseColor, normal, occlusionRoughnessMetallic, 3 textures, and 9 materials. stats.json records texture size 1024.",
+    "F3 source: packs/riven-lands/assets/wildflowers.ts:221-237 adds the textured SDF body 'mound' and keeps the tuft mesh as 'moundTufts'. The Chibi source assets/wildflowers.ts:212 also names its body 'mound'.",
+    "Body names: plaster-wall-door keeps the six bodies timber, plaster, stone-feet, door-leaf, door-hinges, door-handle in stats.json and in the GLB mesh list. wildflowers keeps a mesh named 'mound', so no reader loses that name.",
+    "Default pack preview: the script run lists 1122 assets, 706 with a mock, and 0 mocks outside the -mock or _N suffix rule. The new tests/asset-preview.test.ts passes both rows.",
+    "Wiring tests: 6 test files pass, 255 tests pass and 5 expected failures stay. The set covers asset-preview, pack, pack-adversarial, riven-port-parity, riven-pieces-parity, and riven-phase3-adversarial.",
+    "Scope: git diff 1588428a..3a9cf14e shows only the two asset sources, the preview script, the new test, and measure records. No pack resolver, game reader, or route file changed.",
+    "The look of the two changed assets has its own pass verdict in review-art-recheck-3a9cf14e.json, with scores 8.2 and 7.1."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git log --oneline -5",
+    "git show e8485895 && git show 3a9cf14e",
+    "git diff --name-status 1588428a11f06f912e8c2978ab19d5caf13e2c6c..3a9cf14e9c47379daa9049d593de5f93dd87a137",
+    "git diff --name-status 3a9cf14e9c47379daa9049d593de5f93dd87a137..a4cc030f190ce9b7cb50889d6bfecccff8dfd85b",
+    "cat out/riven-lands/plaster-wall-door/stats.json out/riven-lands/wildflowers/stats.json",
+    "cat out/riven-lands/wildflowers/inspect.md out/riven-lands/plaster-wall-door/inspect.md",
+    "node --input-type=module -e '<parse both GLB JSON chunks for images, textures, materials, mesh names>'",
+    "grep -n FRAME_D assets/plaster-wall-door.ts and read src/sdf/core.ts:423-439 box() extents",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts tests/riven-phase3-adversarial.test.ts --no-cache --maxWorkers=1 && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs --pack riven-lands && node <count assets, mocks, and accepted rows without a mock>'",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs && node <count default assets, mocks, and non-suffix mocks>'",
+    "git status --short --untracked-files=no -- packs/riven-lands assets src tests scripts docs measure/tracks/riven_game_set_20261009"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_set_20261009/review-c-3a9cf14e.json",
+    "measure/runs/riven_game_set_20261009/review-c-3a9cf14e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "deviations": [
+    "No browser, full suite, build, or write to out/riven-lands/ ran. The preview probe writes out/preview only.",
+    "The Green log r6 states 7104 and 4008 triangles for the two fixes. The files on disk state 7214 and 4076. Every geometry fact that the log states matches the files, so the difference is reduction variance, not a stale build.",
+    "No durable test asserts the door footprint or the wildflowers GLB textures. This review verified both with read-only probes.",
+    "The art look of the two changed assets belongs to review-art-recheck-3a9cf14e.json and stays outside this result."
+  ],
+  "route": "opencode-go/mimo-v2.6-flash",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All three routed findings verify fixed in source and built files: stats.json z 0.081 m, 3 GLB images, 65 of 65 mockups."},
+    {"axis": "test_meaning", "score": 3, "evidence": "tests/asset-preview.test.ts fails first on the old preview; no test asserts the door footprint or the wildflowers textures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 1588428a..3a9cf14e shows only the two asset sources, one preview script, one new test, and measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Vitest command recorded a4cc030f before and after it passed 255 tests."}
+  ]
+}

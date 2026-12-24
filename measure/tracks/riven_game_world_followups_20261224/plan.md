@@ -29,3 +29,4 @@ The nonblocking world follow-ups stay in the Phase 3 lines of the [game set plan
 - [ ] Review C F4 (nonblocking): `scripts/character-review.mjs` reference link missing for 15 accepted world rows because assets have no `reference` field.
 - [ ] Review C F5 (nonblocking): world body-name differences are 28 pairs (not 11); add explicit allowances in `packs/riven-lands/PORTING.md` and a durable check.
 - [ ] Review C F6 (nonblocking): `scripts/character-review.mjs` excludes Riven game set from group buttons but still assigns the group to world rows.
+- [ ] Art recheck (nonblocking): `plaster-wall-door` stone feet read as flat grey patches, not stones (recheck 7.1 at 3a9cf14e).

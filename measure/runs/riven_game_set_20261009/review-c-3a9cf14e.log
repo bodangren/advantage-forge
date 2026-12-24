@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 17210
+role: review-c
+status: pass
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+commits: 1588428a11f06f912e8c2978ab19d5caf13e2c6c (fix base), e848589562ea8d49ebc82c106c6bb8a22c5f4ef3, 3a9cf14e9c47379daa9049d593de5f93dd87a137 (audited head)
+tests_run: HEAVY_PRIORITY=p2 heavy-run.sh -c 'git rev-parse HEAD && node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts tests/riven-phase3-adversarial.test.ts --no-cache --maxWorkers=1 && git rev-parse HEAD' -> 6 files passed, 255 passed, 5 expected fail, HEAD a4cc030f before and after; HEAVY_PRIORITY=p2 heavy-run.sh -c 'node scripts/asset-preview.mjs --pack riven-lands && node <mock count probe>' -> 72 assets, 65 with mockups from packs/riven-lands/mockups/game-set/; HEAVY_PRIORITY=p2 heavy-run.sh -c 'node scripts/asset-preview.mjs && node <suffix probe>' -> 1122 assets, 706 mocks, 0 outside the suffix rule
+files: measure/runs/riven_game_set_20261009/review-c-3a9cf14e.json, measure/runs/riven_game_set_20261009/review-c-3a9cf14e.log
+plan_updates: none (audit-only run)
+known_failures: 5 expected failures in the test run are pre-existing it.fails rows
+handoff: F1, F2, and F3 verify fixed with no new finding. Next step: the Phase 3 acceptance for the 68 world rows, owner orchestrator. Note: HEAD moved to a4cc030f (measure files of track sdf_followups_20261224 only), so audited paths equal 3a9cf14e.
+END_MEASURE_AGENT_RESULT

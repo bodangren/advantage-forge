@@ -115,7 +115,7 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Result (2026-12-24): 65 of 65 rows have a textured-build run that exits 0, a GLB, and sprites.
   - First run: 63 rows built with no warning. `barn` and `farm-field` failed, because one body was too large to unwrap.
   - Fix (`51e9f369`): `barn` raises the `trim` budget to 3600 triangles. `farm-field` sets the `frame` cell size to 0.01. Both then built with no warning.
-  - `wildflowers` has vertex colors and no atlas, because its source adds all its geometry by hand.
+  - `wildflowers` has a 1024x1024 texture atlas (base color, normal, occlusion/roughness/metal) after `e8485895` (small textured SDF mound plus mesh tufts; GLB has 3 embedded images/textures). Earlier build had vertex colors only.
   - `./forge check treasure-chest --pack riven-lands`: exit 0. It is the only row with clips, and no row is an equipment piece.
   - Full suite with the fix: 384 files passed and 4 skipped; 6081 tests passed, 15 expected fail, 29 skipped.
   - Before that fix, `door` had 5,994 triangles against a budget of 4,854 (1.23 times); the batch 9 review recorded 5,646.

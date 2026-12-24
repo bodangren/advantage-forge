@@ -720,17 +720,17 @@
     "reviewedAt": "2026-12-23T14:11:38.000Z"
   },
   "plaster-wall-door": {
-    "overall": 7.4,
+    "overall": 7.1,
     "group": "Riven game set",
     "verdict": "pass",
-    "summary": "Passed batch 12, review 1 at 7.4 against a bar of 7.0.",
+    "summary": "Passed art recheck at 3a9cf14e at 7.1 against a bar of 7.0 (batch 12 review 1 was 7.4).",
     "issues": [
-      "A thin pale line shows along the top edge of the door, under the lintel. It reads as an open gap.",
-      "The wood grain on the lintel forms angled chevrons, so the beam reads as patched boards."
+      "The two gray stone feet read as flat patches rather than stones, especially in the sprites.",
+      "A thin pale line shows along the top edge of the door, under the lintel. It reads as an open gap."
     ],
-    "next": "Extend the door up behind the lintel, or paint the reveal in dark brown.",
+    "next": "Give the stone feet more volume and stone-like breakup. Extend the door up behind the lintel, or paint the reveal in dark brown.",
     "reviewer": "claude-agent/opus#high",
-    "reviewedAt": "2026-12-23T14:11:38.000Z"
+    "reviewedAt": "2026-12-25T00:45:00.000Z"
   },
   "plaster-wall-window": {
     "overall": 7.5,

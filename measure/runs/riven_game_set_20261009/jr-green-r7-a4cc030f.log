@@ -1,0 +1,63 @@
+MEASURE_AGENT_RESULT
+run_id: 17215
+track: riven_game_set_20261009
+phase: Phase 3: World assets (68 rows) [phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38]
+role: green-remediation
+route: opencode/iceman-free
+status: pass
+phase_base_sha: 8dfa3db503192d5444af303900f62922d23ccb38
+role_base_sha: a4cc030f190ce9b7cb50889d6bfecccff8dfd85b
+audited_head_sha: 3a9cf14e9c47379daa9049d593de5f93dd87a137
+
+dispositions: review-a:F3=FIX; review-a:F4=FIX; review-a:F5=FIX
+
+## F3/F4 (blocker+test meaning): asset-preview test uses temp fixture
+
+- Rewrote tests/asset-preview.test.ts to run in a temporary repository fixture (pattern from tests/pack-adversarial.test.ts).
+- No test writes under this repository. The script runs with cwd=root in temp repo; data.js is read from temp repo.
+- Fixture holds its own renders and mockups.
+- Both cases assert expected rows exist before checking URLs.
+- Both cases set the pack explicitly and pass an inherited FORGE_PACK env with the opposite value.
+- Non-default case proves failure when the script fix is removed in the temporary copy (reverts to one-level/suffix-only logic) and asserts the mock becomes null.
+- Default case asserts a plain-named mockup is not picked up under explicit chibi-quest.
+
+Test: `pnpm vitest run tests/asset-preview.test.ts` passed (1 file, 2 tests).
+
+## F5 (plan evidence / records)
+
+- measure/tracks/riven_game_set_20261009/plan.md line ~118 updated: wildflowers now has 1024x1024 texture atlas (base color, normal, occlusion/roughness/metal) after e8485895; GLB has 3 embedded images/textures. Earlier build had vertex colors only.
+- packs/riven-lands/reviews.json plaster-wall-door row updated to 7.1 pass per art recheck at 3a9cf14e (was 7.4 batch 12). Issues/next updated to reflect flat stone feet.
+- wildflowers row not changed (recheck kept 8.2).
+
+## Item 4 (follow-up line)
+
+- Added to measure/tracks/riven_game_world_followups_20261224/plan.md: "Art recheck (nonblocking): `plaster-wall-door` stone feet read as flat grey patches, not stones (recheck 7.1 at 3a9cf14e)."
+
+## Item 5 (triangle count report, no change)
+
+- On-disk stats.json (current sources): plaster-wall-door tris=7214, wildflowers tris=4076. These match the reviewer-read figures.
+- r6 log recorded intermediate iteration numbers: plaster-wall-door 7104 (an intermediate inspect after a smaller-foot rebuild) and wildflowers 4008/4124 (intermediate builds during mound-size iteration). The final r6 inspect/build from current sources produced the on-disk 7214/4076.
+- I rebuilt both assets from current sources in this round to confirm: `./forge all plaster-wall-door --pack riven-lands` and `./forge all wildflowers --pack riven-lands` both completed; stats.json still show 7214 and 4076. Files in out/riven-lands/ come from current sources.
+
+## Tests / checks
+
+- `pnpm vitest run tests/asset-preview.test.ts` (HEAVY_PRIORITY=p2 heavy-run.sh): 1 file passed, 2 tests passed.
+- `./measure/generate.sh`: Generated 4 Measure facts.
+- `./measure/doctor.sh`: passed after generate (1 file, 4 tests).
+
+## Changed files (this work)
+
+- tests/asset-preview.test.ts
+- measure/tracks/riven_game_set_20261009/plan.md
+- packs/riven-lands/reviews.json
+- measure/tracks/riven_game_world_followups_20261224/plan.md
+- measure/generated/status.md
+- measure/runs/riven_game_set_20261009/jr-green-r7-a4cc030f.log
+- measure/runs/riven_game_set_20261009/review-a-3a9cf14e.json
+- measure/runs/riven_game_set_20261009/review-a-3a9cf14e.log
+- measure/runs/riven_game_set_20261009/review-c-3a9cf14e.json
+- measure/runs/riven_game_set_20261009/review-c-3a9cf14e.log
+- measure/runs/riven_game_set_20261009/review-art-recheck-3a9cf14e.json
+- measure/runs/riven_game_set_20261009/review-art-recheck-3a9cf14e.log
+
+END_MEASURE_AGENT_RESULT
