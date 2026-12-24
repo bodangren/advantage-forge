@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "hud_touch_followups_20261223",
+  "phase": "Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]",
+  "baseline_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "track_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "phase_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "role_base_sha": "bc42d9c443fed2b67c5568944521d18aea4ca2e4",
+  "audited_head_sha": "bc42d9c443fed2b67c5568944521d18aea4ca2e4",
+  "current_head_sha": "bc42d9c443fed2b67c5568944521d18aea4ca2e4",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Final acceptance passes at bc42d9c4. The three code tasks and the review plus final acceptance task pass. The focused HUD touch test and Measure doctor pass at this HEAD, and all configured project gates pass at this HEAD. The real-phone tap is deferred:monorepo. Two nonblocking text and scope findings are recorded.",
+  "criteria_all_pass": true,
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] final-acceptance (scope): src/apk3d/hud/hud.css:328 scopes the .btn:active::before rule to no HUD ancestor, so it also reaches host buttons (src/host/host.css:1037-1061) and reader buttons. No host failure was observed. Rationale: review-a-06b2c7bb.json keeps review-a F4 as a Nit, and no user step fails.",
+    "F2 [Nit] final-acceptance (honesty): measure/tracks/hud_touch_followups_20261223/spec.md:3 says this light card has no review role and no gate run. The lane is standard, and reviews A, B, and C and the gates ran. Rationale: metadata.json:11 records the lane change from light to standard; plan.md:3 and the prereq file agree; the stale sentence breaks no criterion."
+  ],
+  "evidence": [
+    "PREREQ PASS in measure/runs/hud_touch_followups_20261223/prereq-bc42d9c4.json binds head bc42d9c443fed2b67c5568944521d18aea4ca2e4, role_base_sha bc42d9c4, and phase_base_sha b35a9897. Current HEAD matches.",
+    "The prereq binds review-a-06b2c7bb.json, review-b-06b2c7bb.json, and review-c-06b2c7bb.json by ancestor-ok from 06b2c7bb5264a7e8d4259926b688cc16a498fb0a to bc42d9c4; that range changes no file those results read and adds no card change.",
+    "The prereq lane files for the card cover plan.md, spec.md, metadata.json, src/apk3d/hud/hud.css, src/apk3d/view2d/hud2d.ts, src/apk3d/view2d/joystick.ts, src/games/haunted-library/view/haunted-library.css, tests/apk3d/hud-touch.test.ts, and measure/tracks.md.",
+    "The prereq covers these plan and evidence files: measure/tracks/hud_touch_followups_20261223/plan.md, spec.md, metadata.json, measure/tracks.md, measure/runs/hud_touch_followups_20261223/mid-red-b35a9897.log, jr-green-89a662e2.log, jr-green-r2.log, review-a-51c233e2.json, review-a-06b2c7bb.json, review-b-06b2c7bb.json, and review-c-06b2c7bb.json.",
+    "PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS pass at HEAD bc42d9c4. PROJECT_TESTS ran the full suite with node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000 and is reused from bc42d9c4; only measure/ changed since.",
+    "card-type returned CARD: code card. The configured gates use the prereq evidence and were not repeated. The full test suite was not repeated.",
+    "Task 1, task 2, and task 3 carry commit 6dd912ab. Task 1 also carries the round 2 chain d018c4c9, af85a505, and 06b2c7bb. These commits match jr-green-89a662e2.log:9 and jr-green-r2.log:10.",
+    "src/apk3d/hud/hud.css:320-335 adds min-width and min-height 44px to .book and the pressed ::before layer for .btn, .opt, .card .rpg-card, and .lib-actions button. Every :active rule that moves a button sets a transform (theme.css:84, hud.css:186, rpg-battle.css:21, haunted-library.css:51, enchanted-library.css:66), so the layer anchors to the pressed button.",
+    "src/games/haunted-library/view/haunted-library.css:45-50 adds the .open.ready::after layer for the 112 by 72 to 120 by 77 px pulse and stops it above the Down button. The layer covers 4% plus 7 px at the top and 4% plus 4 px at the sides of the padding box.",
+    "src/apk3d/hud/hud.css:438-444 gives the 3D .sentence-bar pointer-events auto when it follows .joystick-zone. src/apk3d/hud/joystick.ts:128 attaches pointerdown to the zone, so a touch on the sentence bar does not start the stick.",
+    "src/apk3d/view2d/hud2d.ts:121-126,330-356 records and clears the sentence panel box per scene; src/apk3d/view2d/joystick.ts:53 refuses a drag that starts on that box. onSentencePanel has one caller at src/apk3d/view2d/joystick.ts:10,53 and is not added to the view2d/index.ts barrel; no caller or contract breaks.",
+    "HEAVY_PRIORITY=p2 heavy-run node node_modules/vitest/vitest.mjs run tests/apk3d/hud-touch.test.ts --maxWorkers=1 --testTimeout=120000: exit 0, 1 file and 1 test passed in 15.69 s at HEAD bc42d9c4.",
+    "tests/apk3d/hud-touch.test.ts:60-114 checks the top edge of .down and .open while pressed, four edges of the pulsing .open, the clearance above Down, and 44 px for both .book buttons. Lines 115-127 cover the Shield, .opt, .btn, and .rpg-card buttons. Lines 129-186 cover the 3D and 2D joystick on the sentence panel.",
+    "A5: grep for PASS=[0-9] or all checks pass in plan.md finds no hit. plan.md:18 matches jr-green-r2.log:14-16 (8 of 8 runs, 0 lost probe points, 9 files, 127 tests, 9 expected fail); plan.md:21 matches jr-green-89a662e2.log:13 (23 files). mid-red-b35a9897.log:11 records 10 failing checks before the first fix, and jr-green-r2.log:12 records the two failing pulse edges before the second fix.",
+    "A6: measure/tracks.md:28-30 says the card is in progress and names the touch targets and joystick scope. It makes no resolved or adversarial-pass claim.",
+    "A9: the release worktree has no tests/*.sh file, so no test references an archived track path.",
+    "bash measure/doctor.sh exited 0. The imports boundary test passed 4 tests, and the doctor found no structural errors.",
+    "git diff --check b35a9897..bc42d9c4 -- src tests exited 0. git diff bc42d9c4 HEAD shows no file, so the audit covers the current HEAD.",
+    "Closeout readiness: no non-deferred implementation task remains. Task 1.2 stays [~] for the orchestrator and closeout steward, as in the archived sdf_union_interior_20261223 plan, and the [b] real-phone task is deferred:monorepo. The pulse controls of other games are on the hud_pulse_followups_20261224 card (measure/tracks.md:45-47)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -> bc42d9c443fed2b67c5568944521d18aea4ca2e4; only measure/runs/hud_touch_followups_20261223/ untracked.",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py card-type --repo . --track hud_touch_followups_20261223 -> CARD: code card.",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge-release && export XAUTHORITY=... FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" && node node_modules/vitest/vitest.mjs run tests/apk3d/hud-touch.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0; 1 file and 1 test passed.",
+    "bash measure/doctor.sh -> exit 0; 4 boundary tests passed, no structural errors.",
+    "git diff --check b35a9897ad4481489f0d57ff231b1a9ada237c9d..bc42d9c443fed2b67c5568944521d18aea4ca2e4 -- src tests -> exit 0.",
+    "git -c core.quotepath=off diff --no-renames -z --name-only bc42d9c443fed2b67c5568944521d18aea4ca2e4 HEAD -> no output.",
+    "git diff b35a9897..bc42d9c4 -- src tests -> reviewed the exact HUD diff; src/sdf/core.ts and tests/sdf-union-regressions.test.ts come from the merged sdf_union_interior card.",
+    "find tests -name '*.sh' -> no files; grep for plan.md track paths -> no matches.",
+    "grep for PASS= or all checks pass in plan.md -> no matches; plan evidence lines compared with the three run logs."
+  ],
+  "changed_files": [
+    "measure/runs/hud_touch_followups_20261223/final-acceptance-bc42d9c4.json",
+    "measure/runs/hud_touch_followups_20261223/final-acceptance-bc42d9c4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openkodo/deepseek-v4.1-flash-1214#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The focused test at bc42d9c4 passes the pressed top edges, the four pulse edges, the Down clearance, 44 px status buttons, Shields, RPG buttons, and both joysticks on the sentence panel."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "mid-red-b35a9897.log:11 records 10 failing checks and jr-green-r2.log:12 records the failing pulse edges before af85a505, but the test drives the page with mouse events in a hasTouch context."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The card diff changes four runtime files and one test, but src/apk3d/hud/hud.css:328 leaves the .btn pressed rule unscoped and reaches host buttons (F1)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "prereq-bc42d9c4.json proves the gates at HEAD and every plan claim matches a run log, though plan.md:18-21 names no log path."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-51c233e2.json correctly found the pulse edge click loss at haunted-library.css:34-47; review-a-06b2c7bb.json re-checked the af85a505 fix in the live demo and kept F4 as a Nit."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6.3-astra#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-06b2c7bb.json correctly passes the security review and names no security flow in the diff, with a focused test pass at 06b2c7bb."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-06b2c7bb.json re-derived every user step and measured 163 live pulse frames with zero neighbour coverage on the top of Down."
+    }
+  ]
+}

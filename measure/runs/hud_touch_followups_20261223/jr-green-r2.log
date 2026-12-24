@@ -1,0 +1,33 @@
+MEASURE_AGENT_RESULT
+run_id: 16537
+role: jr-green
+status: pass
+track: hud_touch_followups_20261223
+phase: Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]
+fix_base_sha: 51c233e2048772616d86e1b7c70c65caa7eb8e09
+final_green_head: 06b2c7bb5264a7e8d4259926b688cc16a498fb0a
+dispositions: F1=FIX
+commits: d018c4c9 (failing regression); af85a505 (fix); 06b2c7bb5264a7e8d4259926b688cc16a498fb0a (plan evidence)
+tests_run:
+  - `vitest run tests/apk3d/hud-touch.test.ts` with the new regression and no fix: FAIL on "ready pulse, left edge" and "ready pulse, right edge".
+  - A temporary probe at 390 x 844 with no fix: 46 of 64 outline points of the pulsing face lost the click. The review point (262, 722) is one of the lost points.
+  - The same probe with the fix: 0 of 64 points lost with a mouse press. 0 of 8103 points lost in a hit test with no pressed style (the release of a quick finger tap). The probe file is removed.
+  - `vitest run tests/apk3d/hud-touch.test.ts` with the fix: PASS, 8 runs of 8.
+  - `vitest run --changed 51c233e2`: PASS, 9 files, 127 tests passed, 9 expected fail.
+  - `pnpm typecheck`: fails with errors in other files. It reports no error in hud-touch.test.ts, src/apk3d, or haunted-library.
+  - `bash measure/doctor.sh` in the worktree: exit 1, one known error (see known_failures).
+files_changed:
+  - src/games/haunted-library/view/haunted-library.css: an unseen layer on `.open.ready` keeps the largest drawn face of the pulse live. It stops above the Down button.
+  - tests/apk3d/hud-touch.test.ts: a new ready-pulse regression (four edges, and the top of Down). The press checks now wait for the pressed style and record the hit and the click separately.
+  - measure/tracks/hud_touch_followups_20261223/plan.md: two evidence lines under task 1. The task lines are unchanged.
+cause: `animation: lib-pulse` replaces the transform of the Open button, so the button scales from 112 x 72 to 120 x 77. The pressed-style layer of round 1 covered only the move down.
+rpg_card_miss: The cause is still unproven, and the miss did not occur in the 8 runs. The old test waited a fixed 100 ms and could measure a box during a transition. The test now waits for both conditions, and it still checks the hit and the click at the same point.
+other_controls:
+  - Haunted Library, Enchanted Library, and RPG Battle: the Open button is the only control with a pulse or scale animation.
+  - Seen in other games and not changed: the `.gate-tag.pulse` buttons (Dragon Flight, Dragon Rider), the `.orb-tag.pulse` buttons (Spellweaver's Run), and the pulsing `.serve` label of a Potion Rush drop zone. They have the same 10 percent scale pattern at their edges. No tap test ran on them. They are outside the Phase 1 pressed-style task, because they have no pressed style.
+not_routed: F2 is covered by the test change (the press style is now verified, with separate hit and click checks). F3 and F4 are not changed.
+known_failures:
+  - `pnpm typecheck` errors in assets/ and in other test files, which this phase did not change.
+  - measure/doctor.sh: broken local link to out/storytime-review/muse-cast/teacher-kim-sheet.png. The file is ignored by git and exists only in the main checkout.
+handoff: Re-review F1 on HEAD 06b2c7bb. The orchestrator decides if the other pulsing buttons need a new card. The live 3D game was not replayed; the proof uses the production CSS in a browser page. Nothing is pushed or merged.
+END_MEASURE_AGENT_RESULT

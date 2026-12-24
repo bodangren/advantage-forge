@@ -4,10 +4,10 @@
   "status": "new",
   "created_at": "2026-12-24T00:00:00Z",
   "updated_at": "2026-12-24T00:00:00Z",
-  "description": "HUD pulse follow-ups: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush",
+  "description": "HUD pulse follow-ups: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush, and scope the pressed-button layer to HUD controls",
   "estimated_tasks": 4,
   "actual_tasks": null,
-  "deviation_notes": "Opened 2026-12-24. The fix of the Open button on hud_touch_followups_20261223 showed the same pulse on controls of four more games. Status is planned. The lane is not set.",
+  "deviation_notes": "Opened 2026-12-24. The fix of the Open button on hud_touch_followups_20261223 showed the same pulse on controls of four more games. F1 of final acceptance run 16927 of hud_touch_followups_20261223 adds the scope of the .btn:active::before rule in src/apk3d/hud/hud.css:328. The two gate-pulse tasks are one task, so the card keeps four tasks. Status is planned. The lane is not set.",
   "workstream": "games",
   "retrospective": false,
   "evidence": [

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "track": "hud_touch_followups_20261223",
+  "run_id": "16931",
+  "archived_at": "2026-12-24",
+  "track_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "audited_head_sha": "bc42d9c443fed2b67c5568944521d18aea4ca2e4",
+  "pre_closeout_head_sha": "cb978be5df110e12b2943c15b2cd2f0a0a9daab8",
+  "audited_head_is_pre_closeout_head": false,
+  "audited_head_relation": "The merge cb978be5df110e12b2943c15b2cd2f0a0a9daab8 has bc42d9c443fed2b67c5568944521d18aea4ca2e4 as its second parent. git diff --stat bc42d9c4 cb978be5 -- src tests assets scripts is empty. The merge changes only measure records.",
+  "closeout_commit_sha": "the commit that adds this file",
+  "lane": "standard: one phase, Review A, Review B, Review C, and Final acceptance",
+  "audits": [
+    {
+      "role": "review-a",
+      "run_id": "16519",
+      "audited_head_sha": "51c233e2048772616d86e1b7c70c65caa7eb8e09",
+      "status": "fail",
+      "file": "measure/runs/hud_touch_followups_20261223/review-a-51c233e2.json",
+      "note": "F1 blocker: the ready pulse of the Open button lost taps at its left and right edges. Test d018c4c9 failed on both edges before fix af85a505."
+    },
+    {
+      "role": "review-a",
+      "run_id": "16539",
+      "audited_head_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+      "status": "pass",
+      "file": "measure/runs/hud_touch_followups_20261223/review-a-06b2c7bb.json"
+    },
+    {
+      "role": "review-b",
+      "run_id": "16637",
+      "audited_head_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+      "status": "pass",
+      "file": "measure/runs/hud_touch_followups_20261223/review-b-06b2c7bb.json"
+    },
+    {
+      "role": "review-c",
+      "run_id": "16638",
+      "audited_head_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+      "status": "pass",
+      "file": "measure/runs/hud_touch_followups_20261223/review-c-06b2c7bb.json"
+    },
+    {
+      "role": "final-acceptance",
+      "run_id": "16927",
+      "audited_head_sha": "bc42d9c443fed2b67c5568944521d18aea4ca2e4",
+      "status": "pass",
+      "file": "measure/runs/hud_touch_followups_20261223/final-acceptance-bc42d9c4.json",
+      "note": "Two nonblocking findings: F1, the .btn:active::before rule is not scoped to HUD controls; F2, a stale spec sentence."
+    }
+  ],
+  "prerequisite": {
+    "file": "measure/runs/hud_touch_followups_20261223/prereq-bc42d9c4.json",
+    "verdict": "PASS",
+    "test_command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000",
+    "note": "The file is copied unchanged (sha256 492aacec86c6805cd5bfbbce24e62af147b8ec4e1ad95727e74d2538e4588a79) from /home/daniebo/Desktop/advantage-forge-release/measure/runs/hud_touch_followups_20261223/. PROJECT_LINT and PROJECT_CHECKS passed at HEAD bc42d9c4. PROJECT_TESTS passed by reuse from bc42d9c4. The three review bindings at 06b2c7bb pass by ancestor-ok."
+  },
+  "task_markers": "pass: the archived plan holds 4 [x] tasks, 0 [~], 0 [ ], and 1 [b] line with deferred:monorepo. Each [x] task carries a commit SHA or a result path.",
+  "gates": {
+    "full_suite": "after the move, in the main checkout through heavy-run.sh at HEAD cb978be5 (pre-closeout accepted head bc42d9c4; staged post-move working tree): node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000: exit 0",
+    "full_suite_summary": ["Test Files  382 passed | 4 skipped (386)", "Tests  6064 passed | 17 expected fail | 29 skipped (6110)", "Duration  2579.60s (tests 98%, import 2%)"],
+    "generated_facts": "./measure/generate.sh: exit 0",
+    "doctor": "./measure/doctor.sh: exit 0, 1 file and 4 tests passed, \"Measure doctor found no structural errors.\"",
+    "dirty_files_during_suite": "scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs held uncommitted edits of other work"
+  },
+  "antipatterns": {
+    "registry_file": "measure/anti-patterns.md does not exist in this repository. The checks below use the IDs of the closeout role.",
+    "A5": "clean: no false pass claim in the plan; each pass claim has a result file or a commit.",
+    "A6": "clean: the archived registry entry reports the final acceptance pass, the two nits, the deferred real-phone tap, and that no adversarial test ran.",
+    "A9": "clean: no test, script, or source file names the active track path."
+  },
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md line 29 (active registry link and description, moved to the archived section)",
+    "measure/generated/status.md line 69 (regenerated without the active row)",
+    "measure/runs/sentence_panel_20261223/closeout-086c96d2.log line 9 (history record, not changed)",
+    "No hit in tests/, scripts/, src/, or assets/."
+  ],
+  "a9_fix": "Not needed: no test or script reads the active track path. tests/apk3d/hud-touch.test.ts covers the HUD touch behavior without a track path.",
+  "retained_evidence": "all files under measure/runs/hud_touch_followups_20261223/, including prereq-bc42d9c4.json copied unchanged from the release worktree, the review A, B, and C results and logs, final acceptance at bc42d9c4, and closeout-bc42d9c4.json and its log; the full-suite summary is in this manifest and the closeout result",
+  "artifact_cleanup": "none: the orchestrator named no bulky artifacts to delete. The worktree ../advantage-forge-hud and branch hud-touch stay. No branch or worktree was removed and nothing was pushed.",
+  "monorepo_handoff": "The real-phone tap stays deferred:monorepo and is not done. The monorepo session must add one line to release card primary_release_20261228 for the real-phone tap of the sentence panel and the round buttons in 3D and 2D. This repository never writes in the monorepo repository.",
+  "tech_debt": "No change. measure/tech-debt.md is at its 50-line limit. The F1 nit is carried as a task on hud_pulse_followups_20261224, not as debt.",
+  "lessons_learned": "No change. measure/lessons-learned.md is at its 50-line limit and this card adds no new lesson."
+}

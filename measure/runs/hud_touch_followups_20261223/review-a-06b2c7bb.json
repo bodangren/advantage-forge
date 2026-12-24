@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "hud_touch_followups_20261223",
+  "phase": "Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]",
+  "baseline_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "role_base_sha": "51c233e2048772616d86e1b7c70c65caa7eb8e09",
+  "phase_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "fix_base_sha": "51c233e2048772616d86e1b7c70c65caa7eb8e09",
+  "audited_head_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "pass",
+  "summary": "F1 is fixed. The original edge touch opened the door in the live 3D demo. The browser regression confirms the Open hit area does not cover Down.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Git reported a clean worktree and HEAD 06b2c7bb5264a7e8d4259926b688cc16a498fb0a. The review is limited to the fix after 51c233e2.",
+    "The affected Vitest command printed the audited HEAD, passed nine files and 127 tests, and reported nine expected failures. This confirms the current plan count.",
+    "The Green round 2 log records the failing left and right edge checks before the fix, eight passing focused runs, and zero misses in its probes.",
+    "The new regression pins the pulse at its peak, presses each of four face edges, and releases after the pulse shrinks. It also checks that Open does not cover the top of Down.",
+    "The press checks now wait for transitions to finish and for the pressed transform. They report the hit and click separately.",
+    "The fix changes only Haunted Library CSS, its test, and the plan evidence. It changes no exported symbols. The other pulsing controls remain outside this routed fix.",
+    "The focused HUD touch test passed independently with the verbose reporter.",
+    "In the live 390 × 844 Haunted Library demo, touch at (262, 722) began at the pulse peak and ended at rest. With the new layer disabled in the page, click missed Open and opened remained 0. With the layer enabled, click hit Open and opened became 1. No page errors occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --check 51c233e2048772616d86e1b7c70c65caa7eb8e09..06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+    "p2 heavy-run: git rev-parse HEAD && pnpm exec vitest run --changed 51c233e2: exit 0.",
+    "node measure/tools/generate.mjs --check: pass.",
+    "p2 heavy-run: pnpm exec vitest run tests/apk3d/hud-touch.test.ts --reporter=verbose: exit 0.",
+    "p2 heavy-run: inline Playwright touch replay in the Haunted Library live demo through startRig: exit 0."
+  ],
+  "changed_files": [
+    "measure/tracks/hud_touch_followups_20261223/plan.md",
+    "src/games/haunted-library/view/haunted-library.css",
+    "tests/apk3d/hud-touch.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The live demo opened the door on the original edge touch, and the affected suite passed all four edges and the Down clearance check."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Green round 2 log records that the new left and right edge cases failed before the CSS fix."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The fix diff changes one game stylesheet, the HUD regression test, and the plan evidence."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The affected test command printed the audited HEAD, and the live replay showed the failure with the fix disabled and success with it enabled."
+    }
+  ]
+}

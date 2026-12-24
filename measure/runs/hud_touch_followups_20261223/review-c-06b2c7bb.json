@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "hud_touch_followups_20261223",
+  "phase": "Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]",
+  "baseline_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "phase_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "role_base_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+  "audited_head_sha": "06b2c7bb5264a7e8d4259926b688cc16a498fb0a",
+  "route": "opencode-go/mimo-v2.6-flash",
+  "status": "pass",
+  "contract_applicability": "applicable (user-flow contract and integration wiring). The phase diff adds no endpoint, error response, or route, so endpoint and error checks have no target; plan.md:15-21 defines the tap and joystick user steps that this review checks.",
+  "summary": "Every user step the card names passes on the audited HEAD: the Open button answers at its edges through the pulse, the status buttons meet 44 px, the joystick stays still on the sentence panel in both views, and no hit area claims a neighbour at any pulse phase. The focused test passed on 06b2c7bb.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD in /home/daniebo/Desktop/advantage-forge-hud printed 06b2c7bb5264a7e8d4259926b688cc16a498fb0a, the audited HEAD, before and after the test run, and git status --short was empty. phase_base_sha and role_base_sha match the handoff, and git merge-base confirms b35a9897 is an ancestor.",
+    "The phase diff holds nine files: four runtime files (src/apk3d/hud/hud.css, src/apk3d/view2d/hud2d.ts, src/apk3d/view2d/joystick.ts, src/games/haunted-library/view/haunted-library.css), one test, and four Measure files. No endpoint, error-response, or route code exists in the diff.",
+    "Open button through its pulse: tests/apk3d/hud-touch.test.ts:39-59 presses the top edge of .down and of .open with the pressed transform active, and lines 64-94 press all four edges of the pulsing .open and expect one click per edge. The test passed on the audited HEAD.",
+    "Neighbour coverage at every pulse phase: an inline Playwright probe pinned lib-pulse at times 0, 100, 450 and 800. elementFromPoint at the top and at the center of .down returned .down each time, the gap between the buttons returned BODY, and the point left of .lib-actions returned BODY.",
+    "The same probe sampled 163 live animation frames over 2.7 seconds and found zero frames where the Open layer claimed the top of Down, and zero frames where the pulse transform computed to none.",
+    "Status bar tap area: src/apk3d/hud/hud.css:320-321 gives .book min-width and min-height 44px. Every game's story and mute button uses class \"book\" (for example src/games/haunted-library/view/game.ts:88-89), and the test asserts both boxes reach 44 px at a 390 px viewport.",
+    "Pressed-face coverage for the other HUD buttons: hud.css:328-336 adds a pressed ::before layer for .btn, .opt, .card .rpg-card and .lib-actions button. Every :active rule that moves a button also sets a transform (theme.css:84, hud.css:186, rpg-battle.css:21, haunted-library.css:51, enchanted-library.css:66), so each layer anchors to its button, not to an ancestor.",
+    "No resting hit area reaches a neighbour: the pressed layers extend at most 7 px above and 3 px sideways and exist only while pressed, and the sibling gaps are 10 px (.options, .rpg-hand, .card .actions) or 12 px (.lib-actions column). The probe also confirmed the persistent .open.ready::after layer stops above Down at the pulse peak.",
+    "3D joystick wiring: attachJoystick prepends .joystick-zone to hud.el (src/apk3d/hud/joystick.ts:46-48) and every sentence game appends .sentence-bar to hud.el (for example src/games/haunted-library/view/game.ts:96), so hud.css:438-444 (.joystick-zone ~ .sentence-bar) matches in all eight arena games that have both. The test touches y=400 (joystick activates) and the middle of the bar (joystick stays off).",
+    "2D joystick wiring: src/apk3d/view2d/hud2d.ts:330-335 stores a box in screen px that matches the drawn paper (container at this.y, paper 0..h, shadow 4 px deep), and lines 349 and 354 clear it when the panel hides or is replaced. src/apk3d/view2d/joystick.ts:53 refuses a drag that starts there. The test builds a real Phaser scene: a panel touch keeps the stick at rest, a free touch moves it.",
+    "Integration: src/apk3d/hud/root.ts:10-11 imports theme.css and hud.css for every 3D game, and src/apk3d/factory/three-factory.ts:52 constructs the HudRoot, so the new rules load in every 3D view.",
+    "p2 heavy-run: pnpm exec vitest run tests/apk3d/hud-touch.test.ts --maxWorkers=1 passed 1 file and 1 test in 5.80 s on 06b2c7bb.",
+    "p2 heavy-run: pnpm exec tsc --noEmit reported errors only in assets/* and tests/* files that the phase diff does not touch; the four changed source files and the new test report no type errors.",
+    "Scope held: the pulsing controls of other games belong to hud_pulse_followups_20261224 and the real-phone tap belongs to the deferred task at plan.md:23; neither was audited here."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor b35a9897 06b2c7bb; git diff --name-only b35a9897..06b2c7bb (worktree /home/daniebo/Desktop/advantage-forge-hud)",
+    "git log --oneline b35a9897..06b2c7bb; git diff --stat b35a9897..06b2c7bb; git diff b35a9897..06b2c7bb -- src/",
+    "grep of src/**/*.css for :active; grep of src for attachJoystick, append(bar), data-story, data-mute, sentence-bar",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm exec vitest run tests/apk3d/hud-touch.test.ts --maxWorkers=1': 1 file passed, 1 test passed.",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node --input-type=module -e <inline Playwright pulse probe>': phase 0/100/450/800 snapshots and 163 live frames, all clear.",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm exec tsc --noEmit': errors only outside the phase diff."
+  ],
+  "changed_files": [
+    "measure/generated/status.md",
+    "measure/tracks.md",
+    "measure/tracks/hud_touch_followups_20261223/metadata.json",
+    "measure/tracks/hud_touch_followups_20261223/plan.md",
+    "src/apk3d/hud/hud.css",
+    "src/apk3d/view2d/hud2d.ts",
+    "src/apk3d/view2d/joystick.ts",
+    "src/games/haunted-library/view/haunted-library.css",
+    "tests/apk3d/hud-touch.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The focused test passed every edge, 44 px, neighbour and joystick check on 06b2c7bb, and the probe found no neighbour coverage at pulse times 0, 100, 450, 800 or across 163 live frames."},
+    {"axis": "test_meaning", "score": 4, "evidence": "measure/tracks/hud_touch_followups_20261223/plan.md:17-18 records the pulse edge failures before fix af85a505; plan.md:23 defers the physical phone check."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only b35a9897..06b2c7bb lists only the four runtime files, one test and four Measure files named by the plan."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "git rev-parse HEAD matched 06b2c7bb around the focused Vitest run, and every wiring claim carries a file:line or a probe result."}
+  ]
+}

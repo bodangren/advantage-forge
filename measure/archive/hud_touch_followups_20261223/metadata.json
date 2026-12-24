@@ -1,0 +1,24 @@
+{
+  "track_id": "hud_touch_followups_20261223",
+  "type": "chore",
+  "status": "done",
+  "lane": "standard",
+  "created_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "HUD touch follow-ups",
+  "estimated_tasks": 4,
+  "actual_tasks": 4,
+  "deviation_notes": "Card opened 2026-12-23 as light, with no spec review. Lane standard since 2026-12-24, because the change is under src/. Review A failed in round 1 on the pulse edge of the Open button (F1); fix af85a505 closed it. Review A round 2, Review B, and Review C passed at 06b2c7bb (runs 16539, 16637, 16638). Final acceptance passed at bc42d9c4 (run 16927). Closed 2026-12-24 and archived. F1 nit (the .btn:active::before rule in src/apk3d/hud/hud.css:328 reaches host buttons) is carried to hud_pulse_followups_20261224. F2 nit (a stale spec sentence) is fixed in this closeout. The real-phone tap is deferred:monorepo and is not done.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "measure/archive/hud_touch_followups_20261223/plan.md",
+    "measure/runs/hud_touch_followups_20261223/review-a-06b2c7bb.json",
+    "measure/runs/hud_touch_followups_20261223/review-b-06b2c7bb.json",
+    "measure/runs/hud_touch_followups_20261223/review-c-06b2c7bb.json",
+    "measure/runs/hud_touch_followups_20261223/final-acceptance-bc42d9c4.json",
+    "measure/archive/hud_touch_followups_20261223/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-24"
+}

@@ -25,10 +25,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/redrawn_marks_release_20261223/](./tracks/redrawn_marks_release_20261223/)*
   *PM order (2026-12-23): before the world assets. Status: in progress since 2026-12-24; the Forge tasks are done, and the lane reviews and final acceptance are open. The live step moved to the monorepo release card; it is not done.*
 
-- [~] **Track: HUD touch follow-ups**
-  *Link: [./tracks/hud_touch_followups_20261223/](./tracks/hud_touch_followups_20261223/)*
-  *Status: in progress since 2026-12-24. Touch targets of the 3D HUD buttons and the status bar buttons, and the joystick start on the sentence panel in both views.*
-
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -44,7 +40,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [ ] **Track: HUD pulse follow-ups**
   *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*
-  *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush. The lane is not set.*
+  *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush, and scope the pressed-button layer in `src/apk3d/hud/hud.css` to HUD controls. The lane is not set.*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
@@ -394,6 +390,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: planned. No work now.*
 
 ## Archived Tracks
+
+- [x] HUD touch follow-ups, completed 2026-12-24. The 3D HUD buttons answer a tap at any point of the drawn face while the pressed style shows (`6dd912ab`), the sound and story buttons have a 44 px tap area, and the joystick stays still on the sentence panel in 3D and 2D (`6dd912ab`). Final acceptance passed at bc42d9c4 (run 16927); merge `cb978be5`. No adversarial test ran. Two nits are recorded: F1, the `.btn:active::before` rule in `src/apk3d/hud/hud.css:328` reaches host buttons, carried to hud_pulse_followups_20261224; F2, a stale spec sentence, fixed in closeout. The real-phone tap is `deferred:monorepo` and is not done; the live step moves as one line to the monorepo release card. The track moves to the archive.
+  *Link: [./archive/hud_touch_followups_20261223/](./archive/hud_touch_followups_20261223/)*
+  *HUD touch follow-ups*
 
 - [x] SDF union interior values, completed 2026-12-24. `union()` no longer skips a child whose box holds the point (`23a75556`), and the hard mirror keeps the reflected value on a face (`a7636e1b`). Final acceptance passed at 450879bd (run 16723). Review A failed on two limits that are carried to sdf_followups_20261224 with PM acceptance: F1, child bounds after scale then round, and F2, a face that two touching shapes share. The track moves to the archive.
   *Link: [./archive/sdf_union_interior_20261223/](./archive/sdf_union_interior_20261223/)*

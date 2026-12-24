@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+run_id: 16444
+role: mid-red
+status: pass
+track: hud_touch_followups_20261223
+phase: Phase 1: Touch targets
+baseline_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d
+role_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d
+head: 51c233e2048772616d86e1b7c70c65caa7eb8e09
+commits: 2caa97b3, 89a662e2, 51c233e2
+tests_run: pnpm exec vitest run tests/apk3d/hud-touch.test.ts under the p2 heavy lock. Red: 10 expected assertion failures. After Green and 51c233e2: 1/1 passed in 4.62 s.
+files_changed: tests/apk3d/hud-touch.test.ts, measure/tracks/hud_touch_followups_20261223/{metadata.json,plan.md}
+plan_updates: Synced the track from master in 89a662e2.
+known_failures: None in the targeted test.
+handoff: 51c233e2 replaces the read-only className assignment with setAttribute. I did not rerun pnpm typecheck.
+END_MEASURE_AGENT_RESULT

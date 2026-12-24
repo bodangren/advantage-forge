@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "hud_touch_followups_20261223",
+  "phase": "Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]",
+  "baseline_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "role_base_sha": "51c233e2048772616d86e1b7c70c65caa7eb8e09",
+  "phase_base_sha": "b35a9897ad4481489f0d57ff231b1a9ada237c9d",
+  "audited_head_sha": "51c233e2048772616d86e1b7c70c65caa7eb8e09",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "fail",
+  "summary": "Haunted Library still loses a touch at the visible edge of the pulsing Open button. The affected suite passes on the audited HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: Acceptance criterion at measure/tracks/hud_touch_followups_20261223/plan.md:15. The 3D Haunted Library Open button loses a touch within its drawn face when its ready pulse shrinks during the press. src/games/haunted-library/view/haunted-library.css:34-47 scales the button itself, and src/apk3d/hud/hud.css:328-335 does not preserve the sides of the expanded face. At 390 × 844, hold at (262, 722) as lib-pulse moves from its peak toward rest. The live game sent pointerdown and pointerup to Open, but click went elsewhere and the door stayed shut. The same touch failed five times in a browser fixture with the pulse running. Keep the hit area stable across the pulse and the press. Add a touch regression for the ready state."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: tests/apk3d/hud-touch.test.ts:32-52 uses a centered top-edge mouse press and a fixed 100 ms wait in a touch context. The test does not verify that the press style took effect. Keep the geometry check, but wait for the intended computed style and record the hit and click separately. The isolated RPG miss is more consistent with a harness timing fault than a confirmed product defect; the exact cause remains unproven.",
+    "F3 [Nit] review-a: measure/tracks/hud_touch_followups_20261223/spec.md:3 and measure/tracks.md:34 still name the light lane. The plan and metadata name the standard lane, and the lane command lists Reviews A, B, and C and final acceptance. The routing command still selects the required reviews.",
+    "F4 [Nit] review-a: src/apk3d/hud/hud.css:328 uses an unscoped .btn selector. The rule also changes host selector and reader buttons in src/host/host.css:1037-1061. No host failure was observed; limit the selector to the HUD or prove the host coverage."
+  ],
+  "evidence": [
+    "Git reported a clean hud-touch worktree and HEAD 51c233e2048772616d86e1b7c70c65caa7eb8e09 before and after the review. The phase base is its ancestor.",
+    "The affected Vitest command printed the audited HEAD, exited 0, and passed 23 files with 332 passing tests and 9 expected failures. This confirms the test claim at plan.md:19.",
+    "In the live Haunted Library 3D game, Open was ready. At lib-pulse times 450 ms and 900 ms the same point changed from a hit to a miss. Touch events read pointerdown:Open, pointerup:Open, click:not Open; opened remained 0.",
+    "A separate Chromium fixture used the production HUD and Haunted Library CSS. It started each touch near the left edge as the pulse shrank naturally. All five clicks went to BODY.",
+    "The RPG card probe yielded 60 top-edge hits and clicks: 30 mouse presses and 30 touch presses, with 0, 16, and 100 ms holds. Computed mouse styles showed translateY(3px). The probe did not reproduce the reported RPG miss.",
+    "The live 390 px demo measured Story and Sound at 76 × 44 and 44 × 44 in Magic Defense, Haunted Library, and Enchanted Library. Right-side probes hit the correct buttons.",
+    "Typing Duel measured Story 84 × 44, Sound 44 × 44, and both mode buttons 44 px high. Magic Defense Storm measured 76 × 44.",
+    "Source review traced the 3D joystick to ten arena games and the 2D joystick to the same ten games. Eight use sentence panels. Enchanted Library and Hero vs Zombie use other prompts.",
+    "The new export onSentencePanel has one direct caller at src/apk3d/view2d/joystick.ts:53. WordPanel2D clears the bounds when it hides or replaces the panel.",
+    "Repo-graph returned exit 4 for the only graph database, an empty file in the main checkout. Source searches replaced graph queries; no report was warranted because no valid graph was present.",
+    "The track has no test-strategy.md or local anti-pattern catalog. The parent sentence-panel strategy and the canonical catalog were checked. The diff adds no marker check; the new size assertions use numeric geometry, not digit matching.",
+    "Typecheck exited 2 with errors in unchanged assets and tests. It reported no errors in the phase files, including the corrected HUD test."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor b35a9897ad4481489f0d57ff231b1a9ada237c9d HEAD",
+    "git diff --no-ext-diff b35a9897ad4481489f0d57ff231b1a9ada237c9d..51c233e2048772616d86e1b7c70c65caa7eb8e09; git diff --check for the same range",
+    "Interphase checks: status and lane for the exact phase. node measure/tools/generate.mjs --check: pass.",
+    "repo-graph stats, callers, and deps against the empty measure/graph.db: exit 4. rg traced the HUD CSS and joystick callers.",
+    "p2 heavy-run: git rev-parse HEAD && pnpm exec vitest run --changed b35a9897ad4481489f0d57ff231b1a9ada237c9d: exit 0.",
+    "p2 heavy-run: pnpm typecheck: exit 2, no phase file errors.",
+    "p2 heavy-run: inline Playwright RPG top-edge probe and Haunted Library pulse probe at 390 × 844.",
+    "p2 heavy-run: inline Playwright live demo probe through startRig in tests/host/thai-shots.ts at 390 × 844."
+  ],
+  "changed_files": [
+    "measure/generated/status.md",
+    "measure/tracks.md",
+    "measure/tracks/hud_touch_followups_20261223/metadata.json",
+    "measure/tracks/hud_touch_followups_20261223/plan.md",
+    "src/apk3d/hud/hud.css",
+    "src/apk3d/view2d/hud2d.ts",
+    "src/apk3d/view2d/joystick.ts",
+    "tests/apk3d/hud-touch.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The live Haunted Library probe lost the Open click and left the door shut."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The Red log records ten failing checks, but tests/apk3d/hud-touch.test.ts:52 never sets the ready state."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The product changes address HUD controls, but src/apk3d/hud/hud.css:328 also reaches host buttons."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The affected Vitest command confirmed the plan count on the audited HEAD, but the plan does not cite a run log."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+run_id: 16462
+role: jr-green
+status: pass
+track: hud_touch_followups_20261223
+phase: Phase 1: Touch targets [phase_base_sha: b35a9897ad4481489f0d57ff231b1a9ada237c9d]
+role_base_sha: 89a662e2654b448b8f18c4cce201d05223021ac5
+final_green_head: a837e5d8b71b472faedee25363726011360b183f
+commits: 6dd912abff2c9a7dc88ba836418030ab6d783917 (implementation); a837e5d8b71b472faedee25363726011360b183f (plan evidence)
+tests_run:
+  - `pnpm exec vitest run tests/apk3d/hud-touch.test.ts` before the change: FAIL, 1 test with 10 failed checks (.down, .open, [data-story] 32 px high, [data-mute] 32 px high, [data-shield], .opt, .btn, .rpg-card, 3D joystick on the sentence panel, 2D joystick on the sentence panel).
+  - The same command after the change: PASS, 1 file, 1 test. A comment rewrap in joystick.ts came after this run; it changes no code, and the --changed run below started after it.
+  - `pnpm exec vitest run --changed b35a9897ad4481489f0d57ff231b1a9ada237c9d`: PASS, 23 files, 332 tests passed, 9 expected fail.
+  - `pnpm typecheck`: FAIL (exit 2). No error is in a src file of this phase. One error is in the Red test (see known_failures).
+  - tests/host/sentence-panel-shots.browser.test.ts with SHOT_GAMES=haunted-library SHOT_VIEWS=3d,2d SHOT_SIZES=phone: PASS, 2 tests. Both pictures viewed: out/sentence-panel/haunted-library-phone.png and haunted-library-phone-2d.png.
+  - `./measure/generate.sh && bash measure/doctor.sh` in the worktree: exit 1 with one error (see known_failures).
+files_changed:
+  - src/apk3d/hud/hud.css: an unseen layer covers the drawn face of a pressed .btn, .opt, .rpg-card, or .lib-actions button; .book is at least 44 x 44 px; the sentence bar of a joystick game takes its own touch.
+  - src/apk3d/view2d/hud2d.ts: new export onSentencePanel; WordPanel2D.sentence records the panel box.
+  - src/apk3d/view2d/joystick.ts: a touch on the sentence panel does not start the joystick.
+  - No new files. No committed Red test changed.
+plan_updates: Tasks 1 to 3 are [x] with 6dd912ab. Added the open line "[~] Task 1.2: Review A and one final acceptance, then archive the card." The [b] real-phone task stays deferred:monorepo. measure/tracks.md now shows the card as [~] in progress, to agree with metadata.json. measure/generated/status.md is regenerated. No coder subagent was used. docs/apk-port.md is unchanged, because the change is not a difference between the demo and the APK shape.
+known_failures:
+  - tests/apk3d/hud-touch.test.ts(64,10): error TS2540, "Cannot assign to 'className' because it is a read-only property." This error comes from the Red commit 2caa97b3. The test passes in vitest. Green did not edit it. A Mid Red fix of one line removes it: `el.setAttribute('class', 'card on')`.
+  - The other typecheck errors are in assets/ and in other test files, which this phase did not change.
+  - measure/doctor.sh: broken local link in measure/archive/chibi_sprouts_redesign_20261123/spec.md to out/storytime-review/muse-cast/teacher-kim-sheet.png. The file is ignored by git and exists only in the main checkout, not in this worktree.
+handoff:
+  - Review scope: the three src files above and hud-touch.test.ts. phase_base_sha b35a9897ad4481489f0d57ff231b1a9ada237c9d; final Green HEAD a837e5d8b71b472faedee25363726011360b183f.
+  - Decide on a Mid Red retry for the typecheck error in the Red test.
+  - The pressed-button rule covers the games that use .btn, .opt, .rpg-card, and .lib-actions. Each of these moves with transform when pressed; a new button style without a transform must not join the selector list.
+  - The 44 px minimum applies to every .apk3d-hud .book button, which includes the typing-duel mode buttons and the magic-defense storm button. No picture of those two games was taken.
+  - The sentence panel blocks a touch only for the joystick: 3D through `.joystick-zone ~ .sentence-bar`, 2D through onSentencePanel. Swipe and tap games keep their behavior. The word panels of enchanted-library and hero-vs-zombie are not sentence panels and are unchanged.
+  - The screenshots cover Haunted Library only. The 360 px size was not viewed.
+  - src/apk3d is later synced into the monorepo package. Nothing is pushed or merged.
+END_MEASURE_AGENT_RESULT
