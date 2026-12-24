@@ -18,7 +18,7 @@ Track: `sdf_followups_20261224`. The [specification](./spec.md) holds the measur
 
 The order is the order of the PM (2026-12-25). Each source task has its own commit, and its run of AC5 exits with 0 before the next task starts. That includes each look review of the run.
 
-- [ ] Task: Make the mesh guard fail for an empty index list, and add the proof tool (AC4, AC5). Two parts, two commits.
+- [~] Task: Make the mesh guard fail for an empty index list, and add the proof tool (AC4, AC5). Two parts, two commits.
   - Part A, the guard: only `tests/sdf-union.test.ts`. Red: a mesh with 3 positions and 0 indices passes the present guard. Green: it fails, and the real fixture passes.
   - Part B, the tool: `scripts/sdf-mesh-diff.mjs` with the controls below. Finish the controls before a source change.
   - Then run 1, `run-1.tsv`, over the complete inventory: every row is `equal`.
@@ -73,13 +73,13 @@ The four rendered controls of AC5 use a temporary clone in which one commit move
 
 1. Build: two at a time, 10 minutes for each asset. Each result is one file with the git ids of the inputs and the asset in its name. A second start skips each file that exists.
 2. Movement: for each asset with different GLB bytes.
-3. Pictures: for each asset with different GLB bytes, in an order from a fixed seed. Each render is one file with the digest of its GLB and its `--focus` in its name, so a later run uses it again. The count for AC6 is known after each pair.
+3. Pictures: for each asset with different GLB bytes, in an order from a fixed seed. Each render cache key includes the GLB digest, `--focus`, the git object IDs of `forge` and `render.html`, the IDs of all other declared render inputs, Node and Chromium versions, and the exact render arguments. A cache file is reused only when every key value matches.
 4. Look review: sheets of 2 pairs, and at most 40 pairs in one reviewer session. The reviewer adds the rows to `look-review.tsv` after each sheet. The next session starts at the first `look` row without a review.
 5. Complete: the script exits with 0. The table of AC5 tells what each run needs.
 
 After a revert, a repair, or a new merge of master:
 
-1. Do the run of the changed task again, and each run after it. The kept files make this short.
+1. For a stopped and reverted task, rerun that task from the last successful preceding task commit to the revert commit. The rerun must exit 0; its TSV must show `equal` for every inventory row. That pair and exit result prove the next task can start. Then rerun each later task.
 2. Do the closing run again.
 3. A review stays valid when both the GLB digests and the picture digests are equal. Review only the other `look` rows.
 
@@ -90,8 +90,8 @@ After a revert, a repair, or a new merge of master:
 - Run of a task: `node --import tsx scripts/sdf-mesh-diff.mjs --before <sha> --after <sha> --work /home/daniebo/Desktop/advantage-forge/out/sdf-followups --out measure/runs/sdf_followups_20261224/run-<n>.tsv`. Add `--all-equal` for run 1 and run 4. The default limit is 20 visible rows.
 - Closing run: the same command with `--before <base>`, `--out .../closing.tsv`, and `--closing`, which uses no limit.
 - Merge commit: `node --import tsx scripts/sdf-mesh-diff.mjs --check <merge sha> --out measure/runs/sdf_followups_20261224/closing.tsv`.
-- Typecheck list, written to a new file `typecheck-after.txt` in the same folder: `pnpm typecheck 2>&1 | grep -E '^[^ ].*: error TS' | sed -E 's/\([0-9]+,[0-9]+\): error /\t/; s/^([^\t]*\tTS[0-9]+): /\1\t/' | LC_ALL=C sort`.
-- Typecheck gate: `LC_ALL=C comm -13 typecheck-base.txt typecheck-after.txt` prints nothing.
+- Typecheck: run `node node_modules/typescript/bin/tsc --pretty false --project tsconfig.json`, saving combined output and its exit code. Normalize only lines matching `^(.+)\([0-9]+,[0-9]+\): error (TS[0-9]+): (.+)$` to `file<TAB>code<TAB>message`, then sort with `LC_ALL=C sort`.
+- Typecheck gate: reject any compiler exit other than 0 or 2, any nonempty output line that does not match the diagnostic form, and any fileless diagnostic. Compare the sorted candidate list with `typecheck-base.txt`; pass only when `comm -13 typecheck-base.txt typecheck-after.txt` prints nothing.
 - Then the full suite, one Review A, and one final acceptance.
 
 ## Evidence of the specification

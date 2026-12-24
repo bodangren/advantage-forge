@@ -210,6 +210,7 @@ This criterion holds from state S2, also without the bounds commit. Each value h
 
 - A run stops before the first build when a file of these inputs differs, other than `src/sdf/core.ts`, `src/sdf/profile.ts`, `src/sdf/mesher.ts`, and `src/asset.ts`. The launcher, the renderer, and the texture baker are therefore the same on both sides.
 - The list starts with the git object id of each input for both commits, and with the versions of Node and Chromium. Both sides of a pair render on one computer with the same versions.
+- A cached picture is reused only when its key matches every render input: the GLB digest, exact render arguments including `--focus`, the git object IDs of `forge`, `render.html`, and every other declared input, plus Node and Chromium versions. Any mismatch requires a new render.
 - `--check <commit>` compares all these ids of the merge commit with the `after` ids of the closing run. One difference makes the run invalid, and the merge stops. The check runs before the push.
 
 **Build of each source.**
@@ -217,14 +218,14 @@ This criterion holds from state S2, also without the bounds commit. Each value h
 - The inventory is `listKnownPackIds()` of `src/pack.ts` and `listAssets()` of `src/pipeline.ts`, read from both trees.
 - Each source builds with `./forge build` in production mode, in both trees. The result is the complete GLB: meshes, textures, rig, clips, and colors.
 - The same source gives the same GLB bytes in each build. Three builds of three assets proved it.
-- Only an asset with different GLB bytes needs the two numbers. For its meshes, the script uses `collectBodies()`, `makeContext()`, and `runTask({ kind: 'mesh' })`, with `paintSeams` as in `buildAsset()`. The triangles of each body must equal `stats.json` of the build.
+- Only an asset with different GLB bytes needs the two numbers. The script reads the complete exported GLB from each production build. It does not mesh SDF bodies again.
 
 **Number 1: movement of the outer surface.**
 
-- The meshes are the final production meshes, after reduction, because the exports hold these. Bodies pair by name, in the coordinates of the body. A different set of names is `failed`.
-- The cell `h` is the `cellSize` of that body from `meshOptions()`: its own `detail`, or the `detail` of the asset.
+- The meshes are the final production meshes, after reduction, because the exports hold these. The script applies every GLB node transform and measures all exported mesh geometry in world space, including meshes added with `k.add()`. A different set of mesh names is `failed`.
+- The cell `h` is the `cellSize` of the corresponding body from `meshOptions()`: its own `detail`, or the detail of the asset. Geometry without a corresponding body uses the asset detail.
 - The script cuts each triangle of both meshes into pieces until no edge is longer than `h`.
-- **Hidden-face filter, on both meshes.** The script reads the field of the own tree at two points: `0.25 * h` before and behind the center of each piece, along the normal. A piece with both values below 0 is hidden. The **outer surface** is all other pieces.
+- **Hidden-face filter, on both complete exported scenes.** The script tests two points, `0.25 * h` before and behind the center of each piece, along the normal, against the world-space triangle geometry of that same GLB. For each point, cast a ray in normalized direction `(1, 0.371, 0.127)` against each mesh. The point is inside a mesh when the ray has an odd count of triangle intersections; it is inside the scene when it is inside any mesh. A piece with both points inside the scene is hidden. The **outer surface** is all other pieces.
 - The samples of an outer surface are the corners and the center of each outer piece. The movement of a body is the largest distance from a sample to the nearest point of the other outer surface. The script measures both directions and takes the larger value.
 - It reports 8 cells for anything larger, and when only one mesh has an outer surface.
 - The movement of an asset is the largest value of its bodies, in cells. The limit passes when the value is below 0.5.
@@ -288,7 +289,7 @@ Twelve real assets were moved by the bounds or the depth prototype. Eleven had a
 - The number for rule 3 is the count of rows with `visible` = yes in run 2 or run 3, each on its own. A look review does not change the count. A row that has only a movement of 0.5 cells or more does not count.
 - 20 rows are allowed. At row 21 the task stops, and the remaining renders of that run do not start. The count can only grow, so the result is certain. A stopped run needs no look review.
 - The first line of such a run is `stopped`, and the exit code is 1. It can never count as a complete run.
-- A stopped task leaves the branch through a revert of its commit. `measure/tracks.md` gets a planned card with the list of the run. The next task then compares with the commit after the revert.
+- A stopped task leaves the branch through a revert commit. `measure/tracks.md` gets a planned card with the list of the run. Rerun the stopped task from the last successful preceding task commit to the revert commit. The rerun must exit 0 and every inventory row must be `equal`. This exact commit pair and exit result let the next task start.
 - The planned card follows D7. It uses a field of `defineAsset()` that is absent in each old asset. Its run gives `equal` for each old asset.
 - **The shared face has the limit 0.** Its run must give `equal` for every old asset. One other verdict stops the task. No look review can accept such a row.
 
@@ -304,7 +305,8 @@ Twelve real assets were moved by the bounds or the depth prototype. Eleven had a
 
 - The full suite passes.
 - The typecheck adds no diagnostic. The base list is [typecheck-base.txt](../../runs/sdf_followups_20261224/typecheck-base.txt): one line for each diagnostic with file, code, and message, without the line number. It has 53 lines in 15 files, from master `127b7f8f`.
-- The candidate makes the same list. The two sorted lists are compared line by line, and a repeated line counts each time. The gate passes when the candidate has no line that the base list lacks. A new error therefore cannot replace an old one.
+- Run `node node_modules/typescript/bin/tsc --pretty false --project tsconfig.json` and save combined output and its exit code. Normalize only lines matching `^(.+)\\([0-9]+,[0-9]+\\): error (TS[0-9]+): (.+)$` to `file<TAB>code<TAB>message`, then sort with `LC_ALL=C sort`.
+- Accept exit 0 only with no diagnostics. Accept exit 2 only when every output line is a parseable TypeScript diagnostic with a file. Reject every other exit, any unparsed output line, and any fileless diagnostic. Compare the sorted candidate list with the base list. The gate passes only when `comm -13 typecheck-base.txt typecheck-after.txt` prints nothing. Repeated lines count each time.
 - When `base` changes, the list is made again from the new `base` before Red.
 
 ## Which tasks can pass the limit of 20
