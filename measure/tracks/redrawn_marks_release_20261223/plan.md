@@ -162,3 +162,7 @@ Track: `redrawn_marks_release_20261223`.
   - No other field of `pack.json` changed. All 8 entries match their files at `903c39f7`.
 - [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.
   - Results so far: Review A round 2 pass (run 16856, at `9c0273dd`). Review C pass (run 16805, at `bd3f148b`). UX browser review partial (run 16911, at `ecb6db18`), rerun open.
+  - UX browser review round 2 pass (run 16928, at `ea32d2d0`, live demo): 15 of 15 live files match `gh-pages` `903c39f7`. This closes the rerun.
+  - Evidence: `measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json` and `.log`.
+  - Nonblocking F3 is on the card `lobby_hero_aria_20261224`. Nonblocking F2 is the planned card `game_2d_phone_layout_20261224`.
+  - Open: final acceptance and archive.

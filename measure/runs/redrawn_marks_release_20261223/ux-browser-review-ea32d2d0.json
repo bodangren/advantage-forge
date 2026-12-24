@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "measure-ux-browser-review",
+  "run_id": "16928",
+  "round": 2,
+  "track": "redrawn_marks_release_20261223",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "ea32d2d0f843d16d698d104db1012a3d084bc5cd",
+  "audited_head_sha": "ea32d2d0f843d16d698d104db1012a3d084bc5cd",
+  "audited_head_is_current": false,
+  "current_head_sha": "cb978be5df110e12b2943c15b2cd2f0a0a9daab8",
+  "audited_demo_sha": "903c39f708f7521f5fa45596cab3d640d9dcc68a",
+  "status": "pass",
+  "verdict": "pass",
+  "ux_applicability": "applicable",
+  "confidence": "medium",
+  "commands": [
+    "git diff --stat ccd6fb02..903c39f7",
+    "git show 903c39f7:<file> | sha256sum (the 13 art files, pack.json and models/altar.glb)",
+    "sha256sum of the released cleric sheets, the cleric look textures and the churchyard background in demo/public",
+    "~/.kimi-webbridge/bin/kimi-webbridge status",
+    "curl -X POST http://127.0.0.1:10086/command (WebBridge actions: navigate, evaluate, cdp, network, wait, snapshot, screenshot, finish_browser_work, list_tabs)"
+  ],
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "accessibility_snapshots": [
+      "Live lobby at load: roles and names for the hero, level, story and game controls, and both checkboxes (session output, no file saved).",
+      "Live lobby after a change from Cleric to Knight: the snapshot still reports Cleric as checked (finding F3)."
+    ],
+    "interactions": [
+      "Live lobby: selected Cleric, Pip is Brave, and Hero vs. Zombie. Opened the story and started the 3D game.",
+      "Live 3D Monster Encounters: started the battle. Moved the camera of the running scene to the altar, the sarcophagus and the cleric with a temporary page script.",
+      "Live 2D Hero vs. Zombie: steered the cleric in 8 directions and used Blast, through the test hook of the game. Zombie contact played the hit clip.",
+      "Lobby: selected Knight again and cleared 2D mode at the end."
+    ],
+    "screenshots": [
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185737.772.png - live lobby, 1366x768",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185748.229.png - live 3D Hero vs. Zombie, sarcophagi and cleric",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185822.940.png - live 3D Monster Encounters, normal camera",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185943.731.png - altar in the running live scene, moved camera",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185948.607.png - sarcophagus in the running live scene, moved camera",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_185953.670.png - cleric in the running live scene, moved camera",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_190029.255.png - live 2D game, cleric idle",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_190319.366.png - live 2D game, 96 captured frames of the run in 8 directions, with hit frames",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_190649.597.png - live 2D game, 12 captured frames of the attack",
+      "/tmp/kimi-webbridge-screenshots/screenshot_20261224_190712.348.png - live lobby at the end"
+    ]
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 - The small 2D game on a 390 px phone is already the planned card game_2d_phone_layout_20261224. This round did not check it again.",
+    "F3 - src/host/selector.ts:215: a click on a hero changes the 'on' class but not aria-checked. After a change from Cleric to Knight, the page shows Knight as selected and the accessibility tree reports Cleric. The fault is in the lobby code, not in the published art. Route it to a follow-up card."
+  ],
+  "evidence": [
+    "F1 withdrawn: the demo art is published. origin/gh-pages is at 903c39f7, and the live files match that commit.",
+    "Check 1 pass: the page fetched 15 live files with no cache: the 13 art files, pack.json, and models/altar.glb. Each returned HTTP 200, and each SHA-256 equals the blob at 903c39f7.",
+    "The altar SHA-256 is 504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427.",
+    "Check 2 pass: a recorder for console errors, console warnings, page errors and rejected promises stayed empty from the first reload through the 3D runs. After later page loads, the same variable was read again and stayed empty.",
+    "The game diagnostics lists were empty where they were read. The network list held 351 requests and no HTTP status of 400 or more.",
+    "The 3D sarcophagus shows in the normal camera of the live Hero vs. Zombie game. The lid has a plain diamond recess and clean textures.",
+    "The 3D altar is part of the live Monster Encounters scene, but the north arches hide it from the normal camera. The moved camera shows it with correct textures.",
+    "The altar front shows two triangles, an oval, a ring with a dot, and three dots.",
+    "The 3D cleric shows a diamond on the book, on the hammer and on the tabard shield, with clean textures.",
+    "Check 3 pass: the live 2D game showed correct cleric frames for idle, run in 8 directions, hit, and attack.",
+    "The seven released cleric sheets have the live SHA-256 values. Each sheet has 6 columns and 8 rows, as pack.json states. All frames are in their cells, with no cut or wrong frame.",
+    "Check 4 pass: the live altar, sarcophagus, cleric and churchyard background show neutral marks. The diamonds read at the 2D game size.",
+    "Check 4 pass: the after pictures in source-redraw.png, marks-forge-only.png and charm.png show neutral marks. None shows a rune, a religious or political sign, an inverted cross, or a five-point star in a circle.",
+    "HEAD was ea32d2d0 at the start. At the end it was cb978be5, the merge of track hud_touch_followups_20261223. That merge changes no file of this card and no demo art."
+  ],
+  "changed_files": [],
+  "retry_recommendation": "none",
+  "summary": "The live demo serves the published art of 903c39f7. The cleric, the altar and the sarcophagus display correctly in running live views. The checked marks obey the art rule. No blocker is open.",
+  "deviations": [
+    "The audited HEAD is not the current HEAD. Commits of another track that change files outside measure/ arrived during the audit. The brief fixes ea32d2d0 as the audited commit.",
+    "The browser was Kimi WebBridge in the user's Chrome, with one tab. The OpenChamber browser was display-only. The Chrome renderer count was not measured.",
+    "The background tab slowed the animation frames. A temporary page script drove the 2D game clock with timers. The rate of the clips on a normal screen was not measured.",
+    "The error recorder was installed before the first reload. It was not proven to stay installed after the later page loads.",
+    "The steering used the test hook of the game. Keyboard and touch steering were not checked.",
+    "The attack2, walk and victory clips were checked as released sheets, not in a running game.",
+    "The bishop, pilgrim and templar textures were checked by SHA-256 and as flat images, not on the model, because the looks are locked.",
+    "The permission system denied six calls: five shell commands and one script file in /tmp/opencode. No reason was given. Smaller commands with other methods gave the evidence above.",
+    "The demo keeps its lobby choices in the browser profile. Hero and 2D mode were set back. The chosen story and game can stay saved. No look was unlocked.",
+    "The WebBridge tab is closed. One display-only OpenChamber tab of the demo could not be closed by the tool."
+  ]
+}

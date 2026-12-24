@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 85.
-Tracks by status: new: 34; in_progress: 49; completed: 2.
-Tracks by workstream: assets: 35; games: 45; foundation: 5.
+Tracks: 87.
+Tracks by status: new: 36; in_progress: 49; completed: 2.
+Tracks by workstream: assets: 35; games: 47; foundation: 5.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -67,8 +67,10 @@ Tracks by workstream: assets: 35; games: 45; foundation: 5.
 | [glb_variant_export_20261224](../tracks/glb_variant_export_20261224/) | new | foundation | 0/3 | 3 | — |
 | [hud_pulse_followups_20261224](../tracks/hud_pulse_followups_20261224/) | new | games | 0/4 | 4 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
+| [lobby_hero_aria_20261224](../tracks/lobby_hero_aria_20261224/) | new | games | 0/1 | 1 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
+| [panel_handoff_touch_fixes_20261224](../tracks/panel_handoff_touch_fixes_20261224/) | new | games | 0/2 | 2 | — |
 | [redrawn_marks_release_20261223](../tracks/redrawn_marks_release_20261223/) | in_progress | assets | 16/17 | 8 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |

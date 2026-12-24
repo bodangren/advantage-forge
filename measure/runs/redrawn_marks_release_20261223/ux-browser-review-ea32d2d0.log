@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+run_id: 16928
+role: measure-ux-browser-review
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release
+tests_run: live demo check in Chrome through WebBridge: 15 of 15 live files match 903c39f7 by SHA-256; 0 recorded console errors; 0 failed HTTP requests of 351; 3D cleric, altar and sarcophagus seen in running live views; 2D cleric idle, run, hit and attack seen in play; the test suite was not run
+files: measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.json, measure/runs/redrawn_marks_release_20261223/ux-browser-review-ea32d2d0.log
+known_failures: no blocker; F3 nonblocking: src/host/selector.ts:215 leaves aria-checked on the old hero; F2 nonblocking: planned card game_2d_phone_layout_20261224
+handoff: orchestrator: run the final acceptance; put F3 on a follow-up card; note that HEAD moved to cb978be5 through track hud_touch_followups_20261223; close the display-only OpenChamber tab of the demo
+END_MEASURE_AGENT_RESULT

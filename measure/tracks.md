@@ -34,6 +34,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
   *Status: planned. The open art starts when Workbooks says that the picture list is final (after the picture placement step). No picture is bought before that. The Lesson 1 slot pictures are built; the independent vision check is not done, and their sizes can change.*
 
+- [ ] **Track: Sentence panel handoff with the HUD touch fixes**
+  *Link: [./tracks/panel_handoff_touch_fixes_20261224/](./tracks/panel_handoff_touch_fixes_20261224/)*
+  *Status: planned. Two tasks: an updated handoff of the panel files that the HUD touch fixes changed, and the send to the monorepo project with the real-phone tap line for `primary_release_20261228`. Due before 2027-01-05.*
+
 - [ ] **Track: SDF follow-ups**
   *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
   *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
@@ -41,6 +45,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 - [ ] **Track: HUD pulse follow-ups**
   *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*
   *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush, and scope the pressed-button layer in `src/apk3d/hud/hud.css` to HUD controls. The lane is not set.*
+
+- [ ] **Track: Lobby hero accessibility state**
+  *Link: [./tracks/lobby_hero_aria_20261224/](./tracks/lobby_hero_aria_20261224/)*
+  *Status: planned. One task: a hero change in the lobby updates `aria-checked`, not only the highlight (F3 of UX browser review run 16928).*
 
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 

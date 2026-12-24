@@ -1,0 +1,19 @@
+{
+  "track_id": "panel_handoff_touch_fixes_20261224",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "Hand the panel files that the HUD touch fixes changed to the monorepo project, with the real-phone tap line for the release card",
+  "estimated_tasks": 2,
+  "actual_tasks": null,
+  "deviation_notes": "Opened 2026-12-24. The sentence panel handoff (Forge 086c96d2) is older than the touch fix 6dd912ab of hud_touch_followups_20261223. Due before 2027-01-05. No work has started.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/panel_handoff_touch_fixes_20261224/plan.md"
+  ],
+  "dependencies": [
+    "hud_touch_followups_20261223"
+  ]
+}
