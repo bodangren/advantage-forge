@@ -116,6 +116,10 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - The merge paints the crossbar off the two hinges in the `plaster-wall-door` reference picture. The source and the model have no crossbar.
   - Review rows of batches 9 to 13: commit `019832af`. The file holds 68 world rows: 65 `pass` and 3 `follow-up`.
 - [ ] Task: Run the one Phase 3 acceptance for the 68 world rows.
+  - Full suite at `019832af` (2026-12-24): 6080 passed, 1 failed, 15 expected fail, 29 skipped. Typecheck: the 53 known errors, none in a Riven file.
+  - Failed: `ADV3-22e` in `tests/riven-phase3-adversarial.test.ts`. The live hidden contact count of `iron-helmet` is 28. The text in `fit.md` states 29.
+  - Cause: the union fix of `sdf_union_interior_20261223` (`src/sdf/core.ts`) changes the count. The test passes at `6f4e0e85` and fails there with the new `core.ts`.
+  - `ADV3-22c` pins the text "29 points", so a change of `fit.md` alone cannot pass. Open: change the pin and the text to 28 before the acceptance.
 
 ## Phase 6: Close
 
