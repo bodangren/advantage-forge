@@ -1,6 +1,6 @@
 # Implementation plan: Sentence panel handoff with the HUD touch fixes
 
-Status: in progress (opened 2026-12-24). Light card: one phase. The plan records execution state. Due before 2027-01-05.
+Status: completed 2026-12-24. Light card: one phase. The plan records execution state. Due before 2027-01-05.
 
 Track: `panel_handoff_touch_fixes_20261224`.
 
@@ -23,4 +23,11 @@ Verified on 2026-12-24: `git merge-base --is-ancestor 6dd912ab 086c96d2` exits 1
   - Check: `tsc --noEmit` of the Monorepo play kit on a scratch copy with the panel patch and the copied files: pass. The Monorepo tests and the app build did not run.
   - No model or pack changed, so the release step of the skill did not apply. The handoff generator of the skill covers all Forge commits since the last sync, so this handoff is written for the 4 files only.
   - The real-phone tap check is not done. The handoff says so.
-- [ ] Task: Send the handoff to the monorepo project. Include the real-phone tap line for release card `primary_release_20261228`: the sentence panel and the round buttons, in 3D and 2D.
+- [x] Task: Send the handoff to the monorepo project. Include the real-phone tap line for release card `primary_release_20261228`: the sentence panel and the round buttons, in 3D and 2D. `8ecf630b` `msg_2a883300b0019RznTRvI2nahFh`
+  - Evidence: the orchestrator sent the handoff path and the date 2027-01-05 to the Monorepo session on 2026-12-24 (message `msg_2a883300b0019RznTRvI2nahFh`).
+  - Evidence: the orchestrator sent the real-phone tap line on 2026-12-24 (message `msg_2a86e76e3001VUSpnav0requeU`).
+
+## Steps on the Monorepo side (not done)
+
+- The Monorepo project applies the handoff. Forge records the returned commit sha when it arrives.
+- The Monorepo project taps the sentence panel and the round buttons on a real phone, in 3D and 2D. This step is on release card `primary_release_20261228`.

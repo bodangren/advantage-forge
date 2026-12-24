@@ -30,10 +30,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
   *Status: waits for Workbooks. The look check of the 26 slot pictures is done: 17 pass, 9 fail, no spend (commits `fd5bd472` and `3094b3b0`). The remakes and Lessons 2 to 14 start when Workbooks says that the picture list is final.*
 
-- [~] **Track: Sentence panel handoff with the HUD touch fixes**
-  *Link: [./tracks/panel_handoff_touch_fixes_20261224/](./tracks/panel_handoff_touch_fixes_20261224/)*
-  *Status: in progress. The handoff is made (`out/monorepo-sync/handoff-panel-touch-8ecf630b.md`); the send is open. Two tasks: an updated handoff of the panel files that the HUD touch fixes changed, and the send to the monorepo project with the real-phone tap line for `primary_release_20261228`. Due before 2027-01-05.*
-
 - [ ] **Track: SDF follow-ups**
   *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
   *Status: planned. Four tasks from the review of the union interior card: child bounds after round(), faces that two shapes share, depth values that are too small, and one mesh test gap. The lane is not set.*
@@ -410,6 +406,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: planned. No work now.*
 
 ## Archived Tracks
+
+- [x] Sentence panel handoff with the HUD touch fixes, completed 2026-12-24. The handoff of Forge `8ecf630b` holds three kit files and the Haunted Library stylesheet, and it went to the Monorepo session (message `msg_2a883300b0019RznTRvI2nahFh`). The Monorepo apply and the real-phone tap are steps on the Monorepo side and are not done. Forge records the returned commit sha when it arrives. No review ran; this is a light card. The track moves to the archive.
+  *Link: [./archive/panel_handoff_touch_fixes_20261224/](./archive/panel_handoff_touch_fixes_20261224/)*
+  *Sentence panel handoff with the HUD touch fixes*
 
 - [x] Release of the redrawn marks, completed 2026-12-24. The marks, items, backdrops, the cleric model and sprites, 14 Forge-only sources, and the Primary coin icon were redrawn and released in Forge. Review A round 2 passed (run 16856, at 9c0273dd), Review C passed (run 16805, at bd3f148b), UX browser review round 2 passed (run 16928, at ea32d2d0), and final acceptance passed (run 17006, at 32afc63f). The demo art is published on `gh-pages` (`b7c71ebd`, `ccd6fb02`, `9b17f60e`, `903c39f7`). The live step (website files, screenshots, and the live coin check) moved to the monorepo release card and is not done. No adversarial test ran. The track moves to the archive.
   *Link: [./archive/redrawn_marks_release_20261223/](./archive/redrawn_marks_release_20261223/)*
