@@ -1,0 +1,55 @@
+MEASURE_AGENT_RESULT
+run_id: 16838
+role: jr-green (remediation of Review A)
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d
+role_base_sha: f839ca0604db2e4a86c1f1b2373193e164621f91
+commits: d9e6c10a (records, on master); 9b17f60e91254f456871c7a0fb3adf322502896a (branch marks-demo-art, not pushed); the commit of this log
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX
+summary: F1 is prepared and not published. F2 has receipts for 31 of 31 asset roots. F3 and F4 are in spec.md and plan.md.
+tests_run:
+  - Textured in-memory builds (heavy lock p2, one build slot per asset): 31 exit 0, 0 lines with "warn".
+  - Scoped tsc of the 31 changed asset roots (tsconfig under /tmp/opencode): exit 0.
+  - pnpm typecheck (tsc --noEmit): exit 2, 53 errors, all in files outside this card.
+  - bash measure/doctor.sh after d9e6c10a: exit 0, "Measure doctor found no structural errors."
+  - The first doctor run at load 13 to 20 hit a 5 s timeout in tests/apk3d/imports.test.ts. Both later runs passed that test.
+  - The full Vitest suite was not run. No code changed.
+red_command: none (this card had no Red)
+out_check: find out -type f -newer /tmp/opencode/marks-green/start.marker lists 0 files. demo, assets, and packs also list 0 files.
+plan_updates:
+  - New [x] task: textured-build receipts (evidence: textured-builds-f839ca06.log).
+  - New [b] task (deferred:pm): publish the second demo art update.
+  - Release commit 0d8d448c added to plan.md and spec.md.
+  - Type check scope stated. The demo claim about models/altar.glb corrected.
+files:
+  - measure/runs/redrawn_marks_release_20261223/textured-builds-f839ca06.log
+  - measure/runs/redrawn_marks_release_20261223/jr-green-f839ca06.log
+  - measure/runs/redrawn_marks_release_20261223/review-a-f839ca06.{json,log}
+  - measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.{json,log}
+  - measure/tracks/redrawn_marks_release_20261223/{spec.md,plan.md}
+  - measure/generated/status.md
+demo_branch: marks-demo-art 9b17f60e91254f456871c7a0fb3adf322502896a, parent ccd6fb02 (origin/gh-pages). 13 files, 1522579 bytes (new).
+demo_files (path | old bytes -> new bytes | old sha256 | new sha256):
+  assets/apk/primary-chibi-2d/v1/backgrounds/hero-vs-zombie.png | 202703 -> 204201 | old 293804b1eaa96c2da1467f77ff54495b48f2eaf02b737f654d2f3dabfda79b1e | new 20c0be2c70b96a50b0a1472e6e15ee2322469ccd8542448576ef384319afaf90
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/attack.png | 82179 -> 80166 | old c9c6e41ec4c5eb74f9c7ce358365a730df8293248b91ced8a0d6de6c7474a038 | new 59e4ed90a2e6bed14fd9f8edbf5ffb309f5080ecc9540dd444263f7c41f7a151
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/attack2.png | 73588 -> 72699 | old 06569d60096469922ea815156b8afaab971e4e99444729ebc48f15aaeba76e04 | new 48c272f5a5edbc8ff90b8d775b3be35b8b79aeab06218549a06fea815ce52785
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/hit.png | 67648 -> 65711 | old cc89acadba74e5a91a4d7478c61488c0c25542ec29bf5f24ac0ea42a3e5f973b | new 3b231f64896da0774ed755d7b7d0b82ba84619f0e3e6c6659c19460fd5e0da1b
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/idle.png | 70738 -> 67327 | old 77ad80932273886a0d0a1ca4f281f9b74ea7e27f30ffaf3682d2e2b08b77f037 | new 286e7a4042ed43d964a64d45fba99a64885b6f3418db23c469ad7d3dbe2cb23c
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/run.png | 74484 -> 73836 | old bbb68c9f7ffdbcd869d32f676577143f77b0b6f1e270f3254bb02c903e520912 | new 2ae2da2e226b1c23cc5f12643b6d80af997b5ee2f4e98040a14cdd598030e1cc
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/victory.png | 86518 -> 84274 | old 05c75ae4a1866f5f85300dda1de7ca365f6092a7512701a0b5bc0cbbface7eda | new 5c1fc603076e2cffc690c3b826116c6d3e9da9c2c06e8e72348d3dda844bb321
+  assets/apk/primary-chibi-2d/v1/sprites/cleric/walk.png | 70460 -> 69427 | old a398a283ca52c18c20b4303d2c3a9c3b0af4f5c40c1ddd8fd27fbfee72f85d81 | new 693af668b4a44b73998770f6ecb49e2a140e2cfea502ccf37f1efecff03844ac
+  models/cleric.glb | 576016 -> 575332 | old db829b54752c7767b73777e2ab16c4f759386b1bee39e4fa7c243b4ad7d616a4 | new c120bcf27c0bc0b99fcaeb5befecdc82501d69b09be424b7e066168529364c29
+  models/cleric/bishop.webp | 47364 -> 48058 | old f6bd601fe7caf886def625ace5298bbc7d35e0f9e5e024ab9db59bd26171e285 | new 43f91a317768d0b735094ceb69edc08f544799052905e8624b906e230bdcbd12
+  models/cleric/pilgrim.webp | 45918 -> 46152 | old 9071de3a2bf8859e7fc3f368922fb106fa0c0b9d8795e7f804a06fe292c65042 | new 58ec3e4dd6f4fa7abdca4a81abc64351441449e2b845e27ceda7f27982c15a76
+  models/cleric/templar.webp | 44102 -> 44216 | old 0cc4321b658f36cb77170df3ebbfa7a1c4d384d923f9f5399f28577d2ae9c545 | new 4e6b6b64894e7ed31306bac82f6ddd1bea67c3eb58d30f3bee1e119316fcd75a
+  models/sarcophagus.glb | 89468 -> 91180 | old 704131573bf798331e1d2069d2cd53336f74095a8e2664d21febe3dfd1dc7c1b | new 4b7164a48fc0a4427103fc18a071cd6541620cad99b2119c90d2298b391cbdf1
+known_failures:
+  - Acceptance criterion 5 stays unmet for these 13 demo files until the publish.
+  - The demo pack.json (1.0.0) keeps old byteSize and sha256 fields for 8 replaced files. The demo code does not check them. Width, height, and grid are unchanged.
+  - The textured builds ran at f839ca06, which includes the src/sdf changes 23a75556 and a7636e1b of another card.
+  - TD-35 records 38 of the 53 type errors. The other 15 are in tests/primary-covers-muse.test.ts (2) and tests/storytime-faces-r2-guards.test.ts (13).
+  - Builds of assets with color variants print "Some extensions were not registered for I/O, and will not be written." It is not a warning: line. src/gltf.ts is unchanged since the phase base. The effect on the GLB was not checked.
+handoff: Re-review F1 to F4. The demo publish needs approval: git push origin marks-demo-art:gh-pages.
+END_MEASURE_AGENT_RESULT
