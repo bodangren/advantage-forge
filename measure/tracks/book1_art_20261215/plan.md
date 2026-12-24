@@ -697,3 +697,6 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   look at a picture runs on DeepSeek.
 - (c) Muse and the other image models are metered OpenRouter calls. Daniel approved USD 40 for all
   five books. The orchestrator reports the spend at each delivery.
+- (d) The orchestrator sent the look check note to the Workbooks session on 2026-12-24 (message
+  `msg_2a88332bc001yH6PPsZyN3uwCT`). The note is
+  `~/Desktop/handoff/book1-redesign/look-2026-12-24/FOR-WORKBOOKS.md`. It needs no reply now.
