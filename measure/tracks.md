@@ -170,72 +170,72 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
 
-- [~] **Track: Complete asset exports and game delivery**
+- [ ] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
   *Status: shelved, not done (orchestrator 2026-12-06: the second spec review failed with 2 Blockers and 11 Majors, measure/runs/asset_delivery_20260928/spec-review-4b2f05f3.json; the remaining work is bookkeeping with no consumer; TD-04 and TD-10 stay open in tech-debt.md).*
 
-- [~] **Track: Harden production coordination**
+- [ ] **Track: Harden production coordination**
   *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
   *Status: shelved, not done (orchestrator 2026-12-06: spec review measure/runs/asset_production_controls_20260928/spec-review-71dc9ff6.json found criteria 2 and 4 delivered by later work and criteria 1 and 3 partly delivered; the four open gaps are in TD-06; reopen only if the OpenCode batch pipeline restarts).*
 
-- [~] **Track: Make monorepo master CI green before the cutover**
+- [ ] **Track: Make monorepo master CI green before the cutover**
   *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
   *Status: shelved, not done (orchestrator 2026-12-06: the CI and every fix live in the monorepo, which Forge does not write; the monorepo session owns it through the PM).*
 
-- [~] **Track: Plan and accept adventure scenes**
+- [ ] **Track: Plan and accept adventure scenes**
   *Link: [./tracks/asset_scenes_adventure_20260928/](./tracks/asset_scenes_adventure_20260928/)*
   *Status: shelved, not done (orchestrator 2026-12-06: 4 of 34 rows accepted; the mausoleum is not accepted at 6.7 because of an asset gap; reopen when a game needs a scene or a pale stone kit exists).*
 
-- [~] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
+- [ ] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
   *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
   *Status: shelved, not done (PM board record 2026-11-30; second review-a remediation failed at branch `explicit-state-machines` SHA `c0f6ad54a0bc0e905d550d146513fe2d80281325`; F2-F6 retained and the round limit stops automatic work). Reopen only on a new PM decision.*
   *Evidence: [ranked audit](./reports/state-machines-2026-11-29.md), d084d825; review paths in the track plan.*
 
-- [~] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
+- [ ] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
   *Link: [./tracks/asset_covers_l5_9_layers_r5_20261129/](./tracks/asset_covers_l5_9_layers_r5_20261129/)*
   *Status: shelved, not done (stopped 2026-11-29 by the two-failure rule on Quest 5; 0.444 USD of 1.00 USD spent; reopens on a new method from the PM)*
 
-- [~] **Track: Chibi Sprouts, release 1 art**
+- [ ] **Track: Chibi Sprouts, release 1 art**
   *Link: [./tracks/asset_chibi_sprouts_r1_20261022/](./tracks/asset_chibi_sprouts_r1_20261022/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 1: finish the remaining characters of release 1.*
 
-- [~] **Track: Rebuild Archer's Revenge as an aim and shoot game**
+- [ ] **Track: Rebuild Archer's Revenge as an aim and shoot game**
   *Link: [./tracks/game_archers_revenge_rebuild_20261029/](./tracks/game_archers_revenge_rebuild_20261029/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 3 (A-28): mockup c1 picked by the PM on 2026-11-27; third.*
 
-- [~] **Track: Rebuild Castle Defense as a tower defense game**
+- [ ] **Track: Rebuild Castle Defense as a tower defense game**
   *Link: [./tracks/game_castle_defense_rebuild_20261029/](./tracks/game_castle_defense_rebuild_20261029/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; fourth.*
 
-- [~] **Track: Rewrite Rune Match as a dual renderer game**
+- [ ] **Track: Rewrite Rune Match as a dual renderer game**
   *Link: [./tracks/game_rune_match_20260928/](./tracks/game_rune_match_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 4: finish the dual renderer port for the Advantage Play Kit.*
 
-- [~] **Track: Rewrite Labyrinth Goblin King as a dual renderer game**
+- [ ] **Track: Rewrite Labyrinth Goblin King as a dual renderer game**
   *Link: [./tracks/game_labyrinth_goblin_king_20260928/](./tracks/game_labyrinth_goblin_king_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 5: finish the dual renderer port.*
 
-- [~] **Track: Avatar system: fit the remaining equipment and set the GP price of the shop items**
+- [ ] **Track: Avatar system: fit the remaining equipment and set the GP price of the shop items**
   *Link: [./tracks/avatar_equipment_gp_20261127/](./tracks/avatar_equipment_gp_20261127/)*
   *Status: shelved, not done (fit task done 2026-11-28; price tasks wait for Daniel's price approval).*
   *QUEUE item 6: equipment fit and the GP-price shop items for Primary Advantage.*
 
-- [~] **Track: Port Devourer Slime to the monorepo**
+- [ ] **Track: Port Devourer Slime to the monorepo**
   *Link: [./tracks/game_devourer_slime_port_20260928/](./tracks/game_devourer_slime_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 8: one of the remaining P0 game ports.*
 
-- [~] **Track: Port Dragon Flight to the monorepo**
+- [ ] **Track: Port Dragon Flight to the monorepo**
   *Link: [./tracks/game_dragon_flight_port_20260928/](./tracks/game_dragon_flight_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 8: one of the remaining P0 game ports.*
 
-- [~] **Track: Port Potion Rush to the monorepo**
+- [ ] **Track: Port Potion Rush to the monorepo**
   *Link: [./tracks/game_potion_rush_port_20260928/](./tracks/game_potion_rush_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 8: one of the remaining P0 game ports.*
@@ -244,28 +244,28 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Link: [./tracks/repo_rename_advantage_forge_20261002/](./tracks/repo_rename_advantage_forge_20261002/)*
   *Status: completed 2026-12-08 (all 17 tasks done; the link removal is commit 955507ae). Not archived yet.*
 
-- [~] **Track: Resolve dependency launcher reconciliation**
+- [ ] **Track: Resolve dependency launcher reconciliation**
   *Link: [./tracks/measure_dependency_launcher_20260928/](./tracks/measure_dependency_launcher_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Produce P3 fx-geometry**
+- [ ] **Track: Produce P3 fx-geometry**
   *Link: [./tracks/asset_p3_fx_geometry_20260928/](./tracks/asset_p3_fx_geometry_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *The open tasks stay deferred:backlog.*
 
-- [~] **Track: Produce P2 npcs**
+- [ ] **Track: Produce P2 npcs**
   *Link: [./tracks/asset_p2_npcs_20260928/](./tracks/asset_p2_npcs_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Produce P2 wildlife**
+- [ ] **Track: Produce P2 wildlife**
   *Link: [./tracks/asset_p2_wildlife_20260928/](./tracks/asset_p2_wildlife_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Audit self-graded character ratings**
+- [ ] **Track: Audit self-graded character ratings**
   *Link: [./tracks/asset_review_audit_20261005/](./tracks/asset_review_audit_20261005/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Restore asset quality gates**
+- [ ] **Track: Restore asset quality gates**
   *Link: [./tracks/asset_quality_20260928/](./tracks/asset_quality_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
@@ -277,111 +277,111 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Link: [./tracks/asset_scenes_wilderness_20260928/](./tracks/asset_scenes_wilderness_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Sound library sources: ElvGames packs, CC-BY sites, and credits**
+- [ ] **Track: Sound library sources: ElvGames packs, CC-BY sites, and credits**
   *Link: [./tracks/audio_sources_expand_20261014/](./tracks/audio_sources_expand_20261014/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Remove the legacy games from the monorepo**
+- [ ] **Track: Remove the legacy games from the monorepo**
   *Link: [./tracks/legacy_games_removal_20261006/](./tracks/legacy_games_removal_20261006/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Abyssal Well as a dual renderer game**
+- [ ] **Track: Rewrite Abyssal Well as a dual renderer game**
   *Link: [./tracks/game_abyssal_well_20260928/](./tracks/game_abyssal_well_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Alchemists Synthesis as a dual renderer game**
+- [ ] **Track: Rewrite Alchemists Synthesis as a dual renderer game**
   *Link: [./tracks/game_alchemists_synthesis_20260928/](./tracks/game_alchemists_synthesis_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Archers Revenge as a dual renderer game**
+- [ ] **Track: Rewrite Archers Revenge as a dual renderer game**
   *Link: [./tracks/game_archers_revenge_20260928/](./tracks/game_archers_revenge_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Astral Mage as a dual renderer game**
+- [ ] **Track: Rewrite Astral Mage as a dual renderer game**
   *Link: [./tracks/game_astral_mage_20260928/](./tracks/game_astral_mage_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Castle Defense as a dual renderer game**
+- [ ] **Track: Rewrite Castle Defense as a dual renderer game**
   *Link: [./tracks/game_castle_defense_20260928/](./tracks/game_castle_defense_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Dragon Rider as a dual renderer game**
+- [ ] **Track: Rewrite Dragon Rider as a dual renderer game**
   *Link: [./tracks/game_dragon_rider_20260928/](./tracks/game_dragon_rider_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Port Dungeon Liberator to the monorepo**
+- [ ] **Track: Port Dungeon Liberator to the monorepo**
   *Link: [./tracks/game_dungeon_liberator_port_20260928/](./tracks/game_dungeon_liberator_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Enchanted Library as a dual renderer game**
+- [ ] **Track: Rewrite Enchanted Library as a dual renderer game**
   *Link: [./tracks/game_enchanted_library_20260928/](./tracks/game_enchanted_library_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Griffin Riders Escape as a dual renderer game**
+- [ ] **Track: Rewrite Griffin Riders Escape as a dual renderer game**
   *Link: [./tracks/game_griffin_riders_escape_20260928/](./tracks/game_griffin_riders_escape_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Griffin Sky Joust as a dual renderer game**
+- [ ] **Track: Rewrite Griffin Sky Joust as a dual renderer game**
   *Link: [./tracks/game_griffin_sky_joust_20260928/](./tracks/game_griffin_sky_joust_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Gryphon Patrol as a dual renderer game**
+- [ ] **Track: Rewrite Gryphon Patrol as a dual renderer game**
   *Link: [./tracks/game_gryphon_patrol_20260928/](./tracks/game_gryphon_patrol_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Haunted Library as a dual renderer game**
+- [ ] **Track: Rewrite Haunted Library as a dual renderer game**
   *Link: [./tracks/game_haunted_library_20260928/](./tracks/game_haunted_library_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Port Hero vs. Zombie to the monorepo**
+- [ ] **Track: Port Hero vs. Zombie to the monorepo**
   *Link: [./tracks/game_hero_vs_zombie_port_20260928/](./tracks/game_hero_vs_zombie_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Magic Defense as a dual renderer game**
+- [ ] **Track: Rewrite Magic Defense as a dual renderer game**
   *Link: [./tracks/game_magic_defense_20260928/](./tracks/game_magic_defense_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Port Monster Encounters to the monorepo**
+- [ ] **Track: Port Monster Encounters to the monorepo**
   *Link: [./tracks/game_monster_encounters_port_20260928/](./tracks/game_monster_encounters_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Paladins Twin Soul as a dual renderer game**
+- [ ] **Track: Rewrite Paladins Twin Soul as a dual renderer game**
   *Link: [./tracks/game_paladins_twin_soul_20260928/](./tracks/game_paladins_twin_soul_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Port the dual renderer into the monorepo**
+- [ ] **Track: Port the dual renderer into the monorepo**
   *Link: [./tracks/game_platform_port_20260928/](./tracks/game_platform_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Realm Carver as a dual renderer game**
+- [ ] **Track: Rewrite Realm Carver as a dual renderer game**
   *Link: [./tracks/game_realm_carver_20260928/](./tracks/game_realm_carver_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite RPG Battle as a dual renderer game**
+- [ ] **Track: Rewrite RPG Battle as a dual renderer game**
   *Link: [./tracks/game_rpg_battle_20260928/](./tracks/game_rpg_battle_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Rune Forge Chamber as a dual renderer game**
+- [ ] **Track: Rewrite Rune Forge Chamber as a dual renderer game**
   *Link: [./tracks/game_rune_forge_chamber_20260928/](./tracks/game_rune_forge_chamber_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Shadow Gate Dungeon as a dual renderer game**
+- [ ] **Track: Rewrite Shadow Gate Dungeon as a dual renderer game**
   *Link: [./tracks/game_shadow_gate_dungeon_20260928/](./tracks/game_shadow_gate_dungeon_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Sorcerer Ziggurat as a dual renderer game**
+- [ ] **Track: Rewrite Sorcerer Ziggurat as a dual renderer game**
   *Link: [./tracks/game_sorcerer_ziggurat_20260928/](./tracks/game_sorcerer_ziggurat_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Spellweavers Run as a dual renderer game**
+- [ ] **Track: Rewrite Spellweavers Run as a dual renderer game**
   *Link: [./tracks/game_spellweavers_run_20260928/](./tracks/game_spellweavers_run_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Storm Castle Tower as a dual renderer game**
+- [ ] **Track: Rewrite Storm Castle Tower as a dual renderer game**
   *Link: [./tracks/game_storm_castle_tower_20260928/](./tracks/game_storm_castle_tower_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
-- [~] **Track: Rewrite Village Guardian as a dual renderer game**
+- [ ] **Track: Rewrite Village Guardian as a dual renderer game**
   *Link: [./tracks/game_village_guardian_20260928/](./tracks/game_village_guardian_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
