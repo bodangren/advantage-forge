@@ -61,7 +61,7 @@ it('keeps the phone HUD targets live and the sentence panel outside both joystic
     await page.addStyleTag({ path: 'src/games/enchanted-library/view/enchanted-library.css' });
     await edge('[data-shield]');
     await page.locator('.lib-actions').evaluate((el) => {
-      el.className = 'card on';
+      el.setAttribute('class', 'card on');
       el.innerHTML =
         '<button class="opt">Answer</button><button class="btn">Next</button><button class="rpg-card">Card</button>';
       el.setAttribute('style', 'position:absolute;top:300px;left:20px;display:grid;pointer-events:auto');
