@@ -1,0 +1,17 @@
+{
+  "track_id": "glb_variant_export_20261224",
+  "type": "bug",
+  "status": "new",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "GLB color variant export: confirm whether a built GLB lacks KHR_materials_variants, register the extension in the writer, and record the released files that would change",
+  "estimated_tasks": 3,
+  "actual_tasks": null,
+  "deviation_notes": "Opened 2026-12-24 from a reading of src/gltf.ts. No GLB was inspected. Status is planned. The lane is not set.",
+  "workstream": "foundation",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/glb_variant_export_20261224/plan.md"
+  ],
+  "dependencies": []
+}
