@@ -100,7 +100,7 @@ PM order (2026-12-24): this card needs one fix. It takes the next free place, be
     storytime-low-chair, caravan-driver, knight, mage, warlock, sprout-lily, and adventurer. The
     other assets were not compared. No pack was released.
 
-- [x] Task 1.2: Review A and one final acceptance, then archive the card.
+- [x] Task 1.2: Review A and one final acceptance, then archive the card. (`56d8132c`)
   - Archive: update `measure/tracks.md` and set the status in `metadata.json`. Owner: closeout steward.
 
   Result (2026-12-24):
