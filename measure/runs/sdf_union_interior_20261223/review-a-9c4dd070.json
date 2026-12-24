@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "sdf_union_interior_20261223",
+  "phase": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+  "baseline_sha": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "The focused gate passed. The remaining union cases break both the child sign and hidden surface criteria.",
+  "audited_head": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+  "audited_head_sha": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+  "phase_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "role_base_sha": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+  "current_head_sha": "81707569c552dc472e50a622536ec4554c07877f",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD matched audited_head_sha and role_base_sha at intake. HEAD moved to 81707569 during the audit; the only later commit changed measure/ records. The gate used identical source, test, and configuration bytes.",
+  "model": "openai/gpt-6.2-sol#high",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "The exact phase range adds the Red test and adjusts the union() skip condition. Other product changes do not occur in the range.",
+    "The track has no test-strategy.md. The plan contains the Red, Green, and mesh evidence. No orchestration code, framework contract test, or framework registry changed."
+  ],
+  "task_checks": [
+    "The scoped gate exited 0 with one test file and five tests passed. The gate did not run the full suite.",
+    "The optional wrapped geometry probe timed out after 360 seconds with no output (exit 143). F1 and F2 rest on source evaluation, not measured mesh counts.",
+    "The Red log reports five assertion failures with exit 1, consistent with plan.md:26-39. The Green log matches the focused run, broader-run timeouts, timeout retry, and typecheck status in plan.md:44-50.",
+    "The code and test diff contains no pack or pinned fixture change. The Green log repeats the final triangle counts in plan.md:54-60. No raw timing log or render sheet is linked.",
+    "The checked-in spec and metadata at the audited SHA describe the earlier lane and review plan. The later measure-only commit updates both; it is outside the audited diff.",
+    "Plan.md:62 is limited to the recorded samples. The audit did not treat it as a performance guarantee. The focused gate did not reproduce asset timings or render comparisons.",
+    "Positive-k smoothUnion() can use a shallower negative value. The ellipsoid cutter floor can also overstate the cutter's distance. This specific skip requires a positive base value and does not change the subtraction sign."
+  ],
+  "blocking_findings": [
+    "F1 [Blocker] review-a: src/sdf/core.ts:195-197, :603 and plan.md:13-15. At (3.5,0,0), box([1,1,1]).at(3,0,0) returns 0. The child box([2,2,2]).scale([3,1,1]).round(0.25) returns about -0.08333 but has a declared x maximum of 3.25. The union skips this child and returns 0. Rationale: The sign acceptance criterion fails for a supported, strictly interior child value on a grid-aligned face.",
+    "F2 [Blocker] review-a: src/sdf/core.ts:594-611 and src/sdf/mesher.ts:108-112, :182-192. Two unit boxes centered at x=0 and x=1 make one rectangular solid. The union returns 0 on the shared plane x=0.5, and the mesher treats that sample as outside. Rationale: The hidden-surface acceptance criterion at plan.md:15 also applies to an internal plane where neither child is strictly negative."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-a: src/sdf/core.ts:161-175 and plan.md:69-71. With a unit box centered at x=0.25, mirror('x', 0) returns 0 at x=-0.25 while the reflected child is -0.5. Rationale: This is a pre-existing sign defect in the separate mirror operator. It needs a follow-up and correction of the plan claim.",
+    "F4 [Nit] review-a: tests/sdf-union.test.ts:92-105. The mesh guard would accept positions=[-0.5,0,0] and indices=[]: the vertex array is nonempty and the point has depth 0. Rationale: This is a coverage gap. The actual run creates a mesh and the Red log records the guard failing on hidden vertices."
+  ],
+  "evidence": [
+    "The phase-range diff passes git diff --check.",
+    "For F1, the scaled box field at x=3.5 is 3.5/3 - 1 before round() subtracts 0.25. The reported box ends at x=3.25, so the bound check prunes that negative value.",
+    "For F2, with cell size 0.0625 the shared plane is a grid plane. The samples at x=0.4375 and x=0.5625 are negative on the centerline, and x=0.5 is zero. Surface nets emits faces on both sign transitions.",
+    "The project graph database is empty, so repo-graph cannot inspect union(). The Git caller scan confirms the public export, Sdf.union() delegation, and calls in chain(), smoothUnion(), subtract(), and smoothSubtract().",
+    "The asset API exposes union() through src/index.ts:21 and src/sdf/shapes.ts:12. The build path calls meshSdf() in src/tasks.ts:73. The signatures do not change.",
+    "Build-graph checkpoint: no-report-warranted. The project has no populated graph database."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --check ca95039242cbbc73af3a4c1e086a7f5c364a42f0..9c4dd070a024bc045069e7b782683f7f13ec997b",
+    "git diff --exit-code 9c4dd070a024bc045069e7b782683f7f13ec997b HEAD -- . ':(exclude)measure'",
+    "git diff --exit-code 9c4dd070a024bc045069e7b782683f7f13ec997b -- src tests package.json pnpm-lock.yaml vitest.config.ts",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\"; cd /home/daniebo/Desktop/advantage-forge && pnpm exec vitest run tests/sdf-union.test.ts'",
+    "repo-graph inspect measure/graph.db ./src/sdf/core.ts:union"
+  ],
+  "changed_files": ["src/sdf/core.ts", "tests/sdf-union.test.ts"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The bound check in src/sdf/core.ts:603 can still skip a negative child value."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All five Red tests failed on assertions, but tests/sdf-union.test.ts:88-105 covers only one overlapping-box mesh."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The product changes in the exact phase diff are limited to src/sdf/core.ts and its new regression test."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The wrapped gate passed on source bytes identical to 9c4dd070, but plan.md:52-65 links no raw asset timings or render sheets."}
+  ]
+}

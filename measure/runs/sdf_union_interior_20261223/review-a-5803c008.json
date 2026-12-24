@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "sdf_union_interior_20261223",
+  "phase": "Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "The hard mirror fix passes. F1 and F2 still break the stated acceptance criteria. The follow-up card records both defects but does not fix them.",
+  "baseline_sha": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+  "phase_base_sha": "ca95039242cbbc73af3a4c1e086a7f5c364a42f0",
+  "role_base_sha": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+  "fix_base_sha": "9c4dd070a024bc045069e7b782683f7f13ec997b",
+  "audited_head_sha": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+  "current_head_sha": "5803c0084ff0e79eca973fd38764974e9c60ca3f",
+  "audited_head_is_current": true,
+  "blocking_findings": [
+    "F1 [Blocker] review-a: src/sdf/core.ts:195-197, :603 and plan.md:13-15. At (3.5,0,0), box([1,1,1]).at(3,0,0) returns 0. The child box([2,2,2]).scale([3,1,1]).round(0.25) returns about -0.08333 but has a declared x maximum of 3.25. The union skips this child and returns 0. Rationale: The sign acceptance criterion fails for a supported, strictly interior child value on a grid-aligned face. | CONTEST kept: Green's bounds diagnosis explains the wrong sign. The requirement does not exclude children made with scale() and round(). Plan.md:81-84 confirms the counterexample, and follow-up task 1 does not change the result.",
+    "F2 [Blocker] review-a: src/sdf/core.ts:594-611 and src/sdf/mesher.ts:108-112, :182-192. Two unit boxes centered at x=0 and x=1 make one rectangular solid. The union returns 0 on the shared plane x=0.5, and the mesher treats that sample as outside. Rationale: The hidden-surface acceptance criterion at plan.md:15 also applies to an internal plane where neither child is strictly negative. | CONTEST kept: The pointwise minimum is correct, but the mesh criterion is separate. Plan.md:85-87 and follow-up task 2 confirm the internal face remains."
+  ],
+  "nonblocking_findings": [
+    "F4 [Nit] review-a: tests/sdf-union.test.ts:92-105. The mesh guard would accept positions=[-0.5,0,0] and indices=[]: the vertex array is nonempty and the point has depth 0. Rationale: This is a coverage gap. The actual run creates a mesh and the Red log records the guard failing on hidden vertices. Green declined to edit the original Red test. Follow-up task 4 records the gap."
+  ],
+  "evidence": [
+    "HEAD matched 5803c008 at intake and before and after the focused gate. The gate checked for changes to the source, tests, and configuration before it ran.",
+    "The re-review used 9c4dd070..5803c008. Commit 81707569 changed records only. The code and test changes are in a7636e1b. The round record is in 5803c008.",
+    "F3 fixed: src/sdf/core.ts:161-172 now evaluates the reflected child for the hard mirror boundary case. tests/sdf-union-regressions.test.ts:5-12 pins -0.5 where the original copy is 0.",
+    "The focused gate exited 0 with two files and six tests passed. This matches plan.md:91-92. The Green log reports the regression failing before the fix.",
+    "The broader test exit and typecheck errors in plan.md:93-95 match the Green log. This review did not run either command or verify the asset comparison independently.",
+    "The follow-up plan at measure/tracks/sdf_followups_20261224/plan.md:11-18 records F1 and F2. Its lines 24-25 record F4. No code in this delta changes union() or the mesher.",
+    "The graph has no nodes table, so it cannot list mirror() callers. The method signature did not change. Build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --check 9c4dd070a024bc045069e7b782683f7f13ec997b..5803c0084ff0e79eca973fd38764974e9c60ca3f",
+    "git show a7636e1b -- src/sdf/core.ts tests/sdf-union-regressions.test.ts",
+    "git show 5803c008 -- measure/tracks/sdf_union_interior_20261223 measure/tracks/sdf_followups_20261224 measure/tracks.md",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\"; cd /home/daniebo/Desktop/advantage-forge && git rev-parse HEAD && git diff --exit-code 5803c0084ff0e79eca973fd38764974e9c60ca3f HEAD -- . \":(exclude)measure\" && git diff --exit-code 5803c0084ff0e79eca973fd38764974e9c60ca3f -- src tests package.json pnpm-lock.yaml vitest.config.ts && pnpm exec vitest run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts && git rev-parse HEAD'",
+    "repo-graph callers measure/graph.db ./src/sdf/core.ts:Sdf.mirror"
+  ],
+  "changed_files": [
+    "src/sdf/core.ts",
+    "tests/sdf-union-regressions.test.ts",
+    "measure/tracks/sdf_union_interior_20261223/plan.md",
+    "measure/tracks/sdf_followups_20261224/index.md",
+    "measure/tracks/sdf_followups_20261224/metadata.json",
+    "measure/tracks/sdf_followups_20261224/plan.md",
+    "measure/tracks/sdf_followups_20261224/spec.md",
+    "measure/tracks.md",
+    "measure/generated/status.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

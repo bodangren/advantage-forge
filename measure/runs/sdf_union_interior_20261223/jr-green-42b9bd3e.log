@@ -1,0 +1,32 @@
+MEASURE_AGENT_RESULT
+run_id: 16333
+role: measure-jr-green
+status: pass
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: 23a7555697ac425dc4cf8712e67f359d20f6b14c (fix, src/sdf/core.ts); 9c4dd070a024bc045069e7b782683f7f13ec997b (plan evidence and generated status). Final Green HEAD: 9c4dd070a024bc045069e7b782683f7f13ec997b. role_base_sha: 42b9bd3ea1775acebe9c724d7f7ff34370d41904.
+tests_run:
+  - pnpm exec vitest run tests/sdf-union.test.ts, before the fix -> exit 1, Test Files 1 failed (1), Tests 5 failed (5)
+  - pnpm exec vitest run tests/sdf-union.test.ts, after the fix -> exit 0, Test Files 1 passed (1), Tests 5 passed (5)
+  - pnpm exec vitest run --changed 86210749a131d3fa7fc31c4a1b31dc16a4af45b6 -> exit 1, Test Files 5 failed | 375 passed | 4 skipped (384), Tests 5 failed | 6057 passed | 17 expected fail | 29 skipped. All 5 failures are 5000 ms timeouts under machine load.
+  - pnpm exec vitest run tests/preset-colour.test.ts tests/storytime-card-adversarial.test.ts tests/proportion-cast-options.test.ts tests/host/thai-adversarial.test.ts tests/apk3d/no-unpolyfilled-builtins.test.ts --testTimeout=120000 -> exit 0, 5 files passed, 82 passed, 1 expected fail
+  - pnpm typecheck -> exit 2, all errors are in assets/ and tests/ files that this role did not change; no error is in src/
+  - pnpm exec prettier --check src/sdf/core.ts -> pass
+  - bash measure/doctor.sh at 9c4dd070 -> exit 0, no structural errors
+files_changed: src/sdf/core.ts, measure/tracks/sdf_union_interior_20261223/plan.md, measure/generated/status.md. No new file in git. The Red test tests/sdf-union.test.ts is unchanged since de82460c.
+plan_updates: The fix task is [x] with commit 23a75556 and the Green evidence (tests, asset table, render check, other skip sites). Added "[~] Task: Review A and one final acceptance." and "[ ] Task: Archive the card ... Owner: closeout steward." No task is [b].
+known_failures:
+  - pnpm typecheck exits 2 (errors in assets/ and tests/ only).
+  - 5 tests time out at 5 s when the machine load is high; they pass with a longer timeout.
+  - Not a union() fault, not changed: smoothUnion() and mirror() can report a depth that is too small inside a child (-0.45 for -0.65; -0.2 for -0.9). The sign stays negative. A later shell(), negative round(), or large displace() can read that depth.
+  - Not a sign fault, not changed: the cutter floor of subtract() and smoothSubtract() is not valid for a long ellipsoid(). The skip happens only where the base value is positive.
+handoff: |
+  Review A scope: src/sdf/core.ts, union() (one condition: skip a child only when lower > 0) and two comments.
+  Effects on meshes (fast build, before -> after triangles): skeleton-archer 71412 -> 71633, ranger 57515 -> 57531, farmhouse 8918 -> 8924, lighthouse 268847 -> 268847, living-statue 101563 -> 101151. The triangle count before reduction fell or stayed the same on all five.
+  CPU time of two runs shows no slowdown that is larger than the difference between runs.
+  Render sheets of four assets changed. Only the living-statue sheets were looked at: no hole, no missing part, different shield facets. The other three got a pixel count only.
+  The next build of an asset can give a different mesh and different vertex colors, because a color now comes from the deepest child. No pack was released. No pinned fixture changed.
+  Note for the orchestrator: plan.md now has a review and final acceptance task, but spec.md and the deviation_notes in metadata.json still say that the card has no review role and no final acceptance role. metadata.json also needs closeout.
+  The build graph was not updated: no signature changed.
+  Dispositions: no routed findings.
+END_MEASURE_AGENT_RESULT

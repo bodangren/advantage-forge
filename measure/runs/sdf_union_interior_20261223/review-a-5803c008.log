@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16554
+role: review-a
+status: fail
+track: sdf_union_interior_20261223
+phase: Phase 1: Union interior [phase_base_sha: ca95039242cbbc73af3a4c1e086a7f5c364a42f0]
+commits: none
+tests_run: Wrapped pnpm exec vitest run tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts: exit 0, 2 files and 6 tests passed at 5803c008. No full suite ran.
+files: measure/runs/sdf_union_interior_20261223/review-a-5803c008.json, measure/runs/sdf_union_interior_20261223/review-a-5803c008.log
+plan_updates: none
+known_failures: F1 and F2 contests kept. F3 is fixed. F4 remains a nonblocking test gap on sdf_followups_20261224.
+handoff: Orchestrator routes F1 and F2 to the user under the contest rule. The follow-up card records both defects.
+END_MEASURE_AGENT_RESULT
