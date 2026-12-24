@@ -117,6 +117,15 @@ export function popup(scene: Phaser.Scene, x: number, y: number, value: string, 
 /** The screen y under the word panel that a scene shows now. */
 const panelBottoms = new WeakMap<Phaser.Scene, number>();
 
+/** The sentence panel that a scene shows now, in screen px. */
+const sentencePanels = new WeakMap<Phaser.Scene, { left: number; right: number; top: number; bottom: number }>();
+
+/** True for a screen point on the sentence panel: a touch that starts there moves no joystick. */
+export function onSentencePanel(scene: Phaser.Scene, x: number, y: number): boolean {
+  const box = sentencePanels.get(scene);
+  return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+}
+
 /**
  * A message across the top ("Rush hour!", "Shop closed!"); resolves after it fades. It stays under
  * the word panel, and under `below` (the screen y of a badge the game shows there).
@@ -318,7 +327,12 @@ export class WordPanel2D {
     if (!meaning && !words.length) return this.hide();
     const block = sentenceBlock(this.scene, words, found, helper, meaning, Math.min(this.scene.scale.width - 40, 640));
     block.box.setPosition(0, 8);
-    this.show([block.box], block.width + 28, block.height + 14);
+    const w = block.width + 28;
+    const h = block.height + 14;
+    this.show([block.box], w, h);
+    const x = this.scene.scale.width / 2;
+    // The shadow under the paper is 4 px deep.
+    sentencePanels.set(this.scene, { left: x - w / 2, right: x + w / 2, top: this.y, bottom: this.y + h + 4 });
   }
 
   target(label: string, value: string): void {
@@ -332,10 +346,12 @@ export class WordPanel2D {
     this.box = null;
     this.bottom = this.y;
     panelBottoms.delete(this.scene);
+    sentencePanels.delete(this.scene);
   }
 
   private show(children: Phaser.GameObjects.GameObject[], width: number, height: number): void {
     this.box?.destroy();
+    sentencePanels.delete(this.scene);
     const bg = this.scene.add.graphics();
     bg.fillStyle(0x000000, 0.3).fillRoundedRect(-width / 2, 4, width, height, 14);
     bg.fillStyle(COLORS.paper, 0.97).fillRoundedRect(-width / 2, 0, width, height, 14);

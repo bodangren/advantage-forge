@@ -37,6 +37,17 @@
   opacity: 1;
   animation: lib-pulse 0.9s ease-in-out infinite;
 }
+/*
+ * The pulse scales the button, so its edge can leave the finger before the release. An unseen
+ * layer keeps the place of the largest drawn face live. The extra pixels at the top are for the
+ * move down of a pressed button; the layer stops above the Down button.
+ */
+.lib-actions button.open.ready::after {
+  content: '';
+  position: absolute;
+  inset: calc(-4% - 7px) calc(-4% - 4px) calc(-4% - 4px);
+  border-radius: inherit;
+}
 .lib-actions button:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
