@@ -111,14 +111,15 @@ Branch heads at the merge (2026-12-24). The branches are local and not pushed.
   - Evidence: the batch review files in `measure/runs/riven_game_set_20261009/`; the last are `review-batch13.json` and `review-batch13-r2.json`.
   - Evidence: commits `d910519a`, `400b2b05`, `ce641f9e`, `20a2e7d3`, `65a4b5c4` on branch `riven-game-set`.
 - [x] Task: Run `./forge all <name> --pack riven-lands` for each accepted row; record the evidence. (`51e9f369`)
+  - Closed (2026-12-24): `6f5bcf30` sets the `door` hinge budget to 780; `door` has 5,814 triangles (1.198 times), so no row is over 1.2 times its budget. The fast render of `barn` still closes the browser.
   - Result (2026-12-24): 65 of 65 rows have a textured-build run that exits 0, a GLB, and sprites.
   - First run: 63 rows built with no warning. `barn` and `farm-field` failed, because one body was too large to unwrap.
   - Fix (`51e9f369`): `barn` raises the `trim` budget to 3600 triangles. `farm-field` sets the `frame` cell size to 0.01. Both then built with no warning.
   - `wildflowers` has vertex colors and no atlas, because its source adds all its geometry by hand.
   - `./forge check treasure-chest --pack riven-lands`: exit 0. It is the only row with clips, and no row is an equipment piece.
   - Full suite with the fix: 384 files passed and 4 skipped; 6081 tests passed, 15 expected fail, 29 skipped.
-  - Follow-up (nonblocking): `door` has 5,994 triangles against a budget of 4,854 (1.23 times; the limit is 1.2). The batch 9 review recorded 5,646.
-  - Follow-up (nonblocking): before the fix, `./forge render barn --pack riven-lands --fast` closed the browser at the render step. It was not run again after the fix.
+  - Before that fix, `door` had 5,994 triangles against a budget of 4,854 (1.23 times); the batch 9 review recorded 5,646.
+  - Follow-up (nonblocking): `./forge render barn --pack riven-lands --fast` closes the browser at the render step. Six bodies keep the full-resolution mesh (2,326,066 triangles). The textured build is good.
   - Evidence: `measure/runs/riven_game_set_20261009/jr-green-builds-51e9f369.log`.
   - The accepted rows are the 65 rows with group `Riven game set` and verdict `pass` in `packs/riven-lands/reviews.json`.
   - Merge (2026-12-24): commit `46d455e8` holds branch `riven-game-set` at `6f4e0e85` as one squash.
