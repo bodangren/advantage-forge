@@ -31,6 +31,8 @@ it('keeps the phone HUD targets live and the sentence panel outside both joystic
     }
     const edge = async (selector: string) => {
       const button = page.locator(selector);
+      // A transition that still runs would move the box between the measure and the press.
+      await page.waitForFunction(() => !document.getAnimations().some((a) => 'transitionProperty' in a));
       const box = (await button.boundingBox())!;
       const x = Math.floor(box.x + box.width / 2),
         y = Math.ceil(box.y) + 1;
@@ -39,16 +41,71 @@ it('keeps the phone HUD targets live and the sentence panel outside both joystic
       );
       await page.mouse.move(x, y);
       await page.mouse.down();
-      await page.waitForTimeout(100);
+      // Wait for the pressed style itself: a fixed time can end before the button has moved.
+      await page.waitForFunction(
+        (el) => {
+          const style = getComputedStyle(el!).transform;
+          return !el!.getAnimations().length && style !== 'none' && new DOMMatrix(style).m42 > 0;
+        },
+        await button.elementHandle(),
+      );
       const hit = await button.evaluate((el, { x, y }) => el.contains(document.elementFromPoint(x, y)), {
         x,
         y,
       });
       await page.mouse.up();
-      expect.soft([hit, await button.getAttribute('answered')], selector).toEqual([true, 'yes']);
+      expect.soft(hit, `${selector}: hit while pressed`).toBe(true);
+      expect.soft(await button.getAttribute('answered'), `${selector}: click`).toBe('yes');
     };
     await edge('.down');
     await edge('.open');
+    // The ready pulse grows and shrinks the Open button: a press on the edge of the large face must
+    // still click when the button is small again at the release. The pulse is set by hand, not by time.
+    const open = page.locator('.open');
+    await open.evaluate((el) => {
+      el.classList.add('ready');
+      el.addEventListener('click', () => el.setAttribute('clicks', `${Number(el.getAttribute('clicks')) + 1}`));
+    });
+    const pulse = (time: number) =>
+      open.evaluate((el, time) => {
+        const animation = el.getAnimations().find((a) => (a as CSSAnimation).animationName === 'lib-pulse')!;
+        animation.pause();
+        animation.currentTime = time;
+      }, time);
+    await pulse(450);
+    const peak = (await open.boundingBox())!;
+    const midX = peak.x + peak.width / 2,
+      midY = peak.y + peak.height / 2;
+    let clicks = 0;
+    for (const [side, x, y] of [
+      ['left', peak.x + 1, midY],
+      ['right', peak.x + peak.width - 1, midY],
+      ['top', midX, peak.y + 1],
+      ['bottom', midX, peak.y + peak.height - 1],
+    ] as const) {
+      await pulse(450);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await pulse(0);
+      await page.mouse.up();
+      const now = Number(await open.getAttribute('clicks'));
+      expect.soft(now - clicks, `ready pulse, ${side} edge`).toBe(1);
+      clicks = now;
+    }
+    // The live area of the Open button must not cover the top of the Down button below it.
+    await pulse(450);
+    const down = (await page.locator('.down').boundingBox())!;
+    expect
+      .soft(
+        await page
+          .locator('.down')
+          .evaluate((el, { x, y }) => el.contains(document.elementFromPoint(x, y)), {
+            x: down.x + down.width / 2,
+            y: down.y + 1,
+          }),
+        'ready pulse, top of Down',
+      )
+      .toBe(true);
     for (const selector of ['[data-story]', '[data-mute]']) {
       const box = (await page.locator(selector).boundingBox())!;
       expect
