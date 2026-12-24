@@ -1,6 +1,6 @@
 # Specification: SDF follow-ups
 
-Lane: standard. Source: findings F1, F2, and F4 of Review A and the Green evidence of [the union card](../../archive/sdf_union_interior_20261223/plan.md). Revised 2026-12-25 for the findings of the [spec review of `45f7f59e`](../../runs/sdf_followups_20261224/spec-review-45f7f59e.json) and for the four rules of the PM of the same day.
+Lane: standard. Source: findings F1, F2, and F4 of Review A and the Green evidence of [the union card](../../archive/sdf_union_interior_20261223/plan.md). Revised 2026-12-25 for the four rules of the PM and for the spec reviews of [`45f7f59e`](../../runs/sdf_followups_20261224/spec-review-45f7f59e.json) and [`a4cc030f`](../../runs/sdf_followups_20261224/spec-review-a4cc030f.json).
 
 ## Goal
 
@@ -37,7 +37,7 @@ All values come from throwaway scripts and a prototype in a scratch copy. No fil
 
 ### D1. Two boxes
 
-`Sdf.bounds` keeps its present values. A new field `Sdf.extent` holds the box that contains the whole solid.
+`Sdf.bounds` keeps its present values. A new field `Sdf.extent` holds a second box. It contains the whole solid for the operations that D3 lists as guaranteed, and only for them.
 
 - `bounds` sets the grid origin of the mesher, and assets read it for layout. A new value moves every vertex of a body.
 - The mesher reads `extent` only to add cells. Every skip of a child reads `extent`.
@@ -54,46 +54,63 @@ The old grid starts at `o = bounds.min - 2h` and has `n` cells on an axis. Block
 
 ### D3. Reach and its composition
 
-`reach` is a value for each axis: the largest movement of the level set, in meters, for one meter of field value. It is a triple or **unknown**. The flag `round-metric` tells if the three axes combine as a Euclidean length.
+`reach` is a value for each axis: the largest movement of the level set, in meters, for one meter of field value. It is a triple of positive numbers or **unknown**. The flag `round-metric` tells if the three axes combine as a Euclidean length.
 
 | Shape | `extent` | `reach` |
 | --- | --- | --- |
-| Exact primitive, `revolve()`, `extrude()` | `bounds` | 1, 1, 1; flag on |
+| `sphere()`, `box()`, `cylinder()`, `capsule()`, `cone()`, `torus()`; `revolve()` and `extrude()` with a profile of `profile.*` | `bounds` | 1, 1, 1; flag on |
+| `halfSpace()` | `bounds`, which is infinite, so `floor` is 0 | 1, 1, 1; flag on |
 | `ellipsoid(r)` | `bounds` | `r_i / min(r)`; flag on |
-| `new Sdf(...)` in an asset | the box of the caller | unknown |
+| `new Sdf(...)` in an asset, and a profile object that an asset writes itself | the box of the caller | unknown for `new Sdf(...)`; 1, 1, 1 for the profile, with no guarantee |
 | `at()`, `bone()`, paint | moved or equal | equal |
-| `scale()`, `rotate()`, `transform()` with matrix `m` and value factor `s` | box of the 8 moved corners | Equal reach on all axes, flag on, `m` a rotation with a uniform scale: equal. Diagonal `m`: `reach_i * m_ii / s`. Other `m`: for each row, the length (flag on) or the sum (flag off) of `m_ji * reach_i / s`; flag off |
+| `scale()`, `rotate()`, `transform()` with matrix `m` and value factor `s` | box of the 8 moved corners | Equal reach on all axes, flag on, `m` a rotation with a uniform scale: equal. Diagonal `m`: `reach_i * abs(m_ii) / s`, so a reflected axis keeps a positive reach. Other `m`: for each row, the length (flag on) or the sum of the absolute values (flag off) of `m_ji * reach_i / s`; flag off |
 | `round(r)`, `shell(t)`, `displace(a, fn, L)` | grown on each axis by `reach_i` times `max(0, r)`, `t / 2`, or `abs(a)` | equal; `displace()` multiplies it by `max(1, L)` |
-| `union()`, `smoothUnion(k)`, `mirror(k)` | box of all children, grown by `reach_i * k / 4` | largest of the children for each axis; flag on only when each child has it; unknown when one child is unknown |
+| `union()`; one pair step of `smoothUnion(k)`; `mirror(k)` | box of the children. For the pair step and for `mirror()`, it grows by `reach_i * k / 4` | largest of the children for each axis; flag on only when each child has it; unknown when one child is unknown |
 | `subtract()`, `smoothSubtract()` | that of the base | that of the base |
 | `intersect()`, `smoothIntersect()` | the common box | When one child has exactly that box, the reach of that child. If not, the largest of both, flag off; unknown when one child is unknown |
 | `elongate()` | grown by the lengths | equal |
 | `warp()` | the box of the caller | unknown |
 | `bend()` | the present formula, on `extent` | unknown |
 
-### D4. The contract when the reach is unknown
+- `smoothUnion()` and `chain()` with more than two children work in pair steps. Each step grows the box again. Three equal unit spheres with `k` = 0.1 get an `extent` of 1.05, and the solid ends at about 1.04.
+- **Guaranteed operations** are all rows with a known reach. Their conditions: the function of `displace()` stays within -1 to 1, its `lipschitz` value is true, and a profile comes from `profile.*`.
+- For a shape made only of these, each point outside `extent` has a value above 0.
 
-An upper Lipschitz value does not limit how far a map stretches the solid. `warp()` therefore gets no new promise from its `lipschitz` argument.
+### D4. No guarantee when the reach is unknown
 
-- The caller of `warp()` and `new Sdf(...)` promises only that the box holds every point with a value of 0 or less.
-- No operator skips a child with an unknown reach. The result is then the full evaluation, inside and outside the box.
-- `round()`, `shell()`, and `displace()` on an unknown reach use 1 for the growth of `extent`, as now. This box can be too small.
-- The mesher then protects the result. When a sample on the outer layer of the grid is solid, `meshSdf()` throws an error with the body name. A cut mesh never leaves the build.
+A custom field, `warp()`, and `bend()` have an unknown reach. This card gives **no** guarantee that `extent` contains their solid after `round()`, `shell()`, or `displace()`.
+
+- These three operations use 1 for the growth of the box, as now. The box can be too small.
+- The caller must give a box that holds every point with a value of 0 or less.
+- In state S2 of D5, no operator skips a child or a cutter with an unknown reach. The value of the result is then right, but its `extent` can be too small.
+- `meshSdf()` throws an error with the body name when a sample on the outer layer of the grid is solid. This finds a solid that crosses the edge of the grid.
+- It does **not** find a separate solid that lies completely outside the grid. Such a solid is lost without a message, as now.
 - No present asset gets this error in the prototype: 0 of the 520 sources of the sample below.
 
 ### D5. The skip rule
 
-`floor(p)` is a lower bound of the field at `p`. With `d_i` as the distance from `p` to `extent` along axis `i`:
+`floor(p)` is a lower bound of the field at `p`, and it exists only outside `extent`. With `d_i` as the distance from `p` to `extent` along axis `i`:
 
-- `floor` is 0 when `p` is inside `extent`, when the reach is unknown, or when `extent` is infinite.
-- With the flag on, `floor` is the square root of the sum of `(d_i / reach_i)^2`. With the flag off, it is the largest `d_i / reach_i`.
-- An operator may skip a child only when `floor > 0` and its present inequality holds. That inequality uses `floor` in the place of the box distance.
-- `subtract()` and `smoothSubtract()` keep their present rule for a point inside the cutter box.
-- A child with a reach of 1 gets the same `floor` as the present box distance.
+- Outside a finite `extent` with a known reach and the flag on, `floor` is the square root of the sum of `(d_i / reach_i)^2`. With the flag off, it is the largest `d_i / reach_i`. It is above 0.
+- Everywhere else `floor` is 0. A value of 0 means "no bound" and says nothing about the field.
 
-The condition `floor > 0` also gives the depth correction of `smoothUnion()` and `mirror()`: a point inside the box of a child always evaluates that child.
+`m` is the value found so far, and `L` is the lower value that an operator uses for a child. Exactly one row holds after each commit:
 
-Evidence: 5,999 random shapes from 6 primitives and 13 operators, 359,940 points. The field was below `floor` at 0 points. It was below the present box distance at 77,996 points.
+| State of the branch | `L` | `union()` skips when | `smoothUnion()` and `mirror()` skip when |
+| --- | --- | --- | --- |
+| Now | box distance to `bounds` | `L > 0` and `L >= m` | `L >= m + 1.5 * k` |
+| S1, after the bounds commit | `floor` | the same | the same |
+| S2, after the depth commit | `floor` | the same | `L > 0` and `L >= m + 1.5 * k` |
+| S2 without bounds, when AC6 stopped the bounds task | box distance to `bounds` | the same | `L > 0` and `L >= m + 1.5 * k` |
+
+- With `k` = 0, `mirror()` today also evaluates the other copy when `L` is 0 and `m` is not below 0. S1 keeps this, and `L > 0` in S2 includes it.
+- `subtract()` and `smoothSubtract()` keep their present inequality in each state. Outside the box of the cutter they use `L`. Inside the box they use minus half of its smallest side, as now. From S1, a cutter with an unknown reach is always evaluated.
+- **S1 promises** the lower bound and `extent`. A blend can still report too little depth inside the box of a child.
+- **S2 promises** also that each skip in `union()`, `smoothUnion()`, and `mirror()` gives the value of the full evaluation.
+- **No state promises** this for a point inside the box of a cutter. The field of a long `ellipsoid()` is too deep near its center, and there the present rule of the cutter gives the better value. AC3 pins one such case: 0.6 with the rule, 0.95 without it.
+- **S2 without bounds promises** only the depth inside the box of a child (AC3). The faults outside the box stay as they are today and move to the planned card with AC1.
+
+Evidence for S2: 9,951 random shapes from 10 primitives and 18 operations of D3, with reflected axes, general matrices, and blends of three. At 597,060 points, each skip gave the value of the full evaluation. Of these points, 44,482 were inside `extent`. A second set without cutters had 129,014 of 240,000 points inside, with the same result. At the other 552,578 points, no value was below `floor`. For S1, 110,160 more points outside `extent` gave the same result.
 
 ### D6. Shared faces
 
@@ -127,10 +144,14 @@ The first design kept the present mesh of a body that got over 10 % more triangl
 
 ### AC1: bounds, reach, and skips
 
+This criterion holds from state S1.
+
 - `extent` contains every point with a negative value for `scale()`, `transform()`, or `rotate()` after `scale()`, then `round(0.25)`, `shell(0.5)`, or `displace(0.25, () => -1)`. It also holds for `displace()` with `lipschitz` 3 and for `ellipsoid([1,0.1,0.1]).round(0.05)`.
+- The reflected case is `box([1,1,1])` with a scale of -3 on x through `transform()`, then `round(0.25)`. Its `extent` maximum on x is 2.25, and its reach is 3, 1, 1. Its value at x = 2.1 is -0.05 within 1e-9.
+- `smoothUnion(0.1)` of three `sphere(1)` has an `extent` maximum of 1.05 within 1e-9. Its value at (1.028, 0, 0) is below 0.
 - The union case gives -1/12 within 1e-9 in both argument orders.
 - The separated blend case gives the value of `smin()` on both children within 1e-12 in both argument orders. The value is negative.
-- A test with a fixed seed builds at least 2,000 random shapes from the table of D3. No point has a value more than 1e-9 below `floor`.
+- A test with a fixed seed builds at least 2,000 random shapes from the guaranteed operations of D3 and reads 60 points of each. At each point outside `extent`, `floor` is above 0, and the value is not more than 1e-9 below `floor`. The test asserts nothing about `floor` inside `extent`.
 - The mesh of the scaled shape alone uses `h` = 0.05 and no reduction. It reaches x = -3.75 and x = 3.75 within 0.01 and has 0 open edges. Each vertex with `abs(x)` below 3.2 has the same bytes as a vertex of the present mesh. The test holds a digest of the present vertices.
 - `bounds` has the same values as before for each shape in the test.
 - A union with the warped and rounded box as a child gives -0.01 at (12.4, 0, 0). The mesh of that box alone throws the edge error of D4. The mesh of `box([2,2,2])` does not.
@@ -153,9 +174,12 @@ All fixtures use unit boxes, `h` = 0.0625, no reduction, and `sealSharedFaces: t
 
 ### AC3: depth
 
+This criterion holds from state S2, also without the bounds commit. Each value has a tolerance of 1e-9.
+
 - `smoothUnion()` gives -0.65 for `k` = 0.01 and `k` = 0.1 in both argument orders.
 - `mirror()` gives -0.9 for `k` = 0 and `k` = 0.01.
 - A test pins the `subtract()` value of 0.6.
+- In S2 with the bounds commit, the test builds random shapes as in AC1, but without `subtract()` and `smoothSubtract()`. Each value equals an evaluation without skips within 1e-9. At least one third of the points lie inside `extent`.
 
 ### AC4: mesh guard
 
@@ -167,86 +191,102 @@ All fixtures use unit boxes, `h` = 0.0625, no reduction, and `sealSharedFaces: t
 
 **Commits and runs.**
 
-- `base` is the master commit that `sdf-followups` merged last.
-- Run 2 compares the parent of the bounds commit with the bounds commit. Run 3 does the same for the depth commit, and run 4 for the shared face commit. Rule 3 uses these runs.
-- The closing run compares `base` with the last commit of the branch, so small movements of two tasks cannot add up unseen. The merge uses this run.
-- The script reads both trees through `git archive`, so uncommitted files have no effect.
-- The compared inputs are `src`, `assets`, `packs/*/assets`, `packs/*/pack.json`, `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, and `render.html`. The list starts with the git object id of each input for both commits.
-- The script stops when an input other than `src` differs.
-- `--check <commit>` compares the inputs of the merge commit with the `after` ids of the closing run. One difference makes the run invalid, and the merge stops. The check runs before the push.
+`base` is the master commit that `sdf-followups` merged last. Each run covers the complete inventory.
 
-**Mesh of each source.**
+| Run | When | Compares | Required to go on |
+| --- | --- | --- | --- |
+| 1 | after the first task | `base` with the last commit of the first task | every row `equal` |
+| 2 | after the bounds commit | the commit before it with it | 0 `failed`, at most 20 visible, and a valid `pass` for each `look` row |
+| 3 | after the depth commit | the commit before it with it | the same as run 2 |
+| 4 | after the shared face commit | the commit before it with it | every row `equal` |
+| Closing | before the merge | `base` with the last commit of the branch | 0 `failed`, and a valid `pass` for each `look` row |
+
+- The next task starts only after the run of the task before it exits with 0. The look reviews of a run are therefore complete before the next task starts.
+- Run 1 proves that every source builds before a source change, and it gives the kept `before` files of run 2. Both sides of run 1 have the same inputs, so each asset builds once.
+- The closing run finds small movements of two tasks that add up. It needs no new build.
+- The script reads both trees through `git archive`, so uncommitted files have no effect.
+
+**Inputs.** The compared inputs are `forge`, `src`, `assets`, `packs/*/assets`, `packs/*/pack.json`, `packs/*/*.ts`, `render.html`, `vite.config.ts`, `tsconfig.json`, `package.json`, and `pnpm-lock.yaml`.
+
+- A run stops before the first build when a file of these inputs differs, other than `src/sdf/core.ts`, `src/sdf/profile.ts`, `src/sdf/mesher.ts`, and `src/asset.ts`. The launcher, the renderer, and the texture baker are therefore the same on both sides.
+- The list starts with the git object id of each input for both commits, and with the versions of Node and Chromium. Both sides of a pair render on one computer with the same versions.
+- `--check <commit>` compares all these ids of the merge commit with the `after` ids of the closing run. One difference makes the run invalid, and the merge stops. The check runs before the push.
+
+**Build of each source.**
 
 - The inventory is `listKnownPackIds()` of `src/pack.ts` and `listAssets()` of `src/pipeline.ts`, read from both trees.
-- The script uses the production path: `collectBodies()`, `makeContext()`, and `runTask({ kind: 'mesh' })`. `paintSeams` is on only when the texture size of the asset is 0, as in `buildAsset()`. This is so for 46 sources.
-- It uses the body checks of `buildAsset()`. It also requires finite values, indices in range, and a multiple of 3 indices.
+- Each source builds with `./forge build` in production mode, in both trees. The result is the complete GLB: meshes, textures, rig, clips, and colors.
+- The same source gives the same GLB bytes in each build. Three builds of three assets proved it.
+- Only an asset with different GLB bytes needs the two numbers. For its meshes, the script uses `collectBodies()`, `makeContext()`, and `runTask({ kind: 'mesh' })`, with `paintSeams` as in `buildAsset()`. The triangles of each body must equal `stats.json` of the build.
 
 **Number 1: movement of the outer surface.**
 
 - The meshes are the final production meshes, after reduction, because the exports hold these. Bodies pair by name, in the coordinates of the body. A different set of names is `failed`.
-- The cell `h` is the `cellSize` of that body from `meshOptions()`: its own `detail`, or the `detail` of the asset. Each body uses its own cell.
-- For each point of a triangle, the script reads the field of its own tree at `0.25 * h` before and behind it, along the normal. The point is **outer** unless both values are below 0. A hidden face has solid on both sides, so it does not count.
-- The movement of a body is the largest distance from an outer point of one mesh to the nearest point of the other mesh. The script measures both directions and takes the larger value. It reports 8 cells for anything larger.
-- The script finds the maximum over the triangles and not only over the vertices. It divides triangles until the error is at most `0.05 * h`, and it adds this error to the value.
+- The cell `h` is the `cellSize` of that body from `meshOptions()`: its own `detail`, or the `detail` of the asset.
+- The script cuts each triangle of both meshes into pieces until no edge is longer than `h`.
+- **Hidden-face filter, on both meshes.** The script reads the field of the own tree at two points: `0.25 * h` before and behind the center of each piece, along the normal. A piece with both values below 0 is hidden. The **outer surface** is all other pieces.
+- The samples of an outer surface are the corners and the center of each outer piece. The movement of a body is the largest distance from a sample to the nearest point of the other outer surface. The script measures both directions and takes the larger value.
+- It reports 8 cells for anything larger, and when only one mesh has an outer surface.
 - The movement of an asset is the largest value of its bodies, in cells. The limit passes when the value is below 0.5.
+- **Not certified:** the script reads samples and claims nothing between them. A change that is narrower than one piece can be missed, and so can a hidden piece with a small outer part. The picture test is the second check for these.
 
 **Number 2: the picture.**
 
-- Both trees run `./forge render` with production textures, 512 pixels, and the views front, three-quarter, side, back, back-three-quarter, and top.
+- Both trees run `./forge render --no-ref` with production textures, 512 pixels, and the views front, three-quarter, side, back, back-three-quarter, and top.
 - Both use the same `--focus`. Its center is the center of the `before` box. Its radius is 0.59 times the height or the horizontal diagonal of that box, the larger one. A new box therefore cannot move the camera.
 - A pixel is **changed** when one color channel differs by more than 16 of 255.
 - The picture is **visible** when one view has a full square of 5 x 5 changed pixels. A thin line of changed pixels at an edge does not count.
-- An asset with an equal mesh can still change in its baked shade. The script therefore compares the occlusion value at each vertex, rounded to 1 of 255. One different value sends the asset to the picture test. In a sample of 24 such assets, 2 had a difference, and the largest was 9.
 
 **One verdict for each pack and asset.**
 
 | Verdict | Meaning | Passes |
 | --- | --- | --- |
-| `equal` | Both builds are valid. Positions, normals, colors, indices, and occlusion values have the same bytes | yes |
+| `equal` | The complete GLB has the same bytes. The render tools are the same because of the input rule, so the picture is the same | yes |
 | `record` | Both builds are valid, the movement is below 0.5 cells, and the picture is not visible | yes |
 | `look` | Both builds are valid, and one of the two limits does not hold. The column `visible` tells if the picture is visible | only with a look review |
 | `failed` | An error, more than 10 minutes, no result, a missing number, an invalid mesh, or a source that only one tree has | never |
 
+- Every asset with one different GLB byte gets both numbers. There is no other way to skip a picture.
 - The number of rows must equal the inventory, with no row twice. A missing row is written as `failed`.
 - One `failed` row blocks the task and the merge. Nobody can accept it.
-- The run of a task exits with 0 only with a complete inventory, 0 `failed` rows, a visible count within its limit, and the triangle limit met. Only then can the next task start.
-- The closing run also needs a valid `pass` for each `look` row. The look review uses the rows of this run.
+- A run exits with 0 only when its row of the table above holds and the triangle limit holds.
 
 **Controls of the limits.** The tool runs these before run 2, and `controls.tsv` records them. A changed limit needs new controls.
 
 | Control | Largest square | Movement | Required |
 | --- | ---: | ---: | --- |
-| `barrel`, `raider`: a second render of the same tree | 0, with 0 changed pixels | 0 | `equal` |
+| `barrel`, `raider`: a second build and render of the same tree | 0, with 0 changed pixels | 0 | `equal` |
 | `barrel`, body `bung` moved by 1 cell (4 mm) | 8 | 1.10 | `look`, visible |
 | `raider`, body `shield-boss` moved by 1 cell (4 mm) | 7 | 1.00 | `look`, visible |
 | `barrel`, `bung` moved by a quarter of a cell | 2 | 0.37 | `record` |
 | `raider`, `shield-boss` moved by a quarter of a cell | 3 | 0.31 | `record` |
 
-The numbers are measured values of the prototype. The movement column has an error of up to 0.1 cell. Two more controls run in the test suite without a renderer:
+The numbers are measured values of the prototype. Three more controls run in the test suite without a renderer:
 
-- Two joined boxes of 0.25 m with `h` = 0.0625, with and without their hidden face, stay below 0.5 cells. The center of that face is 2 cells deep, so the hidden face does not count.
+- Two joined boxes of 0.25 m with `h` = 0.0625, with and without their hidden face, stay below 0.5 cells. The center of that face is 2 cells deep, so the hidden face does not count. The measured value is 0.37.
+- One box of 0.25 m, and the same box with a second one joined to it, give more than 2 cells. The hidden face at the joint is no target for the old outer surface. The measured value is 4.15.
 - A sphere of 0.1 m that only one tree has gives 8 cells.
 
 Twelve real assets were moved by the bounds or the depth prototype. Eleven had a largest square of 4 or less, and all passed a look review. `scales` had 5: a small patch of shade that a zoom shows.
 
-**Triangle limit.** The baseline is the final production mesh of the body in the earlier commit, after reduction. A body passes when `10 * after <= 11 * before`, so exactly 10 % passes. A body above the limit, or a reduction warning that the earlier commit does not print, blocks the task. One exception is accepted here: `covered-wagon` `canvas`, 3,014 to at most 3,500 triangles. Its mesh before reduction has 142,952 triangles in both trees, so only the choice of the reduction differs.
+**Triangle limit.** The baseline is the final production mesh of the body in the earlier commit, after reduction. A body passes when `10 * after <= 11 * before`, so exactly 10 % passes. A body above the limit, or a reduction warning that the earlier commit does not print, blocks the task. The warnings come from the log of each build. One exception is accepted here: `covered-wagon` `canvas`, 3,014 to at most 3,500 triangles. Its mesh before reduction has 142,952 triangles in both trees, so only the choice of the reduction differs.
 
 **Look review of a `look` row.**
 
 - A reviewer that did not write the change sees one sheet: before, after, and a map of the changed pixels.
 - The verdict is `pass` or `fail`, with one reason. A pass has no new hole, no missing part, and no lower quality. A solid patch in the map needs a zoom.
-- A verdict is valid only for its pair of digests. The digest covers the meshes and the occlusion values of the asset.
-- A `fail` blocks the merge. The default is to revert the task that moved the asset.
+- A verdict is valid only for its two pairs of digests: the GLB before and after, and the pictures before and after. The picture digest is the SHA-256 of the six view files that the reviewer saw. A changed picture therefore needs a new review.
+- A `fail` stops the run. The default is to revert the task that moved the asset.
 
 **Evidence that stays.** The folder is `measure/runs/sdf_followups_20261224/`.
 
-- `run-2.tsv`, `run-3.tsv`, `run-4.tsv`, `closing.tsv`, `controls.tsv`, and `look-review.tsv` are committed. Each row of a run has the verdict, the score, both digests, the two numbers, and the view with the largest square. It also has the triangles of each body before and after.
-- The meshes and the renders are in `out/sdf-followups/` of the main checkout, one file for each digest. They are not in git. They stay until the merge is done.
+- `run-1.tsv` to `run-4.tsv`, `closing.tsv`, `controls.tsv`, and `look-review.tsv` are committed. Each row of a run has the verdict, the score, both pairs of digests, the two numbers, and the view with the largest square. It also has the triangles of each body before and after.
+- The GLB files and the renders are in `out/sdf-followups/` of the main checkout, one file for each digest. They are not in git. They stay until the merge is done.
 
 ### AC6: the limit of 20
 
-- The number for rule 3 is the count of rows with `visible` = yes in the run of that task. A look review does not change the count. A row that has only a movement of 0.5 cells or more does not count.
-- 20 rows are allowed. At row 21 the task stops, and the remaining renders of that run do not start. The count can only grow, so the result is certain.
+- The number for rule 3 is the count of rows with `visible` = yes in run 2 or run 3, each on its own. A look review does not change the count. A row that has only a movement of 0.5 cells or more does not count.
+- 20 rows are allowed. At row 21 the task stops, and the remaining renders of that run do not start. The count can only grow, so the result is certain. A stopped run needs no look review.
 - The first line of such a run is `stopped`, and the exit code is 1. It can never count as a complete run.
 - A stopped task leaves the branch through a revert of its commit. `measure/tracks.md` gets a planned card with the list of the run. The next task then compares with the commit after the revert.
 - The planned card follows D7. It uses a field of `defineAsset()` that is absent in each old asset. Its run gives `equal` for each old asset.
@@ -262,7 +302,10 @@ Twelve real assets were moved by the bounds or the depth prototype. Eleven had a
 
 ### AC8: gates
 
-- The full suite passes. `pnpm typecheck` shows no new error against the 53 errors of TD-35.
+- The full suite passes.
+- The typecheck adds no diagnostic. The base list is [typecheck-base.txt](../../runs/sdf_followups_20261224/typecheck-base.txt): one line for each diagnostic with file, code, and message, without the line number. It has 53 lines in 15 files, from master `127b7f8f`.
+- The candidate makes the same list. The two sorted lists are compared line by line, and a repeated line counts each time. The gate passes when the candidate has no line that the base list lacks. A new error therefore cannot replace an old one.
+- When `base` changes, the list is made again from the new `base` before Red.
 
 ## Which tasks can pass the limit of 20
 
@@ -270,13 +313,13 @@ The prototype meshed a random sample of 520 of the 1,119 sources. [predicted-mov
 
 | Task | Moved meshes in the sample | Estimate for all sources | What the 12 measured assets show |
 | --- | ---: | ---: | --- |
-| Bounds | 195 | about 420 | 10 assets with only this change: 0 visible, 3 at 0.5 cells or more |
+| Bounds | 195 | about 420 | 10 assets with only this change: 0 visible, 4 at 0.5 cells or more |
 | Depth | 30 | about 65 | 2 assets with this change: 1 visible |
 | Shared face | 0 with the field absent | 0 | not applicable |
 
 - The bounds task stops when about 5 % of its assets are visible. A sample of 10 with 0 visible cannot exclude that.
 - The depth task stops when about one in three of its assets is visible. The sample is too small to exclude that.
-- About a quarter of the moved assets can need a look because of the movement alone.
+- About 4 in 10 of the moved assets can need a look because of the movement alone.
 
 ## Cost of the proof
 
@@ -284,13 +327,15 @@ Measured on this computer with other sessions active.
 
 | Step | Measured | Bounds task | Depth task |
 | --- | ---: | ---: | ---: |
-| Mesh pass of one commit, 1,119 sources | about 60 minutes of build time | 2 passes | 1 pass, the other is kept |
-| Movement | 7 s for each moved asset, 12 assets | about 50 minutes | about 8 minutes |
+| Production build of all 1,119 sources | 14.8 s average, 34 s maximum, 24 builds, 0 failures | 4.6 hours | 4.6 hours |
+| Movement | 9 s for each moved asset, 12 assets | about 65 minutes | about 10 minutes |
 | Render | 18.5 s average, 49 s maximum, 67 renders, 0 failures | about 950 renders, 4.9 hours | about 130 renders, 0.7 hours |
-| Look review | 3.2 s for each pair, 12 pairs, by an agent | about 110 pairs, 6 minutes | about 20 pairs, 1 minute |
+| Look review | 3.2 s for each pair, 12 pairs, by an agent | about 170 pairs, 9 minutes | about 25 pairs, 2 minutes |
 
-- The render count of the bounds task includes about 55 assets with an equal mesh and a different occlusion value. Two build slots halve the time.
-- The run of the shared face needs one mesh pass and no render.
+- Runs 1 and 4 each need one build of all sources and no render. The closing run needs renders only for the assets that both tasks moved.
+- The four builds of all sources take about 18.4 hours, and all renders about 5.6 hours. The two build slots of the computer can halve this.
+- A later merge of master that changes an input makes the closing run invalid. Both sides then build again, about 9.2 hours. The last merge of master is therefore before run 1 when possible.
+- The render count of the bounds task includes about 55 assets with an equal mesh and a different texture.
 
 ## Out of scope
 

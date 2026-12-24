@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "sdf_followups_20261224",
+  "phase": "track setup",
+  "baseline_sha": "a4cc030f190ce9b7cb50889d6bfecccff8dfd85b",
+  "audited_head_sha": "a4cc030f190ce9b7cb50889d6bfecccff8dfd85b",
+  "status": "fail",
+  "summary": "The task order, visibility threshold, triangle exception, and export rule are explicit. AC1 has counterexamples. AC5 can miss a visual change and does not specify one gate for each task.",
+  "paraphrase": {
+    "proposes": "The track strengthens the empty-index guard and adds a proof tool. It then corrects the extent after non-uniform scaling, corrects depth reports, and seals shared faces for new assets only. It compares committed builds against movement and picture limits and preserves live exports until their next release.",
+    "current_system": "Forge uses the declared bounds to place the mesh grid and skip child fields. Some field modifiers produce a solid beyond those bounds, and some blends skip a child that can change the depth. Zero samples are outside, so aligned touching solids can leave an internal face. The union test checks positions and depth but can accept an empty index list."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md AC5; plan.md Gates: Bind the proof to all inputs that produce the compared pictures. Rationale: AC5 requires `./forge render`, but `--check` omits `forge`. A change to the launcher can affect rendering without invalidating the run. The look digest omits the picture, so a changed render can also reuse an earlier pass.",
+    "F6 [Blocker] spec.md D1, D3, D4 and AC1: Define an extent that holds for supported transforms, and state the actual guarantee for unknown reach. Rationale: D3 gives a negative reach for a reflected axis. D4's edge check can miss a detached solid outside the grid even when all edge samples are outside.",
+    "F7 [Blocker] spec.md D5 and AC1: Limit the lower-bound assertion to points where the skip rule has a bound. Rationale: D5 assigns 0 inside the extent, but AC1 forbids field values below `floor`. The center of a 2 m box gives -1, so the literal test fails on an unchanged primitive.",
+    "F11 [Blocker] spec.md AC5 Number 2 and Verdicts; plan.md Batch method: Require the picture result for every source, including a source with equal mesh and vertex occlusion data. Rationale: Production baking samples color, normal, and occlusion at texels. Those samples can change between vertices, so an `equal` row can pass without the required picture or hide a visible row from AC6.",
+    "F12 [Blocker] spec.md AC5 Verdicts and AC6; plan.md Phase 1, Batch method and Gates: Name the full proof run after task 1 and specify which look results each task needs to advance. Rationale: The plan lists controls but no full task 1 run. AC5 assigns look approval to the closing run, but the batch completion rule requires it for every run.",
+    "F13 [Blocker] spec.md AC5 Number 1: Measure between the two outer surfaces and define how the tool certifies the error after filtering hidden points. Rationale: The nearest point may be on a hidden face in the other mesh. The subdivision rule does not say how it detects an outer patch between sampled points.",
+    "F14 [Blocker] spec.md D5, AC1 and AC3; plan.md Phase 1: State which skip rule applies after each commit and after a bounds revert. Rationale: D5 assigns `floor > 0` to the bounds task and says it corrects depth. The plan reserves it for the depth task and permits the old unsafe floor after a revert.",
+    "F15 [Blocker] spec.md AC8; plan.md Gates: Identify the baseline diagnostics and define how to compare them with the candidate diagnostics. Rationale: TD-35 lists 38 errors, and the former union plan records only a total of 53. A total cannot detect a new error that replaces an old one."
+  ],
+  "nonblocking_findings": [
+    "F16 [Nit] spec.md AC3: State the tolerance for the listed depths. Rationale: The reflected child gives -0.8999999999999999 with the current field evaluation. The intended depth is clear, but the test should record its tolerance."
+  ],
+  "evidence": [
+    "HEAD matched a4cc030f190ce9b7cb50889d6bfecccff8dfd85b at intake and after the review. The review read the spec, plan, and forecast from that commit.",
+    "F1 remains open. AC5 now identifies the comparison trees and retains output by digest. The launcher and picture evidence do not fully bind the merge check and look review to the render inputs.",
+    "F2 closed. AC5:180 and 201–213 use both inventories, one row per source, and a blocking `failed` verdict for errors, timeouts, invalid meshes, and missing data.",
+    "F3 closed. AC5:180–182 uses the production mesh path and switches `paintSeams` on only for vertex-color builds. Plan:48–59 tests both production modes.",
+    "F4 closed. AC5:232 defines the production baseline, the inclusive 10% limit, and the new-warning gate. The exception changes only the triangle limit for Chibi Quest `covered-wagon` body `canvas`. It fits that body's existing `maxTriangles: 3500` in assets/covered-wagon.ts:311–318. The exception does not waive AC5, the AC6 count, or the AC7 export rule. The prototype's equal raw counts do not prove equal pictures.",
+    "F5 closed. D2:47–53 defines the lower block offset and keeps the old sample coordinates. AC1:134 checks both ends, open edges, and a baseline vertex digest.",
+    "F6 remains open. The reflection probe produced -0.20 at x = 2.1, beyond D3's x maximum of 1.5. A valid custom field has one unit sphere and a positive minimum of 0.125 at x = 100. Rounding by 0.25 makes that distant point solid while the grid edge remains outside. D3 also needs to specify pairwise growth: three coincident spheres at k = 0.1 give -0.01147 at x = 1.028, outside a one-time x expansion to 1.025.",
+    "F7 remains open. AC1:132 now pins the separated blend in both argument orders. The pointwise `floor` test still includes no restriction to the points where the floor is valid.",
+    "F8 closed. D6 fixes sample order and interpolation. AC2 requires zero internal triangles in all three fixtures, no open edges, the expected area, and unchanged gap meshes.",
+    "F9 closed. The owner replaced the blanket look review. Spec:281–293 budgets the work, and plan:67–79 specifies resume and rerun steps. F12 concerns the new gate order, not the old budget.",
+    "F10 closed. Plan:20–22 and 37–65 separate the guard from the tool. The controls name fixtures and specify expected results for isolation, failed and missing results, and production options.",
+    "AC4 has a falsifiable negative and positive fixture. AC6 counts visible rows only, stops at 21, and requires a revert and a new-assets-only card. Run 4 must be equal for all old assets. AC7 protects the export paths and forbids export scripts on this card.",
+    "AC5 explicitly rejects a recorded `failed` result or a missing row. Its equality shortcut can instead omit the required picture and still pass as `equal`. A missing picture for a row that needs rendering cannot pass.",
+    "Zoom-out: The track addresses the guard, extent, depth, and sample rules at their source. It adds no unrelated feature or optimization. It reuses src/asset.ts:meshOptions, src/tasks.ts:runTask, and src/render/page.ts:renderViews. The comparator belongs in scripts, and the corrections belong in the SDF core and mesher. The spec goes beyond requirements where it prescribes a reach formula that does not meet AC1.",
+    "The forecast has 205 rows: 175 bounds, 20 bounds and depth, and 10 depth. It supports the reported sample counts, not an AC5 pass. The review ran no mesh sweep, render, or application suite."
+  ],
+  "commands": [
+    "git rev-parse HEAD a4cc030f",
+    "git diff --check 45f7f59e a4cc030f -- measure/tracks/sdf_followups_20261224/spec.md measure/tracks/sdf_followups_20261224/plan.md measure/tracks/sdf_followups_20261224/predicted-moves.tsv",
+    "git show a4cc030f:measure/tracks/sdf_followups_20261224/predicted-moves.tsv",
+    "git status --short --untracked-files=no -- src tests forge measure/tracks/sdf_followups_20261224",
+    "Two read-only `node --import tsx --input-type=module -e` probes through `HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c`: reflected transform, unknown reach, raw interior field value, pairwise blend, and depth values."
+  ],
+  "changed_files": [
+    "measure/runs/sdf_followups_20261224/spec-review-a4cc030f.json",
+    "measure/runs/sdf_followups_20261224/spec-review-a4cc030f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

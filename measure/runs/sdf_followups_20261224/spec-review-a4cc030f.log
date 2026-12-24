@@ -1,0 +1,51 @@
+Audit verdict: fail (round 2)
+Audited SHA: a4cc030f190ce9b7cb50889d6bfecccff8dfd85b
+
+### What this track proposes
+The track strengthens the empty-index guard and adds a proof tool. It then corrects the extent after non-uniform scaling, corrects depth reports, and seals shared faces for new assets only. It compares committed builds against movement and picture limits and preserves live exports until their next release.
+
+### How the current system works, per this spec
+Forge uses the declared bounds to place the mesh grid and skip child fields. Some field modifiers produce a solid beyond those bounds, and some blends skip a child that can change the depth. Zero samples are outside, so aligned touching solids can leave an internal face. The union test checks positions and depth but can accept an empty index list.
+
+### Findings
+- F1 [Blocker] spec.md AC5; plan.md Gates: Bind the proof to all inputs that produce the compared pictures. Rationale: AC5 requires `./forge render`, but `--check` omits `forge`. A change to the launcher can affect rendering without invalidating the run. The look digest omits the picture, so a changed render can also reuse an earlier pass.
+- F6 [Blocker] spec.md D1, D3, D4 and AC1: Define an extent that holds for supported transforms, and state the actual guarantee for unknown reach. Rationale: D3 gives a negative reach for a reflected axis. D4's edge check can miss a detached solid outside the grid even when all edge samples are outside.
+- F7 [Blocker] spec.md D5 and AC1: Limit the lower-bound assertion to points where the skip rule has a bound. Rationale: D5 assigns 0 inside the extent, but AC1 forbids field values below `floor`. The center of a 2 m box gives -1, so the literal test fails on an unchanged primitive.
+- F11 [Blocker] spec.md AC5 Number 2 and Verdicts; plan.md Batch method: Require the picture result for every source, including a source with equal mesh and vertex occlusion data. Rationale: Production baking samples color, normal, and occlusion at texels. Those samples can change between vertices, so an `equal` row can pass without the required picture or hide a visible row from AC6.
+- F12 [Blocker] spec.md AC5 Verdicts and AC6; plan.md Phase 1, Batch method and Gates: Name the full proof run after task 1 and specify which look results each task needs to advance. Rationale: The plan lists controls but no full task 1 run. AC5 assigns look approval to the closing run, but the batch completion rule requires it for every run.
+- F13 [Blocker] spec.md AC5 Number 1: Measure between the two outer surfaces and define how the tool certifies the error after filtering hidden points. Rationale: The nearest point may be on a hidden face in the other mesh. The subdivision rule does not say how it detects an outer patch between sampled points.
+- F14 [Blocker] spec.md D5, AC1 and AC3; plan.md Phase 1: State which skip rule applies after each commit and after a bounds revert. Rationale: D5 assigns `floor > 0` to the bounds task and says it corrects depth. The plan reserves it for the depth task and permits the old unsafe floor after a revert.
+- F15 [Blocker] spec.md AC8; plan.md Gates: Identify the baseline diagnostics and define how to compare them with the candidate diagnostics. Rationale: TD-35 lists 38 errors, and the former union plan records only a total of 53. A total cannot detect a new error that replaces an old one.
+- F16 [Nit] spec.md AC3: State the tolerance for the listed depths. Rationale: The reflected child gives -0.8999999999999999 with the current field evaluation. The intended depth is clear, but the test should record its tolerance.
+
+Round 1 findings:
+- F1 remains open. The proof now identifies the trees and retains outputs, but does not bind all render inputs.
+- F2 closed. AC5 reconciles both inventories and blocks any `failed` row or missing result.
+- F3 closed. AC5 uses the production mesh path. The controls test textured and vertex-color options.
+- F4 closed. AC5 defines the baseline, inclusive cap, and warning gate. `covered-wagon` `canvas` has a triangle exception only. Its source already sets `maxTriangles: 3500`. The exception leaves the movement, picture, visibility count, and export rules in effect.
+- F5 closed. D2 defines how to add lower blocks without moving the old coordinates.
+- F6 remains open. The reflection probe gives -0.20 at x = 2.1, beyond D3's x maximum of 1.5. The unknown-reach probe gives -0.125 at x = 100 with no solid on the grid edge. Three coincident spheres also require pairwise growth, not a one-time expansion.
+- F7 remains open. The spec adds the separated blend fixture but does not limit the `floor` assertion to points where it has a bound.
+- F8 closed. D6 and AC2 specify sample order, interpolation, internal triangles, and open gaps.
+- F9 closed. The owner replaced blanket look review. The spec gives a review budget, and the plan gives resume and rerun steps.
+- F10 closed. The plan separates the guard from the tool. It names the fixtures and the results.
+
+Owner rules: The plan keeps the requested order. AC5 defines the picture threshold and the moved controls, but its equality shortcut can omit a required picture. AC6 stops at 21 visible assets and requires a planned card for new assets only. Shared-face changes cannot pass with a changed old asset. AC7 preserves the live exports until release.
+
+Zoom-out: The changes target the causes and add no unrelated feature or optimization. The plan reuses src/asset.ts:meshOptions, src/tasks.ts:runTask, and src/render/page.ts:renderViews. The comparator belongs in scripts, and the core and mesher own the SDF changes. D3 specifies a formula that does not meet AC1.
+
+Evidence: HEAD matched at intake and after the review. The diff check passed. Two read-only SDF probes completed through the heavy runner. The review ran no mesh sweep, render, or application suite.
+
+MEASURE_AGENT_RESULT
+run_id: 17213
+role: spec-review
+status: fail
+track: sdf_followups_20261224
+phase: track setup
+commits: none
+tests_run: HEAD match and git diff --check passed; two read-only SDF probes reproduced the stated counterexamples; no application suite
+files: measure/runs/sdf_followups_20261224/spec-review-a4cc030f.json, measure/runs/sdf_followups_20261224/spec-review-a4cc030f.log
+plan_updates: none
+known_failures: F1, F6, F7, F11, F12, F13, F14, F15
+handoff: The orchestrator has the round 2 findings. The `covered-wagon` exception applies only to the triangle limit.
+END_MEASURE_AGENT_RESULT

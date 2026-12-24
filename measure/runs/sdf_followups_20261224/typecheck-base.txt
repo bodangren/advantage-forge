@@ -1,0 +1,53 @@
+assets/airship.ts	TS2322	Type 'number | undefined' is not assignable to type 'number'.
+assets/airship.ts	TS2322	Type 'number | undefined' is not assignable to type 'number'.
+assets/airship.ts	TS2345	Argument of type 'Sdf | undefined' is not assignable to parameter of type 'Sdf'.
+assets/airship.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/airship.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/airship.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/airship.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/longship.ts	TS2345	Argument of type 'Rgb | undefined' is not assignable to parameter of type 'Rgb'.
+assets/merchant-cart.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/mushroom-cap.ts	TS2532	Object is possibly 'undefined'.
+assets/mushroom-cap.ts	TS2532	Object is possibly 'undefined'.
+assets/mushroom-cap.ts	TS2532	Object is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/plank.ts	TS18048	'b' is possibly 'undefined'.
+assets/rowboat.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/rowboat.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/rowboat.ts	TS2532	Object is possibly 'undefined'.
+assets/storytime-crayon-box.ts	TS2345	Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+assets/storytime-nut.ts	TS18048	'deg' is possibly 'undefined'.
+assets/storytime-nut.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/storytime-nut.ts	TS2345	Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+assets/storytime-picture-book.ts	TS2345	Argument of type 'number[][]' is not assignable to parameter of type 'readonly Vec2[]'.
+assets/waterskin.ts	TS2532	Object is possibly 'undefined'.
+assets/waterskin.ts	TS2532	Object is possibly 'undefined'.
+assets/waterskin.ts	TS2532	Object is possibly 'undefined'.
+assets/wool.ts	TS18048	'x' is possibly 'undefined'.
+tests/games/castle-defense/rules.adversarial.test.ts	TS2554	Expected 0 arguments, but got 1.
+tests/games/castle-defense/rules.adversarial.test.ts	TS2554	Expected 0 arguments, but got 1.
+tests/part.test.ts	TS2379	Argument of type '{ name: string; bone: string | undefined; color: unknown; y: number; }' is not assignable to parameter of type '{ name: string; bone?: string; color?: unknown; y: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+tests/primary-covers-muse.test.ts	TS2345	Argument of type '{ id: string; output_file: string; }' is not assignable to parameter of type 'CoverRequest'.
+tests/primary-covers-muse.test.ts	TS2345	Argument of type '{ id: string; output_file: string; }' is not assignable to parameter of type 'CoverRequest'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2339	Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'.
+tests/storytime-faces-r2-guards.test.ts	TS2353	Object literal may only specify known properties, and 'facesR2CapUsd' does not exist in type 'GuardOptions'.
+tests/storytime-faces-r2-guards.test.ts	TS2551	Property 'FACES_R2_CAP_MESSAGE' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'. Did you mean 'COVER_CAP_MESSAGE'?
+tests/storytime-faces-r2-guards.test.ts	TS2551	Property 'isFacesR2OutDir' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'. Did you mean 'isCoverOutDir'?
+tests/storytime-faces-r2-guards.test.ts	TS2551	Property 'isFacesR2OutDir' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'. Did you mean 'isCoverOutDir'?
+tests/storytime-faces-r2-guards.test.ts	TS2551	Property 'isFacesR2OutDir' does not exist on type 'typeof import("/home/daniebo/Desktop/advantage-forge/scripts/storytime-muse-guards")'. Did you mean 'isCoverOutDir'?
