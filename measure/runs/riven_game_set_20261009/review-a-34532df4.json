@@ -37,7 +37,7 @@
     "git show --name-only 2f42c297",
     "git show --name-only 46d455e8 -- packs/riven-lands/assets/plaster-wall-door.ts packs/riven-lands/mockups/game-set/plaster-wall-door.jpg",
     "python3 reviews.json structure/count/score checks (read-only)",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'"
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd ~/Desktop/advantage-forge && export FORGE_VITE_CACHE=\"$HOME/.cache/forge-vite\" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'"
   ],
   "retry_recommendation": "none",
   "ratings": [

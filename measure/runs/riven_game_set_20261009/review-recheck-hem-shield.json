@@ -10,7 +10,7 @@
     {
       "id": "leather-armor-hem",
       "phase": "Phase 2",
-      "repository": "/home/daniebo/Desktop/advantage-forge-riven-r4",
+      "repository": "~/Desktop/advantage-forge-riven-r4",
       "phase_base_sha": "8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc",
       "fix_base_sha": "17f667e51c009b06e5b8e26674ce4d4a1ffc2f85",
       "role_base_sha": "a9a3f604721d080b5458526159c0ef46e44ef184",
@@ -78,7 +78,7 @@
     {
       "id": "round-shield-grip",
       "phase": "Phase 4",
-      "repository": "/home/daniebo/Desktop/advantage-forge-riven-set",
+      "repository": "~/Desktop/advantage-forge-riven-set",
       "phase_base_sha": "9c65dc9f47cbdc487d4b0cb238573d2acb9931a2",
       "fix_base_sha": "d1bd860309e05238c3f46ad299167345cfef5f70",
       "role_base_sha": "4e7b3ad937ea53687df332223b2767be41603104",

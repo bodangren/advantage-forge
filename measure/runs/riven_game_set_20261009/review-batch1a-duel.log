@@ -4,7 +4,7 @@ role: art-review
 status: blocked
 track: riven_game_set_20261009
 phase: Phase 3
-files: /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1a-duel.json, /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1a-duel.log
+files: ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1a-duel.json, ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1a-duel.log
 tests_run: none (art review by image inspection; no tests required)
 plan_updates: none
 known_failures: Image input not supported by model (opendesign/deepseek-v4-pro). Could not view render or mockup PNG/JPG files.

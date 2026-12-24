@@ -32,8 +32,8 @@
     "git diff 1588428a..3a9cf14e -- packs/riven-lands/assets/wildflowers.ts packs/riven-lands/assets/plaster-wall-door.ts scripts/asset-preview.mjs tests/asset-preview.test.ts measure/tracks/riven_game_world_followups_20261224/plan.md; git diff --check 1588428a..3a9cf14e",
     "repo-graph files measure/graph.db 'pack' --limit 4; rg -n 'asset-preview|preview/data.js|moundTufts' tests scripts src packs/riven-lands/assets",
     "python3 read-only GLB chunk and stats probe for wildflowers and plaster-wall-door: images, material links, primitive bounds, pivot, triangle counts",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'TSX_DISABLE_CACHE=1 node --input-type=commonjs -e <in-memory preview collector, captured writes, missing-render and inherited-pack probes>'",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts --no-cache --maxWorkers=1 --testTimeout=120000 && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'TSX_DISABLE_CACHE=1 node --input-type=commonjs -e <in-memory preview collector, captured writes, missing-render and inherited-pack probes>'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts --no-cache --maxWorkers=1 --testTimeout=120000 && git rev-parse HEAD'",
     "git diff --quiet 3a9cf14e a4cc030f -- src scripts tests assets packs forge package.json tsconfig.json vitest.config.ts; git diff --quiet 3a9cf14e a4cc030f -- measure/tracks/riven_game_set_20261009/plan.md"
   ],
   "retry_recommendation": "retry_implementation",

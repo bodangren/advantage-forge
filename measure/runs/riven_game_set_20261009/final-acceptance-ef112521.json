@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "role": "measure-final-acceptance",
+  "track": "riven_game_set_20261009",
+  "phase": "track final",
+  "run_id": "17285",
+  "track_base_sha": "1db35ee06b3d523078de7e36c81fef9fad12c281",
+  "role_base_sha": "ef1125214bdb0a230a7b713c3c8589b9f1da0973",
+  "audited_head_sha": "ef1125214bdb0a230a7b713c3c8589b9f1da0973",
+  "status": "fail",
+  "summary": "Final acceptance fails at ef112521. The 68-row world slice meets its asset and code criteria. The supplied full suite and all structural gates pass. Committed run records contain personal data, which the public-repository rule prohibits.",
+  "blocking_findings": [
+    "FA-1 [Blocker] final-acceptance: Committed run records contain personal data. Twenty-one files contain local operator home paths; measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log:58 is one. measure/runs/riven_game_set_20261009/review-b-997520eb.json:29 contains the owner's email address. The brief prohibits personal data in committed track files. This breaks the public-repository data rule. Scrub the current records before acceptance."
+  ],
+  "nonblocking_findings": [
+    "FA-2 [Nit] final-acceptance: measure/tracks.md:61 names textured builds as the next action. plan.md:114-128 records those builds complete. The registry understates progress and does not overstate test state. Closeout should update the next action."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD printed ef1125214bdb0a230a7b713c3c8589b9f1da0973. It equals role_base_sha and audited_head_sha. The three phase bases are ancestors of HEAD.",
+    "PREREQ: measure_prereq.py --for final-acceptance printed PREREQ PASS. Its head and role_base_sha are ef1125214bdb0a230a7b713c3c8589b9f1da0973. Its problems list is empty.",
+    "PREREQ Phase 1 binding: review-a-p1-e9fee904.json is exact at e9fee90414045d23bd5768cb0ff27012e7d1608a. It covers Phase 1, whose base is 1db35ee06b3d523078de7e36c81fef9fad12c281.",
+    "PREREQ Phase 3 bindings: review-a-127b7f8f.json is exact at 127b7f8f55fae495ce9dbdd10b17452129bcb380. review-b-1588428a.json is standing at 1588428a11f06f912e8c2978ab19d5caf13e2c6c. review-c-3a9cf14e.json is standing at 3a9cf14e9c47379daa9049d593de5f93dd87a137. They cover Phase 3, whose base is 8dfa3db503192d5444af303900f62922d23ccb38.",
+    "PREREQ Phase 6 binding: review-a-p6-493961aa.json is ancestor-ok at 493961aaf7df043915d5bdaed418885c868bf8b9. The later commit changes no file that the result read. Phase 6 starts at 127b7f8f55fae495ce9dbdd10b17452129bcb380.",
+    "Machine bindings: PROJECT_LINT and PROJECT_CHECKS pass at ef112521. PROJECT_TESTS reuses its pass from ef1125214bdb0a230a7b713c3c8589b9f1da0973. The command is node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000 through heavy-run.sh.",
+    "Lane: standard. Phase 1 requires Review A. Phase 3 requires Reviews A, B, and C. Phase 6 requires Review A. Final acceptance is the only required acceptance. No missing phase acceptance is a finding.",
+    "Later changes: git diff --no-renames -z --name-only ef1125214bdb0a230a7b713c3c8589b9f1da0973 HEAD returned zero paths. The exact track-scope output was read. Its product scope includes the world sources, mockups, reviews, preview contract, tests, and records.",
+    "World registry: packs/riven-lands/reviews.json has 68 rows in Riven game set. Sixty-five rows pass. Brazier, cauldron, and fireplace are follow-ups. No passed row scores below 7.0. All 68 sources and mockups exist.",
+    "Review evidence: the final Phase 1, Phase 3, and Phase 6 code reviews pass. Earlier texture, footprint, and preview blockers have passing re-reviews. The art recheck passes wildflowers at 8.2 and plaster-wall-door at 7.1.",
+    "FR-4 evidence: run 17024 records 65 textured builds with GLBs and sprites. Run 17246 verifies 65 GLBs, turnarounds, sprite previews, and 520 direction sprites at 128 pixels. This detached checkout lacks those ignored world outputs. I ran no textured build, as the brief directs.",
+    "Build evidence: jr-green-builds-51e9f369.log records zero warnings in each final build. jr-green-door-6f5bcf30.log records every accepted row within 1.2 times its budget. The barn fast-render limit remains nonblocking and recorded.",
+    "Type check: node_modules/.bin/tsc exists and reports Version 6.0.3. scripts/typecheck-asset.mjs checked all 68 world sources through heavy-run.sh. It printed typecheck ok with zero errors.",
+    "Gates: ./measure/doctor.sh --structural-only exited 0. node measure/tools/generate.mjs --check reported four current files. project-tests reused the pass on this HEAD. The full doctor first hit a five-second test timeout. Its retry passed four boundary tests and reported no structural errors.",
+    "A5: the plan has no PASS=N, FAIL=0 or all-checks-pass claim. Its suite counts match the cited Green logs. Every completed task names a commit SHA. Only the acceptance task was open. This audit records its failed result.",
+    "A6: the registry's 65-of-68 count matches reviews.json. Its next-action text is stale, not an adversarial overstatement. A9: git ls-files tests/*.sh returned zero files, so no archived track reference fails.",
+    "Public content scan: the committed track files contain no key, school name, or account problem. The scan found local operator paths in 21 run files and one owner email record. FA-1 records that data blocker.",
+    "Picture evidence: Review B viewed the committed mockups and run pictures. It found no visible generator mark. The four accepted replacement blobs differ from the removed marked blobs. The art recheck found no prohibited mark.",
+    "Follow-ups: riven_game_world_followups_20261224 owns the three rejected rows and the recorded nonblocking review notes. The PM accepted the fourth bush review. No carried line fails this card.",
+    "Cleanup: this audit created no worktree, branch, commit, or scratch file. git status lists only final-acceptance-ef112521.json and final-acceptance-ef112521.log as untracked files."
+  ],
+  "commands": [
+    "git rev-parse HEAD: ef1125214bdb0a230a7b713c3c8589b9f1da0973",
+    "python3 measure_interphase_checks.py card-type --repo . --track riven_game_set_20261009: CARD code card",
+    "track-scope riven_game_set_20261009 1db35ee06b3d523078de7e36c81fef9fad12c281..ef1125214bdb0a230a7b713c3c8589b9f1da0973: output read",
+    "git -c core.quotepath=off diff --no-renames -z --name-only ef1125214bdb0a230a7b713c3c8589b9f1da0973 HEAD: zero paths",
+    "Python review and file check: 68 rows, 65 pass, 3 follow-up, zero missing sources, zero missing mockups",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c 'node scripts/typecheck-asset.mjs <68 world source paths>': typecheck ok, zero errors",
+    "PROJECT_TESTS=node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=120000; project-tests --runner heavy-run.sh: PASS reused from ef112521",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c './measure/doctor.sh --structural-only': exit 0",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c 'node measure/tools/generate.mjs --check': Measure facts are current, four files",
+    "HEAVY_PRIORITY=p2 heavy-run.sh -c 'bash measure/doctor.sh': first run timed out one boundary test; retry passed four tests and exited 0",
+    "measure_prereq.py --repo . --track riven_game_set_20261009 --for final-acceptance: PREREQ PASS",
+    "Python public-file scan: zero key, school, and account hits; 21 files with local home paths; one file with an owner email",
+    "Python A9 scan: zero tests/*.sh files and zero archived references",
+    "git status --short: only the two supplied final-acceptance artifacts"
+  ],
+  "changed_files": [
+    "measure/runs/riven_game_set_20261009/final-acceptance-ef112521.json",
+    "measure/runs/riven_game_set_20261009/final-acceptance-ef112521.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The 68 sources and mockups exist, and 65 rows pass with three owned follow-ups. Committed personal data fails the separate public-repository rule."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The preview fix has failing-first evidence in review-a-127b7f8f.json. The 68-source type check and reused full suite pass."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The card split assigns characters, avatar pieces, the vault, and follow-ups elsewhere. The world sources and records form the audited slice."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Claims name commands, SHAs, and result files. Output proof comes from runs 17024 and 17246 because this checkout lacks the ignored builds."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p1-e9fee904.json passes with three nonblocking scope notes. The follow-ups card owns all three."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-1588428a.json correctly blocked the missing wildflowers texture. The later GLB probe records three embedded textures."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-1588428a.json found three real preview, footprint, and texture defects. Their fixes have passing re-reviews."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-3a9cf14e.json correctly blocked the live-preview write. The final fixture uses a temporary repository."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "minimax-cn-coding-plan/DeepSeek-Flash#high",
+      "agreed": false,
+      "score": 3,
+      "evidence": "review-b-1588428a.json found the local paths but rated them nonblocking. The brief expressly prohibits personal data, so FA-1 blocks."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-3a9cf14e.json verifies all three routed fixes and 65 mockups. Its verdict matches the final probes."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-127b7f8f.json verifies temporary preview writes and failing-first fixtures. The current full suite also passes."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode-go/mimo-v2.6-flash",
+      "agreed": false,
+      "score": 3,
+      "evidence": "review-b-997520eb.json:29 records an owner email in a committed result. That evidence conflicts with the brief's personal-data prohibition."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p6-493961aa.json verifies every review row and all 65 output sets. The prerequisite binds it to this HEAD."
+    }
+  ],
+  "handoff": "Route FA-1 to measure-jr-green or the owning build session. Scrub local paths and the owner email from current committed run records. Do not rewrite history for this card. Rerun final acceptance after that record fix. Closeout should also correct the stale registry next action. Facts changed: none."
+}

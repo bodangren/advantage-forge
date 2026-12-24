@@ -34,9 +34,9 @@
     "The builder reports up to 4.9 cm of pants show-through at the lower flare. The stills do not measure that value or show clearance in motion."
   ],
   "commands": [
-    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 rev-parse HEAD",
-    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 rev-parse --verify '8e3d1dbb^{commit}'",
-    "git -C /home/daniebo/Desktop/advantage-forge-riven-r4 diff --name-status 8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc..f05aecf60aff78b681cf64c733b530c0682e62b2",
+    "git -C ~/Desktop/advantage-forge-riven-r4 rev-parse HEAD",
+    "git -C ~/Desktop/advantage-forge-riven-r4 rev-parse --verify '8e3d1dbb^{commit}'",
+    "git -C ~/Desktop/advantage-forge-riven-r4 diff --name-status 8e3d1dbb7ae905f03b6b8b14c8ee8d7a6a2f05bc..f05aecf60aff78b681cf64c733b530c0682e62b2",
     "sha256sum on the identified pictures"
   ],
   "changed_files": [],

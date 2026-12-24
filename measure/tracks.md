@@ -58,7 +58,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 - [~] **Track: Riven Lands game set, world assets: 68 rows**
   *Link: [./tracks/riven_game_set_20261009/](./tracks/riven_game_set_20261009/)*
-  *Status: in progress. The world assets are on `master` (`46d455e8`): 65 of 68 passed review, 3 on the follow-ups card. Next action: the textured builds of the 65 rows, then one acceptance.*
+  *Status: in progress. The world assets are on `master` (`46d455e8`): 65 of 68 passed review, 3 on the follow-ups card. The team completed the builds and reviews. Next: repeat final acceptance, then close the track.*
 
 - [ ] **Track: Riven Lands game set: characters**
   *Link: [./tracks/riven_game_characters_20261224/](./tracks/riven_game_characters_20261224/)*

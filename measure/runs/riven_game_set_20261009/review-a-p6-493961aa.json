@@ -26,7 +26,7 @@
     "git rev-parse HEAD 127b7f8f55fae495ce9dbdd10b17452129bcb380; git log --oneline 127b7f8f..493961aa",
     "git diff 127b7f8f55fae495ce9dbdd10b17452129bcb380..493961aaf7df043915d5bdaed418885c868bf8b9 -- measure/tracks/riven_game_set_20261009 measure/riven-lands-roadmap.md measure/tracks/riven_game_world_followups_20261224 measure/generated/status.md measure/scope-map.tsv measure/tracks.md",
     "git diff --check 127b7f8f..493961aa -- measure/tracks/riven_game_set_20261009 measure/riven-lands-roadmap.md measure/tracks/riven_game_world_followups_20261224 measure/runs/riven_game_set_20261009 measure/generated/status.md",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && ./measure/generate.sh --check && env -u DISPLAY TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 ./measure/doctor.sh && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && ./measure/generate.sh --check && env -u DISPLAY TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 ./measure/doctor.sh && git rev-parse HEAD'",
     "python3 read-only verification: compare committed plan, review, batch, and scope-map records at 493961aa; check current GLB texture metadata and sprite dimensions"
   ],
   "retry_recommendation": "none",

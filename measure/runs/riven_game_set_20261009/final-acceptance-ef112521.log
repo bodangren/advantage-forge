@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 17285
+role: final-acceptance
+status: fail
+track: riven_game_set_20261009
+phase: track final
+commits: none
+tests_run: PREREQ PASS; PROJECT_LINT pass; PROJECT_CHECKS pass; PROJECT_TESTS reused pass from ef112521; 68-source typecheck pass; full doctor retry pass; A5/A6/A9 audit complete
+files: measure/runs/riven_game_set_20261009/final-acceptance-ef112521.json, measure/runs/riven_game_set_20261009/final-acceptance-ef112521.log
+plan_updates: none
+known_failures: FA-1 public-repository data blocker: committed run records contain local operator paths and an owner email; FA-2 nonblocking stale registry next action
+handoff: Route FA-1 to measure-jr-green or the owning build session for a current-record scrub. Rerun final acceptance afterward. Closeout must wait for a passing result.
+END_MEASURE_AGENT_RESULT

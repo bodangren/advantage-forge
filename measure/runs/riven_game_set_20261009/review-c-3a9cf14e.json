@@ -43,9 +43,9 @@
     "cat out/riven-lands/wildflowers/inspect.md out/riven-lands/plaster-wall-door/inspect.md",
     "node --input-type=module -e '<parse both GLB JSON chunks for images, textures, materials, mesh names>'",
     "grep -n FRAME_D assets/plaster-wall-door.ts and read src/sdf/core.ts:423-439 box() extents",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts tests/riven-phase3-adversarial.test.ts --no-cache --maxWorkers=1 && git rev-parse HEAD'",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs --pack riven-lands && node <count assets, mocks, and accepted rows without a mock>'",
-    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs && node <count default assets, mocks, and non-suffix mocks>'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && TSX_DISABLE_CACHE=1 node node_modules/vitest/vitest.mjs run tests/asset-preview.test.ts tests/pack.test.ts tests/pack-adversarial.test.ts tests/riven-port-parity.test.ts tests/riven-pieces-parity.test.ts tests/riven-phase3-adversarial.test.ts --no-cache --maxWorkers=1 && git rev-parse HEAD'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs --pack riven-lands && node <count assets, mocks, and accepted rows without a mock>'",
+    "HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/asset-preview.mjs && node <count default assets, mocks, and non-suffix mocks>'",
     "git status --short --untracked-files=no -- packs/riven-lands assets src tests scripts docs measure/tracks/riven_game_set_20261009"
   ],
   "changed_files": [

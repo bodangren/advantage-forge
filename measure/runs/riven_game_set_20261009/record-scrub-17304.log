@@ -1,0 +1,11 @@
+MEASURE_AGENT_RESULT
+run_id: 17304
+role: record only
+status: partial
+track: riven_game_set_20261009
+phase: final acceptance remediation
+tests_run: JSON parsing, timestamps, personal data checks, generate and doctor passed. Literal grep checks found historical search patterns.
+files: 22 existing records, two acceptance copies, the registry and this log
+known_failures: Four historical search literals remain. They contain no personal data.
+handoff: The orchestrator must resolve the literal grep requirement before repeating acceptance.
+END_MEASURE_AGENT_RESULT

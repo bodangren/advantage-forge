@@ -5,7 +5,7 @@ status: fail
 track: riven_game_set_20261009
 phase: Phase 3
 tests_run: none; inspected nine images and confirmed bounds from six existing GLBs
-files: /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch2.json, /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch2.log
+files: ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch2.json, ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch2.log
 plan_updates: none
 known_failures: Cauldron 6.9, brazier 6.4, chains 6.6. Brazier and chains break the depth contract.
 handoff: Green: rework the three props and restore the original bounds before the next art review.

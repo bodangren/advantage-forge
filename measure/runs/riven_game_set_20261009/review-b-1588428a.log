@@ -9,7 +9,7 @@ Range: phase_base 8dfa3db5..audited head 1588428a. HEAD equals 1588428a, so the 
 What I checked:
 - Pictures: I viewed all 78 mockup jpgs in packs/riven-lands/mockups/game-set/ and all 10 run pngs that the subject commits leave in HEAD. No real brand mark, watermark, or license problem. No five-point star in a circle, inverted cross, or political or religious sign. The 68 raw mockup copies under measure/runs are out of the HEAD tree since 997520eb; only manifest.tsv stays there.
 - Binaries: jpgs are 113 to 429 KB each, valid 1024x1024 JPEG. No wrong or large binary.
-- Secrets and personal data: no secret, token, password, or credential in the track commits, files, commit messages, run records, or picture metadata. Note NB-1: 12 tracked run files keep /home/daniebo paths.
+- Secrets and personal data: no secret, token, password, or credential in the track commits, files, commit messages, run records, or picture metadata. Note NB-1: 12 tracked run files keep ~ paths.
 - Unsafe code: asset sources import only local src and part files. No file, network, process, or eval access. recount.mjs and gen-draft.mjs write only inside measure/runs/.
 - Tests and records: no check weakened. port-parity now compares equip.hold. ADV3-29, ADV4-18, and ADV4-19 changed from it.fails to real tests. Pins for 28 iron-helmet contact points, goblin 1.511, and base 1.607 match fit.md and the sources. Note NB-2: doctor.mjs:130 relaxes the new-track check for parked cards with a test. Note NB-3: V2 now checks the shared head on the knight.
 - A2: not applicable. No test or script flips a draft to published status.

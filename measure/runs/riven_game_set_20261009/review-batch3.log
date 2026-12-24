@@ -5,7 +5,7 @@ status: fail
 track: riven_game_set_20261009
 phase: Phase 3
 tests_run: none; opened 17 pictures and read existing bounds for 10 GLBs
-files: /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch3.json, /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch3.log
+files: ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch3.json, ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch3.log
 plan_updates: none
 known_failures: Fireplace 6.5 and chandelier 6.8 miss the art bar. The chandelier footprint also differs from the original.
 handoff: Green: rework the fireplace stone joints and the chandelier candle proportions. Restore the chandelier footprint before the next art review.

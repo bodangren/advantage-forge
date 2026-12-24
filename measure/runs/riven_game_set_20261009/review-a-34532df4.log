@@ -51,7 +51,7 @@ status: pass
 track: riven_game_set_20261009
 phase: Phase 3: World assets (68 rows) [phase_base_sha: 32afc63f7103d6bf9f39ea6a5d8a914b3a04dd90]
 commits: none (audit only)
-tests_run: HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0 (1 file passed, 71 passed | 5 expected fail)
+tests_run: HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd ~/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0 (1 file passed, 71 passed | 5 expected fail)
 files: measure/runs/riven_game_set_20261009/review-a-34532df4.json, measure/runs/riven_game_set_20261009/review-a-34532df4.log
 plan_updates: none
 known_failures: none

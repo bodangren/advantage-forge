@@ -55,7 +55,7 @@ fault.
 ## Test command
 
 ```
-HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'
+HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd ~/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000'
 ```
 
 Exit code: 0. `Test Files  1 passed (1)`. `Tests  71 passed | 5 expected fail (76)`.
@@ -88,7 +88,7 @@ red_kind: gap_closing
 gaps: ADV3-22c and ADV3-22e pinned the iron-helmet hidden contact count at 29; the live fit check gives 28 after the sdf_union_interior_20261223 union fix
 breakage_proof: at 019832af ADV3-22e failed with pin 29 vs live count 28; a pin text of 29 fails ADV3-22c and a live count change fails ADV3-22e
 commits: b3bcb697, plus the log commit
-tests_run: HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0, Test Files 1 passed (1), Tests 71 passed | 5 expected fail (76); ./forge check iron-helmet --pack riven-lands -> exit 0, fit ok, hidden contact 28 points (up to 0.4 cm)
+tests_run: HEAVY_PRIORITY=p2 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd ~/Desktop/advantage-forge && export FORGE_VITE_CACHE="$HOME/.cache/forge-vite" && node node_modules/vitest/vitest.mjs run tests/riven-phase3-adversarial.test.ts --maxWorkers=1 --testTimeout=120000' -> exit 0, Test Files 1 passed (1), Tests 71 passed | 5 expected fail (76); ./forge check iron-helmet --pack riven-lands -> exit 0, fit ok, hidden contact 28 points (up to 0.4 cm)
 files_changed: tests/riven-phase3-adversarial.test.ts, packs/riven-lands/fit.md, measure/runs/riven_game_set_20261009/mid-red-pin-3c1b1e68.log
 plan_updates: none (plan.md line 122 still says the pin and text change is open; orchestrator to update)
 known_failures: none

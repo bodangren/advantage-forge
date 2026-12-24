@@ -6,7 +6,7 @@ track: riven_game_set_20261009
 phase: Phase 3
 commits: 4e53f208 (barrel), 017493a4 (bread), 45fb585a (crate); audited HEAD 19b81c06 (equals role_base_sha)
 tests_run: none (art review by image inspection; the brief required no test)
-files: /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1b.json, /home/daniebo/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1b.log
+files: ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1b.json, ~/Desktop/advantage-forge/measure/runs/riven_game_set_20261009/review-batch1b.log
 plan_updates: none (audit-only role; no plan, registry, or asset file changed)
 known_failures: bread is below the 7.0 bar at 6.5 (smooth crust, clean cut scores). barrel and crate pass at 7.5. Nonblocking: the barrel footprint is 4 percent narrower and 4 percent taller than the original; the bread is 17 percent shorter; the barrel and bread dip 1 to 3 mm below y = 0.
 handoff: Green reworks packs/riven-lands/assets/bread.ts (blistered crust, torn open irregular scores, soft cream crumb, tapered ends, board grain), then Review A re-reviews bread. Barrel and crate need no rework.
