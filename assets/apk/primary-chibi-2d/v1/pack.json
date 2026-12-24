@@ -606,8 +606,8 @@
    "height": 1312,
    "format": "png",
    "alpha": true,
-   "byteSize": 82179,
-   "sha256": "c9c6e41ec4c5eb74f9c7ce358365a730df8293248b91ced8a0d6de6c7474a038",
+   "byteSize": 80166,
+   "sha256": "59e4ed90a2e6bed14fd9f8edbf5ffb309f5080ecc9540dd444263f7c41f7a151",
    "grid": {
     "frameWidth": 164,
     "frameHeight": 164,
@@ -739,8 +739,8 @@
    "height": 1056,
    "format": "png",
    "alpha": true,
-   "byteSize": 73588,
-   "sha256": "06569d60096469922ea815156b8afaab971e4e99444729ebc48f15aaeba76e04",
+   "byteSize": 72699,
+   "sha256": "48c272f5a5edbc8ff90b8d775b3be35b8b79aeab06218549a06fea815ce52785",
    "grid": {
     "frameWidth": 132,
     "frameHeight": 132,
@@ -872,8 +872,8 @@
    "height": 1120,
    "format": "png",
    "alpha": true,
-   "byteSize": 67648,
-   "sha256": "cc89acadba74e5a91a4d7478c61488c0c25542ec29bf5f24ac0ea42a3e5f973b",
+   "byteSize": 65711,
+   "sha256": "3b231f64896da0774ed755d7b7d0b82ba84619f0e3e6c6659c19460fd5e0da1b",
    "grid": {
     "frameWidth": 140,
     "frameHeight": 140,
@@ -1005,8 +1005,8 @@
    "height": 960,
    "format": "png",
    "alpha": true,
-   "byteSize": 70738,
-   "sha256": "77ad80932273886a0d0a1ca4f281f9b74ea7e27f30ffaf3682d2e2b08b77f037",
+   "byteSize": 67327,
+   "sha256": "286e7a4042ed43d964a64d45fba99a64885b6f3418db23c469ad7d3dbe2cb23c",
    "grid": {
     "frameWidth": 120,
     "frameHeight": 120,
@@ -1138,8 +1138,8 @@
    "height": 1056,
    "format": "png",
    "alpha": true,
-   "byteSize": 74484,
-   "sha256": "bbb68c9f7ffdbcd869d32f676577143f77b0b6f1e270f3254bb02c903e520912",
+   "byteSize": 73836,
+   "sha256": "2ae2da2e226b1c23cc5f12643b6d80af997b5ee2f4e98040a14cdd598030e1cc",
    "grid": {
     "frameWidth": 132,
     "frameHeight": 132,
@@ -1271,8 +1271,8 @@
    "height": 1120,
    "format": "png",
    "alpha": true,
-   "byteSize": 86518,
-   "sha256": "05c75ae4a1866f5f85300dda1de7ca365f6092a7512701a0b5bc0cbbface7eda",
+   "byteSize": 84274,
+   "sha256": "5c1fc603076e2cffc690c3b826116c6d3e9da9c2c06e8e72348d3dda844bb321",
    "grid": {
     "frameWidth": 140,
     "frameHeight": 140,
@@ -1404,8 +1404,8 @@
    "height": 1024,
    "format": "png",
    "alpha": true,
-   "byteSize": 70460,
-   "sha256": "a398a283ca52c18c20b4303d2c3a9c3b0af4f5c40c1ddd8fd27fbfee72f85d81",
+   "byteSize": 69427,
+   "sha256": "693af668b4a44b73998770f6ecb49e2a140e2cfea502ccf37f1efecff03844ac",
    "grid": {
     "frameWidth": 128,
     "frameHeight": 128,
@@ -9060,8 +9060,8 @@
    "height": 812,
    "format": "png",
    "alpha": false,
-   "byteSize": 202703,
-   "sha256": "293804b1eaa96c2da1467f77ff54495b48f2eaf02b737f654d2f3dabfda79b1e",
+   "byteSize": 204201,
+   "sha256": "20c0be2c70b96a50b0a1472e6e15ee2322469ccd8542448576ef384319afaf90",
    "provenance": {
     "source": "fantasy-asset-forge/src/games/hero-vs-zombie/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
