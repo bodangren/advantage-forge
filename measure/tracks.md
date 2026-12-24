@@ -32,11 +32,11 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [~] **Track: SDF follow-ups**
   *Link: [./tracks/sdf_followups_20261224/](./tracks/sdf_followups_20261224/)*
-  *Status: the specification is written and waits for its review. Lane: standard. Four open tasks. Each asset whose mesh moves gets a new look review before the merge.*
+  *Status: in progress; task 1 (mesh guard and proof tool) done on branch `sdf-followups`, task 2 under way; PM rules of 2026-12-25 for the proof.*
 
-- [ ] **Track: HUD pulse follow-ups**
+- [~] **Track: HUD pulse follow-ups**
   *Link: [./tracks/hud_pulse_followups_20261224/](./tracks/hud_pulse_followups_20261224/)*
-  *Status: planned. Four tasks: keep the tap area of a pulsing control still in Dragon Flight, Dragon Rider, Spellweaver's Run, and Potion Rush, and scope the pressed-button layer in `src/apk3d/hud/hud.css` to HUD controls. The lane is not set.*
+  *Status: in progress, Phase 1 tests being written.*
 
 - [ ] **Track: Lobby hero accessibility state**
   *Link: [./tracks/lobby_hero_aria_20261224/](./tracks/lobby_hero_aria_20261224/)*

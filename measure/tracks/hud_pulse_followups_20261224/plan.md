@@ -13,7 +13,7 @@ For each pulse task, first add a test that taps the edges of the control through
 
 Before Forge sends a new version of the handed panel and HUD files, tell the Monorepo session.
 
-- [ ] Task: Keep the tap area still on the Dragon Flight and Dragon Rider gate tags (`gate-pulse` in `dragon-flight.css` and `dragon-rider.css`).
+- [~] Task: Keep the tap area still on the Dragon Flight and Dragon Rider gate tags (`gate-pulse` in `dragon-flight.css` and `dragon-rider.css`).
 - [ ] Task: Keep the tap area still on the Spellweaver's Run orb tags (`orb-pulse` in `spellweavers-run.css`).
 - [ ] Task: Keep the tap area still on the Potion Rush Serve label (`serve-pulse` in `potion-rush.css`).
 - [ ] Task: Scope the `.btn:active::before` rule in `src/apk3d/hud/hud.css` to HUD controls, so host buttons (`src/host/host.css:1037-1061`) and reader buttons do not get the pressed layer (F1 of `hud_touch_followups_20261223` final acceptance run 16927).

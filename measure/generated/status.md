@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 88.
-Tracks by status: new: 85; in_progress: 1; completed: 2.
+Tracks by status: new: 84; in_progress: 2; completed: 2.
 Tracks by workstream: assets: 37; games: 46; foundation: 5.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -65,7 +65,7 @@ Tracks by workstream: assets: 37; games: 46; foundation: 5.
 | [game_stuck_help_20261223](../tracks/game_stuck_help_20261223/) | new | games | 0/3 | 3 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | new | games | 7/8 | 8 | — |
 | [glb_variant_export_20261224](../tracks/glb_variant_export_20261224/) | new | foundation | 0/3 | 3 | — |
-| [hud_pulse_followups_20261224](../tracks/hud_pulse_followups_20261224/) | new | games | 0/4 | 4 | — |
+| [hud_pulse_followups_20261224](../tracks/hud_pulse_followups_20261224/) | in_progress | games | 0/4 | 4 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | new | games | 4/8 | 5 | — |
 | [lobby_hero_aria_20261224](../tracks/lobby_hero_aria_20261224/) | new | games | 0/1 | 1 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | new | foundation | 1/6 | 6 | — |
@@ -90,7 +90,7 @@ Tracks by workstream: assets: 37; games: 46; foundation: 5.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
-| [sdf_followups_20261224](../tracks/sdf_followups_20261224/) | in_progress | foundation | 0/4 | 4 | — |
+| [sdf_followups_20261224](../tracks/sdf_followups_20261224/) | in_progress | foundation | 1/4 | 4 | — |
 | [tests_preset_colour_pin_20261216](../tracks/tests_preset_colour_pin_20261216/) | new | assets | 0/1 | 1 | — |
 | [typecheck_td35_errors_20261216](../tracks/typecheck_td35_errors_20261216/) | new | assets | 0/1 | 1 | — |
 | [workbooks_science_p3_l1_pictures_20261205](../tracks/workbooks_science_p3_l1_pictures_20261205/) | completed | assets | 11/11 | 11 | — |
