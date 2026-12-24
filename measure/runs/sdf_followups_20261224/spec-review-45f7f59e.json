@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "sdf_followups_20261224",
+  "phase": "track setup",
+  "baseline_sha": "45f7f59e0b08b4b09f5faf9c423ff6948dcae500",
+  "audited_head_sha": "45f7f59e0b08b4b09f5faf9c423ff6948dcae500",
+  "status": "fail",
+  "summary": "The spec names a mesh comparison and a look review. AC5 does not yet prove complete coverage of the production meshes at the merge candidate. AC1 and AC2 leave material behavior unspecified.",
+  "paraphrase": {
+    "proposes": "The track adds a conservative extent without changing the existing layout bounds. It corrects the depth in smooth unions and mirrors, removes faces that touching shapes share, and strengthens the test for an empty mesh. It compares two committed builds and requires an independent look review of each asset with different mesh bytes.",
+    "current_system": "The previous track fixed the union skip for points inside a child box. Some modifiers still let the surface extend beyond that box, which can clip a mesh or hide a child from the union. Smooth unions and mirrors can miss a deeper child, the mesher treats zero as outside, and the union mesh test only checks that positions exist."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md AC5; plan.md Work place and Gates: Record the exact baseline and merge candidate in the evidence. Retain or link both mesh outputs for each source and both renders for each moved asset. Invalidate the result when a compared build input changes. Rationale: AC5 records deltas and verdicts, but it does not bind them to inspectable outputs or the tree that will merge. A later merge of master only explicitly requires a new list.",
+    "F2 [Blocker] spec.md AC5: Define one verdict per pack and asset: equal, moved, or failed. Count a timeout, failed build, missing result, or invalid mesh as failed. Require zero failures and exact inventory reconciliation before merge. Rationale: AC5 can report build errors yet review only the moved rows. It can also lose coverage if a review score or an absent entry changes how a source qualifies.",
+    "F3 [Blocker] spec.md AC5: Compare the mesh from the default build of each asset, including vertex-color assets. Use the same build options and body checks as the production path. Rationale: AC5 forces paintSeams off, but buildAsset turns it on when texture is false. An asset could move only in its normal build and miss the look review.",
+    "F4 [Blocker] spec.md Design decision 4 and AC2; plan.md Phase 1: Define which mesh is the baseline for the 10% cap and which triangle count is compared. Pin the behavior at and above 10%, including the warning from a rejected candidate. Rationale: AC2 says no body exceeds the cap. The proposed fallback runs only for changed samples and does not protect the baseline against increases from the extent or depth changes.",
+    "F5 [Blocker] spec.md Design decision 1 and AC1: Specify how to add grid blocks below the old minimum without moving the old sample coordinates. Rationale: With the start fixed at -3.35, more cells at the upper end cannot reach the required -3.75. The current mesher samples only nonnegative grid indices.",
+    "F6 [Blocker] spec.md Design decisions 1–2, AC1, and Out of scope: Define the supported warp contract for level-set growth and the behavior when no conservative reach is known. Define how the extent and reach survive shape composition. Rationale: An upper Lipschitz value does not bound inverse stretch. The current warp API can keep the zero surface in the caller box yet produce arbitrarily distant negative points after rounding.",
+    "F7 [Blocker] spec.md Design decisions 1 and 5; AC1 and AC3: Define a safe skip outside the extent for fields that understate distance. Add a test for a blend of separated shapes with one non-uniformly scaled child. Rationale: A box can contain the zero surface without bounding the numeric field from below. The current skip can reject a scaled child and change the sign of the blend.",
+    "F8 [Blocker] spec.md Design decision 3 and AC2: Specify the order of the three propagation steps and how corrected samples enter edge interpolation. Require a direct check for internal faces in all three touching-box fixtures and test that a non-touching gap stays open. Rationale: AC2 can pass on triangle totals alone even when a hidden face replaces an exterior face. The same sample rule can bridge a small positive gap."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] spec.md Risk; plan.md Phase 1 and Gates: Add a measured render and review budget, a resumable batch method, and a rule for rerunning the gate after a revert. Rationale: The 62-minute estimate covers one mesh pass, not about 460 renders and 230 independent verdicts. The current plan does not give a schedule or a completion check for those reviews.",
+    "F10 [Major] plan.md Phase 1: Separate the empty-index guard from the mesh proof tool within the first task. Name the fixture and exact expected result for each comparison control. Rationale: The guard is a small test change. The comparator has separate behavior for archive isolation, inventory, build failure, and output. The current positive control accepts any moved row."
+  ],
+  "evidence": [
+    "HEAD matched 45f7f59e0b08b4b09f5faf9c423ff6948dcae500 before and after the review. The checked spec, plan, forecast, source, and test paths matched HEAD.",
+    "The archived union plan records the prior skip fix, the F1 and F2 carry, and the remaining empty-index gap. The archived Review A result confirms those findings.",
+    "The forecast has 194 data rows and omits normals and colors. The current HEAD changes three Riven asset sources since the forecast commit: barn, door, and farm-field.",
+    "measure/workflow.md:70–71 separates score from acceptance. docs/character-reviews.json:2–32 records a score and review notes. packs/riven-lands/reviews.json:182–216 has follow-up verdicts with scores. Applying the AC5 gate to every source avoids relying on those classifications.",
+    "src/pipeline.ts:listAssets and src/pack.ts:listKnownPackIds supply the inventories. src/asset.ts:meshOptions and src/tasks.ts:runTask supply the production meshing options. src/asset.ts:341–354 sets paintSeams and rejects empty indices. The committed assets include 44 files that specify texture: false.",
+    "scripts/mesh-same.mjs:1–19 compares a committed asset source with the working source in fast mode. scripts/part-check.mjs:135–172 uses a position tolerance. Neither proves an exact comparison of both committed engine trees.",
+    "src/sdf/mesher.ts:55–89 starts at the old bounds minimum minus two cells and samples indices from zero. For AC1 the old minimum is -3.25 and the cell size is 0.05.",
+    "src/sdf/core.ts:227–250 takes an upper Lipschitz value. For box([2,2,2]) warped by [x/10,y,z] with Lipschitz 1, the x maximum grows from 10 to 12.5 after round(0.25). An upper map slope of 1 alone does not give that reach.",
+    "Static counterexample using src/sdf/core.ts:smoothUnion2 and smin: at (10.30,0,0), box([2,2,2]).scale([10,1,1]) has field value 0.03 and box distance 0.30. box([2,2,2]).at(11.31,0,0) gives 0.01. With k=0.1 the full blend is negative, but the current outside-box skip returns 0.01.",
+    "src/sdf/mesher.ts:144–164 uses sample values for interpolation. src/sdf/mesher.ts:549–569 prints a warning before returning a full mesh when reduction fails.",
+    "forge:5–8 defines a default of two textured build slots. The Riven build log records a wide spread of build times. A sample of paired renders and review times would measure the cost of AC5.",
+    "AC4 can be tested with a mesh that has positions and no indices, then with the real fixture. No application tests or builds ran during this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 45f7f59e",
+    "git diff --exit-code HEAD -- src/sdf src/asset.ts src/tasks.ts src/pipeline.ts src/pack.ts tests/sdf-union.test.ts tests/sdf-union-regressions.test.ts measure/tracks/sdf_followups_20261224/spec.md measure/tracks/sdf_followups_20261224/plan.md measure/tracks/sdf_followups_20261224/predicted-moves.tsv",
+    "git diff --name-only 1c890b85 HEAD -- assets packs",
+    "git show HEAD:measure/tracks/sdf_followups_20261224/predicted-moves.tsv | wc -l",
+    "git grep -l 'texture: false' HEAD -- assets packs/riven-lands/assets | wc -l"
+  ],
+  "changed_files": [
+    "measure/runs/sdf_followups_20261224/spec-review-45f7f59e.json",
+    "measure/runs/sdf_followups_20261224/spec-review-45f7f59e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}
