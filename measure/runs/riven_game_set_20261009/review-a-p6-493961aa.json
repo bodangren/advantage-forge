@@ -1,0 +1,39 @@
+{
+  "run_id": "17246",
+  "track": "riven_game_set_20261009",
+  "phase": "Phase 6: Close [phase_base_sha: 127b7f8f55fae495ce9dbdd10b17452129bcb380]",
+  "phase_base_sha": "127b7f8f55fae495ce9dbdd10b17452129bcb380",
+  "role_base_sha": "493961aaf7df043915d5bdaed418885c868bf8b9",
+  "audited_head_sha": "493961aaf7df043915d5bdaed418885c868bf8b9",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "review-a",
+  "status": "pass",
+  "verdict": "pass",
+  "confidence": "high",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matched 493961aaf7df043915d5bdaed418885c868bf8b9 before and after the doctor run. The exact Phase 6 range includes the three record commits and the 6e8f7dc8 routing commit. The other commits belong to the SDF follow-up card.",
+    "The plan status, metadata, generated status, and new roadmap line agree. Nine of ten tasks are complete. The only open task is Phase 3 acceptance. Registry and archive changes belong to the later closeout.",
+    "The 68 brief IDs match the 68 review rows. The final batch records and art recheck match each score and verdict. The totals are 65 pass and three follow-ups: brazier, cauldron, and fireplace.",
+    "The 65 pass rows have textured GLBs, turnarounds, sprite previews, and 520 direction sprites at 128 px. Batch 4 records the reviewed renders for the three follow-up rows. They do not have current builds in the shared output folder.",
+    "The named code and art reviews match the plan on run IDs, audited SHAs, and results. The follow-ups card correctly records the three Phase 1 Review A notes and the Phase 3 F6 note. The three cited Chibi Quest triangle counts also match the current stats.",
+    "Leaving the scope map unchanged is correct. It contains 956 Chibi Quest rows and no Riven Lands rows. measure/tools/doctor.mjs:230–247 and the archived pack-layout spec restrict exact coverage to Chibi Quest. The phase adds no scope-map requirement for the other pack.",
+    "The generator check reported four current facts. The full doctor exited 0. It passed all four APK boundary tests and reported no structural errors. This did not run the full project suite.",
+    "The card has no test-strategy.md. The audit read its plan, spec, and routing records and used the archived pack-layout contract for the scope-map check. Phase 6 changes no exported symbol, orchestration script, contract test, or registry entry."
+  ],
+  "commands": [
+    "git rev-parse HEAD 127b7f8f55fae495ce9dbdd10b17452129bcb380; git log --oneline 127b7f8f..493961aa",
+    "git diff 127b7f8f55fae495ce9dbdd10b17452129bcb380..493961aaf7df043915d5bdaed418885c868bf8b9 -- measure/tracks/riven_game_set_20261009 measure/riven-lands-roadmap.md measure/tracks/riven_game_world_followups_20261224 measure/generated/status.md measure/scope-map.tsv measure/tracks.md",
+    "git diff --check 127b7f8f..493961aa -- measure/tracks/riven_game_set_20261009 measure/riven-lands-roadmap.md measure/tracks/riven_game_world_followups_20261224 measure/runs/riven_game_set_20261009 measure/generated/status.md",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD && ./measure/generate.sh --check && env -u DISPLAY TMPDIR=/tmp/opencode TSX_DISABLE_CACHE=1 ./measure/doctor.sh && git rev-parse HEAD'",
+    "python3 read-only verification: compare committed plan, review, batch, and scope-map records at 493961aa; check current GLB texture metadata and sprite dimensions"
+  ],
+  "retry_recommendation": "none",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 68 scores and verdicts match the batch and art recheck records, and plan.md:129 leaves acceptance open."},
+    {"axis": "test_meaning", "score": 4, "evidence": "A read-only comparison checked every review row, and the full doctor ran four boundary tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff leaves model sources, the scope map, and measure/tracks.md unchanged."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The generator and doctor passed between two reads of the same audited SHA."}
+  ]
+}

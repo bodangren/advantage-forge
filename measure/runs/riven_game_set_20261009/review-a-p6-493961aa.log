@@ -1,0 +1,10 @@
+MEASURE_AGENT_RESULT
+run_id: 17246
+role: review-a
+status: pass
+track: riven_game_set_20261009
+phase: Phase 6: Close [phase_base_sha: 127b7f8f55fae495ce9dbdd10b17452129bcb380]
+tests_run: At 493961aa, generate --check passed for four files. The full doctor exited 0 with four boundary tests passed. All 68 review rows matched the records.
+files: measure/runs/riven_game_set_20261009/review-a-p6-493961aa.json, measure/runs/riven_game_set_20261009/review-a-p6-493961aa.log
+handoff: Orchestrator: Phase 6 records pass. Leave the scope map unchanged. Proceed with Phase 3 acceptance and then closeout.
+END_MEASURE_AGENT_RESULT

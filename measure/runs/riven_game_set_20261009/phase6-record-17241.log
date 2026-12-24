@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 17241
+role: record (Phase 6 record tasks only)
+status: complete
+track: riven_game_set_20261009
+phase: Phase 6: Close
+commits: ce58422d, d90141c4, 493961aa
+tests_run: ./measure/generate.sh (Generated 4 Measure facts); node measure/tools/generate.mjs --check --root . (Measure facts are current, 4 files, exit 0); ./measure/doctor.sh (Measure doctor found no structural errors, exit 0) run at ce58422d, at d90141c4 and at 493961aa. No test suite, build or render, as ordered.
+files: measure/tracks/riven_game_set_20261009/plan.md, measure/tracks/riven_game_world_followups_20261224/plan.md, measure/riven-lands-roadmap.md, measure/generated/status.md, measure/runs/riven_game_set_20261009/review-a-p1-e9fee904.json, measure/runs/riven_game_set_20261009/review-a-p1-e9fee904.log. Unchanged after check: packs/riven-lands/reviews.json, measure/scope-map.tsv.
+plan_updates: riven_game_set plan: new status line (68 built and reviewed, 65 pass, 3 on the follow-ups card, Phase 6 record tasks done, acceptance and close still open); Phase 1 result line for Review A pass, run 17230; Phase 3 result lines for code review A pass at 127b7f8f (run 17218), B pass at 1588428a (run 17154), C pass at 3a9cf14e (run 17210) and the art recheck (run 17208, wildflowers 8.2, plaster-wall-door 7.1); Phase 6 Task 1 and Task 2 marked [x] with (ce58422d) and their result lines. Follow-ups plan: four new Record only lines (Phase 1 Review A F1, F2, F3 and Review A 127b7f8f F6). Roadmap: one dated Status line of 2026-12-25.
+known_failures: none. The Phase 3 acceptance task stays [ ] and the track status stays in progress, by order. measure/tracks.md still says the next action is the textured builds; the closeout role owns that registry note.
+handoff: Orchestrator: run the one Phase 3 acceptance for the 68 world rows, then the Phase 6 close (archive, metadata done).
+END_MEASURE_AGENT_RESULT
