@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "16804",
+  "role": "review-a",
+  "track": "redrawn_marks_release_20261223",
+  "phase": "Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]",
+  "baseline_sha": "f839ca0604db2e4a86c1f1b2373193e164621f91",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "f839ca0604db2e4a86c1f1b2373193e164621f91",
+  "audited_head_sha": "f839ca0604db2e4a86c1f1b2373193e164621f91",
+  "status": "fail",
+  "summary": "The Forge demo still serves the old cleric and sarcophagus models and cleric art. The scoped type check, targeted tests, and before-and-after checks found no regressions. The textured-build warning gate lacks evidence for several redraws.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The Forge demo still serves the old cleric and sarcophagus GLBs and the old cleric attack2 sprite. Rationale: Acceptance criterion 5. The live files match the phase-base blobs, not the redraws at 08170708 and 1ce83697. The old art shows the marks in the before panels. Prepare the complete demo art update from the verified release.",
+    "F2 [Blocker] review-a: The card records contain no textured-build output for the first redraw, the marks and items redraw, or the cleric redraw. See plan.md:9-15, :26-33, and :42-48. Rationale: Acceptance criterion 3 requires warning-free textured builds. A file hash or a forge check pass does not prove this. Cite build receipts bound to the sources, or verify them in a separate checkout."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-a: spec.md:38-39 and plan.md:30 omit release commit 0d8d448c. It introduced the redrawn sarcophagus still, equipment files, and backdrops. The final files match the recorded handoff.",
+    "F4 [Nit] review-a: plan.md:56 and :81 describe a clean asset type check without naming its scope. The 31 changed asset roots report zero errors. The broader pnpm typecheck fails on paths outside the card. Record the scope and the command."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f839ca0604db2e4a86c1f1b2373193e164621f91. The phase range is e0d1fcbf..f839ca06; audit scope uses the listed card commits, including two gh-pages commits.",
+    "Visual checks used source-redraw.png, charm.png, marks-forge-only.png, marks-before-after.png, cleric-before-after.png, selected model renders, the released altar and sarcophagus stills, the cleric attack2 sheet, and the coin comparison.",
+    "The live altar hash is 504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427. It matches ccd6fb02 and the final Forge release.",
+    "The live cleric GLB, sarcophagus GLB, and cleric attack2 served HTTP 200. Their SHA-256 prefixes are db829b54752c, 704131573bf7, and 06569d600964. These match e0d1fcbf. The audited release prefixes are c120bcf27c0b, 4b7164a48fc0, and 48c272f5a5ed.",
+    "The Forge demo branch also retains three cleric preset textures and seven base sprite sheets. Include those paths in the demo comparison. The card's two gh-pages commits each change only models/altar.glb.",
+    "The marks and cleric handoff directories contain exactly their 57 and 100 rows. Every size and SHA-256 matches.",
+    "Monorepo marks matches: 48/48 at 7eeeb9585 and 9/9 at ae8636c9d. Cleric matches: 58/58 at 0834c0183 and 42/42 at 6d760d1d7 and b09f275f9.",
+    "At monorepo 346bb8eec, 47/48 marks package and Primary files match. The newer cleric pack manifest replaces the only mismatch. At b09f275f9, the later cleric manifest also replaces the original marks website manifest.",
+    "All entries checked in Forge sunken-vault 1.0.1 and 1.0.3, heroes 1.0.2, primary-chibi-2d 1.6.5, and avatar 1.1.0 match their bytes or SHA-256 fields.",
+    "In monorepo 362206700, the first handoff's model and sprite match 9c22b513. At monorepo 7eeeb9585, the two pack pins and pack-bindings.test.ts:116 match the later handoff.",
+    "The two coin files match ca950392 and monorepo 4a42c08fc. The skin version is 1.2.3 and the icon provenance is 0b7da31f.",
+    "The monorepo release plan confirms the coin commit and merge. The reported monorepo test count and the live monorepo rollout were not independently verified.",
+    "A targeted TypeScript program used the project config and the 31 changed asset roots. It reported 0 errors. The whole-repo type check exited 2 with diagnostics outside the card paths.",
+    "The five targeted Vitest files passed all 96 tests. All 31 current forge check commands exited 0.",
+    "The paired probe ran the same check APIs with phase-base sources loaded from Git in memory and the audited sources loaded from disk. All 31 pairs passed.",
+    "The paired probe saw six report text changes and no new findings. The cleric hammer kept the same body contacts, with 4.4 cm reduced to 4.3 cm in attack. The cast interval starts at 0.26 instead of 0.24. Other differences are names, counts, or bounds.",
+    "The prohibition on rebuilds prevented a new textured-build warning check. No raw build receipts for the above groups were found in the card's run records. The plan gives a warning-free summary for the later Forge-only groups, but not the raw result.",
+    "The graph database was empty. A scoped git grep found both clericBookEmblem callers, both golemAsset callers, and the packVersion consumer. No graph defect report was warranted.",
+    "The end-of-review HEAD matches the start. The tracked input diff for assets, packs, demo, src, tests, and docs was empty. The track has no test-strategy.md."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff e0d1fcbf6b2a645280a33b535c14f81eae36016d..f839ca0604db2e4a86c1f1b2373193e164621f91 (restricted to listed card paths and verified against their individual commits)",
+    "HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm typecheck; pnpm exec vitest run tests/preset-colour.test.ts tests/storytime-school-health.test.ts tests/cast-isolation.test.ts tests/apk3d/model-pack.test.ts tests/apk3d/budget.test.ts'",
+    "The shared heavy lock also ran a TypeScript API check for 31 asset roots and ./forge check for those roots.",
+    "A second heavy-lock run used Vite SSR and an in-memory Git baseline to compare checkClips, checkGround, and checkEquip on 31 pairs.",
+    "Read-only SHA-256 checks compared GitHub Pages responses, committed Git blobs, manifests, and handoff files."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The live cleric and sarcophagus model hashes match e0d1fcbf instead of f839ca06."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The paired 31-asset probe compared actual fit and clip findings, not only exit codes."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The file changes follow the redraw scope, but spec.md:38-39 omits release commit 0d8d448c."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The handoff checks bind all payload files to Git blobs, but plan.md:9-48 has no textured-build warning receipts."}
+  ]
+}

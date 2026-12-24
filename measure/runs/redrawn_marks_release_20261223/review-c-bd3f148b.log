@@ -1,0 +1,37 @@
+# Review C (contract and wiring) - redrawn_marks_release_20261223
+
+- Run: 16805
+- Route: opencode/iceman-free
+- Role base / audited head: bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64 (current master HEAD)
+- Phase base: e0d1fcbf6b2a645280a33b535c14f81eae36016d
+- Contract applicability: applicable (delivery wiring: manifests, handoffs, demo publish)
+
+## Scope
+Audited listed card commits from spec.md (marks/items/backdrops/cleric/forge-only/14-source redraw/coin/demo publish). No route/endpoint change. Read-only audit; no build, no full test suite.
+
+## Checks
+- Confirmed HEAD == role_base_sha == audited_head_sha (bd3f148b).
+- Verified manifest/file wiring: demo/public/packs/sunken-vault/1.0.3/pack.json (v1.0.3, 23 files, sizes match), demo/public/packs/heroes/1.0.2/pack.json (v1.0.2, 6 entries, sizes match, cleric caf1a7cd/575332/14192), demo/public/assets/apk/primary-chibi-2d/v1/pack.json (v1.6.5, 435 files, size+sha256 match), demo/public/rpg/skin.json (v1.2.3, 244 files, sizes match; coin 0b7da31f/8800 sha256 b769cc04...), demo/public/avatar-pack/1.1.0/pack.json (v1.1.0, 151 files, sizes match).
+- Verified handoffs: marks-cb32fdcc (57 rows, all exist, size+sha256 match), cleric-caf1a7cd (100 rows, all exist, size+sha256 match), coin-ca950392 (2 files + picture exist, size+sha256 match).
+- Verified composition: marks staged 2D pack 1.6.4 / skin 1.2.2 (old coin) are intermediate; demo/public final state matches cleric (2D 1.6.5) + coin (skin 1.2.3) overlays as documented.
+- Verified src/apk3d/contracts/pack-versions.ts: heroes 1.0.2, primary-chibi-2d 1.6.5, sunken-vault 1.0.3.
+- Verified demo publish: origin/gh-pages ccd6fb02 and b7c71ebd update only models/altar.glb; ccd6fb02 blob sha256 504a2a4... matches plan/handoff altar.
+
+## Findings
+- Blocking: none.
+- Nonblocking: none.
+
+MEASURE_AGENT_RESULT
+run_id: 16805
+role: review-c
+status: pass
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+baseline_sha: bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64
+commits: none (audit-only)
+tests_run: none (static manifest/hash audit only; no forge/test command run)
+files: measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.json, measure/runs/redrawn_marks_release_20261223/review-c-bd3f148b.log
+plan_updates: none
+known_failures: none
+handoff: Orchestrator: use this pass result with review-a/ux-browser-review/final acceptance evidence to close and archive the card. No contract/wiring blocker found.
+END_MEASURE_AGENT_RESULT

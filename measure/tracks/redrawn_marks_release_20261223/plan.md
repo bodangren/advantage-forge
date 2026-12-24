@@ -1,6 +1,6 @@
 # Implementation plan: Release of the redrawn marks
 
-Status: in progress. The Forge tasks are done. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
+Status: in progress. The Forge tasks are done, except the second demo publish. The reviews and the final acceptance of the lane are open. The live step moved to the release card of the monorepo project, and it is not done. The first redraw of marks and its Forge packs are done. The redraw of marks, items and backdrops is done on the Forge side. The redraw of the cleric model and sprites is done on the Forge side. The first demo publish is done. The second demo update is prepared and not published. The monorepo has commits for the marks and cleric handoffs. The website copies are not on monorepo `origin/master`. PM order (2026-12-23): this card goes before the world assets. The plan records execution state. Lane: standard (lane check of 2026-12-24). One phase.
 
 Track: `redrawn_marks_release_20261223`.
 
@@ -27,7 +27,8 @@ Track: `redrawn_marks_release_20261223`.
   - Due: a file-copy handoff by 26 December 18:00, with the same file names and sizes and neutral commit text.
   - Due with the handoff: one side-by-side picture at student size.
   - Done on the Forge side.
-  - Evidence: commits 8d29489b, 7e11474f, 535b53e3, 2f27f4d6, 77a2762b, 95e9e875, cb32fdcc, 1ce83697
+  - Evidence: commits 8d29489b, 7e11474f, 535b53e3, 2f27f4d6, 77a2762b, 95e9e875, cb32fdcc, 0d8d448c, 1ce83697
+  - Release commit `0d8d448c` holds published art files: packs, demo models, backdrops, items, and the avatar pack.
   - Evidence: handoff `out/monorepo-sync/handoff-marks-cb32fdcc.md` (57 files). It replaces `handoff-ed8f045c`.
   - Evidence: picture `measure/runs/riven_game_set_20261009/marks-before-after.png` (local file).
   - Versions: skin 1.2.2, sunken-vault 1.0.3, 2D pack 1.6.4.
@@ -53,7 +54,7 @@ Track: `redrawn_marks_release_20261223`.
   - Six assets changed: `priest`, `gravestone`, `rune-smith`, `portal-frame`, `deserter`, `urn`.
   - The evil priest already had dot rows from commit `c5665f68`.
   - The belt charm of the rune smith is now a flat anvil badge.
-  - Evidence: asset type check with 0 errors, textured builds with no warning, and `forge check` passed.
+  - Evidence: asset type check of the changed asset roots with 0 errors, textured builds with no warning, and `forge check` passed.
   - Evidence: `vitest run --changed 0771c7af` found no affected test files.
   - Evidence: duels d-16013 and d-16123. Both sides passed, and side a shipped.
   - Unmerged side b heads: `8413333e` (`duel/d-16013-b`) and `c1cadf74` (`duel/d-16123-b`).
@@ -79,6 +80,7 @@ Track: `redrawn_marks_release_20261223`.
   - Result: merged to `master` as `d3085127`.
   - Commits: `87ae8316`, `99879c7c`, `f4b4b541`, `226fb2f6`, `01fd1c11`, `5054a2a6`, `0b7da31f`, `fd0d34c5`, `ba4689d6`, `90c9caff`, `7867cf8c`, `eb2a1eea`, `74807872`, `b2262716`, `6358f045`.
   - Evidence: textured builds with no warning, `forge check` findings unchanged, and a clean asset type check.
+  - Scope of the type check: the changed asset roots. `pnpm typecheck` fails on paths outside this card (TD-35 and two test files).
   - Evidence: the `preset-colour`, `storytime-school-health`, and `cast-isolation` tests pass. The full suite was not run.
   - Evidence: picture `measure/runs/redrawn_marks_release_20261223/source-redraw.png` (local file).
   - Assets: `king`, `general`, `gold-coin`, `death-knight`, `bandage`, `storytime-nurse-cap`, `shrine-keeper`, `familiar-cat`, `clay-golem`, `guild-member`, `warrior`, `treasure-map`, `spear-warden`.
@@ -136,8 +138,25 @@ Track: `redrawn_marks_release_20261223`.
 - [x] Task: Publish the Forge demo.
   - Result: gh-pages commit `b7c71ebd`, pushed 2026-12-23, with PM approval the same day.
   - Evidence: gh-pages commit b7c71ebd
-  - Only `models/altar.glb` was on the demo, and it changed. The other four assets are not on the demo.
+  - Of the five first-redraw assets, only `models/altar.glb` is on the demo. It changed. The other four are not on the demo.
+  - Correction (2026-12-24, review F1): the demo also has files from sources of the later redraws. The task below records them.
   - Evidence: the live file matched the commit by sha256: https://bodangren.github.io/advantage-forge/models/altar.glb
   - The second publish of the altar model is done: gh-pages commit `ccd6fb02` (2026-12-23).
   - Evidence: the live file matched the commit by sha256 `504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427`: https://bodangren.github.io/advantage-forge/models/altar.glb
+- [x] Task: Record the textured-build warning receipts of the 31 changed asset roots (review F2).
+  - Result: 31 of 31 builds exit 0 at `f839ca06`, with 0 `warning:` lines. The GLB stayed in memory.
+  - Command: `HEAVY_PRIORITY=p2 heavy-run.sh bash /tmp/opencode/marks-green/run-builds.sh` (the `./forge build` code path).
+  - Limit: `f839ca06` also holds the `src/sdf` changes `23a75556` and `a7636e1b` of another card.
+  - Evidence: `measure/runs/redrawn_marks_release_20261223/textured-builds-f839ca06.log`
+- [b] Task: Publish the second demo art update. (deferred:pm)
+  - The update is prepared and not published. A publish is a deploy, and it waits for approval.
+  - Local branch `marks-demo-art`, commit `9b17f60e91254f456871c7a0fb3adf322502896a`, parent `ccd6fb02` (`origin/gh-pages`).
+  - It replaces 13 files (1,522,579 bytes) with the released bytes of `demo/public/` at `f839ca06`.
+  - Files: `models/cleric.glb`, `models/cleric/{bishop,pilgrim,templar}.webp`, `models/sarcophagus.glb`.
+  - Files under `assets/apk/primary-chibi-2d/v1/`: the seven `sprites/cleric/*.png` sheets and `backgrounds/hero-vs-zombie.png`.
+  - Evidence: each of the 13 demo blobs equals the `demo/public/` blob at `e0d1fcbf`. Each new blob equals the blob at `f839ca06`.
+  - The demo `pack.json` (1.0.0, built from `1accca7`) stays. Its `byteSize` and `sha256` fields for 8 replaced files are old.
+  - The demo code does not check those fields. Width, height, and frame grid are unchanged.
+  - Until the publish, the demo shows the old art, and acceptance criterion 5 is not met for these 13 files.
+  - Publish command after approval: `git push origin marks-demo-art:gh-pages`.
 - [~] Task: Run the reviews and the final acceptance of the lane (`review-a`, `review-c`, `ux-browser-review`, final), then close and archive the card.

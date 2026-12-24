@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "16805",
+  "role": "review-c",
+  "track": "redrawn_marks_release_20261223",
+  "phase": "Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]",
+  "baseline_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "phase_base_sha": "e0d1fcbf6b2a645280a33b535c14f81eae36016d",
+  "role_base_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "audited_head_sha": "bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "Delivery wiring for the listed card commits matches the manifests, handoffs, and demo publish. No blocking contract or wiring finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is bd3f148b2ed712b0e86b7016c8b9f8caeadc6e64 on master, matching role_base_sha and audited_head_sha (git rev-parse HEAD).",
+    "Card commits audited by listed scope (spec.md lines 33-44): 924fec82,8fae9e19,7e99d898,cb0faf34,dac90d3b,c5665f68,db9ca264,9c22b513,8d29489b,7e11474f,535b53e3,2f27f4d6,77a2762b,95e9e875,cb32fdcc,1ce83697,caf1a7cd,08170708,6d67e20e,6a3b3457,53e073ac,87ae8316,99879c7c,f4b4b541,226fb2f6,01fd1c11,5054a2a6,0b7da31f,fd0d34c5,ba4689d6,90c9caff,7867cf8c,eb2a1eea,74807872,b2262716,6358f045,d3085127,ca950392,b7c71ebd,ccd6fb02.",
+    "demo/public/packs/sunken-vault/1.0.3/pack.json: version 1.0.3, root packs/sunken-vault/1.0.3, 23 files, all exist, byteSize matches each file; total byteSize 2527936; altar 137088 forgeCommit cb32fdcc; sarcophagus 91180 forgeCommit 95e9e875.",
+    "demo/public/packs/heroes/1.0.2/pack.json: version 1.0.2, root packs/heroes/1.0.2, 6 model entries, all exist, byteSize matches; cleric byteSize 575332 triangles 14192 forgeCommit caf1a7cd; preset webp folders present for adventurer/cleric/knight/paladin/ranger/wizard.",
+    "demo/public/assets/apk/primary-chibi-2d/v1/pack.json: version 1.6.5, root /assets/apk/primary-chibi-2d/v1, 435 files, all exist, byteSize and sha256 match every entry (programmatic check).",
+    "demo/public/rpg/skin.json: version 1.2.3, 244 files, all exist, byteSize matches every entry. coin entry kit/icons/coin.webp has forgeCommit 0b7da31f, byteSize 8800, sha256 b769cc040f6ae0dd1caa3ea83f168977bd6229f473570cb42507bd3feca15a90; actual file matches size and hash.",
+    "demo/public/avatar-pack/1.1.0/pack.json: version 1.1.0, 151 files, all exist, byteSize matches; total 16002292; cleric-book 104796/3758, cleric-hammer 123212/1092, grimoire 122136/1800 match handoff recorded values.",
+    "Handoff marks-cb32fdcc (out/monorepo-sync/handoff-marks-cb32fdcc.md, 57 listed files): all 57 files exist under out/monorepo-sync/marks-cb32fdcc with matching size and sha256. Spot-check: staged sunken-vault 1.0.3 altar/sarcophagus/pack.json, 2D altar/sarcophagus/hero-vs-zombie/paladins-twin-soul assets, avatar pieces/pack match demo/public counterparts; staged 2D pack.json is version 1.6.4 and staged skin.json is version 1.2.2 with old coin (a36ec6e6, 9312) as the intermediate pre-cleric/pre-coin state documented by the handoff.",
+    "Handoff cleric-caf1a7cd (out/monorepo-sync/handoff-cleric-caf1a7cd.md, 100 listed files): all 100 files exist under out/monorepo-sync/cleric-caf1a7cd with matching size and sha256. Staged cleric.glb, heroes pack.json, and 2D pack.json (version 1.6.5) match demo/public counterparts.",
+    "Handoff coin-ca950392 (out/monorepo-sync/handoff-coin-ca950392.md): both listed files exist at /home/daniebo/Desktop/handoff/forge-coin-icon-2026-12-24/apps/primary-advantage/public/rpg/kit/icons/coin.webp and .../skin.json with recorded sizes and sha256 matches (coin 8800 b769cc04..., skin 66898 da07dd73...); before/after picture exists.",
+    "src/apk3d/contracts/pack-versions.ts records heroes 1.0.2, primary-chibi-2d 1.6.5, sunken-vault 1.0.3 (lines 14,20,21), matching manifests.",
+    "Demo publish: origin/gh-pages top commits are ccd6fb02 and b7c71ebd (both 'chore(demo): update an asset file'), each touching only models/altar.glb. ccd6fb02 altar.glb size 137088 sha256 504a2a400c2cbc61dd2c2b3b58bb6c6ee92e1cd85e28fa72c418926b0498f427 matches plan evidence and sunken-vault/marks altar hash. b7c71ebd is the earlier first publish (135352 bytes) as plan states.",
+    "No build/test command was run (audit-only, read-only scope). Dirty worktree files (modified scripts/cover-headroom-*.mjs, untracked .vitest/ and bench/sonnet/npc-cards) are outside this card's listed commits and were not audited."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git status --short | head -20",
+    "git show --name-only --format= 9c22b513 db9ca264 1ce83697 08170708 ca950392",
+    "git show --name-only --format= db9ca264",
+    "git show --name-only --format= ca950392",
+    "git show --name-only --format= 9c22b513",
+    "python3 manifest/file existence+size+sha256 checks (skin.json, sunken-vault 1.0.3, heroes 1.0.2, primary-chibi-2d v1, avatar-pack 1.1.0)",
+    "python3 handoff row verification (marks 57 rows, cleric 100 rows, coin hashes)",
+    "python3 cross-check handoff staged files vs demo/public counterparts",
+    "git log --oneline origin/gh-pages -5",
+    "git show --name-only --format= ccd6fb02; git show --name-only --format= b7c71ebd",
+    "python3 git-show blob hash for ccd6fb02:b7c71ebd models/altar.glb",
+    "grep pack-versions.ts for heroes/primary-chibi-2d/sunken-vault"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/iceman-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All checked manifest versions/sizes/hashes match released files and handoff records (skin.json, 2D pack 435 entries, sunken-vault 23, heroes 6, avatar 151)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "No forge/test command was run in this audit; evidence is static manifest/hash verification rather than rebuild or forge check execution."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Audit stayed read-only and limited to listed card commits and named delivery artifacts; unrelated dirty worktree files were noted but not touched."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim is backed by command output or file/hash checks (pack.json/skin.json sizes, sha256 rows, gh-pages blob hash, pack-versions.ts lines)."
+    }
+  ]
+}

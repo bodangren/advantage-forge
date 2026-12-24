@@ -1,0 +1,177 @@
+HEAD f839ca0604db2e4a86c1f1b2373193e164621f91
+command: HEAVY_PRIORITY=p2 heavy-run.sh bash /tmp/opencode/marks-green/run-builds.sh
+per asset: node --import tsx /tmp/opencode/marks-green/mem-build.mjs <name> (the ./forge build code path, GLB in memory)
+assets/ and src/ diff to HEAD: 0 lines
+== altar
+altar: 4072 triangles, built in 14156 ms
+texture 1024x1024
+glb 2209192 bytes (in memory)
+exit 0
+== obelisk
+obelisk: 1864 triangles, built in 6441 ms
+texture 1024x1024
+glb 1528564 bytes (in memory)
+exit 0
+== urn
+urn: 2400 triangles, built in 5321 ms
+texture 1024x1024
+glb 1277532 bytes (in memory)
+exit 0
+== giant-spider-queen
+Some extensions were not registered for I/O, and will not be written.
+giant-spider-queen: 33624 triangles, built in 17289 ms
+texture 1024x1024
+glb 4977948 bytes (in memory)
+exit 0
+== evil-priest
+Some extensions were not registered for I/O, and will not be written.
+evil-priest: 52754 triangles, built in 17828 ms
+texture 1024x1024
+glb 6618304 bytes (in memory)
+exit 0
+== cleric-book
+cleric-book: 4728 triangles, built in 1848 ms
+texture 512x512
+glb 402468 bytes (in memory)
+exit 0
+== cleric
+Some extensions were not registered for I/O, and will not be written.
+cleric: 85120 triangles, built in 25085 ms
+texture 1024x1024
+glb 8346892 bytes (in memory)
+exit 0
+== cleric-hammer
+cleric-hammer: 5820 triangles, built in 2737 ms
+texture 512x512
+glb 791780 bytes (in memory)
+exit 0
+== grimoire
+grimoire: 10718 triangles, built in 5092 ms
+texture 1024x1024
+glb 1534796 bytes (in memory)
+exit 0
+== ritual-circle
+ritual-circle: 3704 triangles, built in 8584 ms
+texture 1024x1024
+glb 2100868 bytes (in memory)
+exit 0
+== sarcophagus
+sarcophagus: 8020 triangles, built in 9218 ms
+texture 1024x1024
+glb 2555796 bytes (in memory)
+exit 0
+== deserter
+Some extensions were not registered for I/O, and will not be written.
+deserter: 39126 triangles, built in 27981 ms
+texture 1024x1024
+glb 5030780 bytes (in memory)
+exit 0
+== gravestone
+gravestone: 2534 triangles, built in 25823 ms
+texture 1024x1024
+glb 2125508 bytes (in memory)
+exit 0
+== portal-frame
+portal-frame: 2980 triangles, built in 22110 ms
+texture 1024x1024
+glb 1959628 bytes (in memory)
+exit 0
+== priest
+Some extensions were not registered for I/O, and will not be written.
+priest: 34388 triangles, built in 28356 ms
+texture 1024x1024
+glb 4337544 bytes (in memory)
+exit 0
+== rune-smith
+Some extensions were not registered for I/O, and will not be written.
+rune-smith: 46160 triangles, built in 23197 ms
+texture 1024x1024
+glb 4971560 bytes (in memory)
+exit 0
+== king
+Some extensions were not registered for I/O, and will not be written.
+king: 55986 triangles, built in 31554 ms
+texture 1024x1024
+glb 5754816 bytes (in memory)
+exit 0
+== general
+Some extensions were not registered for I/O, and will not be written.
+general: 54900 triangles, built in 32480 ms
+texture 1024x1024
+glb 5094492 bytes (in memory)
+exit 0
+== colossal-golem
+Some extensions were not registered for I/O, and will not be written.
+colossal-golem: 61702 triangles, built in 39160 ms
+texture 1024x1024
+glb 12960448 bytes (in memory)
+exit 0
+== stone-golem
+Some extensions were not registered for I/O, and will not be written.
+stone-golem: 47864 triangles, built in 44380 ms
+texture 1024x1024
+glb 7950640 bytes (in memory)
+exit 0
+== clay-golem
+Some extensions were not registered for I/O, and will not be written.
+clay-golem: 21662 triangles, built in 60971 ms
+texture 1024x1024
+glb 4684132 bytes (in memory)
+exit 0
+== warrior
+Some extensions were not registered for I/O, and will not be written.
+warrior: 42812 triangles, built in 38929 ms
+texture 1024x1024
+glb 6536780 bytes (in memory)
+exit 0
+== guild-member
+Some extensions were not registered for I/O, and will not be written.
+guild-member: 48678 triangles, built in 49424 ms
+texture 1024x1024
+glb 5005528 bytes (in memory)
+exit 0
+== gold-coin
+gold-coin: 1800 triangles, built in 6718 ms
+texture 1024x1024
+glb 892584 bytes (in memory)
+exit 0
+== bandage
+bandage: 764 triangles, built in 5296 ms
+texture 1024x1024
+glb 967556 bytes (in memory)
+exit 0
+== storytime-nurse-cap
+storytime-nurse-cap: 2416 triangles, built in 2134 ms
+texture 512x512
+glb 352448 bytes (in memory)
+exit 0
+== familiar-cat
+Some extensions were not registered for I/O, and will not be written.
+familiar-cat: 38172 triangles, built in 43146 ms
+texture 1024x1024
+glb 5359076 bytes (in memory)
+exit 0
+== death-knight
+Some extensions were not registered for I/O, and will not be written.
+death-knight: 45500 triangles, built in 15448 ms
+texture 1024x1024
+glb 6455696 bytes (in memory)
+exit 0
+== shrine-keeper
+Some extensions were not registered for I/O, and will not be written.
+shrine-keeper: 43486 triangles, built in 19522 ms
+texture 1024x1024
+glb 4173836 bytes (in memory)
+exit 0
+== treasure-map
+treasure-map: 2562 triangles, built in 7019 ms
+texture 1024x1024
+glb 1259332 bytes (in memory)
+exit 0
+== spear-warden
+Some extensions were not registered for I/O, and will not be written.
+spear-warden: 59710 triangles, built in 11862 ms
+texture 1024x1024
+glb 7235736 bytes (in memory)
+exit 0
+== total: 31 assets, 31 exit 0, 0 lines with 'warn'

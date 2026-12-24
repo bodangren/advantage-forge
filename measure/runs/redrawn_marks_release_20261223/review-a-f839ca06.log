@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 16804
+role: review-a
+status: fail
+track: redrawn_marks_release_20261223
+phase: Phase 1: Release [phase_base_sha: e0d1fcbf6b2a645280a33b535c14f81eae36016d]
+commits: none
+tests_run: Heavy lock: 31 forge checks passed; 31 before-and-after pairs passed with no new findings; 31 changed asset roots had zero type errors; targeted Vitest passed 96 tests in five files; pnpm typecheck exited 2 outside the card; textured builds not run.
+files: Review A JSON and log only
+plan_updates: none
+known_failures: F1: The Forge demo still serves old cleric and sarcophagus files. F2: Several redraw groups have no textured-build warning receipt.
+handoff: Green: prepare the demo art update and record warning-free textured-build proof. The orchestrator owns the publish decision.
+END_MEASURE_AGENT_RESULT
